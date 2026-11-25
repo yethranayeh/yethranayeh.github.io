@@ -1,7 +1,11 @@
 import type { RefObject } from "react";
 
+import { useEffect } from "react";
+
 import { pageContent } from "./pages";
+import { IQTesterPage } from "./IQTesterPage";
 import { StartPage } from "./StartPage";
+import { WebSurferTestPage } from "./WebSurferTestPage";
 import type { Navigator } from "./useNavigator";
 import type { Page } from "./pages";
 
@@ -16,6 +20,13 @@ interface ExperienceFrameProps {
 
 export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps) {
   const content = pageContent(nav.page);
+  const { loadId, markLoaded } = nav;
+
+  useEffect(() => {
+    if (content.type === "iq-tester" || content.type === "web-surfer-test") {
+      markLoaded(loadId);
+    }
+  }, [content.type, loadId, markLoaded]);
 
   if (content.type === "home") {
     return (
@@ -30,6 +41,14 @@ export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps
         }}
       />
     );
+  }
+
+  if (content.type === "iq-tester") {
+    return <IQTesterPage key={loadId} />;
+  }
+
+  if (content.type === "web-surfer-test") {
+    return <WebSurferTestPage key={loadId} />;
   }
 
   return (

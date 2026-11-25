@@ -191,9 +191,8 @@
   "explorer": {
     "brand": "Internet Explorer",
     "location": "Location",
-    "links": "Links",
     "homePage": "Home Page",
-    "moreLinks": "More links ({{count}})",
+    "moreBookmarks": "More bookmarks ({{count}})",
     "credit": "after {{name}}",
     "menu": {
       "file": "File",
@@ -241,6 +240,139 @@
     "blurbs": {
       "omp-poster-sun": "A dithered radial bloom behind a starfield arc, with a motion toggle and a speed dial.",
       "globe-spinners": "Four SVG globes with latitude, tilt and colour variants."
+    },
+    "iqTester": {
+      "topLine": "FREE ONLINE INTELLIGENCE TEST • RESULTS INSTANTLY!",
+      "tagline": "The Internet's #1 IQ test!",
+      "utilityLine": "Free online test   |   No sign-up   |   Instant results",
+      "welcomeTitle": "Are you a genius?",
+      "welcomeCopy": "Take our quick five-question test and discover your IQ in seconds!",
+      "welcomeNote": "No registration. No e-mail address. Instant results!",
+      "start": "Start the test",
+      "formTitle": "IQ Test",
+      "formIntro": "Please select one answer for each question.",
+      "questions": {
+        "sequence": {
+          "prompt": "Which number comes next? 2, 4, 6, 8, ?",
+          "answers": { "a": "9", "b": "10", "c": "12", "d": "14" }
+        },
+        "oddOneOut": {
+          "prompt": "Which one does not belong?",
+          "answers": { "a": "RAM", "b": "CPU", "c": "Banana", "d": "Modem" }
+        },
+        "logic": {
+          "prompt": "All Norks are Zorps. No Zorps are round. Can a Nork be round?",
+          "answers": { "a": "No", "b": "Yes", "c": "Cannot tell", "d": "Only online" }
+        },
+        "pattern": {
+          "prompt": "Which symbol completes the pattern? Star, circle, star, circle, star, ...",
+          "answers": { "a": "Triangle", "b": "Circle", "c": "Star", "d": "Square" }
+        },
+        "popup": {
+          "prompt": "A pop-up says you are the 1,000,000th visitor and asks for your password. You should...",
+          "answers": {
+            "a": "Close the pop-up",
+            "b": "Send your password",
+            "c": "Click every button",
+            "d": "Forward it to everyone"
+          }
+        }
+      },
+      "submit": "Calculate my IQ",
+      "results": {
+        "genius": "Certified Internet Genius!",
+        "webmaster": "A very promising mind!",
+        "dialup": "A promising mind, once the modem connects."
+      },
+      "resultTitle": "Your IQ is:",
+      "resultFormula": "Our advanced formula adds 12 points for every correct answer!",
+      "correctCount": "Correct answers: {{correct}} / {{total}}",
+      "retake": "Try again",
+      "disclaimer": "For entertainment only. This quiz does not measure intelligence and stores nothing.",
+      "footer": "Best viewed at 800 × 600 · IQ Tester"
+    },
+    "webSurferTest": {
+      "topLine": "FREE WEB PERSONALITY TEST • INSTANT RESULTS!",
+      "tagline": "Find out what kind of web surfer you are!",
+      "utilityLine": "5 quick questions   |   No sign-up   |   Instant results",
+      "welcomeTitle": "What kind of web surfer are you?",
+      "welcomeCopy": "Answer five questions about your online habits and discover your Internet type!",
+      "welcomeNote": "100% fun. 0% scientific. No e-mail address required.",
+      "start": "Find my type",
+      "formTitle": "The Web Surfer Test",
+      "formIntro": "Choose the answer that sounds most like you.",
+      "questions": {
+        "underConstruction": {
+          "prompt": "Your home page says \"Under Construction!\" You...",
+          "answers": {
+            "a": "Check the guestbook for updates",
+            "b": "Look for the free downloads",
+            "c": "Follow a random link somewhere else",
+            "d": "Open a page editor and finish it yourself"
+          }
+        },
+        "newSite": {
+          "prompt": "A new site has just opened. First you...",
+          "answers": {
+            "a": "Join the message board",
+            "b": "Download every wallpaper",
+            "c": "Follow the site map from page to page",
+            "d": "View source and study the layout"
+          }
+        },
+        "slowConnection": {
+          "prompt": "A page is taking forever to load. You...",
+          "answers": {
+            "a": "Keep chatting while it loads",
+            "b": "Let the download manager finish",
+            "c": "Open another link while you wait",
+            "d": "Switch it to a low-bandwidth version"
+          }
+        },
+        "bookmarks": {
+          "prompt": "Your bookmarks are mostly...",
+          "answers": {
+            "a": "Forums and fan communities",
+            "b": "Software, wallpapers, and screen savers",
+            "c": "Strange personal websites",
+            "d": "HTML tips and web design tools"
+          }
+        },
+        "homepage": {
+          "prompt": "Your personal home page absolutely needs...",
+          "answers": {
+            "a": "A busy message board",
+            "b": "A collection of downloadable files",
+            "c": "Links to your favorite odd corners",
+            "d": "A visitor counter and an animated Under Construction sign"
+          }
+        }
+      },
+      "submit": "Reveal my Internet type",
+      "resultBadge": "Your result is in!",
+      "resultTitle": "Your web personality:",
+      "results": {
+        "forum": {
+          "name": "The Message Board Regular",
+          "description": "You know everyone by their screen name. Somewhere, you have a saved copy of a very long forum thread."
+        },
+        "collector": {
+          "name": "The Download Collector",
+          "description": "Your hard drive is an archaeological site of wallpapers, shareware, and files called final-final2.zip."
+        },
+        "wanderer": {
+          "name": "The Link Hopper",
+          "description": "You followed one blue underlined link and woke up on a page about tropical fish. This is your natural habitat."
+        },
+        "webmaster": {
+          "name": "The Home Page Wizard",
+          "description": "Visitor counter, guestbook, animated Under Construction sign. Your little corner of the web has character."
+        }
+      },
+      "resultNote": "Your answers are not sent anywhere or saved.",
+      "retake": "Take it again",
+      "disclaimer": "For entertainment only. This is not a scientific personality assessment.",
+      "footer": "Best viewed at 800 × 600 · Web Surfer Test"
     }
   }
 }

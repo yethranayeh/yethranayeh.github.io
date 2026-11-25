@@ -191,9 +191,8 @@
   "explorer": {
     "brand": "Internet Explorer",
     "location": "Adresse",
-    "links": "Links",
     "homePage": "Startseite",
-    "moreLinks": "Weitere Links ({{count}})",
+    "moreBookmarks": "Weitere Lesezeichen ({{count}})",
     "credit": "nach {{name}}",
     "menu": {
       "file": "Datei",
@@ -241,6 +240,144 @@
     "blurbs": {
       "omp-poster-sun": "Ein geditherter radialer Bloom hinter einem Sternfeldbogen, mit Bewegungs-Schalter und Geschwindigkeitsregler.",
       "globe-spinners": "Vier SVG-Globen mit Breitengrad-, Neigungs- und Farbvarianten."
+    },
+    "iqTester": {
+      "topLine": "KOSTENLOSER IQ-TEST IM INTERNET • SOFORT MIT ERGEBNIS!",
+      "tagline": "Der IQ-Test Nr. 1 im Internet!",
+      "utilityLine": "Kostenloser Test   |   Keine Anmeldung   |   Sofortiges Ergebnis",
+      "welcomeTitle": "Bist du ein Genie?",
+      "welcomeCopy": "Mach unseren kurzen Test mit fünf Fragen und finde deinen IQ in Sekunden heraus!",
+      "welcomeNote": "Keine Registrierung. Keine E-Mail-Adresse. Sofortiges Ergebnis!",
+      "start": "Test starten",
+      "formTitle": "IQ-Test",
+      "formIntro": "Bitte wähle für jede Frage eine Antwort aus.",
+      "questions": {
+        "sequence": {
+          "prompt": "Welche Zahl kommt als Nächstes? 2, 4, 6, 8, ?",
+          "answers": { "a": "9", "b": "10", "c": "12", "d": "14" }
+        },
+        "oddOneOut": {
+          "prompt": "Was passt nicht dazu?",
+          "answers": { "a": "RAM", "b": "CPU", "c": "Banane", "d": "Modem" }
+        },
+        "logic": {
+          "prompt": "Alle Norks sind Zorps. Kein Zorp ist rund. Kann ein Nork rund sein?",
+          "answers": {
+            "a": "Nein",
+            "b": "Ja",
+            "c": "Das lässt sich nicht sagen",
+            "d": "Nur online"
+          }
+        },
+        "pattern": {
+          "prompt": "Welches Symbol vervollständigt das Muster? Stern, Kreis, Stern, Kreis, Stern, ...",
+          "answers": { "a": "Dreieck", "b": "Kreis", "c": "Stern", "d": "Quadrat" }
+        },
+        "popup": {
+          "prompt": "Ein Pop-up sagt, du bist der millionste Besucher und fragt nach deinem Passwort. Du solltest ...",
+          "answers": {
+            "a": "Das Pop-up schließen",
+            "b": "Dein Passwort senden",
+            "c": "Auf alle Schaltflächen klicken",
+            "d": "Es an alle weiterleiten"
+          }
+        }
+      },
+      "submit": "Meinen IQ berechnen",
+      "results": {
+        "genius": "Zertifiziertes Internet-Genie!",
+        "webmaster": "Ein vielversprechender Kopf!",
+        "dialup": "Ein vielversprechender Kopf – sobald das Modem verbunden ist."
+      },
+      "resultTitle": "Dein IQ ist:",
+      "resultFormula": "Unsere fortschrittliche Formel addiert für jede richtige Antwort 12 Punkte!",
+      "correctCount": "Richtige Antworten: {{correct}} / {{total}}",
+      "retake": "Noch einmal versuchen",
+      "disclaimer": "Nur zur Unterhaltung. Dieser Test misst keine Intelligenz und speichert nichts.",
+      "footer": "Am besten bei 800 × 600 · IQ Tester"
+    },
+    "webSurferTest": {
+      "topLine": "KOSTENLOSER WEB-PERSÖNLICHKEITSTEST • SOFORTIGES ERGEBNIS!",
+      "tagline": "Finde heraus, was für ein Web-Surfer du bist!",
+      "utilityLine": "5 kurze Fragen   |   Keine Anmeldung   |   Sofortiges Ergebnis",
+      "welcomeTitle": "Was für ein Web-Surfer bist du?",
+      "welcomeCopy": "Beantworte fünf Fragen zu deinen Surfgewohnheiten und finde deinen Internet-Typ heraus!",
+      "welcomeNote": "100 % Spaß. 0 % Wissenschaft. Keine E-Mail-Adresse nötig.",
+      "start": "Finde meinen Typ",
+      "formTitle": "Der Web-Surfer-Test",
+      "formIntro": "Wähle die Antwort aus, die am besten zu dir passt.",
+      "questions": {
+        "underConstruction": {
+          "prompt": "Auf deiner Startseite steht „Under Construction!“. Du ...",
+          "answers": {
+            "a": "Siehst im Gästebuch nach Neuigkeiten",
+            "b": "Suchst nach kostenlosen Downloads",
+            "c": "Folgst irgendeinem Link zu einer anderen Seite",
+            "d": "Öffnest einen Webeditor und machst selbst weiter"
+          }
+        },
+        "newSite": {
+          "prompt": "Eine neue Website geht online. Zuerst ...",
+          "answers": {
+            "a": "Meldest du dich im Forum an",
+            "b": "Lädst du alle Hintergrundbilder herunter",
+            "c": "Klickst du dich durch die ganze Sitemap",
+            "d": "Siehst du dir den Quelltext und das Layout an"
+          }
+        },
+        "slowConnection": {
+          "prompt": "Eine Seite lädt ewig. Du ...",
+          "answers": {
+            "a": "Chatest weiter, während sie lädt",
+            "b": "Wartest, bis der Download-Manager fertig ist",
+            "c": "Öffnest in der Zwischenzeit einen anderen Link",
+            "d": "Wechselst zu einer Version mit weniger Daten"
+          }
+        },
+        "bookmarks": {
+          "prompt": "In deinen Lesezeichen findest du vor allem ...",
+          "answers": {
+            "a": "Foren und Fan-Communitys",
+            "b": "Software, Hintergrundbilder und Bildschirmschoner",
+            "c": "Seltsame persönliche Websites",
+            "d": "HTML-Tipps und Werkzeuge fürs Webdesign"
+          }
+        },
+        "homepage": {
+          "prompt": "Auf deiner persönlichen Startseite darf auf keinen Fall fehlen ...",
+          "answers": {
+            "a": "Ein lebhaftes Forum",
+            "b": "Eine Sammlung von Downloads",
+            "c": "Links zu deinen liebsten Ecken des Webs",
+            "d": "Ein Besucherzähler und ein animiertes Under-Construction-Schild"
+          }
+        }
+      },
+      "submit": "Meinen Internet-Typ anzeigen",
+      "resultBadge": "Dein Ergebnis ist da!",
+      "resultTitle": "Deine Web-Persönlichkeit:",
+      "results": {
+        "forum": {
+          "name": "Stammgast im Forum",
+          "description": "Du kennst alle bei ihrem Benutzernamen. Irgendwo hast du eine Kopie eines sehr langen Forum-Threads gespeichert."
+        },
+        "collector": {
+          "name": "Der Download-Sammler",
+          "description": "Deine Festplatte ist eine Ausgrabungsstätte voller Hintergrundbilder, Shareware und Dateien namens final-final2.zip."
+        },
+        "wanderer": {
+          "name": "Der Link-Hüpfer",
+          "description": "Du bist einem blau unterstrichenen Link gefolgt und auf einer Seite über tropische Fische gelandet. Hier bist du zu Hause."
+        },
+        "webmaster": {
+          "name": "Der Homepage-Zauberer",
+          "description": "Besucherzähler, Gästebuch, animiertes Under-Construction-Schild. Deine kleine Ecke des Webs hat Charakter."
+        }
+      },
+      "resultNote": "Deine Antworten werden weder gesendet noch gespeichert.",
+      "retake": "Noch einmal machen",
+      "disclaimer": "Nur zur Unterhaltung. Dies ist kein wissenschaftlicher Persönlichkeitstest.",
+      "footer": "Am besten bei 800 × 600 · Web Surfer Test"
     }
   }
 }

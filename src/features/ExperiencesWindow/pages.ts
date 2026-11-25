@@ -5,22 +5,89 @@ import { experiences, experienceHref, experienceSrc, homeUrl } from "./experienc
  * history, back/forward, the status bar, the address field — works on these,
  * never on slugs directly.
  */
-export type Page = { kind: "home" } | { kind: "experience"; slug: string };
+export type Page =
+  | { kind: "home" }
+  | { kind: "experience"; slug: string }
+  | { kind: "iq-tester" }
+  | { kind: "web-surfer-test" };
 
 /** What the viewport renders for a page. */
-export type PageContent = { type: "home" } | { type: "frame"; src: string; title: string };
+export type PageContent =
+  | { type: "home" }
+  | { type: "frame"; src: string; title: string }
+  | { type: "iq-tester" }
+  | { type: "web-surfer-test" };
 
 export const homePage: Page = { kind: "home" };
+export const iqTesterPage: Page = { kind: "iq-tester" };
+export const webSurferTestPage: Page = { kind: "web-surfer-test" };
+export const iqTesterUrl = new URL("../iq-tester/", homeUrl).href;
+export const webSurferTestUrl = new URL("../web-surfer-test/", homeUrl).href;
 
-export const pageKey = (page: Page) => (page.kind === "home" ? "home" : page.slug);
+type BrowserBookmark = {
+  label: string;
+  page: Page;
+  descriptionKey?: string;
+};
 
-export const pageUrl = (page: Page) => (page.kind === "home" ? homeUrl : experienceHref(page.slug));
+/** Browser bookmarks include experiences and browser-only pages. */
+export const browserBookmarks: Array<BrowserBookmark> = [
+  ...experiences.map((item) => {
+    const page: Page = { kind: "experience", slug: item.slug };
+    return {
+      label: item.title,
+      page,
+      descriptionKey: `explorer.blurbs.${item.slug}`,
+    };
+  }),
+  {
+    label: "IQ Tester",
+    page: iqTesterPage,
+    descriptionKey: "explorer.iqTester.welcomeCopy",
+  },
+  {
+    label: "Web Surfer Test",
+    page: webSurferTestPage,
+    descriptionKey: "explorer.webSurferTest.welcomeCopy",
+  },
+];
+
+export const pageKey = (page: Page) => {
+  if (page.kind === "home") {
+    return "home";
+  }
+  if (page.kind === "experience") {
+    return `experience:${page.slug}`;
+  }
+  return page.kind;
+};
+
+export const pageUrl = (page: Page) => {
+  if (page.kind === "home") {
+    return homeUrl;
+  }
+  if (page.kind === "experience") {
+    return experienceHref(page.slug);
+  }
+  if (page.kind === "iq-tester") {
+    return iqTesterUrl;
+  }
+  return webSurferTestUrl;
+};
 
 /** Empty for the home page — callers use the translated title there. */
-export const pageTitle = (page: Page) =>
-  page.kind === "home"
-    ? ""
-    : (experiences.find((item) => item.slug === page.slug)?.title ?? "Untitled");
+export const pageTitle = (page: Page) => {
+  if (page.kind === "home") {
+    return "";
+  }
+  if (page.kind === "iq-tester") {
+    return "IQ Tester";
+  }
+  if (page.kind === "web-surfer-test") {
+    return "Web Surfer Test";
+  }
+  return experiences.find((item) => item.slug === page.slug)?.title ?? "Untitled";
+};
 
 /**
  * Every address this browser knows. Adding a page type later means adding an
@@ -28,6 +95,8 @@ export const pageTitle = (page: Page) =>
  */
 const routes: Array<{ url: string; page: Page }> = [
   { url: homeUrl, page: homePage },
+  { url: iqTesterUrl, page: iqTesterPage },
+  { url: webSurferTestUrl, page: webSurferTestPage },
   ...experiences.map((item) => ({
     url: experienceHref(item.slug),
     page: { kind: "experience", slug: item.slug } as Page,
@@ -40,6 +109,12 @@ export function resolveUrl(raw: string): Page | null {
 }
 
 export function pageContent(page: Page): PageContent {
+  if (page.kind === "iq-tester") {
+    return { type: "iq-tester" };
+  }
+  if (page.kind === "web-surfer-test") {
+    return { type: "web-surfer-test" };
+  }
   if (page.kind === "home") {
     return { type: "home" };
   }

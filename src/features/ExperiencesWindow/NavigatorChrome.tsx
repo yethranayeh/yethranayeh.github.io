@@ -11,6 +11,7 @@ import Print from "pixelarticons/svg/print.svg?react";
 import Reload from "pixelarticons/svg/reload.svg?react";
 
 import { experiences, experienceSrc } from "./experiences";
+import { browserBookmarks } from "./pages";
 import { MenuBar } from "./MenuBar";
 
 import type { MenuDef } from "./MenuBar";
@@ -114,9 +115,9 @@ export function NavigatorChrome({
       ? (experiences.find((item) => item.slug === currentPage.slug)?.credit ?? null)
       : null;
 
-  const bookmarks = experiences.map((item) => ({
-    label: item.title,
-    onSelect: () => nav.navigate({ kind: "experience", slug: item.slug }),
+  const bookmarks = browserBookmarks.map((bookmark) => ({
+    label: bookmark.label,
+    onSelect: () => nav.navigate(bookmark.page),
   }));
 
   const menus: Array<MenuDef> = [

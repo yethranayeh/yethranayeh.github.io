@@ -191,9 +191,8 @@
   "explorer": {
     "brand": "Internet Explorer",
     "location": "Adres",
-    "links": "Bağlantılar",
     "homePage": "Ana Sayfa",
-    "moreLinks": "Diğer bağlantılar ({{count}})",
+    "moreBookmarks": "Daha fazla yer imi ({{count}})",
     "credit": "{{name}} sonrası",
     "menu": {
       "file": "Dosya",
@@ -241,6 +240,139 @@
     "blurbs": {
       "omp-poster-sun": "Yıldız alanı yayının önünde dithered radyal bir parıltı; hareket düğmesi ve hız ayarı ile.",
       "globe-spinners": "Enlem, eğim ve renk varyantlarına sahip dört SVG küre."
+    },
+    "iqTester": {
+      "topLine": "ÜCRETSİZ ÇEVRİMİÇİ IQ TESTİ • SONUÇLAR HEMEN!",
+      "tagline": "İnternetin 1 numaralı IQ testi!",
+      "utilityLine": "Ücretsiz test   |   Kayıt yok   |   Sonuçlar hemen",
+      "welcomeTitle": "Dahi misiniz?",
+      "welcomeCopy": "Beş soruluk kısa testimizi çözün ve IQ'nuzu saniyeler içinde öğrenin!",
+      "welcomeNote": "Kayıt yok. E-posta adresi yok. Sonuçlar hemen!",
+      "start": "Teste başla",
+      "formTitle": "IQ Testi",
+      "formIntro": "Lütfen her soru için bir yanıt seçin.",
+      "questions": {
+        "sequence": {
+          "prompt": "Sıradaki sayı hangisi? 2, 4, 6, 8, ?",
+          "answers": { "a": "9", "b": "10", "c": "12", "d": "14" }
+        },
+        "oddOneOut": {
+          "prompt": "Hangisi diğerlerine uymaz?",
+          "answers": { "a": "RAM", "b": "CPU", "c": "Muz", "d": "Modem" }
+        },
+        "logic": {
+          "prompt": "Tüm Norklar Zorp'tur. Hiçbir Zorp yuvarlak değildir. Bir Nork yuvarlak olabilir mi?",
+          "answers": { "a": "Hayır", "b": "Evet", "c": "Bilinemez", "d": "Yalnızca çevrimiçiyken" }
+        },
+        "pattern": {
+          "prompt": "Deseni hangi şekil tamamlar? Yıldız, daire, yıldız, daire, yıldız, ...",
+          "answers": { "a": "Üçgen", "b": "Daire", "c": "Yıldız", "d": "Kare" }
+        },
+        "popup": {
+          "prompt": "Bir açılır pencere milyonuncu ziyaretçi olduğunuzu söylüyor ve parolanızı istiyor. Ne yapmalısınız?",
+          "answers": {
+            "a": "Pencereyi kapatın",
+            "b": "Parolanızı gönderin",
+            "c": "Tüm düğmelere tıklayın",
+            "d": "Herkese iletin"
+          }
+        }
+      },
+      "submit": "IQ'mu hesapla",
+      "results": {
+        "genius": "Onaylı İnternet Dehası!",
+        "webmaster": "Gelecek vadeden bir zihin!",
+        "dialup": "Modem bağlandıktan sonra gelecek vadeden bir zihin."
+      },
+      "resultTitle": "IQ'nuz:",
+      "resultFormula": "Gelişmiş formülümüz her doğru yanıt için 12 puan ekler!",
+      "correctCount": "Doğru yanıtlar: {{correct}} / {{total}}",
+      "retake": "Yeniden dene",
+      "disclaimer": "Eğlence amaçlıdır. Bu test zekâyı ölçmez ve hiçbir şeyi kaydetmez.",
+      "footer": "En iyi 800 × 600 çözünürlükte görüntülenir · IQ Tester"
+    },
+    "webSurferTest": {
+      "topLine": "ÜCRETSİZ WEB KİŞİLİK TESTİ • SONUÇLAR HEMEN!",
+      "tagline": "Nasıl bir web gezgini olduğunuzu öğrenin!",
+      "utilityLine": "5 kısa soru   |   Kayıt yok   |   Sonuçlar hemen",
+      "welcomeTitle": "Nasıl bir web gezginisiniz?",
+      "welcomeCopy": "Çevrimiçi alışkanlıklarınızla ilgili beş soruyu yanıtlayın ve İnternet tipinizi keşfedin!",
+      "welcomeNote": "%100 eğlence. %0 bilim. E-posta adresi gerekmez.",
+      "start": "Tipimi bul",
+      "formTitle": "Web Gezgini Testi",
+      "formIntro": "Size en çok uyan yanıtı seçin.",
+      "questions": {
+        "underConstruction": {
+          "prompt": "Ana sayfanızda „Yapım Aşamasında!“ yazıyor. Siz ...",
+          "answers": {
+            "a": "Yeni bir not var mı diye ziyaretçi defterine bakarsınız",
+            "b": "Ücretsiz indirmeleri ararsınız",
+            "c": "Rastgele bir bağlantıyı başka bir siteye kadar izlersiniz",
+            "d": "Bir sayfa düzenleyicisi açıp kendiniz tamamlarsınız"
+          }
+        },
+        "newSite": {
+          "prompt": "Yeni bir site açıldı. İlk olarak ...",
+          "answers": {
+            "a": "Mesaj panosuna katılırsınız",
+            "b": "Tüm duvar kâğıtlarını indirirsiniz",
+            "c": "Site haritasındaki her sayfaya göz atarsınız",
+            "d": "Kaynağı görüntüleyip tasarımı incelersiniz"
+          }
+        },
+        "slowConnection": {
+          "prompt": "Bir sayfanın yüklenmesi çok uzun sürüyor. Siz ...",
+          "answers": {
+            "a": "Yüklenirken sohbet etmeye devam edersiniz",
+            "b": "İndirme yöneticisinin işini bitirmesini beklersiniz",
+            "c": "Beklerken başka bir bağlantı açarsınız",
+            "d": "Daha az veri kullanan sürümüne geçersiniz"
+          }
+        },
+        "bookmarks": {
+          "prompt": "Yer imleriniz çoğunlukla ...",
+          "answers": {
+            "a": "Forumlar ve hayran toplulukları",
+            "b": "Yazılımlar, duvar kâğıtları ve ekran koruyucular",
+            "c": "Tuhaf kişisel web siteleri",
+            "d": "HTML ipuçları ve web tasarım araçları"
+          }
+        },
+        "homepage": {
+          "prompt": "Kişisel ana sayfanızda mutlaka ... olmalı",
+          "answers": {
+            "a": "Canlı bir mesaj panosu",
+            "b": "İndirilebilir dosyalardan oluşan bir koleksiyon",
+            "c": "En sevdiğiniz tuhaf köşelere bağlantılar",
+            "d": "Bir ziyaretçi sayacı ve animasyonlu bir Yapım Aşamasında tabelası"
+          }
+        }
+      },
+      "submit": "İnternet tipimi göster",
+      "resultBadge": "Sonucunuz hazır!",
+      "resultTitle": "Web kişiliğiniz:",
+      "results": {
+        "forum": {
+          "name": "Mesaj Panosunun Müdavimi",
+          "description": "Herkesi kullanıcı adıyla tanırsınız. Bir yerlerde çok uzun bir forum konusunun kopyasını saklıyorsunuz."
+        },
+        "collector": {
+          "name": "İndirme Koleksiyoncusu",
+          "description": "Sabit diskiniz duvar kâğıtları, paylaşım yazılımları ve final-final2.zip adlı dosyalarla dolu bir kazı alanı."
+        },
+        "wanderer": {
+          "name": "Bağlantı Gezgini",
+          "description": "Mavi, altı çizili bir bağlantıyı takip edip kendinizi tropikal balıklar hakkında bir sitede buldunuz. Doğal ortamınız burası."
+        },
+        "webmaster": {
+          "name": "Ana Sayfa Sihirbazı",
+          "description": "Ziyaretçi sayacı, ziyaretçi defteri, animasyonlu Yapım Aşamasında tabelası. Web'deki köşenizin kendine has bir havası var."
+        }
+      },
+      "resultNote": "Yanıtlarınız hiçbir yere gönderilmez ve kaydedilmez.",
+      "retake": "Yeniden çöz",
+      "disclaimer": "Eğlence amaçlıdır. Bu bilimsel bir kişilik değerlendirmesi değildir.",
+      "footer": "En iyi 800 × 600 çözünürlükte görüntülenir · Web Surfer Test"
     }
   }
 }

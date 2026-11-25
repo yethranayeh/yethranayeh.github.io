@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { experiences } from "./experiences";
+import { browserBookmarks, pageKey } from "./pages";
 import type { Navigator } from "./useNavigator";
 
 import styles from "./Navigator.module.scss";
@@ -16,7 +16,7 @@ export function LinksBar({ nav }: { nav: Navigator }) {
   const barRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(experiences.length);
+  const [visibleCount, setVisibleCount] = useState(browserBookmarks.length);
   const [open, setOpen] = useState(false);
 
   const measure = useCallback(() => {
@@ -75,37 +75,38 @@ export function LinksBar({ nav }: { nav: Navigator }) {
     };
   }, [open]);
 
-  const hidden = experiences.slice(visibleCount);
+  const visibleBookmarks = browserBookmarks.slice(0, visibleCount);
+  const hiddenBookmarks = browserBookmarks.slice(visibleCount);
 
   return (
     <div className={styles.linksBar} ref={barRef}>
       <span className={styles.linksLabel} ref={labelRef}>
-        {t("explorer.links")}
+        {t("explorer.menu.bookmarks")}
       </span>
 
       <div className={styles.linksItems}>
-        {experiences.slice(0, visibleCount).map((item) => (
-          <button
-            key={item.slug}
-            type="button"
-            className={styles.linksItem}
-            title={t(`explorer.blurbs.${item.slug}`)}
-            data-active={
-              nav.page.kind === "experience" && nav.page.slug === item.slug ? "" : undefined
-            }
-            onClick={() => nav.navigate({ kind: "experience", slug: item.slug })}
-          >
-            <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
-            {item.title}
-          </button>
-        ))}
+        {visibleBookmarks.map((bookmark) => {
+          return (
+            <button
+              key={pageKey(bookmark.page)}
+              type="button"
+              className={styles.linksItem}
+              title={bookmark.descriptionKey ? t(bookmark.descriptionKey) : undefined}
+              data-active={pageKey(nav.page) === pageKey(bookmark.page) ? "" : undefined}
+              onClick={() => nav.navigate(bookmark.page)}
+            >
+              <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
+              {bookmark.label}
+            </button>
+          );
+        })}
       </div>
 
-      {hidden.length > 0 && (
+      {hiddenBookmarks.length > 0 && (
         <button
           type="button"
           className={styles.linksMore}
-          aria-label={t("explorer.moreLinks", { count: hidden.length })}
+          aria-label={t("explorer.moreBookmarks", { count: hiddenBookmarks.length })}
           aria-expanded={open}
           data-open={open ? "" : undefined}
           onClick={() => setOpen((value) => !value)}
@@ -114,31 +115,36 @@ export function LinksBar({ nav }: { nav: Navigator }) {
         </button>
       )}
 
-      {open && hidden.length > 0 && (
+      {open && hiddenBookmarks.length > 0 && (
         <div className={styles.linksMenu} role="menu">
-          {hidden.map((item) => (
+          {hiddenBookmarks.map((bookmark) => (
             <button
-              key={item.slug}
+              key={pageKey(bookmark.page)}
               type="button"
               role="menuitem"
               className={styles.linksMenuItem}
               onClick={() => {
                 setOpen(false);
-                nav.navigate({ kind: "experience", slug: item.slug });
+                nav.navigate(bookmark.page);
               }}
             >
               <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
-              {item.title}
+              {bookmark.label}
             </button>
           ))}
         </div>
       )}
 
       <div className={styles.linksMeasure} ref={measureRef} aria-hidden="true">
-        {experiences.map((item) => (
-          <button key={item.slug} type="button" className={styles.linksItem} tabIndex={-1}>
+        {browserBookmarks.map((bookmark) => (
+          <button
+            key={pageKey(bookmark.page)}
+            type="button"
+            className={styles.linksItem}
+            tabIndex={-1}
+          >
             <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
-            {item.title}
+            {bookmark.label}
           </button>
         ))}
       </div>
