@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import styles from "./ClassicQuizSite.module.scss";
 
 interface ClassicQuizSiteProps {
+  theme?: "webSurfer";
   brand: string;
   brandAccent: string;
   topLine: string;
@@ -13,6 +14,7 @@ interface ClassicQuizSiteProps {
 }
 
 export function ClassicQuizSite({
+  theme,
   brand,
   brandAccent,
   topLine,
@@ -22,7 +24,7 @@ export function ClassicQuizSite({
   footer,
 }: ClassicQuizSiteProps) {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${theme ? styles[theme] : ""}`}>
       <article className={styles.site}>
         <div className={styles.topLine}>{topLine}</div>
 

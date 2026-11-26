@@ -76,6 +76,7 @@ export function WebSurferTestPage() {
 
   return (
     <ClassicQuizSite
+      theme="webSurfer"
       brand="Web"
       brandAccent="Surfer Test"
       topLine={t("explorer.webSurferTest.topLine")}
