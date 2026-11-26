@@ -6,7 +6,6 @@ import { addWindowAtom } from "@/stores/window.atom";
 import { startMalwareAtom } from "@/features/Malware/state";
 
 import DesktopIcon from "@/components/DesktopIcon";
-import { Flex } from "@/components/Styled";
 
 import styles from "./DesktopOutlet.module.scss";
 
@@ -16,35 +15,25 @@ export default function DesktopOutlet() {
   const startMalware = useSetAtom(startMalwareAtom);
 
   return (
-    <>
-      <Flex
-        direction="column"
-        align="center"
-        gap={24}
-        sx={{ maxWidth: "max-content", padding: 12 }}
-      >
-        {desktopApps.map((app) => (
-          <DesktopIcon
-            key={app.id}
-            id={app.id}
-            title={t(app.titleI18nKey)}
-            iconSrc={app.iconSrc}
-            onOpen={() => addWindow(app)}
-          />
-        ))}
-      </Flex>
-
-      {/* One file in the corner of the desktop, clear of the app column. */}
-      <div className={styles.stray}>
+    <div className={styles.iconGrid}>
+      {desktopApps.map((app) => (
         <DesktopIcon
-          id={malwareIcon.id}
-          title={t(malwareIcon.titleI18nKey)}
-          iconSrc={malwareIcon.iconSrc}
-          boxWidth={96}
-          boxHeight={86}
-          onOpen={startMalware}
+          key={app.id}
+          id={app.id}
+          title={t(app.titleI18nKey)}
+          iconSrc={app.iconSrc}
+          onOpen={() => addWindow(app)}
         />
-      </div>
-    </>
+      ))}
+      <DesktopIcon
+        id={malwareIcon.id}
+        title={t(malwareIcon.titleI18nKey)}
+        iconSrc={malwareIcon.iconSrc}
+        boxWidth={96}
+        boxHeight={86}
+        onOpen={startMalware}
+        className={styles.malwareIcon}
+      />
+    </div>
   );
 }

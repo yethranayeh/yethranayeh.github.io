@@ -3,6 +3,7 @@
 
 .icon {
   @include mixins.selectable-item;
+  justify-self: center;
 
   &:focus-visible {
     outline: 1px dotted white;

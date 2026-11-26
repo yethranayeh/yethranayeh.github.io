@@ -123,9 +123,8 @@ export const desktopApps: Array<AppWindow> = [
 ];
 
 /**
- * Deliberately not part of `desktopApps`: this one is not a window. It sits
- * alone in the corner of the desktop, looks like a text file, and starts the
- * easter egg directly.
+ * Deliberately not part of `desktopApps`: this is a desktop file rather than
+ * an app window, and opening it starts the easter egg directly.
  */
 export const malwareIcon = {
   id: "loveletter",
