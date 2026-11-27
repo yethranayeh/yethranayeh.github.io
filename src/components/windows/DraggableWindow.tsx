@@ -1,7 +1,13 @@
 import type { ButtonProps } from "react95";
-import type { CSSProperties, ComponentProps, PropsWithChildren } from "react";
+import type {
+  CSSProperties,
+  ComponentProps,
+  FocusEvent as ReactFocusEvent,
+  PointerEvent as ReactPointerEvent,
+  PropsWithChildren,
+} from "react";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Draggable from "react-draggable";
 import { Window, WindowHeader } from "react95";
@@ -18,6 +24,11 @@ import styles from "./Window.module.scss";
 
 export type DraggableWindowProps = PropsWithChildren<{
   title: string;
+  windowId?: string;
+  isActive?: boolean;
+  isMinimized?: boolean;
+  focusRequestVersion?: number;
+  onActivate?: (requestFocus: boolean) => void;
   helpText?: string;
   slotProps?: {
     draggable?: ComponentProps<typeof Draggable>;
@@ -29,9 +40,27 @@ export type DraggableWindowProps = PropsWithChildren<{
   };
 }>;
 
-export const DraggableWindow = ({ title, helpText, slotProps, children }: DraggableWindowProps) => {
+function focusTaskbarButton(windowId: string) {
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-window-taskbar-id]");
+  const button = [...buttons].find((candidate) => candidate.dataset.windowTaskbarId === windowId);
+  button?.focus();
+}
+
+export const DraggableWindow = ({
+  title,
+  windowId,
+  isActive,
+  isMinimized = false,
+  focusRequestVersion = 0,
+  onActivate,
+  helpText,
+  slotProps,
+  children,
+}: DraggableWindowProps) => {
   const { t } = useTranslation("content");
   const windowRef = useRef<HTMLDivElement | null>(null);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+  const handledFocusRequestRef = useRef(0);
   const isMobile = useIsMobile();
   const [showHelp, setShowHelp] = useState(false);
 
@@ -39,6 +68,48 @@ export const DraggableWindow = ({ title, helpText, slotProps, children }: Dragga
   const windowStyle: CSSProperties = isMobile
     ? (({ minWidth: _mw, maxWidth: _xw, width: _w, ...rest }) => rest as CSSProperties)(baseStyle)
     : baseStyle;
+  const headerIsActive = isActive ?? slotProps?.header?.active ?? true;
+
+  useLayoutEffect(() => {
+    if (!focusRequestVersion || focusRequestVersion === handledFocusRequestRef.current) {
+      return;
+    }
+    handledFocusRequestRef.current = focusRequestVersion;
+    if (!isActive) {
+      return;
+    }
+
+    const windowElement = windowRef.current;
+    const currentFocus = document.activeElement;
+    if (windowElement && currentFocus && windowElement.contains(currentFocus)) {
+      return;
+    }
+
+    const lastFocusedElement = lastFocusedElementRef.current;
+    if (lastFocusedElement?.isConnected && windowElement?.contains(lastFocusedElement)) {
+      lastFocusedElement.focus({ preventScroll: true });
+      if (document.activeElement === lastFocusedElement) {
+        return;
+      }
+    }
+
+    if (windowId) {
+      focusTaskbarButton(windowId);
+    }
+  }, [focusRequestVersion, isActive, windowId]);
+
+  const handlePointerDownCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    slotProps?.window?.onPointerDownCapture?.(event);
+    onActivate?.(true);
+  };
+
+  const handleFocusCapture = (event: ReactFocusEvent<HTMLDivElement>) => {
+    slotProps?.window?.onFocusCapture?.(event);
+    if (event.target instanceof HTMLElement && event.target !== windowRef.current) {
+      lastFocusedElementRef.current = event.target;
+    }
+    onActivate?.(false);
+  };
 
   return (
     <Draggable
@@ -53,11 +124,15 @@ export const DraggableWindow = ({ title, helpText, slotProps, children }: Dragga
         ref={windowRef}
         data-testid={`window-${title}`}
         data-desktop-window=""
-        className={styles.window}
         {...slotProps?.window}
+        className={[styles.window, slotProps?.window?.className, isMinimized && styles.minimized]
+          .filter(Boolean)
+          .join(" ")}
+        onPointerDownCapture={handlePointerDownCapture}
+        onFocusCapture={handleFocusCapture}
         style={windowStyle}
       >
-        <WindowHeader className={styles.header} {...slotProps?.header}>
+        <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
           <WindowTitleText>{title}</WindowTitleText>
           <Flex gap={4}>
             {helpText && (

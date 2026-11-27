@@ -12,9 +12,10 @@ function formatTime(secs: number): string {
 
 interface VideoPlayerProps {
   src: string;
+  isVisible?: boolean;
 }
 
-export function VideoPlayer({ src }: VideoPlayerProps) {
+export function VideoPlayer({ src, isVisible = true }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -55,6 +56,12 @@ export function VideoPlayer({ src }: VideoPlayerProps) {
       video.removeEventListener("timeupdate", updateProgress);
     };
   }, [updateProgress]);
+
+  useEffect(() => {
+    if (!isVisible) {
+      videoRef.current?.pause();
+    }
+  }, [isVisible]);
 
   const togglePlay = () => {
     const video = videoRef.current;

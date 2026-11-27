@@ -73,10 +73,12 @@ export function TerminalWindow({
   initialCommand,
   launchId,
   isVisible = true,
+  isActive = true,
 }: {
   initialCommand?: string;
   launchId?: number;
   isVisible?: boolean;
+  isActive?: boolean;
 }) {
   const { t } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
@@ -93,6 +95,7 @@ export function TerminalWindow({
   const displayRef = useRef<PromptDisplay>();
   const composingRef = useRef(false);
   const focusedRef = useRef(true);
+  const focusLifecycleStartedRef = useRef(false);
   const viewportRef = useRef(0);
   const [input, setInput] = useState("");
   const [transcript, setTranscript] = useState(session.transcript);
@@ -510,9 +513,28 @@ export function TerminalWindow({
   }, [initialCommand, launchId, run]);
 
   useEffect(() => {
-    if (isVisible) focusEditor();
-    else displayRef.current?.focus(false);
-  }, [focusEditor, isVisible]);
+    if (!focusLifecycleStartedRef.current) {
+      focusLifecycleStartedRef.current = true;
+      if (isVisible && isActive) {
+        focusEditor();
+      } else {
+        focusedRef.current = false;
+        displayRef.current?.focus(false);
+      }
+      return;
+    }
+
+    if (isVisible && isActive) {
+      return;
+    }
+
+    const focusTarget = terminalRef.current?.textarea ?? fallbackRef.current;
+    if (focusTarget && document.activeElement === focusTarget) {
+      focusTarget.blur();
+    }
+    focusedRef.current = false;
+    displayRef.current?.focus(false);
+  }, [focusEditor, isActive, isVisible]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

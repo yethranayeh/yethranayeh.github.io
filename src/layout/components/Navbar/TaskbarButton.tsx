@@ -4,15 +4,21 @@ import { ImgIcon } from "@/components/ImgIcon";
 import styles from "./WindowTabs.module.scss";
 
 interface TaskbarButtonProps {
+  windowId: string;
   text: string;
   onClick: () => void;
   isActive?: boolean;
   iconSrc?: string;
 }
 
-export function TaskbarButton({ onClick, isActive, iconSrc, text }: TaskbarButtonProps) {
+export function TaskbarButton({ windowId, onClick, isActive, iconSrc, text }: TaskbarButtonProps) {
   return (
-    <AudioButton active={isActive} onClick={onClick} className={styles.button}>
+    <AudioButton
+      active={isActive}
+      data-window-taskbar-id={windowId}
+      onClick={onClick}
+      className={styles.button}
+    >
       {iconSrc && <ImgIcon src={iconSrc} />}
       {text}
     </AudioButton>

@@ -59,6 +59,10 @@
   overflow-y: auto !important;
 }
 
+.window.minimized {
+  display: none !important;
+}
+
 // ── Mobile: full-screen windows ──────────────────────────────────────────────
 @include mixins.media-max-md {
   .window {
