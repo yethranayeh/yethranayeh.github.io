@@ -61,6 +61,8 @@ export const DraggableWindow = ({
   const windowRef = useRef<HTMLDivElement | null>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const handledFocusRequestRef = useRef(0);
+  const headerPointerDownRef = useRef(false);
+  const dragStartedRef = useRef(false);
   const isMobile = useIsMobile();
   const [showHelp, setShowHelp] = useState(false);
 
@@ -100,7 +102,26 @@ export const DraggableWindow = ({
 
   const handlePointerDownCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
     slotProps?.window?.onPointerDownCapture?.(event);
-    onActivate?.(true);
+
+    const startedOnHeader =
+      event.target instanceof Element && event.target.closest(`.${styles.header}`) !== null;
+    headerPointerDownRef.current = startedOnHeader;
+    if (!startedOnHeader) {
+      onActivate?.(true);
+    }
+  };
+
+  const handlePointerUpCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    slotProps?.window?.onPointerUpCapture?.(event);
+
+    if (!headerPointerDownRef.current) {
+      return;
+    }
+
+    headerPointerDownRef.current = false;
+    if (!dragStartedRef.current) {
+      onActivate?.(true);
+    }
   };
 
   const handleFocusCapture = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -111,11 +132,33 @@ export const DraggableWindow = ({
     onActivate?.(false);
   };
 
+  const handleDragStart: NonNullable<ComponentProps<typeof Draggable>["onStart"]> = (
+    event,
+    data,
+  ) => {
+    const shouldStart = slotProps?.draggable?.onStart?.(event, data);
+    if (shouldStart === false) {
+      return false;
+    }
+
+    dragStartedRef.current = true;
+    onActivate?.(true);
+    return shouldStart;
+  };
+
+  const handleDragStop: NonNullable<ComponentProps<typeof Draggable>["onStop"]> = (event, data) => {
+    dragStartedRef.current = false;
+    headerPointerDownRef.current = false;
+    return slotProps?.draggable?.onStop?.(event, data);
+  };
+
   return (
     <Draggable
       defaultPosition={{ x: 50, y: 100 }}
       {...slotProps?.draggable}
       {...(isMobile && { defaultPosition: { x: 0, y: 0 }, disabled: true })}
+      onStart={handleDragStart}
+      onStop={handleDragStop}
       bounds="main"
       handle={"." + styles.header}
       nodeRef={windowRef}
@@ -129,6 +172,7 @@ export const DraggableWindow = ({
           .filter(Boolean)
           .join(" ")}
         onPointerDownCapture={handlePointerDownCapture}
+        onPointerUpCapture={handlePointerUpCapture}
         onFocusCapture={handleFocusCapture}
         style={windowStyle}
       >
