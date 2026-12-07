@@ -1,6 +1,7 @@
 import type { ButtonProps } from "react95";
 
 import { AudioButton } from "@/components/AudioButton";
+import { playButtonSound } from "@/utils/interactionSounds";
 
 import styles from "./WindowButton.module.scss";
 
@@ -9,7 +10,13 @@ export const WindowButton = ({ onClick, children, ...props }: ButtonProps) => (
     className={styles.button}
     onMouseDown={(e) => e.stopPropagation()}
     onClick={onClick}
-    onTouchEnd={(e) => { e.preventDefault(); (onClick as any)?.(e); }}
+    onTouchEnd={(e) => {
+      e.preventDefault();
+      if (!props.disabled && onClick) {
+        playButtonSound();
+      }
+      (onClick as any)?.(e);
+    }}
     {...props}
   >
     {children}

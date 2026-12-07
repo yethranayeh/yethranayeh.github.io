@@ -3,6 +3,7 @@ import { Button, TextInput } from "react95";
 import { useTranslation } from "react-i18next";
 import useSound from "use-sound";
 
+import { playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
 import { setBodyLoadingState } from "@/utils/setBodyLoadingState";
 
 import { Flex } from "@/components/Styled";
@@ -26,7 +27,6 @@ export function User() {
   const [isFormError, setIsFormError] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [playLogin] = useSound("/audio/login.mp3", { volume: 0.25, soundEnabled: sound.enabled });
-  const [playTyping] = useSound("/audio/typing.mp3", { soundEnabled: sound.enabled });
   const [playError] = useSound("/audio/error.mp3", { volume: 0.5, soundEnabled: sound.enabled });
 
   useEffect(() => {
@@ -67,7 +67,10 @@ export function User() {
             minLength={6}
             className={styles.input}
             placeholder={t("password")}
-            onChange={() => playTyping()}
+            onClick={() => void prepareTypingSound()}
+            onChange={({ nativeEvent }) =>
+              playTypingSound("data" in nativeEvent && nativeEvent.data === " ")
+            }
           />
           <Button type="submit" className={styles.button} title={t("btn.login")}>
             <SVGIcon Icon={ArrowRight} />
