@@ -106,3 +106,20 @@ export async function prepareTypingSound() {
 export function playTypingSound(isSpace: boolean) {
   void playClip(isSpace ? "hi75-space" : "hi75-soft");
 }
+
+export function playTypingEdit(event: Event) {
+  if (!(event instanceof InputEvent) || event.isComposing) {
+    return;
+  }
+
+  switch (event.inputType) {
+    case "insertText":
+    case "insertLineBreak":
+    case "insertParagraph":
+    case "deleteContentBackward":
+    case "deleteContentForward":
+    case "deleteWordBackward":
+    case "deleteWordForward":
+      playTypingSound(event.data === " ");
+  }
+}

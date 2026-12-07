@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "react95";
 import { useTranslation } from "react-i18next";
+import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
 import { sameBytes, textContent, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
 import styles from "./ComputerWindow.module.scss";
@@ -30,6 +31,7 @@ export function TextEditor({
   const [busy, setBusy] = useState(false);
   const [discard, setDiscard] = useState(false);
   const dirty = draft !== base.text;
+  const canEdit = !document.readOnly && !busy;
 
   useEffect(() => {
     onDirtyChange(dirty);
@@ -139,9 +141,13 @@ export function TextEditor({
       <textarea
         aria-label={t("computer.text")}
         value={draft}
-        readOnly={document.readOnly || busy}
+        readOnly={!canEdit}
         spellCheck={false}
-        onChange={(event) => setDraft(event.target.value)}
+        onClick={canEdit ? () => void prepareTypingSound() : undefined}
+        onChange={(event) => {
+          setDraft(event.currentTarget.value);
+          playTypingEdit(event.nativeEvent);
+        }}
         onKeyDown={(event) => {
           if ((event.ctrlKey || event.metaKey) && event.key === "s") {
             event.preventDefault();

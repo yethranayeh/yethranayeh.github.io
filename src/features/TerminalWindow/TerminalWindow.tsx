@@ -7,6 +7,7 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
 import { desktopApps } from "@/config/desktop";
 import { addWindowAtom, removeWindowAtom } from "@/stores/window.atom";
+import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
 import { prompt, plainTerminalText, styledTerminalText, welcome } from "./shell";
 import { inputText, LineEditor } from "./line-editor";
 import { completeLine } from "./completion";
@@ -354,6 +355,15 @@ export function TerminalWindow({
         // Bracketed paste keeps newlines and control-looking text in the draft until Enter.
         terminal.write("\x1b[?2004h");
         terminal.onData(receive);
+        terminal.onKey(({ key, domEvent }) => {
+          const shortcut =
+            domEvent.metaKey ||
+            ((domEvent.ctrlKey || domEvent.altKey) && !domEvent.getModifierState("AltGraph"));
+          const editingKey = key.length === 1 || key === "Backspace" || key === "Delete";
+          if (!busyRef.current && !shortcut && editingKey) {
+            playTypingSound(key === " ");
+          }
+        });
         terminal.attachCustomKeyEventHandler((event) => {
           if (event.key === "Escape" || (event.key === "Tab" && event.shiftKey)) {
             event.stopPropagation();
@@ -416,9 +426,10 @@ export function TerminalWindow({
             if (!cancelled) redraw();
           });
         });
-        listen("input", () => {
+        listen("input", (event) => {
           if (composingRef.current) return;
-          if (!busyRef.current)
+          if (!busyRef.current) {
+            playTypingEdit(event);
             editor.set(
               textarea.value,
               textarea.selectionDirection === "backward"
@@ -428,6 +439,7 @@ export function TerminalWindow({
                 ? textarea.selectionEnd
                 : textarea.selectionStart,
             );
+          }
           redraw();
         });
         listen("select", () => {
@@ -620,7 +632,10 @@ export function TerminalWindow({
         <div
           className={styles.output}
           ref={hostRef}
-          onClick={() => focusEditor()}
+          onClick={() => {
+            focusEditor();
+            void prepareTypingSound();
+          }}
           hidden={rendererFailed}
         />
         {rendererFailed && <pre className={styles.error}>{transcript}</pre>}
@@ -637,7 +652,9 @@ export function TerminalWindow({
               id="terminal-command"
               ref={fallbackRef}
               value={input}
+              onClick={() => void prepareTypingSound()}
               onChange={(event) => {
+                playTypingEdit(event.nativeEvent);
                 editor.set(event.target.value, event.target.selectionStart ?? undefined);
                 redraw();
               }}

@@ -6,6 +6,7 @@ import { handleVigenere } from "./utils";
 
 import { Flex, Text } from "@/components/Styled";
 import { AudioButton } from "@/components/AudioButton";
+import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
 
 import windowStyles from "@/components/windows/Window.module.scss";
 import styles from "./VigenereCipher.module.scss";
@@ -71,7 +72,11 @@ export function VigenereCipher() {
         <TextInput
           id="key"
           value={key}
-          onChange={(e) => setKey(e.target.value)}
+          onClick={() => void prepareTypingSound()}
+          onChange={(event) => {
+            setKey(event.currentTarget.value);
+            playTypingEdit(event.nativeEvent);
+          }}
           title={t("vigenere-cipher.key-descripton", { method: t(`vigenere-cipher.${method}`) })}
         />
       </Flex>
@@ -84,7 +89,11 @@ export function VigenereCipher() {
           <textarea
             id="input"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onClick={() => void prepareTypingSound()}
+            onChange={(event) => {
+              setInput(event.currentTarget.value);
+              playTypingEdit(event.nativeEvent);
+            }}
             className={styles.textArea_uKn24U}
           />
         </Frame>
