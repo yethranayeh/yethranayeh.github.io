@@ -1,104 +1,115 @@
 # AGENTS.md
 
-This file provides guidance to Claudia and other clankers
+Guidance for coding agents working in this repository.
+
+Project tasks are tracked with [Zinn](https://raw.githubusercontent.com/yethranayeh/zinn/main/packages/cli/skills/zinn/SKILL.md), in the project `PORT`.
 
 ## Commands
 
 ```bash
-npm run dev          # Start dev server (loading screen is skipped in DEV mode)
-npm run build        # Type-check with tsc, then build for production
-npm run build:dev    # Build in development mode
-npm run preview      # Preview production build locally
-npm run lint         # Lint with oxlint
-npm run lint:fix     # Lint with auto-fix
-npm run format       # Format with oxfmt
-npm run fix          # Format + lint:fix
+npm run dev                 # Vite dev server; the loading screen is skipped in dev
+npm run build               # Type-check with tsc, then build for production
+npm run build:dev           # Same, in development mode
+npm run preview             # Serve the production build locally
+npm run lint                # oxlint
+npm run lint:fix            # oxlint with auto-fix
+npm run format              # oxfmt
+npm run fix                 # format, then lint:fix
+npm run test:terminal       # Node tests for the Terminal (tests/terminal-*.test.mjs)
+npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
+npm run experiences:sync    # Copy browser experiences (see Generated assets)
 ```
 
-There are no tests. TypeScript type checking (`tsc`) is part of the build.
+`dev`, `build`, `build:dev` and `test:terminal` first run `zinn:prepare`, which verifies the pinned Zinn
+packages and generates the Terminal's Zinn runtime. The other `zinn:*`, `test:zinn-*` and `build:zinn-proof`
+scripts maintain that pinned release (see Terminal).
 
-## Deployment
+## Checks and deployment
 
-The Pages workflow is `.github/workflows/pages.yml`. Pushes to `main` install
-from `package-lock.json`, run lint and build, and deploy `dist/` as a Pages
-artifact. Generated `dist/` files are not committed. Use `npm run build` and
-`npm run preview` to check a production build locally.
+`.github/workflows/pages.yml` runs `npm run lint`, `npm run build` and `npm run check:window-budget` on every
+push to `main`, then deploys `dist/` to GitHub Pages. `dist/` is not committed. Run the same three before
+handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
+`src/features/VisitorWorkspace` or `src/vendor`.
 
-For the first deployment, confirm that the repository's Pages custom domain is
-`www.aktasalper.com` and HTTPS is enabled. Change the Pages source to **GitHub
-Actions**, then push the workflow on `main` (or run it manually from `main`).
-Check the workflow result, the custom domain, and the portfolio's routes before
-considering the cutover complete. Actions publishing uses the domain in Pages
-settings, not the `CNAME` file in the artifact.
-
-To roll back, select **Deploy from a branch** in Pages settings with the
-existing `gh-pages` branch at `/ (root)`. Keep that branch until the Actions
-deployment has been verified.
+There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
+window is full screen under the navbar.
 
 ## Architecture
 
-This is a Windows 95-themed portfolio site built with React, styled using the [react95](https://github.com/react95-io/React95) component library and styled-components.
+A Windows 95-themed portfolio: React 18, Vite, [react95](https://github.com/react95-io/React95) with
+styled-components, Jotai for state, i18next for text.
 
-### Window Management
+### Layout
 
-The core UI paradigm is a desktop with draggable windows. Windows are managed entirely through Jotai atoms in `src/stores/window.atom.ts`:
+`src/layout/MainLayout.tsx` shows one of three states:
 
-- `windowsAtom` — array of open `AppWindow` objects
-- `addWindowAtom` — opens a window, or un-minimizes if already open
-- `removeWindowAtom` / `toggleMinimizeWindowAtom` — close/minimize actions
+1. Loading screen: skipped in dev. While it shows, the light window chunks are fetched
+   (`preloadLightWindowContent` in `src/config/windowContent.ts`).
+2. Login page: when localStorage key `logged-out` (`isLoggedOutKey` in `src/config/storage.ts`) is `"true"`.
+   Login state is shared through `src/context/AuthContext.ts`.
+3. Desktop: `Navbar` (taskbar and Start menu), `DesktopOutlet` (icons), the router outlet, `WindowsOutlet` (open
+   windows) and `Clippy`. The ILOVEYOU effect (`src/features/Malware`) and the screensaver mount beside it.
 
-Each `AppWindow` has a `content` field that is a lazy-loaded React component. Desktop icons are defined in `src/config/desktop.ts` as `desktopApps`, which lists the three main windows: Resume, Projects, and Apps.
+### Windows
 
-### Layout Flow
+Window state lives in Jotai atoms in `src/stores/window.atom.ts`: the open windows, stacking order, active window,
+focus requests and runtime titles, with actions to add (or restore and raise), remove, activate and minimize a
+window, and to handle taskbar clicks.
 
-`MainLayout` (`src/layout/MainLayout.tsx`) controls three top-level states:
+Definitions are in `src/config`: the desktop windows in `desktop.ts`, Help, Shut Down and the Apps programs in
+`windowRegistry.ts`, help text keys in `windowHelp.ts`. Content components are lazy imports in
+`windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
+renders each open window in `src/components/windows/DraggableWindow.tsx`.
 
-1. **Loading screen** — shown on initial load (skipped in dev)
-2. **Login page** — shown if `localStorage` has `isLoggedOut=true`
-3. **Desktop** — Navbar + `DesktopOutlet` (icons) + `WindowsOutlet` (open windows) + Clippy
-
-Auth state is stored in `localStorage` (key in `src/config/storage.ts`) and passed through `AuthContext`.
+Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
 
 ### Routing
 
-Uses `createHashRouter` (hash-based, required for GitHub Pages static hosting). Routes are defined in `src/app/routes/path-definitions.tsx`. Window content is not route-driven — windows are managed via Jotai state, not URL changes.
+`createHashRouter` (`src/app/router.tsx`), because the site is static on GitHub Pages. The only routes are `/`
+(empty) and `*`, which shows the 404 window (`src/app/routes/path-definitions.tsx`). Windows are not routes.
+
+### Terminal
+
+`src/features/TerminalWindow` runs a BashKit shell in ghostty-web, with a pinned public Zinn CLI release in a
+worker and visitor files from `src/features/VisitorWorkspace`. Read
+`src/features/TerminalWindow/README.md` before changing it. Vendored code is in `src/vendor`; the release
+evidence and its checks are in `proofs/` and `tools/zinn-release/`.
 
 ### i18n
 
-Three languages: English (`en`), German (`de`), Turkish (`tr`). Three namespaces: `general`, `content`, `menu`. Translation files live in `src/i18n/{lang}/{namespace}.json`. The `menu` namespace is used for window titles (e.g., `menu:window.resume`).
+Languages `en`, `de`, `tr`; namespaces `general` (the default), `menu` and `content`, in
+`src/i18n/{lang}/{namespace}.json` (setup in `src/i18n/config.ts`). A key outside `general` needs its
+namespace prefix, for example `menu:window.resume`. Add every new key to all three languages.
 
 ### Styling
 
-- **react95** provides Windows 95 UI components; theme is `original` from `react95/dist/themes/original`
-- **styled-components** for component-level styling
-- **CSS Modules (SCSS)** for component-scoped styles (`.module.scss` files co-located with components)
-- Global styles in `src/styles/globals.scss`; shared variables in `src/styles/variables.module.scss`
-- SVGs imported as React components via `vite-plugin-svgr` using the `?react` suffix
-
-### Path Alias
-
-`@/` maps to `src/` (configured in `vite.config.ts` and `tsconfig.json`).
+- react95 components with its `original` theme, styled-components, and co-located CSS modules
+  (`.module.scss`).
+- `src/styles/tokens.scss` holds the theme colours and spacing as CSS custom properties and Sass variables. Use
+  them instead of colour literals.
+- `src/styles/mixins.scss` holds the breakpoint mixins (`media-min-*`, `media-max-*`) and shared item styles;
+  `globals.scss` the global rules. `variables.module.scss` holds the breakpoints and navbar height (exported to
+  TypeScript) and older aliases of the tokens.
+- SVGs are imported as React components with the `?react` suffix (`vite-plugin-svgr`).
+- `@/` maps to `src/`.
 
 ### Icons
 
-The Windows-era icon set lives outside this repo, in a sibling checkout:
-`../win95-winxp_icons/icons/` — 1,189 `.ico` plus a few `.icl`/`.ani`. The
-filename prefix says which OS it came from (`w95_`, `w98_`, `w2k_`, `wxp_`), so
-pick the one matching the era you're faking.
+The Windows-era icon set is not in this repo: it is a sibling checkout, `../win95-winxp_icons/icons/` (1,189
+`.ico` plus a few `.icl`/`.ani`). The filename prefix names the OS it came from (`w95_`, `w98_`, `w2k_`,
+`wxp_`); pick the one matching the era you are imitating.
 
-Each `.ico` carries its own 16/32/48 px frames — copy the original file instead
-of converting it to PNG. Icons in use live in `public/icon/` under a short
-descriptive name and are referenced as `/icon/<name>.ico`.
+Each `.ico` carries its own 16/32/48 px frames, so copy the original file instead of converting it. Icons in use
+live in `public/icon/` under a short descriptive name and are referenced as `/icon/<name>.ico`.
 
-Useful picks: `w2k_internet_explorer.ico` (the browser app),
-`w2k_internet_document.ico` (a saved page / hyperlink), `w98_web_file.ico` (a
-web page, globe instead of the "e"), `w2k_favorites.ico` (bookmarks folder),
+Useful picks: `w2k_internet_explorer.ico` (the browser), `w2k_internet_document.ico` (a saved page or link),
+`w98_web_file.ico` (a web page, globe instead of the "e"), `w2k_favorites.ico` (bookmarks folder),
 `w2k_dial_up.ico` (connection dialog).
 
 ### Generated assets
 
-`public/experiences/` is generated from the sibling `../cool-components`
-checkout by `tools/sync-experiences.mjs`:
+`public/experiences/` is generated from the sibling `../cool-components` checkout by
+`tools/sync-experiences.mjs`:
 
 ```bash
 npm run experiences:sync            # copy the manifest's entries
@@ -106,58 +117,19 @@ npm run experiences:sync -- --check # verify only, non-zero on drift
 npm run experiences:sync -- --prune # also delete copied folders no longer listed
 ```
 
-The manifest is `src/config/experiences.json`; display copy lives in
-`src/i18n/{lang}/content.json` under `explorer.blurbs`. The generated folders
-are committed — CI only checks out this repo, so the sibling checkout is a
-local authoring convenience, never a build dependency.
+The manifest is `src/config/experiences.json`; display copy is in `src/i18n/{lang}/content.json` under
+`explorer.blurbs`. The generated folders are committed: CI checks out only this repo, so the sibling checkout
+is never a build dependency.
 
-### Linting & Formatting
+## Lint, format and React Compiler
 
-This project uses the [OXC](https://oxc.rs) toolchain:
-
-- **oxlint** (`npm run lint` / `npm run lint:fix`) — native rules from the `react` plugin (eslint-plugin-react, eslint-plugin-react-hooks) plus React Compiler diagnostic rules via the JS plugin system (`eslint-plugin-react-hooks` aliased as `react-hooks-js` in `.oxlintrc.json`)
-- **oxfmt** (`npm run format`) — formatting with `.oxfmtrc.json` config
-- **`npm run fix`** — runs format then lint:fix
-
-Config files:
-
-- `.oxlintrc.json` — lint rules and JS plugin setup
-- `.oxfmtrc.json` — formatter ignore patterns
-
-#### React Compiler Lint Rules
-
-The `react-hooks-js` JS plugin loads `eslint-plugin-react-hooks` v7 to provide React Compiler diagnostic rules. These catch patterns that would prevent React Compiler from working:
-
-| Rule                       | Severity | What it catches                                                                                   |
-| -------------------------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `invariant`                | error    | Code that violates React's rules                                                                  |
-| `set-state-in-render`      | error    | setState calls in render body (infinite loops)                                                    |
-| `purity`                   | warn     | Impure code during render                                                                         |
-| `immutability`             | warn     | Mutations of props/state                                                                          |
-| `globals`                  | warn     | Global variable mutations                                                                         |
-| `refs`                     | warn     | Ref access during render (disabled for LanguageSelect.tsx — @floating-ui callback refs are valid) |
-| `error-boundaries`         | warn     | Missing error boundaries                                                                          |
-| `component-hook-factories` | warn     | Factory patterns incompatible with compiler                                                       |
-
-### React Compiler
-
-The project uses [React Compiler](https://react.dev/learn/react-compiler) in **annotation mode** (`compilationMode: "annotation"`). Only components with a `"use memo"` directive are compiled.
-
-**Setup:**
-
-- `babel-plugin-react-compiler` (Babel plugin) configured in `vite.config.ts`
-- `react-compiler-runtime` (runtime shim required for React 18)
-- Target: `"18"` (matches the React version in use)
-
-**Currently compiled components** (annotation mode test set):
-
-- `src/components/DesktopIcon.tsx`
-- `src/layout/components/WindowsOutlet.tsx`
-- `src/features/AppsWindow/App.tsx`
-
-To compile additional components, add `"use memo"` at the top of the function body. To skip a component in infer mode, use `"use no memo"`.
-
-**Phases:**
-
-- Phase 2 (current): Annotation mode — opt-in compilation for testing
-- Phase 3 (future): Switch to infer mode (`compilationMode: "infer"`) for full compilation, with `"use no memo"` escape hatches
+- oxlint (`.oxlintrc.json`) uses the `react` plugin plus React Compiler diagnostics from
+  `eslint-plugin-react-hooks` v7, loaded as the JS plugin `react-hooks-js`. `invariant` and
+  `set-state-in-render` are errors; `purity`, `immutability`, `globals`, `refs`, `error-boundaries` and
+  `component-hook-factories` warn. `refs` is off for `LanguageSelect.tsx` and `MobileOverflowMenu.tsx`
+  (floating-ui callback refs).
+- oxfmt (`.oxfmtrc.json`) skips `public/` and `src/vendor/`.
+- React Compiler (`babel-plugin-react-compiler` in `vite.config.ts`, target `"18"` with
+  `react-compiler-runtime`) runs in annotation mode: only functions with a `"use memo"` directive are compiled.
+  `rg -l '"use memo"' src` lists them. When you move or replace one of those components, keep the directive.
+  Infer mode, with `"use no memo"` as the opt-out, is planned but not enabled.
