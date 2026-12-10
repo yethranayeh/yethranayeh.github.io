@@ -3,11 +3,12 @@ import type {
   CSSProperties,
   ComponentProps,
   FocusEvent as ReactFocusEvent,
+  HTMLAttributes,
   PointerEvent as ReactPointerEvent,
   PropsWithChildren,
 } from "react";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useContext, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Draggable from "react-draggable";
 import { Window, WindowHeader } from "react95";
@@ -21,8 +22,10 @@ import { HelpButton } from "./HelpButton";
 import { HelpBubble } from "./HelpBubble";
 
 import styles from "./Window.module.scss";
+import { WindowContext } from "./WindowContext";
 
 export type DraggableWindowProps = PropsWithChildren<{
+  chrome?: "shell" | "app";
   title: string;
   windowId?: string;
   isActive?: boolean;
@@ -37,6 +40,7 @@ export type DraggableWindowProps = PropsWithChildren<{
     minimizeButton?: ButtonProps;
     closeButton?: ButtonProps;
     helpButton?: ButtonProps;
+    appRoot?: HTMLAttributes<HTMLDivElement>;
   };
 }>;
 
@@ -48,6 +52,7 @@ function focusTaskbarButton(windowId: string) {
 
 export const DraggableWindow = ({
   title,
+  chrome = "shell",
   windowId,
   isActive,
   isMinimized = false,
@@ -58,19 +63,50 @@ export const DraggableWindow = ({
   children,
 }: DraggableWindowProps) => {
   const { t } = useTranslation("content");
+  const windowContext = useContext(WindowContext);
   const windowRef = useRef<HTMLDivElement | null>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const handledFocusRequestRef = useRef(0);
   const headerPointerDownRef = useRef(false);
   const dragStartedRef = useRef(false);
   const isMobile = useIsMobile();
+  const isAppChrome = chrome === "app";
   const [showHelp, setShowHelp] = useState(false);
+  const [appPosition, setAppPosition] = useState(
+    () => slotProps?.draggable?.defaultPosition ?? { x: 50, y: 100 },
+  );
+  const trackAppPosition = isAppChrome && !isMobile && !slotProps?.draggable?.position;
 
   const baseStyle: CSSProperties = slotProps?.window?.style ?? {};
   const windowStyle: CSSProperties = isMobile
     ? (({ minWidth: _mw, maxWidth: _xw, width: _w, ...rest }) => rest as CSSProperties)(baseStyle)
     : baseStyle;
   const headerIsActive = isActive ?? slotProps?.header?.active ?? true;
+
+  useLayoutEffect(() => {
+    const root = windowRef.current;
+    const boundary = root?.closest("main");
+    if (!trackAppPosition || isMinimized || !root || !boundary) {
+      return;
+    }
+
+    // A client-drawn frame can change its outer dimensions without a drag.
+    const observer = new ResizeObserver(() => {
+      if (dragStartedRef.current) {
+        return;
+      }
+      const maxX = Math.max(0, boundary.clientWidth - root.offsetWidth);
+      const maxY = Math.max(0, boundary.clientHeight - root.offsetHeight);
+      setAppPosition((position) => {
+        const x = Math.min(position.x, maxX);
+        const y = Math.min(position.y, maxY);
+        return x === position.x && y === position.y ? position : { x, y };
+      });
+    });
+    observer.observe(root);
+    observer.observe(boundary);
+    return () => observer.disconnect();
+  }, [trackAppPosition, isMinimized]);
 
   useLayoutEffect(() => {
     if (!focusRequestVersion || focusRequestVersion === handledFocusRequestRef.current) {
@@ -104,7 +140,9 @@ export const DraggableWindow = ({
     slotProps?.window?.onPointerDownCapture?.(event);
 
     const startedOnHeader =
-      event.target instanceof Element && event.target.closest(`.${styles.header}`) !== null;
+      event.target instanceof Element &&
+      event.target.closest(isAppChrome ? "[data-window-drag-handle]" : `.${styles.header}`) !==
+        null;
     headerPointerDownRef.current = startedOnHeader;
     if (!startedOnHeader) {
       onActivate?.(true);
@@ -149,60 +187,118 @@ export const DraggableWindow = ({
   const handleDragStop: NonNullable<ComponentProps<typeof Draggable>["onStop"]> = (event, data) => {
     dragStartedRef.current = false;
     headerPointerDownRef.current = false;
-    return slotProps?.draggable?.onStop?.(event, data);
+    const result = slotProps?.draggable?.onStop?.(event, data);
+    if (trackAppPosition && result !== false) {
+      setAppPosition({ x: data.x, y: data.y });
+    }
+    return result;
   };
+
+  const onMinimize = slotProps?.minimizeButton?.onClick ?? windowContext?.minimize;
+  const onClose = slotProps?.closeButton?.onClick ?? windowContext?.close;
+  const appRootProps = slotProps?.appRoot;
 
   return (
     <Draggable
       defaultPosition={{ x: 50, y: 100 }}
       {...slotProps?.draggable}
+      {...(trackAppPosition && { position: appPosition })}
       {...(isMobile && { defaultPosition: { x: 0, y: 0 }, disabled: true })}
       onStart={handleDragStart}
       onStop={handleDragStop}
       bounds="main"
-      handle={"." + styles.header}
+      handle={isAppChrome ? "[data-window-drag-handle]" : "." + styles.header}
+      cancel={
+        isAppChrome
+          ? [
+              "button,input,textarea,select,option,a,[contenteditable='true'],[data-window-drag-cancel]",
+              slotProps?.draggable?.cancel,
+            ]
+              .filter(Boolean)
+              .join(",")
+          : slotProps?.draggable?.cancel
+      }
       nodeRef={windowRef}
     >
-      <Window
-        ref={windowRef}
-        data-testid={`window-${title}`}
-        data-desktop-window=""
-        {...slotProps?.window}
-        className={[styles.window, slotProps?.window?.className, isMinimized && styles.minimized]
-          .filter(Boolean)
-          .join(" ")}
-        onPointerDownCapture={handlePointerDownCapture}
-        onPointerUpCapture={handlePointerUpCapture}
-        onFocusCapture={handleFocusCapture}
-        style={windowStyle}
-      >
-        <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
-          <WindowTitleText>{title}</WindowTitleText>
-          <Flex gap={4}>
-            {helpText && (
-              <div className={styles.helpContainer}>
-                <HelpButton
-                  aria-label={t("windowControls.help")}
-                  onClick={() => setShowHelp((prev) => !prev)}
-                  {...slotProps?.helpButton}
-                />
-                {showHelp && <HelpBubble text={helpText} onDismiss={() => setShowHelp(false)} />}
-              </div>
-            )}
-            <Flex>
-              {slotProps?.minimizeButton && (
-                <MinimizeButton
-                  aria-label={t("windowControls.minimize")}
-                  {...slotProps.minimizeButton}
-                />
+      {isAppChrome ? (
+        <div
+          ref={windowRef}
+          data-testid={`window-${title}`}
+          data-desktop-window=""
+          role={appRootProps?.role ?? "dialog"}
+          aria-label={appRootProps?.["aria-label"] ?? title}
+          {...appRootProps}
+          className={[
+            styles.window,
+            styles.appWindow,
+            appRootProps?.className,
+            isMinimized && styles.minimized,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          onPointerDownCapture={(event) => {
+            appRootProps?.onPointerDownCapture?.(event);
+            handlePointerDownCapture(event);
+          }}
+          onPointerUpCapture={(event) => {
+            appRootProps?.onPointerUpCapture?.(event);
+            handlePointerUpCapture(event);
+          }}
+          onFocusCapture={(event) => {
+            appRootProps?.onFocusCapture?.(event);
+            handleFocusCapture(event);
+          }}
+          style={appRootProps?.style}
+        >
+          {children}
+        </div>
+      ) : (
+        <Window
+          ref={windowRef}
+          data-testid={`window-${title}`}
+          data-desktop-window=""
+          {...slotProps?.window}
+          className={[styles.window, slotProps?.window?.className, isMinimized && styles.minimized]
+            .filter(Boolean)
+            .join(" ")}
+          onPointerDownCapture={handlePointerDownCapture}
+          onPointerUpCapture={handlePointerUpCapture}
+          onFocusCapture={handleFocusCapture}
+          style={windowStyle}
+        >
+          <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
+            <WindowTitleText>{title}</WindowTitleText>
+            <Flex gap={4}>
+              {helpText && (
+                <div className={styles.helpContainer}>
+                  <HelpButton
+                    aria-label={t("windowControls.help")}
+                    onClick={() => setShowHelp((prev) => !prev)}
+                    {...slotProps?.helpButton}
+                  />
+                  {showHelp && <HelpBubble text={helpText} onDismiss={() => setShowHelp(false)} />}
+                </div>
               )}
+              <Flex>
+                {(slotProps?.minimizeButton || windowContext) && (
+                  <MinimizeButton
+                    aria-label={t("windowControls.minimize")}
+                    onClick={onMinimize}
+                    {...slotProps?.minimizeButton}
+                  />
+                )}
+              </Flex>
+              <CloseButton
+                aria-label={t("windowControls.close")}
+                onClick={onClose}
+                {...slotProps?.closeButton}
+              />
             </Flex>
-            <CloseButton aria-label={t("windowControls.close")} {...slotProps?.closeButton} />
-          </Flex>
-        </WindowHeader>
+          </WindowHeader>
 
-        {children}
-      </Window>
+          {children}
+        </Window>
+      )}
     </Draggable>
   );
 };

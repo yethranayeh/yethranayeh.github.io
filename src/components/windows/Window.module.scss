@@ -12,6 +12,13 @@
   max-height: 600px;
 }
 
+.appWindow {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
 .header {
   display: flex;
   align-items: center;
