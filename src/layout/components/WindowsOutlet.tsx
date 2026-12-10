@@ -1,5 +1,5 @@
-import { useAtom, useSetAtom } from "jotai";
-import { Suspense } from "react";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { Suspense, useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -11,11 +11,57 @@ import {
   visibleWindowStackingOrderAtom,
   windowFocusRequestAtom,
   windowTitlesAtom,
+  alwaysOnTopWindowIdsAtom,
+  setWindowAlwaysOnTopAtom,
 } from "@/stores/window.atom";
 
 import { DraggableWindow } from "@/components/windows/DraggableWindow";
 import { Loader } from "@/components/Loader";
 import { getWindowHelpTextKey } from "@/config/windowHelp";
+import { WindowContext, type WindowContextValue } from "@/components/windows/WindowContext";
+
+function WindowContextProvider({
+  windowId,
+  isActive,
+  isMinimized,
+  children,
+}: {
+  windowId: string;
+  isActive: boolean;
+  isMinimized: boolean;
+  children: ReactNode;
+}) {
+  const minimizeWindow = useSetAtom(minimizeWindowAtom);
+  const closeWindow = useSetAtom(removeWindowAtom);
+  const activateWindow = useSetAtom(activateWindowAtom);
+  const setPinned = useSetAtom(setWindowAlwaysOnTopAtom);
+  const setTitles = useSetAtom(windowTitlesAtom);
+  const isPinned = useAtomValue(alwaysOnTopWindowIdsAtom).has(windowId);
+  const value = useMemo<WindowContextValue>(
+    () => ({
+      isActive,
+      isMinimized,
+      isPinned,
+      minimize: () => minimizeWindow(windowId),
+      close: () => closeWindow(windowId),
+      activate: () => activateWindow({ windowId, requestFocus: true }),
+      setPinned: (pinned) => setPinned({ id: windowId, pinned }),
+      setTitle: (title) => setTitles((current) => ({ ...current, [windowId]: title })),
+    }),
+    [
+      isActive,
+      isMinimized,
+      windowId,
+      isPinned,
+      minimizeWindow,
+      closeWindow,
+      activateWindow,
+      setPinned,
+      setTitles,
+    ],
+  );
+  return <WindowContext.Provider value={value}>{children}</WindowContext.Provider>;
+}
 
 export function WindowsOutlet() {
   "use memo";
@@ -25,9 +71,7 @@ export function WindowsOutlet() {
   const [activeWindowId] = useAtom(activeWindowIdAtom);
   const [focusRequest] = useAtom(windowFocusRequestAtom);
   const [titles] = useAtom(windowTitlesAtom);
-  const closeWindow = useSetAtom(removeWindowAtom);
   const activateWindow = useSetAtom(activateWindowAtom);
-  const minimizeWindow = useSetAtom(minimizeWindowAtom);
   const stackingRank = new Map(windowStackingOrder.map((windowId, index) => [windowId, index]));
   const stackedWindows = [...windows].sort(
     (left, right) => (stackingRank.get(left.id) ?? -1) - (stackingRank.get(right.id) ?? -1),
@@ -39,40 +83,33 @@ export function WindowsOutlet() {
         const isActive = w.id === activeWindowId;
         const Content = w.content;
         return (
-          <DraggableWindow
+          <WindowContextProvider
             key={w.id}
-            {...w.WindowProps}
             windowId={w.id}
             isActive={isActive}
             isMinimized={w.minimized}
-            focusRequestVersion={focusRequest.windowId === w.id ? focusRequest.version : 0}
-            onActivate={(requestFocus) => activateWindow({ windowId: w.id, requestFocus })}
-            title={titles[w.id] ?? t(w.titleI18nKey)}
-            helpText={t(w.helpTextI18nKey ?? getWindowHelpTextKey(w.id))}
-            slotProps={{
-              ...w.WindowProps?.slotProps,
-              window: {
-                ...w.WindowProps?.slotProps?.window,
-              },
-              minimizeButton: {
-                onClick: () => minimizeWindow(w.id),
-                ...w.WindowProps?.slotProps?.minimizeButton,
-              },
-              closeButton: {
-                onClick: () => closeWindow(w.id),
-                ...w.WindowProps?.slotProps?.closeButton,
-              },
-            }}
           >
-            <Suspense fallback={<Loader />}>
-              <Content
-                {...(w.contentProps ?? {})}
-                windowId={w.id}
-                isVisible={!w.minimized}
-                {...(w.id === "terminal" ? { isActive } : {})}
-              />
-            </Suspense>
-          </DraggableWindow>
+            <DraggableWindow
+              {...w.WindowProps}
+              chrome={w.chrome ?? "shell"}
+              windowId={w.id}
+              isActive={isActive}
+              isMinimized={w.minimized}
+              focusRequestVersion={focusRequest.windowId === w.id ? focusRequest.version : 0}
+              onActivate={(requestFocus) => activateWindow({ windowId: w.id, requestFocus })}
+              title={titles[w.id] ?? t(w.titleI18nKey)}
+              helpText={t(w.helpTextI18nKey ?? getWindowHelpTextKey(w.id))}
+            >
+              <Suspense fallback={<Loader />}>
+                <Content
+                  {...(w.contentProps ?? {})}
+                  windowId={w.id}
+                  isVisible={!w.minimized}
+                  {...(w.id === "terminal" ? { isActive } : {})}
+                />
+              </Suspense>
+            </DraggableWindow>
+          </WindowContextProvider>
         );
       })}
     </>

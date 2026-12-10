@@ -75,20 +75,12 @@ export const winampWindow: AppWindow = {
   id: "winamp",
   titleI18nKey: "menu:window.winamp",
   minimized: false,
-  iconSrc: "/icon/media-player.svg",
+  iconSrc: "/icon/winamp.svg",
+  chrome: "app",
   content: WinampContent,
   WindowProps: {
     slotProps: {
-      window: {
-        style: {
-          width: "max-content",
-          minWidth: 0,
-          maxWidth: "calc(100vw - 24px)",
-          maxHeight: "calc(100svh - 104px)",
-          display: "flex",
-          flexDirection: "column",
-        },
-      },
+      appRoot: { style: { minWidth: 0, maxWidth: "none", maxHeight: "none" } },
       draggable: { defaultPosition: { x: 16, y: 58 } },
     },
   },

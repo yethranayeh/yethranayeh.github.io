@@ -3,6 +3,9 @@ import { atom } from "jotai";
 export interface WinampTrack {
   id: string;
   title: string;
+  artist?: string;
+  album?: string;
+  addedAt?: number;
   duration?: number;
   kbps?: number;
   khz?: number;
@@ -17,6 +20,8 @@ export interface SavedWinampTrack {
 export const demoWinampTrack: WinampTrack = {
   id: "winamp-demo",
   title: "DJ Mike Llama – Llama Whippin' Intro",
+  artist: "DJ Mike Llama",
+  album: "Beats of Burdon",
   duration: 5.355102,
   kbps: 64,
   khz: 22.05,

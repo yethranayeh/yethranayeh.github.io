@@ -1,126 +1,189 @@
+import type { CSSProperties } from "react";
 import type { PlayerMenuGroup } from "./PlayerMenu";
+import type { AnalyzerMode } from "./skin/lcd-renderer";
+import type { WinampIconName } from "./ModernSurface";
+import type { WinampSize } from "./ModernGeometry";
 
-import { useEffect, useRef, useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import {
-  activeWindowIdAtom,
-  isWindowAlwaysOnTopAtom,
-  setWindowAlwaysOnTopAtom,
-} from "@/stores/window.atom";
+import { useWindowContext } from "@/components/windows/WindowContext";
 import { soundAtom } from "@/stores/soundAtom";
 
-import { Equalizer } from "./Equalizer";
-import { PlayerButton, PlayerSlider } from "./PlayerControls";
-import { formatTime, PlayerDisplay } from "./PlayerDisplay";
+import { ModernFullView } from "./ModernFullView";
+import { ModernResizeGrip, useModernGeometry } from "./ModernGeometry";
+import { ModernButton, ModernChassis, ModernRange, ModernTitlebar } from "./ModernSurface";
+import { analyzerModes, formatTime, PlayerDisplay } from "./PlayerDisplay";
 import { PlayerMenu } from "./PlayerMenu";
-import { Playlist } from "./Playlist";
 import { useWinampPlayer } from "./useWinampPlayer";
 
-import styles from "./Winamp.module.scss";
-import panels from "./PlayerPanels.module.scss";
+import "./modern-skin.scss";
 
-const transportKeys = { previous: "Z", play: "X", pause: "C", stop: "V", next: "B" } as const;
+type Workspace = "playlist" | "mediaLibrary" | "visualizer";
+const transport = [
+  ["previous", "prev", "Z"],
+  ["play", "playBlue", "X"],
+  ["pause", "pause", "C"],
+  ["stop", "stop", "V"],
+  ["next", "next", "B"],
+] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow({ windowId, isVisible }: { windowId: string; isVisible: boolean }) {
+export function WinampWindow() {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
+  const window = useWindowContext();
   const fileInput = useRef<HTMLInputElement>(null);
-  const isActive = useAtomValue(activeWindowIdAtom) === windowId;
-  const pinned = useAtomValue(isWindowAlwaysOnTopAtom)(windowId);
-  const setPinned = useSetAtom(setWindowAlwaysOnTopAtom);
   const desktopSound = useAtomValue(soundAtom);
   const player = useWinampPlayer();
-  const [playlistOpen, setPlaylistOpen] = useState(false);
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [configOpen, setConfigOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [doubleSize, setDoubleSize] = useState(false);
-  const [theme, setTheme] = useState<"cobalt" | "graphite">("cobalt");
-
+  const [shaded, setShaded] = useState(false);
+  const [hue, setHue] = useState(0);
+  const [remaining, setRemaining] = useState(false);
+  const [analyzerMode, setAnalyzerMode] = useState<AnalyzerMode>("spectrum");
+  const [customSize, setCustomSize] = useState<WinampSize | null>(null);
+  const full = workspace !== null || configOpen;
   const {
-    previous,
-    play,
-    pause,
-    stop,
-    next,
-    repeat,
-    setRepeat,
-    shuffle,
-    setShuffle,
-    muted,
-    setMuted,
-  } = player;
-  const noTrack = !player.track;
+    mobile,
+    scale,
+    width,
+    height,
+    widthDelta,
+    heightDelta,
+    compactHeight,
+    maxWidth,
+    maxHeight,
+  } = useModernGeometry(full, doubleSize, customSize);
+
+  const toggleTime = useCallback(() => setRemaining((value) => !value), []);
+  const cycleAnalyzer = useCallback(() => {
+    setAnalyzerMode(
+      (current) => analyzerModes[(analyzerModes.indexOf(current) + 1) % analyzerModes.length],
+    );
+  }, []);
+  const toggleShade = () => setShaded((value) => !value);
+  const openFiles = () => fileInput.current?.click();
+
+  function openFullView(view: Workspace) {
+    setCustomSize(null);
+    setWorkspace(view);
+    setConfigOpen(!mobile);
+  }
+
+  function compact() {
+    setCustomSize(null);
+    setWorkspace(null);
+    setConfigOpen(false);
+  }
+
+  function toggleFullView(view: Workspace) {
+    if (workspace === view) {
+      compact();
+    } else {
+      openFullView(view);
+    }
+  }
+
+  function toggleConfig() {
+    setConfigOpen(!configOpen);
+  }
+
+  function toggleSize() {
+    setCustomSize(null);
+    setDoubleSize(!doubleSize);
+  }
+
+  function resize(next: WinampSize) {
+    const nextWidth = Math.min(
+      maxWidth,
+      Math.max(Math.min(496 * (doubleSize ? 2 : 1), maxWidth), next.width),
+    );
+    const nextHeight = Math.min(maxHeight, Math.max(compactHeight, next.height));
+    const expand = nextHeight > compactHeight + 40;
+    if (expand && !full) {
+      setWorkspace("playlist");
+      setConfigOpen(false);
+    } else if (!expand && full) {
+      setWorkspace(null);
+      setConfigOpen(false);
+    }
+    setCustomSize({ width: nextWidth, height: expand ? nextHeight : compactHeight });
+  }
+
+  function addFiles(files: File[]) {
+    if (files.length > 0) {
+      player.addFiles(files);
+      openFullView("playlist");
+    }
+  }
 
   useEffect(() => {
-    if (!isVisible || !isActive) {
+    if (window.isMinimized || !window.isActive) {
       return;
     }
 
-    const shortcuts: Record<string, () => void> = {
-      z: previous,
-      x: play,
-      c: pause,
-      v: stop,
-      b: next,
-      r: () => setRepeat(!repeat),
-      s: () => setShuffle(!shuffle),
-      m: () => setMuted(!muted),
-    };
     function handleKey(event: KeyboardEvent) {
-      const shortcut = shortcuts[event.key.toLowerCase()];
-      const editing =
+      const field =
         event.target instanceof Element &&
         event.target.closest("input, textarea, select, [contenteditable]");
-      if (
-        !shortcut ||
-        event.defaultPrevented ||
-        event.repeat ||
-        editing ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey
-      ) {
+      if (field || event.defaultPrevented || event.repeat || event.altKey || event.shiftKey) {
         return;
       }
 
-      event.preventDefault();
-      shortcut();
+      const key = event.key.toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && key === "f") {
+        event.preventDefault();
+        setCustomSize(null);
+        setShaded(false);
+        setWorkspace(full ? null : "playlist");
+        setConfigOpen(!full && !mobile);
+        return;
+      }
+      if (event.metaKey || event.ctrlKey) {
+        return;
+      }
+
+      const commands: Record<string, () => void> = {
+        z: player.previous,
+        x: player.play,
+        c: player.pause,
+        v: player.stop,
+        b: player.next,
+        l: () => fileInput.current?.click(),
+        r: () => player.setRepeat(!player.repeat),
+        s: () => player.setShuffle(!player.shuffle),
+        m: () => player.setMuted(!player.muted),
+      };
+      if (commands[key]) {
+        event.preventDefault();
+        commands[key]();
+      }
     }
+
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
-  }, [
-    isVisible,
-    isActive,
-    previous,
-    play,
-    pause,
-    stop,
-    next,
-    repeat,
-    setRepeat,
-    shuffle,
-    setShuffle,
-    muted,
-    setMuted,
-  ]);
+  }, [window.isActive, window.isMinimized, player, full, mobile]);
 
-  const openFiles = () => fileInput.current?.click();
-  const transport = Object.entries(transportKeys).map(([command, shortcut]) => {
-    const name = command as keyof typeof transportKeys;
-    return {
-      name,
-      label: t(name),
-      shortcut,
-      action: player[name],
-      disabled: noTrack,
-    };
-  });
-
-  const menus: PlayerMenuGroup[] = [
-    { label: t("file"), items: [{ label: t("addFiles"), action: openFiles }] },
-    { label: t("playMenu"), items: transport },
+  const menu: PlayerMenuGroup[] = [
     {
+      id: "file",
+      label: t("file"),
+      items: [{ label: t("addFiles"), shortcut: "L", action: openFiles }],
+    },
+    {
+      id: "play",
+      label: t("playMenu"),
+      items: transport.map(([name, , shortcut]) => ({
+        label: t(name),
+        shortcut,
+        action: player[name],
+        disabled: !player.track,
+      })),
+    },
+    {
+      id: "options",
       label: t("options"),
       items: [
         {
@@ -142,25 +205,45 @@ export function WinampWindow({ windowId, isVisible }: { windowId: string; isVisi
           action: () => player.setMuted(!player.muted),
         },
         {
+          label: t("equalizer"),
+          checked: player.eqEnabled,
+          action: () => player.setEqEnabled(!player.eqEnabled),
+        },
+        { label: t("remainingTime"), checked: remaining, action: toggleTime },
+        {
           label: t("alwaysOnTop"),
-          checked: pinned,
-          action: () => setPinned({ id: windowId, pinned: !pinned }),
+          checked: window.isPinned,
+          action: () => window.setPinned(!window.isPinned),
         },
       ],
     },
     {
+      id: "view",
       label: t("view"),
       items: [
+        { label: t("compact"), checked: !full, action: compact },
+        { label: t("fullView"), checked: full, action: () => openFullView("playlist") },
         {
           label: t("playlist"),
-          checked: playlistOpen,
-          action: () => setPlaylistOpen(!playlistOpen),
+          checked: workspace === "playlist",
+          action: () => toggleFullView("playlist"),
         },
-        { label: t("equalizer"), checked: configOpen, action: () => setConfigOpen(!configOpen) },
-        { label: t("doubleSize"), checked: doubleSize, action: () => setDoubleSize(!doubleSize) },
+        {
+          label: t("mediaLibrary"),
+          checked: workspace === "mediaLibrary",
+          action: () => toggleFullView("mediaLibrary"),
+        },
+        {
+          label: t("audioVisualizer"),
+          checked: workspace === "visualizer",
+          action: () => toggleFullView("visualizer"),
+        },
+        ...(mobile ? [] : [{ label: t("doubleSize"), checked: doubleSize, action: toggleSize }]),
+        { label: t("windowshade"), checked: shaded, action: toggleShade },
       ],
     },
     {
+      id: "help",
       label: t("help"),
       items: [
         {
@@ -172,180 +255,218 @@ export function WinampWindow({ windowId, isVisible }: { windowId: string; isVisi
     },
   ];
 
+  const title = player.track?.title ?? t("noTrack");
+  const lcdState = {
+    status: player.status,
+    currentTime: player.position,
+    track: {
+      duration: player.duration,
+      kbps: player.track?.kbps,
+      khz: player.track?.khz,
+      stereo: player.track?.stereo,
+      marqueeTitle: player.track
+        ? `& ${title
+            .replaceAll("–", "-")
+            .normalize("NFD")
+            .replace(/\p{Mark}/gu, "")
+            .toUpperCase()}   `
+        : title.toUpperCase(),
+    },
+    timeRemainingMode: remaining,
+    repeat: player.repeat,
+    shuffle: player.shuffle,
+    eqEnabled: player.eqEnabled,
+    analyzerMode,
+  };
+  const geometryStyles = {
+    width,
+    "--winamp-scale": scale,
+    "--winamp-dw": `${widthDelta}px`,
+    "--winamp-dh": `${heightDelta}px`,
+    "--winamp-hue-rotate": `${hue}deg`,
+  } as CSSProperties;
+
   return (
-    <div className={styles.player} data-theme={theme} data-double-size={doubleSize}>
+    <div
+      data-winamp-modern=""
+      data-mobile={mobile || undefined}
+      data-shaded={shaded || undefined}
+      data-themed={hue !== 0 || undefined}
+      data-inactive={!window.isActive || undefined}
+      style={geometryStyles}
+      onDragOver={(event) => {
+        if (event.dataTransfer.types.includes("Files")) {
+          event.preventDefault();
+        }
+      }}
+      onDrop={(event) => {
+        if (event.dataTransfer.files.length > 0) {
+          event.preventDefault();
+          addFiles(Array.from(event.dataTransfer.files));
+        }
+      }}
+    >
       <input
         ref={fileInput}
         type="file"
         accept="audio/*,.mp3,.m4a,.flac,.ogg,.wav,.aac,.opus"
-        onChange={(event) => {
-          player.addFiles(Array.from(event.currentTarget.files ?? []));
-          event.currentTarget.value = "";
-          setPlaylistOpen(true);
-        }}
         hidden
         multiple
+        onChange={(event) => {
+          addFiles(Array.from(event.currentTarget.files ?? []));
+          event.currentTarget.value = "";
+        }}
       />
-
-      <PlayerMenu groups={menus} />
-
-      <div className={styles.console}>
-        <div className={styles.screenRow}>
-          <PlayerDisplay
-            title={player.track?.title ?? t("noTrack")}
-            position={player.position}
-            duration={player.duration}
-            status={player.status}
-            kbps={player.track?.kbps}
-            khz={player.track?.khz}
-            stereo={player.track?.stereo}
-            eqEnabled={player.eqEnabled}
-            analyser={player.analyser}
-            visible={isVisible}
+      <div className="winamp-viewport" style={{ height: shaded ? Math.ceil(51 * scale) : height }}>
+        <div className="winamp-deck-scaler">
+          <ModernChassis
+            widthDelta={widthDelta}
+            heightDelta={heightDelta}
+            mobile={mobile}
+            repeat={player.repeat}
+            shuffle={player.shuffle}
           />
-          <div className={styles.screenToggles}>
-            <PlayerButton
-              variant="round"
-              label={t("repeat")}
-              aria-pressed={player.repeat}
-              onClick={() => player.setRepeat(!player.repeat)}
-            >
-              ↶
-            </PlayerButton>
-            <PlayerButton
-              variant="round"
-              label={t("shuffle")}
-              aria-pressed={player.shuffle}
-              onClick={() => player.setShuffle(!player.shuffle)}
-            >
-              ↝
-            </PlayerButton>
-          </div>
-        </div>
+          <ModernTitlebar shaded={shaded} onShade={toggleShade} />
+          {!shaded && (
+            <>
+              <PlayerMenu groups={menu} />
+              <PlayerDisplay
+                title={title}
+                state={lcdState}
+                widthDelta={widthDelta}
+                mobile={mobile}
+                visible={!window.isMinimized}
+                analyser={player.analyser}
+                onToggleTime={toggleTime}
+                onCycleAnalyzer={cycleAnalyzer}
+              />
 
-        <div className={styles.seekRow}>
-          <PlayerSlider
-            label={t("seek")}
-            max={player.duration}
-            step={0.01}
-            value={player.position}
-            valueText={formatTime(player.position)}
-            disabled={!player.duration}
-            onChange={player.seek}
-          />
-          <div className={styles.auxiliary}>
-            <PlayerButton label={t("addFiles")} glyph="eject" onClick={openFiles} />
-            <PlayerButton
-              label={t("playlist")}
-              aria-expanded={playlistOpen}
-              onClick={() => setPlaylistOpen(!playlistOpen)}
-            >
-              PL
-            </PlayerButton>
-          </div>
-        </div>
-      </div>
+              <ModernButton
+                className="metal-pill-btn btn-top-dropdown"
+                icon="dropdownTri"
+                label={t("fullView")}
+                aria-expanded={full}
+                onClick={() => toggleFullView("visualizer")}
+              />
+              <ModernButton
+                className="metal-pill-btn btn-repeat"
+                icon="repeatLoop"
+                label={t("repeat")}
+                aria-keyshortcuts="R"
+                aria-pressed={player.repeat}
+                data-pressed={player.repeat || undefined}
+                onClick={() => player.setRepeat(!player.repeat)}
+              />
+              <ModernButton
+                className="metal-pill-btn btn-shuffle"
+                icon="shuffle123"
+                label={t("shuffle")}
+                aria-keyshortcuts="S"
+                aria-pressed={player.shuffle}
+                data-pressed={player.shuffle || undefined}
+                onClick={() => player.setShuffle(!player.shuffle)}
+              />
 
-      <div className={styles.transportDeck}>
-        <div className={styles.transport} role="group" aria-label={t("playMenu")}>
-          {transport.map(({ name, shortcut, label, action, disabled }) => (
-            <PlayerButton
-              key={name}
-              glyph={name}
-              variant="round"
-              label={label}
-              title={t("shortcutLabel", { label, key: shortcut })}
-              aria-keyshortcuts={shortcut}
-              disabled={disabled}
-              onClick={action}
-            />
-          ))}
-        </div>
-        <div className={styles.volumeDeck}>
-          <PlayerButton
-            label={t("mute")}
-            variant="round"
-            glyph="mute"
-            aria-keyshortcuts="M"
-            aria-pressed={player.muted}
-            data-silent={player.muted || !desktopSound.enabled}
-            onClick={() => player.setMuted(!player.muted)}
-          />
-          <div className={styles.volume}>
-            <div className={styles.volumeTicks} aria-hidden="true">
-              {Array.from({ length: 8 }, (_, index) => (
-                <span
-                  key={index}
-                  data-lit={
-                    player.volume >= (index + 1) * 12.5 && desktopSound.enabled && !player.muted
-                  }
+              <ModernRange
+                kind="seek"
+                label={t("seek")}
+                max={player.duration}
+                step={0.01}
+                value={player.position}
+                valueText={formatTime(player.position)}
+                onChange={player.seek}
+              />
+              <ModernButton
+                className="metal-pill-btn btn-eject"
+                icon="eject"
+                label={t("addFiles")}
+                onClick={openFiles}
+              />
+              <ModernButton
+                className="metal-pill-btn btn-pl"
+                label={t("playlist")}
+                aria-pressed={workspace === null || workspace === "playlist"}
+                onClick={() => toggleFullView("playlist")}
+              >
+                PL
+              </ModernButton>
+              <ModernButton
+                className="metal-pill-btn btn-ml"
+                label={t("mediaLibrary")}
+                aria-pressed={workspace === "mediaLibrary"}
+                onClick={() => toggleFullView("mediaLibrary")}
+              >
+                ML
+              </ModernButton>
+
+              <div className="winamp-transport" role="group" aria-label={t("playMenu")}>
+                {transport.map(([name, icon, key]) => (
+                  <ModernButton
+                    key={name}
+                    className={`metal-round-btn btn-${name === "previous" ? "prev" : name}`}
+                    icon={icon}
+                    label={t(name)}
+                    title={t("shortcutLabel", { label: t(name), key })}
+                    aria-keyshortcuts={key}
+                    disabled={!player.track}
+                    onClick={() => player[name]()}
+                  />
+                ))}
+              </div>
+
+              <ModernButton
+                className="metal-round-btn btn-mute"
+                icon={player.muted || !desktopSound.enabled ? "speakerMuted" : "speakerOn"}
+                label={t("mute")}
+                aria-keyshortcuts="M"
+                aria-pressed={player.muted}
+                onClick={() => player.setMuted(!player.muted)}
+              />
+              <ModernRange
+                kind="volume"
+                label={t("volume")}
+                max={100}
+                value={player.volume}
+                valueText={`${player.volume}%`}
+                onChange={player.setVolume}
+              />
+              <ModernButton
+                className="metal-pill-btn btn-config"
+                icon="configTri"
+                label={t("configuration")}
+                aria-expanded={full}
+                onClick={full ? compact : () => openFullView("playlist")}
+              />
+
+              {full && (
+                <ModernFullView
+                  player={player}
+                  configOpen={configOpen}
+                  workspace={workspace}
+                  setWorkspace={setWorkspace}
+                  toggleConfig={toggleConfig}
+                  compact={compact}
+                  openFiles={openFiles}
+                  hue={hue}
+                  setHue={setHue}
+                  visible={!window.isMinimized}
                 />
-              ))}
-            </div>
-            <PlayerSlider
-              label={t("volume")}
-              value={player.volume}
-              valueText={`${player.volume}%`}
-              onChange={player.setVolume}
-            />
-          </div>
-          <PlayerButton
-            label={`${t("config")} · ${t("equalizer")}`}
-            glyph="config"
-            aria-expanded={configOpen}
-            className={styles.configButton}
-            onClick={() => setConfigOpen(!configOpen)}
-          >
-            CONFIG
-          </PlayerButton>
+              )}
+              {!mobile && (
+                <ModernResizeGrip label={t("resize")} size={{ width, height }} onResize={resize} />
+              )}
+            </>
+          )}
         </div>
       </div>
-
-      {configOpen && (
-        <>
-          <Equalizer
-            enabled={player.eqEnabled}
-            bands={player.bands}
-            preamp={player.preamp}
-            balance={player.balance}
-            onEnabledChange={player.setEqEnabled}
-            onBandChange={player.setBand}
-            onBandsChange={player.setBands}
-            onPreampChange={player.setPreamp}
-            onBalanceChange={player.setBalance}
-          />
-          <label className={panels.themeControl}>
-            {t("themes")}
-            <select
-              value={theme}
-              onChange={(event) => setTheme(event.currentTarget.value as typeof theme)}
-            >
-              <option value="cobalt">{t("cobalt")}</option>
-              <option value="graphite">{t("graphite")}</option>
-            </select>
-          </label>
-        </>
-      )}
-
-      {playlistOpen && (
-        <Playlist
-          tracks={player.tracks}
-          currentId={player.track?.id}
-          duration={player.duration}
-          onAdd={openFiles}
-          onPlay={player.playTrack}
-          onRemove={player.removeTrack}
-          onMove={player.moveTrack}
-        />
-      )}
-      {showShortcuts && <p className={styles.feedback}>{t("shortcutsText")}</p>}
-      {player.error && (
-        <p className={styles.feedback} role="status">
+      {showShortcuts && !shaded && <p className="winamp-feedback">{t("shortcutsText")}</p>}
+      {player.error && !shaded && (
+        <p className="winamp-feedback" role="status">
           {t("playbackError")}
         </p>
       )}
-      {player.playlistError && (
-        <p className={styles.feedback} role="status">
+      {player.playlistError && !shaded && (
+        <p className="winamp-feedback" role="status">
           {t("playlistError")}
         </p>
       )}

@@ -15,20 +15,18 @@ export type AppWindow = {
   content: LazyExoticComponent<ComponentType<any>>;
   contentProps?: Record<string, unknown>;
   helpTextI18nKey?: string;
-  WindowProps?: Omit<DraggableWindowProps, "title">;
+  chrome?: "shell" | "app";
+  WindowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
 };
 
 export const windowsAtom = atom<Array<AppWindow>>([projectsWindow]);
 export const windowStackingOrderAtom = atom<Array<string>>([projectsWindow.id]);
-const alwaysOnTopWindowIdsAtom = atom<ReadonlySet<string>>(new Set<string>());
+export const alwaysOnTopWindowIdsAtom = atom<ReadonlySet<string>>(new Set<string>());
 export const visibleWindowStackingOrderAtom = atom((get) => {
   const pinned = get(alwaysOnTopWindowIdsAtom);
   const order = get(windowStackingOrderAtom);
   return [...order.filter((id) => !pinned.has(id)), ...order.filter((id) => pinned.has(id))];
 });
-export const isWindowAlwaysOnTopAtom = atom(
-  (get) => (id: string) => get(alwaysOnTopWindowIdsAtom).has(id),
-);
 export const setWindowAlwaysOnTopAtom = atom(
   null,
   (get, set, { id, pinned }: { id: string; pinned: boolean }) => {

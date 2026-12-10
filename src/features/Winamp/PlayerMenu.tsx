@@ -1,6 +1,7 @@
-import { useState } from "react";
+import type { CSSProperties } from "react";
 
-import styles from "./PlayerMenu.module.scss";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export type MenuItem = {
   label: string;
@@ -9,17 +10,19 @@ export type MenuItem = {
   shortcut?: string;
   disabled?: boolean;
 };
-export type PlayerMenuGroup = { label: string; items: MenuItem[] };
+export type PlayerMenuGroup = { id: string; label: string; items: MenuItem[] };
+
+const menuPositions = [16, 96, 187, 317, 418];
 
 export function PlayerMenu({ groups }: { groups: PlayerMenuGroup[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const { i18n } = useTranslation();
 
   return (
-    <div className={styles.menu}>
-      {groups.map(({ label, items }, index) => (
+    <nav className="winamp-menubar" aria-label="Winamp" lang={i18n.resolvedLanguage}>
+      {groups.map(({ id, label, items }, index) => (
         <div
-          key={label}
-          className={styles.menuGroup}
+          key={id}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               setOpen((current) => (current === index ? null : current));
@@ -30,43 +33,70 @@ export function PlayerMenu({ groups }: { groups: PlayerMenuGroup[] }) {
               event.stopPropagation();
               event.currentTarget.querySelector("button")?.focus();
               setOpen(null);
+            } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              const group = event.currentTarget;
+              const direction = event.key === "ArrowDown" ? 1 : -1;
+              if (open !== index) {
+                setOpen(index);
+                requestAnimationFrame(() =>
+                  group
+                    .querySelector<HTMLButtonElement>(".winamp-menu-popup button:not(:disabled)")
+                    ?.focus(),
+                );
+              } else {
+                const controls = Array.from(
+                  group.querySelectorAll<HTMLButtonElement>(
+                    ".winamp-menu-popup button:not(:disabled)",
+                  ),
+                );
+                const focused = controls.indexOf(document.activeElement as HTMLButtonElement);
+                controls.at((focused + direction + controls.length) % controls.length)?.focus();
+              }
             }
           }}
         >
           <button
             type="button"
-            className={styles.menuTitle}
+            className={`winamp-menu-trigger-btn winamp-menu-trigger--${id}`}
             aria-expanded={open === index}
             onClick={() => setOpen(open === index ? null : index)}
           >
-            {label}
+            <span className="mnemonic">{label[0]}</span>
+            {label.slice(1)}
           </button>
           {open === index && (
-            <div className={styles.menuPopup}>
+            <div
+              className="winamp-menu-popup"
+              data-slot="menu-content"
+              data-menu={id}
+              style={{ "--menu-x": `${menuPositions[index]}px` } as CSSProperties}
+            >
               {items.map((item) => (
                 <button
                   key={item.label}
                   type="button"
+                  data-slot="menu-item"
                   disabled={item.disabled}
                   aria-pressed={item.checked}
                   onClick={(event) => {
-                    event.currentTarget
-                      .closest(`.${styles.menuGroup}`)
-                      ?.querySelector("button")
-                      ?.focus();
+                    const trigger = event.currentTarget.parentElement?.previousElementSibling;
+                    if (trigger instanceof HTMLElement) {
+                      trigger.focus();
+                    }
                     setOpen(null);
                     item.action();
                   }}
                 >
-                  <span>{item.checked ? "✓" : ""}</span>
+                  <span data-slot="menu-item-indicator">{item.checked ? "✓" : ""}</span>
                   <span>{item.label}</span>
-                  {item.shortcut && <kbd>{item.shortcut}</kbd>}
+                  {item.shortcut && <kbd className="menu-kbd">{item.shortcut}</kbd>}
                 </button>
               ))}
             </div>
           )}
         </div>
       ))}
-    </div>
+    </nav>
   );
 }

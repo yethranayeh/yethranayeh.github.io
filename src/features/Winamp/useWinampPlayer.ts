@@ -267,7 +267,7 @@ export function useWinampPlayer() {
           if (blob) {
             session.files.set(track.id, { file: blob, url: URL.createObjectURL(blob) });
           }
-          return track;
+          return track.id === demoWinampTrack.id ? { ...demoWinampTrack, ...track } : track;
         }) ?? [demoWinampTrack];
         store.set(winampTracksAtom, restored);
         selectTrack(session, restored[0]);
@@ -360,7 +360,7 @@ export function useWinampPlayer() {
           .map((file) => {
             const id = crypto.randomUUID();
             session.files.set(id, { file, url: URL.createObjectURL(file) });
-            return { id, title: file.name };
+            return { id, title: file.name, addedAt: Date.now() };
           });
         if (added.length > 0) {
           updatePlaylist(session, [...playlist, ...added]);
