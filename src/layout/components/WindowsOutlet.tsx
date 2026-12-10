@@ -8,7 +8,7 @@ import {
   minimizeWindowAtom,
   removeWindowAtom,
   windowsAtom,
-  windowStackingOrderAtom,
+  visibleWindowStackingOrderAtom,
   windowFocusRequestAtom,
   windowTitlesAtom,
 } from "@/stores/window.atom";
@@ -21,7 +21,7 @@ export function WindowsOutlet() {
   "use memo";
   const { t } = useTranslation();
   const [windows] = useAtom(windowsAtom);
-  const [windowStackingOrder] = useAtom(windowStackingOrderAtom);
+  const [windowStackingOrder] = useAtom(visibleWindowStackingOrderAtom);
   const [activeWindowId] = useAtom(activeWindowIdAtom);
   const [focusRequest] = useAtom(windowFocusRequestAtom);
   const [titles] = useAtom(windowTitlesAtom);

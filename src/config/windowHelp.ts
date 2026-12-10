@@ -10,6 +10,7 @@ export const windowHelp: Record<string, { i18nKey: string }> = {
   media: { i18nKey: "content:windowHelp.media" },
   terminal: { i18nKey: "content:windowHelp.terminal" },
   experiences: { i18nKey: "content:windowHelp.experiences" },
+  winamp: { i18nKey: "content:windowHelp.winamp" },
   VigenereCipher: { i18nKey: "content:windowHelp.vigenereCipher" },
 };
 

@@ -8,6 +8,7 @@ import {
   ProjectsContent,
   ResumeContent,
   TerminalContent,
+  WinampContent,
 } from "@/config/windowContent";
 
 export const terminalWindow: AppWindow = {
@@ -70,6 +71,29 @@ export const experiencesWindow: AppWindow = {
   },
 };
 
+export const winampWindow: AppWindow = {
+  id: "winamp",
+  titleI18nKey: "menu:window.winamp",
+  minimized: false,
+  iconSrc: "/icon/media-player.svg",
+  content: WinampContent,
+  WindowProps: {
+    slotProps: {
+      window: {
+        style: {
+          width: "max-content",
+          minWidth: 0,
+          maxWidth: "calc(100vw - 24px)",
+          maxHeight: "calc(100svh - 104px)",
+          display: "flex",
+          flexDirection: "column",
+        },
+      },
+      draggable: { defaultPosition: { x: 16, y: 58 } },
+    },
+  },
+};
+
 export const desktopApps: Array<AppWindow> = [
   {
     id: "computer",
@@ -120,6 +144,7 @@ export const desktopApps: Array<AppWindow> = [
   },
   terminalWindow,
   experiencesWindow,
+  winampWindow,
 ];
 
 /**

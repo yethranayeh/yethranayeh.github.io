@@ -13,7 +13,7 @@ import { soundAtom } from "@/stores/soundAtom";
 import { helpWindow, shutdownWindow } from "@/config/windowRegistry";
 import { addWindowAtom } from "@/stores/window.atom";
 import { startMenuIcons } from "@/config/startMenu";
-import { terminalWindow } from "@/config/desktop";
+import { terminalWindow, winampWindow } from "@/config/desktop";
 
 import { ListItem } from "./ListItem/ListItem";
 
@@ -86,6 +86,13 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
           iconSize={24}
         >
           {t("window.terminal")}
+        </ListItem>
+        <ListItem
+          onClick={() => addWindow(winampWindow)}
+          iconSrc={winampWindow.iconSrc}
+          iconSize={24}
+        >
+          {t("window.winamp")}
         </ListItem>
         <ListItem
           onClick={onClickHelp}

@@ -20,6 +20,27 @@ export type AppWindow = {
 
 export const windowsAtom = atom<Array<AppWindow>>([projectsWindow]);
 export const windowStackingOrderAtom = atom<Array<string>>([projectsWindow.id]);
+const alwaysOnTopWindowIdsAtom = atom<ReadonlySet<string>>(new Set<string>());
+export const visibleWindowStackingOrderAtom = atom((get) => {
+  const pinned = get(alwaysOnTopWindowIdsAtom);
+  const order = get(windowStackingOrderAtom);
+  return [...order.filter((id) => !pinned.has(id)), ...order.filter((id) => pinned.has(id))];
+});
+export const isWindowAlwaysOnTopAtom = atom(
+  (get) => (id: string) => get(alwaysOnTopWindowIdsAtom).has(id),
+);
+export const setWindowAlwaysOnTopAtom = atom(
+  null,
+  (get, set, { id, pinned }: { id: string; pinned: boolean }) => {
+    const ids = new Set(get(alwaysOnTopWindowIdsAtom));
+    if (pinned) {
+      ids.add(id);
+    } else {
+      ids.delete(id);
+    }
+    set(alwaysOnTopWindowIdsAtom, ids);
+  },
+);
 export const activeWindowIdAtom = atom<string | null>(projectsWindow.id);
 
 type WindowFocusRequest = {
@@ -89,7 +110,7 @@ function minimizeWindow(get: Getter, set: Setter, windowId: string) {
   set(windowsAtom, nextWindows);
 
   if (get(activeWindowIdAtom) === windowId) {
-    const nextWindowId = topmostOpenWindowId(nextWindows, get(windowStackingOrderAtom));
+    const nextWindowId = topmostOpenWindowId(nextWindows, get(visibleWindowStackingOrderAtom));
     if (nextWindowId) {
       raiseWindow(get, set, nextWindowId, true);
     } else {
@@ -125,9 +146,12 @@ export const removeWindowAtom = atom(null, (get, set, windowId: string) => {
   const nextStackingOrder = get(windowStackingOrderAtom).filter((id) => id !== windowId);
   set(windowsAtom, nextWindows);
   set(windowStackingOrderAtom, nextStackingOrder);
+  if (get(alwaysOnTopWindowIdsAtom).has(windowId)) {
+    set(setWindowAlwaysOnTopAtom, { id: windowId, pinned: false });
+  }
 
   if (get(activeWindowIdAtom) === windowId) {
-    const nextWindowId = topmostOpenWindowId(nextWindows, nextStackingOrder);
+    const nextWindowId = topmostOpenWindowId(nextWindows, get(visibleWindowStackingOrderAtom));
     if (nextWindowId) {
       raiseWindow(get, set, nextWindowId, true);
     } else {
