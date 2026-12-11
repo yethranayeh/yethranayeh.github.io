@@ -3,6 +3,8 @@ import type { AnalyzerMode, LcdRenderState } from "./skin/lcd-renderer";
 import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
+import { playButtonSound } from "@/utils/interactionSounds";
+
 import { WinampLcdRenderer } from "./skin/lcd-renderer";
 import { createSignalReader } from "./winampSignal";
 
@@ -45,8 +47,14 @@ export function PlayerDisplay({
       return;
     }
     const lcd = new WinampLcdRenderer(canvasHost.current, {
-      onToggleTimeMode: onToggleTime,
-      onCycleAnalyzer,
+      onToggleTimeMode: () => {
+        playButtonSound();
+        onToggleTime();
+      },
+      onCycleAnalyzer: () => {
+        playButtonSound();
+        onCycleAnalyzer();
+      },
     });
     renderer.current = lcd;
     return () => {

@@ -9,8 +9,18 @@ import type { useWinampPlayer } from "./useWinampPlayer";
 
 type Player = ReturnType<typeof useWinampPlayer>;
 type Workspace = "playlist" | "mediaLibrary" | "visualizer";
+type LibraryView = "music" | "playlist" | "recent" | "recentlyPlayed";
 
 const unknownMetadata = "__unknown__";
+
+function searchTracks(tracks: Player["tracks"], search: string) {
+  const query = search.trim().toLocaleLowerCase();
+  return query
+    ? tracks.filter(({ title, artist, album }) =>
+        `${title} ${artist ?? ""} ${album ?? ""}`.toLocaleLowerCase().includes(query),
+      )
+    : tracks;
+}
 
 export function ModernFullView({
   player,
@@ -36,14 +46,19 @@ export function ModernFullView({
   visible: boolean;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
-  const [search, setSearch] = useState("");
+  const [playlistSearch, setPlaylistSearch] = useState("");
+  const [librarySearch, setLibrarySearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | undefined>(player.track?.id);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const [libraryView, setLibraryView] = useState<"music" | "playlist" | "recent">("music");
+  const [selectedHistoryId, setSelectedHistoryId] = useState<string>();
+  const [libraryView, setLibraryView] = useState<LibraryView>("music");
   const [artistFilter, setArtistFilter] = useState<string | null>(null);
   const [albumFilter, setAlbumFilter] = useState<string | null>(null);
   const selectedTrack = player.tracks.find(({ id }) => id === selectedId);
-  const libraryTracks = player.tracks;
+  const isLibrary = workspace === "mediaLibrary";
+  const isRecentlyPlayed = libraryView === "recentlyPlayed";
+  const showingHistory = isLibrary && isRecentlyPlayed;
+  const libraryTracks = isRecentlyPlayed ? player.recentTracks : player.tracks;
   const artists = [
     ...new Set(
       libraryTracks.map(({ artist }) => artist).filter((value): value is string => Boolean(value)),
@@ -66,22 +81,22 @@ export function ModernFullView({
       (!artistFilter || (artistFilter === unknownMetadata ? !artist : artist === artistFilter)) &&
       !album,
   );
-  const filteredTracks = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
-    let tracks = libraryTracks.filter(({ title, artist, album }) => {
-      const matchesQuery =
-        !query || `${title} ${artist ?? ""} ${album ?? ""}`.toLocaleLowerCase().includes(query);
+  const filteredPlaylist = searchTracks(player.tracks, playlistSearch);
+  const filteredLibrary = useMemo(() => {
+    const tracks = searchTracks(libraryTracks, librarySearch).filter(({ artist, album }) => {
       const matchesArtist =
         !artistFilter || (artistFilter === unknownMetadata ? !artist : artist === artistFilter);
       const matchesAlbum =
         !albumFilter || (albumFilter === unknownMetadata ? !album : album === albumFilter);
-      return matchesQuery && matchesArtist && matchesAlbum;
+      return matchesArtist && matchesAlbum;
     });
-    if (libraryView === "recent") {
-      tracks = [...tracks].sort((a, b) => (b.addedAt ?? 0) - (a.addedAt ?? 0));
-    }
-    return tracks;
-  }, [libraryTracks, search, artistFilter, albumFilter, libraryView]);
+    return libraryView === "recent"
+      ? tracks.sort((a, b) => (b.addedAt ?? 0) - (a.addedAt ?? 0))
+      : tracks;
+  }, [libraryTracks, librarySearch, artistFilter, albumFilter, libraryView]);
+  const selectableTracks = isLibrary ? filteredLibrary : filteredPlaylist;
+  const allTracksSelected =
+    selectableTracks.length > 0 && selectableTracks.every(({ id }) => selectedIds.has(id));
 
   useEffect(() => {
     if (!selectedId || !player.tracks.some(({ id }) => id === selectedId)) {
@@ -93,11 +108,11 @@ export function ModernFullView({
     setWorkspace(value);
   }
 
-  function chooseLibraryView(value: "music" | "playlist" | "recent") {
+  function chooseLibraryView(value: LibraryView) {
     setLibraryView(value);
     setArtistFilter(null);
     setAlbumFilter(null);
-    setSearch("");
+    setLibrarySearch("");
   }
 
   function toggleTrackSelection(id: string, additive: boolean) {
@@ -164,8 +179,10 @@ export function ModernFullView({
           <input
             className="wa-search-input"
             type="search"
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
+            value={isLibrary ? librarySearch : playlistSearch}
+            onChange={(event) =>
+              (isLibrary ? setLibrarySearch : setPlaylistSearch)(event.currentTarget.value)
+            }
             placeholder={t("searchTracks", { defaultValue: "Search tracks, artists…" })}
             aria-label={t("searchMediaLibrary", { defaultValue: "Search Media Library" })}
           />
@@ -174,7 +191,7 @@ export function ModernFullView({
         {workspace === "playlist" && (
           <div className="wa-lcd-pane" role="tabpanel" data-workspace-panel="playlist">
             <div className="wa-pl-scroll">
-              {filteredTracks.map((track) => {
+              {filteredPlaylist.map((track) => {
                 const index = player.tracks.indexOf(track);
                 const duration =
                   track.id === player.track?.id && player.duration > 0
@@ -208,7 +225,7 @@ export function ModernFullView({
                   </button>
                 );
               })}
-              {filteredTracks.length === 0 && (
+              {filteredPlaylist.length === 0 && (
                 <div className="wa-empty-message">
                   {t("noTracksFound", { defaultValue: "No tracks found" })}
                 </div>
@@ -248,6 +265,15 @@ export function ModernFullView({
                 onClick={() => chooseLibraryView("recent")}
               >
                 {t("recentlyAdded", { defaultValue: "Recently Added" })}
+              </button>
+              <button
+                type="button"
+                className="wa-ml-tree-btn"
+                aria-pressed={isRecentlyPlayed}
+                data-active={isRecentlyPlayed}
+                onClick={() => chooseLibraryView("recentlyPlayed")}
+              >
+                {t("recentlyPlayed")}
               </button>
             </aside>
             <div className="wa-ml-right">
@@ -339,8 +365,8 @@ export function ModernFullView({
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredTracks.map((track) => {
-                      const index = player.tracks.indexOf(track);
+                    {filteredLibrary.map((track, rowIndex) => {
+                      const index = showingHistory ? rowIndex : player.tracks.indexOf(track);
                       const duration =
                         track.id === player.track?.id && player.duration > 0
                           ? player.duration
@@ -351,9 +377,15 @@ export function ModernFullView({
                           className="wa-ml-track-row"
                           data-track-id={track.id}
                           data-playing={track.id === player.track?.id}
-                          data-selected={track.id === selectedId || selectedIds.has(track.id)}
+                          data-selected={
+                            showingHistory
+                              ? track.id === selectedHistoryId
+                              : track.id === selectedId || selectedIds.has(track.id)
+                          }
                           onClick={(event) =>
-                            toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
+                            showingHistory
+                              ? setSelectedHistoryId(track.id)
+                              : toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
                           }
                           onDoubleClick={() => player.playTrack(track.id)}
                           onKeyDown={(event) => {
@@ -373,6 +405,17 @@ export function ModernFullView({
                         </tr>
                       );
                     })}
+                    {showingHistory && filteredLibrary.length === 0 && (
+                      <tr>
+                        <td colSpan={6}>
+                          <div className="wa-empty-message" role="status">
+                            {libraryTracks.length === 0
+                              ? t("noRecentlyPlayed")
+                              : t("noTracksFound")}
+                          </div>
+                        </td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -397,7 +440,7 @@ export function ModernFullView({
               type="button"
               className="wa-mini-pill"
               id="pl-btn-rem"
-              disabled={!selectedTrack}
+              disabled={showingHistory || !selectedTrack}
               onClick={removeSelection}
             >
               − {t("remove", { defaultValue: "REM" })}
@@ -406,14 +449,11 @@ export function ModernFullView({
               type="button"
               className="wa-mini-pill"
               id="pl-btn-sel"
-              aria-pressed={
-                filteredTracks.length > 0 && filteredTracks.every(({ id }) => selectedIds.has(id))
-              }
+              disabled={showingHistory}
+              aria-pressed={!showingHistory && allTracksSelected}
               onClick={() =>
                 setSelectedIds(
-                  filteredTracks.length > 0 && filteredTracks.every(({ id }) => selectedIds.has(id))
-                    ? new Set()
-                    : new Set(filteredTracks.map(({ id }) => id)),
+                  allTracksSelected ? new Set() : new Set(selectableTracks.map(({ id }) => id)),
                 )
               }
             >
@@ -423,7 +463,9 @@ export function ModernFullView({
               type="button"
               className="wa-mini-pill"
               id="pl-btn-up"
-              disabled={!selectedTrack || player.tracks.indexOf(selectedTrack) <= 0}
+              disabled={
+                showingHistory || !selectedTrack || player.tracks.indexOf(selectedTrack) <= 0
+              }
               onClick={() => selectedTrack && player.moveTrack(selectedTrack.id, -1)}
             >
               ↑
@@ -433,7 +475,9 @@ export function ModernFullView({
               className="wa-mini-pill"
               id="pl-btn-down"
               disabled={
-                !selectedTrack || player.tracks.indexOf(selectedTrack) >= player.tracks.length - 1
+                showingHistory ||
+                !selectedTrack ||
+                player.tracks.indexOf(selectedTrack) >= player.tracks.length - 1
               }
               onClick={() => selectedTrack && player.moveTrack(selectedTrack.id, 1)}
             >

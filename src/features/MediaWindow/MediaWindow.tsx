@@ -8,7 +8,7 @@ import { tree } from "virtual:public-files";
 import { addWindowAtom } from "@/stores/window.atom";
 import { Flex } from "@/components/Styled";
 import { experiences, experienceHref } from "@/features/ExperiencesWindow/experiences";
-import { experiencesWindow } from "@/config/desktop";
+import { experiencesWindow, winampWindow } from "@/config/desktop";
 import { ImageViewerContent, VideoPlayerContent } from "@/config/windowContent";
 import { MediaItem } from "./MediaItem";
 import { WindowURL } from "@/components/windows/WindowURL";
@@ -90,7 +90,7 @@ export function MediaWindow() {
                   key={item.slug}
                   name={`${item.title}.url`}
                   iconSrc="/icon/internet_document.ico"
-                  onDoubleClick={() => {
+                  onOpen={() => {
                     addWindow({
                       ...experiencesWindow,
                       contentProps: {
@@ -106,9 +106,23 @@ export function MediaWindow() {
                   key={entry.path}
                   name={entry.name}
                   iconSrc={getIconSrc(entry)}
-                  onDoubleClick={() => {
+                  onOpen={() => {
                     if (entry.kind === "folder") {
                       setCurrentPath(entry.path);
+                      return;
+                    }
+
+                    if (entry.mediaType === "audio") {
+                      addWindow({
+                        ...winampWindow,
+                        contentProps: {
+                          openTrack: {
+                            requestId: crypto.randomUUID(),
+                            url: entry.path,
+                            title: entry.name,
+                          },
+                        },
+                      });
                       return;
                     }
 

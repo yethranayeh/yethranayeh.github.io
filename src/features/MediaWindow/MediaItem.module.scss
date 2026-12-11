@@ -2,8 +2,13 @@
 @use "../../styles/mixins.scss";
 
 .container {
+  box-sizing: content-box;
   max-width: 80px;
   overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   padding: 4px;
 
   @include mixins.selectable-item;

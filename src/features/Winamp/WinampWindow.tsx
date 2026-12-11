@@ -3,6 +3,7 @@ import type { PlayerMenuGroup } from "./PlayerMenu";
 import type { AnalyzerMode } from "./skin/lcd-renderer";
 import type { WinampIconName } from "./ModernSurface";
 import type { WinampSize } from "./ModernGeometry";
+import type { WinampAssetRequest } from "./useWinampPlayer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
@@ -17,6 +18,7 @@ import { ModernButton, ModernChassis, ModernRange, ModernTitlebar } from "./Mode
 import { analyzerModes, formatTime, PlayerDisplay } from "./PlayerDisplay";
 import { PlayerMenu } from "./PlayerMenu";
 import { useWinampPlayer } from "./useWinampPlayer";
+import { winampClickSoundHandlers } from "./winampClickSounds";
 
 import "./modern-skin.scss";
 
@@ -29,12 +31,13 @@ const transport = [
   ["next", "next", "B"],
 ] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow() {
+export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
   const player = useWinampPlayer();
+  const { openAssetTrack } = player;
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [configOpen, setConfigOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
@@ -56,6 +59,12 @@ export function WinampWindow() {
     maxWidth,
     maxHeight,
   } = useModernGeometry(full, doubleSize, customSize);
+
+  useEffect(() => {
+    if (openTrack) {
+      openAssetTrack(openTrack);
+    }
+  }, [openTrack, openAssetTrack]);
 
   const toggleTime = useCallback(() => setRemaining((value) => !value), []);
   const cycleAnalyzer = useCallback(() => {
@@ -288,6 +297,7 @@ export function WinampWindow() {
 
   return (
     <div
+      {...winampClickSoundHandlers}
       data-winamp-modern=""
       data-mobile={mobile || undefined}
       data-shaded={shaded || undefined}
@@ -462,7 +472,7 @@ export function WinampWindow() {
       {showShortcuts && !shaded && <p className="winamp-feedback">{t("shortcutsText")}</p>}
       {player.error && !shaded && (
         <p className="winamp-feedback" role="status">
-          {t("playbackError")}
+          {t(player.error === "activation" ? "playbackNeedsClick" : "playbackError")}
         </p>
       )}
       {player.playlistError && !shaded && (
