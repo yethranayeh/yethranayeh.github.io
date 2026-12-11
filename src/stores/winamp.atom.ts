@@ -1,4 +1,5 @@
 import { atom } from "jotai";
+import { atomWithStorage, createJSONStorage } from "jotai/utils";
 
 import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
 import type { WinampSignal } from "@/features/Winamp/winampSignal";
@@ -37,14 +38,52 @@ export const demoWinampTrack: WinampTrack = {
 export const winampTracksAtom = atom<WinampTrack[]>([demoWinampTrack]);
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
-export const winampVolumeAtom = atom(80);
-export const winampMutedAtom = atom(false);
-export const winampBalanceAtom = atom(0);
-export const winampRepeatAtom = atom(false);
-export const winampShuffleAtom = atom(false);
-export const winampEqEnabledAtom = atom(false);
-export const winampBandsAtom = atom<readonly number[]>([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-export const winampPreampAtom = atom(0);
+const winampPreferenceStorage = {
+  getItem: (key: string) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (key: string, value: string) => {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // Preferences remain usable for this visit when the browser can't write localStorage.
+    }
+  },
+  removeItem: (key: string) => {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // The preference still resets for this visit.
+    }
+  },
+};
+
+function winampPreferenceAtom<Value>(key: string, initialValue: Value) {
+  return atomWithStorage(
+    key,
+    initialValue,
+    createJSONStorage<Value>(() => winampPreferenceStorage),
+    {
+      getOnInit: true,
+    },
+  );
+}
+
+export const winampVolumeAtom = winampPreferenceAtom("portfolio-winamp-volume", 80);
+export const winampMutedAtom = winampPreferenceAtom("portfolio-winamp-muted", false);
+export const winampBalanceAtom = winampPreferenceAtom("portfolio-winamp-balance", 0);
+export const winampRepeatAtom = winampPreferenceAtom("portfolio-winamp-repeat", false);
+export const winampShuffleAtom = winampPreferenceAtom("portfolio-winamp-shuffle", false);
+export const winampEqEnabledAtom = winampPreferenceAtom("portfolio-winamp-eq-enabled", false);
+export const winampBandsAtom = winampPreferenceAtom<readonly number[]>(
+  "portfolio-winamp-eq-bands",
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+);
+export const winampPreampAtom = winampPreferenceAtom("portfolio-winamp-eq-preamp", 0);
 
 const databaseName = "portfolio-winamp-playlist-v2";
 const storeName = "playlist";

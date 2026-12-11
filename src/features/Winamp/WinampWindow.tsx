@@ -19,10 +19,15 @@ import { analyzerModes, formatTime, PlayerDisplay } from "./PlayerDisplay";
 import { PlayerMenu } from "./PlayerMenu";
 import { useWinampPlayer } from "./useWinampPlayer";
 import { winampClickSoundHandlers } from "./winampClickSounds";
+import {
+  loadWinampPreferences,
+  saveWinampPreferences,
+  type WinampWorkspace,
+} from "./winampPreferences";
 
 import "./modern-skin.scss";
 
-type Workspace = "playlist" | "mediaLibrary" | "visualizer";
+type Workspace = WinampWorkspace;
 const transport = [
   ["previous", "prev", "Z"],
   ["play", "playBlue", "X"],
@@ -31,33 +36,30 @@ const transport = [
   ["next", "next", "B"],
 ] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow({
-  openTrack,
-  useOwnerListeningState = false,
-}: {
-  openTrack?: WinampAssetRequest;
-  useOwnerListeningState?: boolean;
-}) {
+export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
+  const { isPinned, setPinned } = window;
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
-  const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [configOpen, setConfigOpen] = useState(false);
+  const [preferences] = useState(loadWinampPreferences);
+  const [workspace, setWorkspace] = useState<Workspace | null>(preferences.workspace);
+  const [configOpen, setConfigOpen] = useState(preferences.configOpen);
   const [linkEntryOpen, setLinkEntryOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const [doubleSize, setDoubleSize] = useState(false);
-  const [shaded, setShaded] = useState(false);
-  const [hue, setHue] = useState(0);
-  const [remaining, setRemaining] = useState(false);
-  const [analyzerMode, setAnalyzerMode] = useState<AnalyzerMode>("spectrum");
-  const [customSize, setCustomSize] = useState<WinampSize | null>(null);
+  const [doubleSize, setDoubleSize] = useState(preferences.doubleSize);
+  const [shaded, setShaded] = useState(preferences.shaded);
+  const [hue, setHue] = useState(preferences.hue);
+  const [remaining, setRemaining] = useState(preferences.remaining);
+  const [analyzerMode, setAnalyzerMode] = useState<AnalyzerMode>(preferences.analyzerMode);
+  const [customSize, setCustomSize] = useState<WinampSize | null>(preferences.customSize);
+  const [alwaysOnTop, setAlwaysOnTop] = useState(preferences.alwaysOnTop);
   const revealVisualizer = useCallback(() => {
     setShaded(false);
     setConfigOpen(false);
     setWorkspace("visualizer");
   }, []);
-  const player = useWinampPlayer({ revealVisualizer, useOwnerListeningState });
+  const player = useWinampPlayer({ revealVisualizer });
   const { openAssetTrack } = player;
   const youtubeVisible = workspace === "visualizer" && !!player.track?.youtube;
   const playbackFeedback =
@@ -67,6 +69,36 @@ export function WinampWindow({
         ? "playbackError"
         : undefined;
   const full = workspace !== null || configOpen;
+
+  useEffect(() => {
+    saveWinampPreferences({
+      workspace,
+      configOpen,
+      doubleSize,
+      shaded,
+      hue,
+      remaining,
+      analyzerMode,
+      customSize,
+      alwaysOnTop,
+    });
+  }, [
+    workspace,
+    configOpen,
+    doubleSize,
+    shaded,
+    hue,
+    remaining,
+    analyzerMode,
+    customSize,
+    alwaysOnTop,
+  ]);
+
+  useEffect(() => {
+    if (isPinned !== alwaysOnTop) {
+      setPinned(alwaysOnTop);
+    }
+  }, [isPinned, setPinned, alwaysOnTop]);
   const {
     mobile,
     scale,
@@ -251,8 +283,8 @@ export function WinampWindow({
         { label: t("remainingTime"), checked: remaining, action: toggleTime },
         {
           label: t("alwaysOnTop"),
-          checked: window.isPinned,
-          action: () => window.setPinned(!window.isPinned),
+          checked: alwaysOnTop,
+          action: () => setAlwaysOnTop(!alwaysOnTop),
         },
       ],
     },

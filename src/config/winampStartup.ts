@@ -1,14 +1,15 @@
 import type { WinampTrack } from "@/stores/winamp.atom";
 
-const videoId = "2HxvijNqD0Y";
-const startSeconds = 85;
+export const abayYoutubeVideoId = "2HxvijNqD0Y";
+const startSeconds = 96;
 
 export const winampStartup = {
   track: {
-    id: `youtube:${videoId}`,
+    id: `youtube:${abayYoutubeVideoId}`,
     title: "I Have a Dream",
     artist: "ABAY",
-    youtube: { videoId, startSeconds },
+    duration: 303,
+    youtube: { videoId: abayYoutubeVideoId, startSeconds },
   } satisfies WinampTrack,
   startSeconds,
 };

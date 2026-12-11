@@ -3,7 +3,7 @@ import type { DraggableWindowProps } from "@/components/windows/DraggableWindow"
 import type { Getter, Setter } from "jotai";
 
 import { atom } from "jotai";
-import { projectsWindow, winampWindow } from "@/config/desktop";
+import { projectsWindow } from "@/config/desktop";
 
 export type AppWindow = {
   id: string;
@@ -19,13 +19,8 @@ export type AppWindow = {
   WindowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
 };
 
-const startupWindows = [
-  projectsWindow,
-  { ...winampWindow, contentProps: { useOwnerListeningState: true } },
-];
-
-export const windowsAtom = atom<Array<AppWindow>>(startupWindows);
-export const windowStackingOrderAtom = atom<Array<string>>(startupWindows.map(({ id }) => id));
+export const windowsAtom = atom<Array<AppWindow>>([projectsWindow]);
+export const windowStackingOrderAtom = atom<Array<string>>([projectsWindow.id]);
 export const alwaysOnTopWindowIdsAtom = atom<ReadonlySet<string>>(new Set<string>());
 export const visibleWindowStackingOrderAtom = atom((get) => {
   const pinned = get(alwaysOnTopWindowIdsAtom);
@@ -44,7 +39,7 @@ export const setWindowAlwaysOnTopAtom = atom(
     set(alwaysOnTopWindowIdsAtom, ids);
   },
 );
-export const activeWindowIdAtom = atom<string | null>(startupWindows.at(-1)?.id ?? null);
+export const activeWindowIdAtom = atom<string | null>(projectsWindow.id);
 
 type WindowFocusRequest = {
   windowId: string;

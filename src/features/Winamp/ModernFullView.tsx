@@ -469,8 +469,20 @@ export function ModernFullView({
             {youtube ? (
               <>
                 {youtubeFailure ? (
-                  <div className="wa-youtube-fallback" role="status">
-                    {t(youtubeFailure)}
+                  <div className="wa-youtube-fallback">
+                    <div className="wa-youtube-track">
+                      <strong>{player.track?.title}</strong>
+                      {player.track?.artist && <span>{player.track.artist}</span>}
+                    </div>
+                    <p role="status">{t(youtubeFailure)}</p>
+                    <a
+                      className="wa-youtube-cta"
+                      href={youtubeUrl?.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("openOnYoutube")}
+                    </a>
                   </div>
                 ) : (
                   <div
@@ -478,12 +490,14 @@ export function ModernFullView({
                     ref={youtubeVisible ? player.setYoutubeHost : undefined}
                   />
                 )}
-                <div className="wa-youtube-status">
-                  {!youtubeFailure && <span>{t("youtubeLocalAnalysis")}</span>}
-                  <a href={youtubeUrl?.href} target="_blank" rel="noopener noreferrer">
-                    {t("openOnYoutube")}
-                  </a>
-                </div>
+                {!youtubeFailure && (
+                  <div className="wa-youtube-status">
+                    <span>{t("youtubeLocalAnalysis")}</span>
+                    <a href={youtubeUrl?.href} target="_blank" rel="noopener noreferrer">
+                      {t("openOnYoutube")}
+                    </a>
+                  </div>
+                )}
               </>
             ) : (
               <ModernVisualizer signal={player.signal} visible={visible} />
@@ -565,7 +579,8 @@ export function ModernFullView({
             </button>
           </div>
           <div className="wa-lcd-time-pill">
-            {formatTime(player.position)} / {formatTime(player.duration)}
+            {formatTime(player.position)}
+            {player.duration > 0 && ` / ${formatTime(player.duration)}`}
           </div>
         </div>
       </div>
