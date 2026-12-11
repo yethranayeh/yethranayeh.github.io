@@ -17,9 +17,12 @@ import {
   winampVolumeAtom,
   type WinampTrack,
 } from "@/stores/winamp.atom";
+import { recordWinampPlaybackAtom, winampRecentTracksAtom } from "@/stores/winampHistory.atom";
 import { createAudioGraph } from "./audioGraph";
 
 export type PlaybackStatus = "playing" | "paused" | "stopped";
+export type WinampAssetRequest = { requestId: string; url: string; title: string };
+type PlaybackError = "playback" | "activation" | false;
 
 type LocalTrack = { file: Blob; url: string };
 type Session = {
@@ -29,6 +32,7 @@ type Session = {
   files: Map<string, LocalTrack>;
   ready: Promise<void>;
   stopping: boolean;
+  requestId?: string;
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -40,9 +44,19 @@ function seekMedia(media: HTMLAudioElement, seconds: number) {
   return media.currentTime;
 }
 
+function getAssetSource(track: WinampTrack | undefined) {
+  const url = track?.assetUrl;
+  return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : undefined;
+}
+
 export function useWinampPlayer() {
   const store = useStore();
   const tracks = useAtomValue(winampTracksAtom);
+  const history = useAtomValue(winampRecentTracksAtom);
+  const recentTracks = history.flatMap((entry) => {
+    const track = tracks.find(({ id }) => id === entry.id);
+    return track || getAssetSource(entry) ? [track ?? entry] : [];
+  });
   const [volume, setVolume] = useAtom(winampVolumeAtom);
   const [muted, setMuted] = useAtom(winampMutedAtom);
   const [balance, setBalance] = useAtom(winampBalanceAtom);
@@ -58,7 +72,7 @@ export function useWinampPlayer() {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<PlaybackError>(false);
   const [playlistError, setPlaylistError] = useState(false);
 
   const updatePlaylist = useCallback(
@@ -118,7 +132,7 @@ export function useWinampPlayer() {
     session.stopping = true;
     session.trackId = id;
     media.pause();
-    const src = id === demoWinampTrack.id ? "/audio/winamp.mp3" : id && session.files.get(id)?.url;
+    const src = getAssetSource(track) ?? (id && session.files.get(id)?.url);
     if (src) {
       media.src = src;
     } else {
@@ -135,9 +149,19 @@ export function useWinampPlayer() {
   const playTrack = useCallback(
     (id: string) => {
       const session = sessionRef.current;
-      const track = store.get(winampTracksAtom).find((item) => item.id === id);
-      if (!session || !track) {
+      if (!session) {
         return;
+      }
+
+      const playlist = store.get(winampTracksAtom);
+      let track = playlist.find((item) => item.id === id);
+      if (!track) {
+        const recent = store.get(winampRecentTracksAtom).find((item) => item.id === id);
+        if (!recent || !getAssetSource(recent)) {
+          return;
+        }
+        track = recent;
+        updatePlaylist(session, [...playlist, track]);
       }
 
       selectTrack(session, track);
@@ -156,16 +180,23 @@ export function useWinampPlayer() {
         const { context } = session.graph;
         const resume = context.state === "running" ? Promise.resolve() : context.resume();
         void Promise.all([resume, media.play()]).catch((reason: unknown) => {
-          const superseded = reason instanceof DOMException && reason.name === "AbortError";
-          if (!superseded && sessionRef.current === session && session.trackId === id) {
-            setError(true);
+          if (sessionRef.current !== session || session.trackId !== id) {
+            return;
           }
+          if (reason instanceof DOMException && reason.name === "AbortError") {
+            return;
+          }
+          setError(
+            reason instanceof DOMException && reason.name === "NotAllowedError"
+              ? "activation"
+              : "playback",
+          );
         });
       } catch {
-        setError(true);
+        setError("playback");
       }
     },
-    [applyGraphSettings, selectTrack, store],
+    [applyGraphSettings, selectTrack, store, updatePlaylist],
   );
 
   const stop = useCallback(() => {
@@ -179,6 +210,36 @@ export function useWinampPlayer() {
     setPosition(0);
     setStatus("stopped");
   }, []);
+
+  const openAssetTrack = useCallback(
+    ({ requestId, url, title }: WinampAssetRequest) => {
+      const session = sessionRef.current;
+      if (!session || session.requestId === requestId) {
+        return;
+      }
+      session.requestId = requestId;
+
+      const assetUrl = url.split("/").map(encodeURIComponent).join("/");
+      const assetTrack: WinampTrack =
+        assetUrl === demoWinampTrack.assetUrl
+          ? demoWinampTrack
+          : { id: `asset:${assetUrl}`, title, assetUrl, addedAt: Date.now() };
+      void session.ready.then(() => {
+        if (sessionRef.current !== session || session.requestId !== requestId) {
+          return;
+        }
+        const playlist = store.get(winampTracksAtom);
+        if (!playlist.some(({ id }) => id === assetTrack.id)) {
+          updatePlaylist(session, [...playlist, assetTrack]);
+        }
+        if (session.trackId === assetTrack.id) {
+          stop();
+        }
+        playTrack(assetTrack.id);
+      });
+    },
+    [playTrack, stop, store, updatePlaylist],
+  );
 
   const next = useCallback(
     (ended = false) => {
@@ -225,7 +286,7 @@ export function useWinampPlayer() {
         const updated = current.map((item) =>
           item.id === track.id ? { ...item, duration: seconds } : item,
         );
-        if (session.files.has(track.id)) {
+        if (track.id !== demoWinampTrack.id) {
           updatePlaylist(session, updated);
         } else {
           store.set(winampTracksAtom, updated);
@@ -233,14 +294,20 @@ export function useWinampPlayer() {
       }
     };
     const onTime = () => setPosition(media.currentTime);
-    const onPlaying = () => setStatus("playing");
+    const onPlaying = () => {
+      setStatus("playing");
+      const track = store.get(winampTracksAtom).find(({ id }) => id === session.trackId);
+      if (track) {
+        store.set(recordWinampPlaybackAtom, track);
+      }
+    };
     const onPause = () => {
       if (media.paused) {
         setStatus(session.stopping ? "stopped" : "paused");
       }
     };
     const onEnded = () => next(true);
-    const onError = () => setError(true);
+    const onError = () => setError("playback");
     const listeners = {
       loadedmetadata: onMetadata,
       timeupdate: onTime,
@@ -303,6 +370,7 @@ export function useWinampPlayer() {
 
   return {
     tracks,
+    recentTracks,
     track: tracks.find(({ id }) => id === trackId),
     status,
     position,
@@ -324,6 +392,7 @@ export function useWinampPlayer() {
       }
     },
     playTrack,
+    openAssetTrack,
     pause: () => sessionRef.current?.media.pause(),
     stop,
     previous: () => {
@@ -368,7 +437,7 @@ export function useWinampPlayer() {
             selectTrack(session, added[0]);
           }
         } else if (files.length > 0) {
-          setError(true);
+          setError("playback");
         }
       }),
     removeTrack: (id: string) =>
