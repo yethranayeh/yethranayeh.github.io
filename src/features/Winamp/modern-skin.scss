@@ -28,7 +28,8 @@
     transform-origin: 0 0;
     transform: scale(var(--winamp-scale));
   }
-  &[data-themed] .winamp-deck-scaler {
+  &[data-themed]:not([data-youtube-visible]) .winamp-deck-scaler,
+  &[data-themed][data-youtube-visible] :is(.winamp-chassis-svg, .winamp-lcd) {
     filter: hue-rotate(var(--winamp-hue-rotate));
   }
 
@@ -666,6 +667,95 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+  }
+
+  .wa-workspace:has(.wa-youtube-panel) {
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .wa-youtube-panel {
+    flex: none;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .winamp-youtube-player,
+  .wa-youtube-fallback {
+    position: relative;
+    align-self: center;
+    width: min(100%, calc(480px / var(--winamp-scale)));
+    min-height: calc(201px / var(--winamp-scale));
+    aspect-ratio: 16 / 9;
+    background: #070e20;
+  }
+
+  .winamp-youtube-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .wa-youtube-fallback {
+    display: grid;
+    place-content: center;
+    padding: 20px;
+    text-align: center;
+    color: #e6efff;
+  }
+
+  .wa-youtube-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font: 16px var(--winamp-font-ui);
+  }
+
+  .wa-youtube-status a {
+    color: #cfdefa;
+    text-decoration: underline;
+  }
+
+  .wa-youtube-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px;
+    border: 1.5px solid #6b7288;
+    border-radius: 8px;
+    background: #e4e6ed;
+    color: #253047;
+    font: 18px var(--winamp-font-ui);
+  }
+
+  .wa-youtube-field {
+    display: grid;
+    flex: 1 1 265px;
+    gap: 5px;
+  }
+
+  .wa-youtube-field input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #59637d;
+    border-radius: 4px;
+    background: white;
+    font: inherit;
+  }
+
+  .wa-youtube-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .wa-youtube-error {
+    flex-basis: 100%;
+    color: #891c24;
   }
 
   /* 3-Pane Winamp 5 Media Library (ml-normal.xml: Tree | Artists & Albums | Tracks) */

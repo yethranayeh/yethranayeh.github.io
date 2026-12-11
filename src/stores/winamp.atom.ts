@@ -1,9 +1,13 @@
 import { atom } from "jotai";
 
+import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
+import type { WinampSignal } from "@/features/Winamp/winampSignal";
+
 export interface WinampTrack {
   id: string;
   title: string;
   assetUrl?: string;
+  youtube?: { videoId: string; startSeconds: number };
   artist?: string;
   album?: string;
   addedAt?: number;
@@ -31,6 +35,8 @@ export const demoWinampTrack: WinampTrack = {
 };
 
 export const winampTracksAtom = atom<WinampTrack[]>([demoWinampTrack]);
+export const winampSignalAtom = atom<WinampSignal | null>(null);
+export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
 export const winampVolumeAtom = atom(80);
 export const winampMutedAtom = atom(false);
 export const winampBalanceAtom = atom(0);

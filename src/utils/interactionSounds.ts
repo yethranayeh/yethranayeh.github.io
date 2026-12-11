@@ -1,6 +1,7 @@
 import { getDefaultStore } from "jotai";
 
 import { soundAtom } from "@/stores/soundAtom";
+import { getDesktopAudioContext } from "@/utils/desktopAudioContext";
 import { getRandomIntRange } from "@/utils/getRandomIntRange";
 
 const clips = {
@@ -14,7 +15,6 @@ type Clip = keyof typeof clips;
 const store = getDefaultStore();
 const buffers = new Map<Clip, Promise<AudioBuffer>>();
 const lastSamples = new Map<Clip, number>();
-let audioContext: AudioContext | undefined;
 
 function loadClip(clip: Clip, context: AudioContext) {
   const cached = buffers.get(clip);
@@ -43,7 +43,7 @@ async function playClip(clip: Clip) {
   }
 
   try {
-    const context = (audioContext ??= new AudioContext());
+    const context = getDesktopAudioContext();
     const resume = context.state === "running" ? undefined : context.resume();
     const [buffer] = await Promise.all([loadClip(clip, context), resume]);
     if (!store.get(soundAtom).enabled || context.state !== "running") {
@@ -95,7 +95,7 @@ export async function prepareTypingSound() {
 
   try {
     // Tapping the field can grant activation before the software keyboard sends input events.
-    const context = (audioContext ??= new AudioContext());
+    const context = getDesktopAudioContext();
     const resume = context.state === "running" ? undefined : context.resume();
     await Promise.all([resume, loadClip("hi75-soft", context), loadClip("hi75-space", context)]);
   } catch {

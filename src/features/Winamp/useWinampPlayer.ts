@@ -2,27 +2,45 @@ import { useAtom, useAtomValue, useStore } from "jotai";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { soundAtom } from "@/stores/soundAtom";
+import { winampStartup } from "@/config/winampStartup";
 import {
   demoWinampTrack,
   loadWinampPlaylist,
   saveWinampPlaylist,
   winampBalanceAtom,
   winampBandsAtom,
+  winampBeatMapAtom,
   winampEqEnabledAtom,
   winampMutedAtom,
   winampPreampAtom,
   winampRepeatAtom,
   winampShuffleAtom,
+  winampSignalAtom,
   winampTracksAtom,
   winampVolumeAtom,
   type WinampTrack,
 } from "@/stores/winamp.atom";
 import { recordWinampPlaybackAtom, winampRecentTracksAtom } from "@/stores/winampHistory.atom";
+import { analyzeAudioBeatMap, type AudioBeatMap } from "./audioBeatMap";
 import { createAudioGraph } from "./audioGraph";
+import { useWinampMediaSession } from "./winampMediaSession";
+import { mountYoutubePlayer, type YoutubePlayer, type YoutubePlayerError } from "./youtubePlayer";
 
 export type PlaybackStatus = "playing" | "paused" | "stopped";
 export type WinampAssetRequest = { requestId: string; url: string; title: string };
-type PlaybackError = "playback" | "activation" | false;
+type PlaybackError = "playback" | "activation" | YoutubePlayerError | false;
+
+type YoutubePlayback = {
+  trackId: string;
+  videoId: string;
+  position: number;
+  duration: number;
+  anchor?: number;
+  player?: YoutubePlayer;
+  wantsPlay: boolean;
+  ended: boolean;
+  failure?: YoutubePlayerError;
+};
 
 type LocalTrack = { file: Blob; url: string };
 type Session = {
@@ -30,9 +48,12 @@ type Session = {
   graph: ReturnType<typeof createAudioGraph> | null;
   trackId: string | null;
   files: Map<string, LocalTrack>;
+  beatMaps: Map<string, AudioBeatMap>;
+  beatMapJob?: AbortController;
   ready: Promise<void>;
   stopping: boolean;
   requestId?: string;
+  youtube?: YoutubePlayback;
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -49,13 +70,59 @@ function getAssetSource(track: WinampTrack | undefined) {
   return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : undefined;
 }
 
-export function useWinampPlayer() {
+async function loadTrackBytes(track: WinampTrack, file: Blob | undefined, signal: AbortSignal) {
+  if (file) {
+    return file.arrayBuffer();
+  }
+  const assetUrl = getAssetSource(track);
+  if (assetUrl) {
+    const response = await fetch(assetUrl, { signal });
+    if (response.ok) {
+      return response.arrayBuffer();
+    }
+  }
+}
+
+function youtubeTime(playback: YoutubePlayback) {
+  const elapsed = playback.anchor === undefined ? 0 : (performance.now() - playback.anchor) / 1000;
+  return Math.min(playback.position + elapsed, playback.duration || Infinity);
+}
+
+function seekYoutube(playback: YoutubePlayback, seconds: number) {
+  playback.position = clamp(seconds, 0, playback.duration || Infinity);
+  if (playback.anchor !== undefined) {
+    playback.anchor = performance.now();
+  }
+  playback.ended = false;
+  playback.player?.seek(playback.position);
+  return playback.position;
+}
+
+function pauseYoutube(playback: YoutubePlayback) {
+  playback.position = youtubeTime(playback);
+  playback.anchor = undefined;
+  playback.wantsPlay = false;
+  playback.player?.pause();
+}
+
+function detachYoutubePlayer(playback: YoutubePlayback) {
+  pauseYoutube(playback);
+  playback.player = undefined;
+}
+
+export function useWinampPlayer({
+  revealVisualizer,
+  useOwnerListeningState = false,
+}: {
+  revealVisualizer: () => void;
+  useOwnerListeningState?: boolean;
+}) {
   const store = useStore();
   const tracks = useAtomValue(winampTracksAtom);
   const history = useAtomValue(winampRecentTracksAtom);
   const recentTracks = history.flatMap((entry) => {
     const track = tracks.find(({ id }) => id === entry.id);
-    return track || getAssetSource(entry) ? [track ?? entry] : [];
+    return track || getAssetSource(entry) || entry.youtube ? [track ?? entry] : [];
   });
   const [volume, setVolume] = useAtom(winampVolumeAtom);
   const [muted, setMuted] = useAtom(winampMutedAtom);
@@ -67,13 +134,17 @@ export function useWinampPlayer() {
   const [preamp, setPreamp] = useAtom(winampPreampAtom);
   const { enabled: desktopSoundEnabled } = useAtomValue(soundAtom);
   const sessionRef = useRef<Session | null>(null);
+  const startYoutubeRef = useRef<(() => void) | null>(null);
   const [trackId, setTrackId] = useState<string | null>(null);
   const [status, setStatus] = useState<PlaybackStatus>("stopped");
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
+  const signal = useAtomValue(winampSignalAtom);
   const [error, setError] = useState<PlaybackError>(false);
   const [playlistError, setPlaylistError] = useState(false);
+  const [youtubeHost, setYoutubeHost] = useState<HTMLDivElement | null>(null);
+  const activeTrack = tracks.find(({ id }) => id === trackId);
+  useWinampMediaSession({ track: activeTrack, status, position, duration });
 
   const updatePlaylist = useCallback(
     (session: Session, playlist: WinampTrack[]) => {
@@ -108,10 +179,8 @@ export function useWinampPlayer() {
     const preampGain = eqOn ? 10 ** (store.get(winampPreampAtom) / 20) : 1;
     const gainEnabled = store.get(soundAtom).enabled && !store.get(winampMutedAtom);
     const now = graph.context.currentTime;
-    graph.volume.gain.setValueAtTime(
-      gainEnabled ? (store.get(winampVolumeAtom) / 100) * preampGain : 0,
-      now,
-    );
+    graph.preamp.gain.setValueAtTime(preampGain, now);
+    graph.volume.gain.setValueAtTime(gainEnabled ? store.get(winampVolumeAtom) / 100 : 0, now);
     graph.balance.pan.setValueAtTime(store.get(winampBalanceAtom) / 100, now);
     const gains = store.get(winampBandsAtom);
     graph.filters.forEach((filter, index) => {
@@ -121,30 +190,60 @@ export function useWinampPlayer() {
 
   useEffect(() => {
     applyGraphSettings();
+    const youtube = sessionRef.current?.youtube?.player;
+    youtube?.setVolume(volume);
+    youtube?.setMuted(muted || !desktopSoundEnabled);
   }, [volume, muted, balance, eqEnabled, bands, preamp, desktopSoundEnabled, applyGraphSettings]);
 
-  const selectTrack = useCallback((session: Session, track: WinampTrack | undefined) => {
-    const id = track?.id ?? null;
-    if (session.trackId === id) {
-      return;
-    }
-    const { media } = session;
-    session.stopping = true;
-    session.trackId = id;
-    media.pause();
-    const src = getAssetSource(track) ?? (id && session.files.get(id)?.url);
-    if (src) {
-      media.src = src;
-    } else {
-      media.removeAttribute("src");
-    }
-    media.load();
-    setTrackId(id);
-    setPosition(0);
-    setDuration(track?.duration ?? 0);
-    setStatus("stopped");
-    setError(false);
-  }, []);
+  const selectTrack = useCallback(
+    (session: Session, track: WinampTrack | undefined, startSeconds?: number) => {
+      const id = track?.id ?? null;
+      if (session.trackId === id) {
+        return;
+      }
+      if (session.youtube) {
+        pauseYoutube(session.youtube);
+      }
+      session.beatMapJob?.abort();
+      session.beatMapJob = undefined;
+      session.graph?.signal.stop();
+      session.graph?.signal.reset();
+      store.set(winampSignalAtom, null);
+      const beatMap = id ? session.beatMaps.get(id) : undefined;
+      store.set(winampBeatMapAtom, id && beatMap ? { ...beatMap, trackId: id } : null);
+
+      session.youtube = track?.youtube
+        ? {
+            trackId: track.id,
+            videoId: track.youtube.videoId,
+            position: startSeconds ?? track.youtube.startSeconds,
+            duration: track.duration ?? 0,
+            wantsPlay: false,
+            ended: false,
+          }
+        : undefined;
+      const { media } = session;
+      session.stopping = !session.youtube && startSeconds === undefined;
+      session.trackId = id;
+      media.pause();
+      const src = getAssetSource(track) ?? (id && session.files.get(id)?.url);
+      if (src) {
+        media.src = src;
+      } else {
+        media.removeAttribute("src");
+      }
+      media.load();
+      if (src && startSeconds !== undefined) {
+        media.currentTime = startSeconds;
+      }
+      setTrackId(id);
+      setPosition(session.youtube?.position ?? startSeconds ?? 0);
+      setDuration(track?.duration ?? 0);
+      setStatus(session.stopping ? "stopped" : "paused");
+      setError(false);
+    },
+    [store],
+  );
 
   const playTrack = useCallback(
     (id: string) => {
@@ -157,7 +256,7 @@ export function useWinampPlayer() {
       let track = playlist.find((item) => item.id === id);
       if (!track) {
         const recent = store.get(winampRecentTracksAtom).find((item) => item.id === id);
-        if (!recent || !getAssetSource(recent)) {
+        if (!recent || (!getAssetSource(recent) && !recent.youtube)) {
           return;
         }
         track = recent;
@@ -167,12 +266,26 @@ export function useWinampPlayer() {
       selectTrack(session, track);
       session.stopping = false;
       setError(false);
+      if (session.youtube) {
+        const playback = session.youtube;
+        revealVisualizer();
+        if (playback.failure === "notEmbeddable") {
+          setError(playback.failure);
+          return;
+        }
+        if (playback.ended) {
+          setPosition(seekYoutube(playback, track.youtube?.startSeconds ?? 0));
+        }
+        playback.wantsPlay = true;
+        startYoutubeRef.current?.();
+        return;
+      }
+
       const { media } = session;
       try {
         if (!session.graph) {
           session.graph = createAudioGraph(media);
           applyGraphSettings();
-          setAnalyser(session.graph.analyser);
         }
         if (media.ended) {
           media.currentTime = 0;
@@ -196,7 +309,7 @@ export function useWinampPlayer() {
         setError("playback");
       }
     },
-    [applyGraphSettings, selectTrack, store, updatePlaylist],
+    [applyGraphSettings, revealVisualizer, selectTrack, store, updatePlaylist],
   );
 
   const stop = useCallback(() => {
@@ -205,11 +318,175 @@ export function useWinampPlayer() {
       return;
     }
     session.stopping = true;
+    if (session.youtube) {
+      pauseYoutube(session.youtube);
+      seekYoutube(session.youtube, 0);
+    }
     session.media.pause();
     session.media.currentTime = 0;
     setPosition(0);
     setStatus("stopped");
   }, []);
+
+  useEffect(() => {
+    const session = sessionRef.current;
+    const playback = session?.youtube;
+    if (!session || !playback || playback.trackId !== trackId || !youtubeHost) {
+      return;
+    }
+
+    let visible = false;
+    const isCurrent = () => sessionRef.current === session && session.youtube === playback;
+    const startWhenVisible = () => {
+      if (isCurrent() && playback.wantsPlay && playback.player && visible && !document.hidden) {
+        playback.wantsPlay = false;
+        playback.player.play();
+      }
+    };
+    startYoutubeRef.current = startWhenVisible;
+
+    const syncMetadata = (player: YoutubePlayer) => {
+      const current = store.get(winampTracksAtom);
+      const track = current.find(({ id }) => id === playback.trackId);
+      if (!track) {
+        return;
+      }
+      const seconds = player.getDuration();
+      const title = track.title === `YouTube · ${playback.videoId}` ? player.getTitle() : undefined;
+      if (seconds > 0) {
+        playback.duration = seconds;
+        setDuration(seconds);
+      }
+      if ((seconds > 0 && seconds !== track.duration) || (title && title !== track.title)) {
+        updatePlaylist(
+          session,
+          current.map((item) =>
+            item.id === track.id
+              ? { ...item, title: title ?? item.title, duration: seconds || item.duration }
+              : item,
+          ),
+        );
+      }
+    };
+
+    const dispose = mountYoutubePlayer(youtubeHost, {
+      videoId: playback.videoId,
+      startSeconds: playback.position,
+      title: store.get(winampTracksAtom).find(({ id }) => id === trackId)?.title ?? "YouTube",
+      onReady(player) {
+        if (!isCurrent()) {
+          return;
+        }
+        playback.player = player;
+        player.setVolume(store.get(winampVolumeAtom));
+        player.setMuted(store.get(winampMutedAtom) || !store.get(soundAtom).enabled);
+        syncMetadata(player);
+        startWhenVisible();
+      },
+      onStateChange(state) {
+        if (!isCurrent()) {
+          return;
+        }
+        const player = playback.player;
+        if (state === "playing" && player) {
+          if (document.hidden || !visible) {
+            pauseYoutube(playback);
+            return;
+          }
+          syncMetadata(player);
+          session.stopping = false;
+          playback.position = player.getCurrentTime();
+          playback.anchor = performance.now();
+          playback.ended = false;
+          setPosition(playback.position);
+          setStatus("playing");
+          setError(false);
+          const track = store.get(winampTracksAtom).find(({ id }) => id === trackId);
+          if (track) {
+            store.set(recordWinampPlaybackAtom, track);
+          }
+        } else if (state === "paused" || state === "ended" || state === "buffering") {
+          playback.position =
+            state === "ended" && playback.duration ? playback.duration : youtubeTime(playback);
+          playback.anchor = undefined;
+          playback.ended = state === "ended";
+          setPosition(playback.position);
+          if (state !== "buffering") {
+            setStatus(session.stopping ? "stopped" : "paused");
+          }
+        } else if (state === "cued" && player) {
+          syncMetadata(player);
+        }
+      },
+      onError(reason) {
+        if (isCurrent()) {
+          playback.failure = reason;
+          pauseYoutube(playback);
+          setStatus("paused");
+          setError(reason);
+        }
+      },
+      onAutoplayBlocked() {
+        if (isCurrent()) {
+          playback.wantsPlay = false;
+          setStatus("paused");
+          setError("activation");
+        }
+      },
+    });
+
+    const interval = window.setInterval(() => {
+      if (!isCurrent() || !playback.player || playback.anchor === undefined) {
+        return;
+      }
+      const estimated = youtubeTime(playback);
+      const sample = playback.player.getCurrentTime();
+      // Re-anchor on a seek or ad jump. Small differences come from the iframe's coarse clock.
+      playback.position = Math.abs(sample - estimated) > 0.4 ? sample : estimated;
+      playback.anchor = performance.now();
+      setPosition(playback.position);
+      syncMetadata(playback.player);
+    }, 250);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio > 0.5;
+        if (!visible && playback.anchor !== undefined) {
+          pauseYoutube(playback);
+          if (isCurrent()) {
+            setPosition(playback.position);
+            setStatus("paused");
+          }
+        } else {
+          startWhenVisible();
+        }
+      },
+      { threshold: [0, 0.5, 0.51, 1] },
+    );
+    observer.observe(youtubeHost);
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        pauseYoutube(playback);
+        if (isCurrent() && !session.stopping) {
+          setPosition(playback.position);
+          setStatus("paused");
+        }
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      window.clearInterval(interval);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      startYoutubeRef.current = null;
+      detachYoutubePlayer(playback);
+      dispose();
+      if (isCurrent() && !session.stopping) {
+        setPosition(playback.position);
+        setStatus("paused");
+      }
+    };
+  }, [store, trackId, updatePlaylist, youtubeHost]);
 
   const openAssetTrack = useCallback(
     ({ requestId, url, title }: WinampAssetRequest) => {
@@ -241,28 +518,23 @@ export function useWinampPlayer() {
     [playTrack, stop, store, updatePlaylist],
   );
 
-  const next = useCallback(
-    (ended = false) => {
-      const playlist = store.get(winampTracksAtom);
-      const index = playlist.findIndex(({ id }) => id === sessionRef.current?.trackId);
-      if (index < 0) {
-        return;
-      }
-      let nextTrack = playlist[index + 1];
-      if (playlist.length > 1 && store.get(winampShuffleAtom)) {
-        const pick = Math.floor(Math.random() * (playlist.length - 1));
-        nextTrack = playlist[pick >= index ? pick + 1 : pick];
-      } else if (!nextTrack && store.get(winampRepeatAtom)) {
-        nextTrack = playlist[0];
-      }
-      if (nextTrack) {
-        playTrack(nextTrack.id);
-      } else if (ended) {
-        stop();
-      }
-    },
-    [playTrack, stop, store],
-  );
+  const next = useCallback(() => {
+    const playlist = store.get(winampTracksAtom);
+    const index = playlist.findIndex(({ id }) => id === sessionRef.current?.trackId);
+    if (index < 0) {
+      return;
+    }
+    let nextTrack = playlist[index + 1];
+    if (playlist.length > 1 && store.get(winampShuffleAtom)) {
+      const pick = Math.floor(Math.random() * (playlist.length - 1));
+      nextTrack = playlist[pick >= index ? pick + 1 : pick];
+    } else if (!nextTrack && store.get(winampRepeatAtom)) {
+      nextTrack = playlist[0];
+    }
+    if (nextTrack) {
+      playTrack(nextTrack.id);
+    }
+  }, [playTrack, store]);
 
   useEffect(() => {
     const media = new Audio();
@@ -272,12 +544,16 @@ export function useWinampPlayer() {
       graph: null,
       trackId: null,
       files: new Map(),
+      beatMaps: new Map(),
       ready: Promise.resolve(),
       stopping: true,
     };
     sessionRef.current = session;
 
     const onMetadata = () => {
+      if (session.youtube) {
+        return;
+      }
       const seconds = Number.isFinite(media.duration) ? media.duration : 0;
       setDuration(seconds);
       const current = store.get(winampTracksAtom);
@@ -293,27 +569,76 @@ export function useWinampPlayer() {
         }
       }
     };
-    const onTime = () => setPosition(media.currentTime);
+    const onTime = () => {
+      if (!session.youtube) {
+        setPosition(media.currentTime);
+      }
+    };
     const onPlaying = () => {
+      if (session.youtube) {
+        return;
+      }
       setStatus("playing");
+      const graph = session.graph;
+      if (graph) {
+        graph.signal.start();
+        store.set(winampSignalAtom, graph.signal);
+      }
       const track = store.get(winampTracksAtom).find(({ id }) => id === session.trackId);
       if (track) {
         store.set(recordWinampPlaybackAtom, track);
       }
+      if (!track || !graph || session.beatMaps.has(track.id) || session.beatMapJob) {
+        return;
+      }
+      const job = new AbortController();
+      session.beatMapJob = job;
+      void loadTrackBytes(track, session.files.get(track.id)?.file, job.signal)
+        .then((bytes) => bytes && analyzeAudioBeatMap(graph.context, bytes, job.signal))
+        .then((beatMap) => {
+          if (beatMap && !job.signal.aborted) {
+            session.beatMaps.set(track.id, beatMap);
+            store.set(winampBeatMapAtom, { ...beatMap, trackId: track.id });
+          }
+        })
+        .catch(() => {
+          // A track may play through the media element even when offline decoding is unavailable.
+        })
+        .finally(() => {
+          if (session.beatMapJob === job) {
+            session.beatMapJob = undefined;
+          }
+        });
     };
     const onPause = () => {
-      if (media.paused) {
+      if (!session.youtube && media.paused) {
+        session.graph?.signal.stop();
+        store.set(winampSignalAtom, null);
         setStatus(session.stopping ? "stopped" : "paused");
       }
     };
-    const onEnded = () => next(true);
-    const onError = () => setError("playback");
+    const onEnded = () => {
+      if (!session.youtube && media.ended) {
+        session.graph?.signal.stop();
+        store.set(winampSignalAtom, null);
+        setStatus("paused");
+      }
+    };
+    const onSeek = () => session.graph?.signal.reset();
+    const onError = () => {
+      if (!session.youtube && media.hasAttribute("src")) {
+        session.graph?.signal.stop();
+        store.set(winampSignalAtom, null);
+        setError("playback");
+      }
+    };
     const listeners = {
       loadedmetadata: onMetadata,
       timeupdate: onTime,
       playing: onPlaying,
       pause: onPause,
       ended: onEnded,
+      seeking: onSeek,
       error: onError,
     };
     for (const [event, listener] of Object.entries(listeners)) {
@@ -330,14 +655,29 @@ export function useWinampPlayer() {
         if (sessionRef.current !== session) {
           return;
         }
-        const restored = saved?.map(({ track, blob }) => {
+        let restored = saved?.map(({ track, blob }) => {
           if (blob) {
             session.files.set(track.id, { file: blob, url: URL.createObjectURL(blob) });
           }
           return track.id === demoWinampTrack.id ? { ...demoWinampTrack, ...track } : track;
         }) ?? [demoWinampTrack];
+        if (useOwnerListeningState) {
+          const openingTrack = winampStartup.track;
+          const existing = restored.find(({ id }) => id === openingTrack.id);
+          restored = [
+            { ...existing, ...openingTrack },
+            ...restored.filter(({ id }) => id !== openingTrack.id),
+          ];
+        }
         store.set(winampTracksAtom, restored);
-        selectTrack(session, restored[0]);
+        selectTrack(
+          session,
+          restored[0],
+          useOwnerListeningState ? winampStartup.startSeconds : undefined,
+        );
+        if (useOwnerListeningState) {
+          revealVisualizer();
+        }
       });
 
     return () => {
@@ -351,11 +691,12 @@ export function useWinampPlayer() {
       for (const { url } of session.files.values()) {
         URL.revokeObjectURL(url);
       }
-      if (session.graph) {
-        void session.graph.context.close();
-      }
+      session.beatMapJob?.abort();
+      session.graph?.dispose();
+      store.set(winampSignalAtom, null);
+      store.set(winampBeatMapAtom, null);
     };
-  }, [next, selectTrack, store, updatePlaylist]);
+  }, [revealVisualizer, selectTrack, store, updatePlaylist, useOwnerListeningState]);
 
   function afterRestore(change: (session: Session, playlist: WinampTrack[]) => void) {
     const session = sessionRef.current;
@@ -371,7 +712,7 @@ export function useWinampPlayer() {
   return {
     tracks,
     recentTracks,
-    track: tracks.find(({ id }) => id === trackId),
+    track: activeTrack,
     status,
     position,
     duration,
@@ -383,7 +724,8 @@ export function useWinampPlayer() {
     eqEnabled,
     bands,
     preamp,
-    analyser,
+    signal,
+    setYoutubeHost,
     error,
     playlistError,
     play: () => {
@@ -393,14 +735,30 @@ export function useWinampPlayer() {
     },
     playTrack,
     openAssetTrack,
-    pause: () => sessionRef.current?.media.pause(),
+    pause: () => {
+      const session = sessionRef.current;
+      if (session?.youtube) {
+        pauseYoutube(session.youtube);
+        setPosition(session.youtube.position);
+        setStatus("paused");
+      } else {
+        session?.media.pause();
+      }
+    },
     stop,
     previous: () => {
       const session = sessionRef.current;
       if (!session) {
         return;
       }
-      if (session.media.currentTime > 3) {
+      if (
+        session.youtube &&
+        youtubeTime(session.youtube) > (activeTrack?.youtube?.startSeconds ?? 0) + 3
+      ) {
+        setPosition(seekYoutube(session.youtube, activeTrack?.youtube?.startSeconds ?? 0));
+        return;
+      }
+      if (!session.youtube && session.media.currentTime > 3) {
         session.media.currentTime = 0;
         setPosition(0);
         return;
@@ -411,13 +769,39 @@ export function useWinampPlayer() {
         playTrack(previous.id);
       }
     },
-    next: () => next(),
+    next,
     seek: (seconds: number) => {
-      const media = sessionRef.current?.media;
-      if (media && Number.isFinite(media.duration)) {
-        setPosition(seekMedia(media, seconds));
+      const session = sessionRef.current;
+      if (session?.youtube) {
+        setPosition(seekYoutube(session.youtube, seconds));
+      } else if (session && Number.isFinite(session.media.duration)) {
+        setPosition(seekMedia(session.media, seconds));
       }
     },
+    addYoutubeTrack: (track: WinampTrack) =>
+      afterRestore((session, playlist) => {
+        const existing = playlist.find(({ id }) => id === track.id);
+        if (existing) {
+          updatePlaylist(
+            session,
+            playlist.map((item) =>
+              item.id === track.id ? { ...existing, youtube: track.youtube } : item,
+            ),
+          );
+          if (
+            session.youtube?.trackId === track.id &&
+            session.youtube.anchor === undefined &&
+            track.youtube
+          ) {
+            setPosition(seekYoutube(session.youtube, track.youtube.startSeconds));
+          }
+        } else {
+          updatePlaylist(session, [...playlist, { ...track, addedAt: Date.now() }]);
+        }
+        if (!session.trackId) {
+          selectTrack(session, track);
+        }
+      }),
     addFiles: (files: File[]) =>
       afterRestore((session, playlist) => {
         const added = files
@@ -455,6 +839,7 @@ export function useWinampPlayer() {
           URL.revokeObjectURL(local.url);
           session.files.delete(id);
         }
+        session.beatMaps.delete(id);
         updatePlaylist(session, remaining);
       }),
     moveTrack: (id: string, direction: -1 | 1) =>

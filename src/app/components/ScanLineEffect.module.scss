@@ -39,6 +39,14 @@
   pointer-events: none;
 }
 
+// Embedded video stays unobscured, including for visitors who use the CRT effect.
+:global(html:has(.winamp-youtube-iframe)) {
+  .crt,
+  .scanline {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scanline {
     animation: none !important;

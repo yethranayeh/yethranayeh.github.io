@@ -20,6 +20,13 @@
     "winamp": "Parça eklemek için Çıkar veya Dosya → Dosya Ekle’yi kullanın. CONFIG seçenekleri, PL çalma listesini açar. Z/X/C/V/B önceki/oynat/duraklat/durdur/sonraki; R tekrarla, S karıştır, M sessiz."
   },
   "winamp": {
+    "addYoutubeLink": "YouTube bağlantısı ekle…",
+    "youtubeLink": "YouTube bağlantısı",
+    "invalidYoutubeLink": "Bir YouTube videosunun bağlantısını girin.",
+    "openOnYoutube": "YouTube’da aç",
+    "youtubeLocalAnalysis": "Ekolayzır ve ses analizi yerel dosyalar için kullanılabilir.",
+    "youtubeNotEmbeddable": "Bu videonun sahibi yerleşik oynatmayı devre dışı bıraktı.",
+    "youtubeUnavailable": "Bu video burada yüklenemedi.",
     "windowshade": "Pencereyi daralt",
     "resize": "Winamp boyutunu değiştir",
     "spectrum": "LCD spektrum analizörü",

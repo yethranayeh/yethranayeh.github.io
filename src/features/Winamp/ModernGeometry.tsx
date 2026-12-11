@@ -21,6 +21,7 @@ export function useModernGeometry(
   full: boolean,
   doubleSize: boolean,
   customSize: WinampSize | null,
+  youtubeVisible = false,
 ) {
   const viewportWidth = useSyncExternalStore(subscribeToViewport, () => window.innerWidth);
   const viewportHeight = useSyncExternalStore(subscribeToViewport, () => window.innerHeight);
@@ -36,10 +37,14 @@ export function useModernGeometry(
     ? width / mobileLogicalWidth
     : Math.min(requestedScale, width / logicalWidth);
   const compactHeight = Math.round(logicalHeight * scale);
+  const fullViewHeight = full ? fullHeight * (doubleSize ? 2 : 1) : 0;
   const desiredHeight = mobile
     ? compactHeight + (full ? 250 : 0)
-    : Math.max(compactHeight, customSize?.height ?? (full ? fullHeight * (doubleSize ? 2 : 1) : 0));
-  const height = Math.min(maxHeight, desiredHeight);
+    : Math.max(compactHeight, customSize?.height ?? fullViewHeight);
+  const height = Math.min(
+    maxHeight,
+    Math.max(desiredHeight, youtubeVisible ? compactHeight + 366 : 0),
+  );
 
   return {
     mobile,

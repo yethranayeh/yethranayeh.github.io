@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { playButtonSound } from "@/utils/interactionSounds";
 
 import { WinampLcdRenderer } from "./skin/lcd-renderer";
-import { createSignalReader } from "./winampSignal";
+import type { WinampSignal } from "./winampSignal";
 
 export function formatTime(seconds: number) {
   const whole = Math.max(0, Math.floor(seconds));
@@ -19,18 +19,20 @@ export function PlayerDisplay({
   widthDelta,
   mobile,
   visible,
-  analyser,
+  signal,
   onToggleTime,
   onCycleAnalyzer,
+  analysisAvailable = true,
 }: {
   title: string;
   state: Omit<LcdRenderState, "liveBars18" | "waveform" | "liveScrolling">;
   widthDelta: number;
   mobile: boolean;
   visible: boolean;
-  analyser: AnalyserNode | null;
+  signal: WinampSignal | null;
   onToggleTime: () => void;
   onCycleAnalyzer: () => void;
+  analysisAvailable?: boolean;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const canvasHost = useRef<HTMLDivElement>(null);
@@ -52,8 +54,10 @@ export function PlayerDisplay({
         onToggleTime();
       },
       onCycleAnalyzer: () => {
-        playButtonSound();
-        onCycleAnalyzer();
+        if (analysisAvailable) {
+          playButtonSound();
+          onCycleAnalyzer();
+        }
       },
     });
     renderer.current = lcd;
@@ -61,7 +65,7 @@ export function PlayerDisplay({
       lcd.dispose();
       renderer.current = null;
     };
-  }, [onCycleAnalyzer, onToggleTime]);
+  }, [analysisAvailable, onCycleAnalyzer, onToggleTime]);
 
   useLayoutEffect(() => {
     renderer.current?.setLayout(widthDelta, mobile);
@@ -69,7 +73,7 @@ export function PlayerDisplay({
 
   useLayoutEffect(() => {
     lastState.current = state;
-    if (!running && visible) {
+    if ((!running || !signal) && visible) {
       renderer.current?.render({
         ...state,
         liveBars18: null,
@@ -77,28 +81,22 @@ export function PlayerDisplay({
         liveScrolling: false,
       });
     }
-  }, [running, state, visible]);
+  }, [running, signal, state, visible]);
 
   useLayoutEffect(() => {
     const lcd = renderer.current;
-    if (!lcd || !running || !analyser) {
+    if (!lcd || !running || !signal) {
       return;
     }
 
-    const readSignal = createSignalReader(analyser);
-    let frame = 0;
     let previous = performance.now();
-    const draw = (now: number) => {
-      const { bars, waveform } = readSignal();
+    return signal.subscribe(({ now, bars, waveform }) => {
       const drawState = { ...lastState.current, liveBars18: bars, waveform, liveScrolling: true };
       lcd.stepAnimation(Math.min(0.1, (now - previous) / 1000), drawState);
       lcd.render(drawState);
       previous = now;
-      frame = requestAnimationFrame(draw);
-    };
-    frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
-  }, [analyser, running]);
+    });
+  }, [running, signal]);
 
   return (
     <div className="winamp-lcd">
@@ -109,6 +107,7 @@ export function PlayerDisplay({
       <button
         type="button"
         className="winamp-lcd-key winamp-lcd-analyzer-key"
+        disabled={!analysisAvailable}
         onClick={onCycleAnalyzer}
       >
         {t(state.analyzerMode)}

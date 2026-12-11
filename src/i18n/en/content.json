@@ -20,6 +20,13 @@
     "winamp": "Use Eject or File → Add Files to add tracks. CONFIG opens options; PL opens the playlist. Z/X/C/V/B control previous/play/pause/stop/next; R repeats, S shuffles, M mutes."
   },
   "winamp": {
+    "addYoutubeLink": "Add YouTube Link…",
+    "youtubeLink": "YouTube link",
+    "invalidYoutubeLink": "Enter a link to a YouTube video.",
+    "openOnYoutube": "Open on YouTube",
+    "youtubeLocalAnalysis": "EQ and audio analysis are available for local files.",
+    "youtubeNotEmbeddable": "The owner of this video disabled embedded playback.",
+    "youtubeUnavailable": "This video could not load here.",
     "windowshade": "Windowshade mode",
     "resize": "Resize Winamp",
     "spectrum": "LCD spectrum analyser",

@@ -31,15 +31,20 @@ const transport = [
   ["next", "next", "B"],
 ] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) {
+export function WinampWindow({
+  openTrack,
+  useOwnerListeningState = false,
+}: {
+  openTrack?: WinampAssetRequest;
+  useOwnerListeningState?: boolean;
+}) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
-  const player = useWinampPlayer();
-  const { openAssetTrack } = player;
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [configOpen, setConfigOpen] = useState(false);
+  const [linkEntryOpen, setLinkEntryOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [doubleSize, setDoubleSize] = useState(false);
   const [shaded, setShaded] = useState(false);
@@ -47,6 +52,20 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const [remaining, setRemaining] = useState(false);
   const [analyzerMode, setAnalyzerMode] = useState<AnalyzerMode>("spectrum");
   const [customSize, setCustomSize] = useState<WinampSize | null>(null);
+  const revealVisualizer = useCallback(() => {
+    setShaded(false);
+    setConfigOpen(false);
+    setWorkspace("visualizer");
+  }, []);
+  const player = useWinampPlayer({ revealVisualizer, useOwnerListeningState });
+  const { openAssetTrack } = player;
+  const youtubeVisible = workspace === "visualizer" && !!player.track?.youtube;
+  const playbackFeedback =
+    player.error === "activation"
+      ? "playbackNeedsClick"
+      : player.error === "playback"
+        ? "playbackError"
+        : undefined;
   const full = workspace !== null || configOpen;
   const {
     mobile,
@@ -58,7 +77,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     compactHeight,
     maxWidth,
     maxHeight,
-  } = useModernGeometry(full, doubleSize, customSize);
+  } = useModernGeometry(full, doubleSize, customSize, youtubeVisible);
 
   useEffect(() => {
     if (openTrack) {
@@ -74,6 +93,14 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   }, []);
   const toggleShade = () => setShaded((value) => !value);
   const openFiles = () => fileInput.current?.click();
+
+  function openLinkEntry() {
+    setShaded(false);
+    setCustomSize(null);
+    setWorkspace("playlist");
+    setConfigOpen(false);
+    setLinkEntryOpen(true);
+  }
 
   function openFullView(view: Workspace) {
     setCustomSize(null);
@@ -179,7 +206,10 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     {
       id: "file",
       label: t("file"),
-      items: [{ label: t("addFiles"), shortcut: "L", action: openFiles }],
+      items: [
+        { label: t("addFiles"), shortcut: "L", action: openFiles },
+        { label: t("addYoutubeLink"), action: openLinkEntry },
+      ],
     },
     {
       id: "play",
@@ -285,7 +315,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     repeat: player.repeat,
     shuffle: player.shuffle,
     eqEnabled: player.eqEnabled,
-    analyzerMode,
+    analyzerMode: player.track?.youtube ? ("off" as const) : analyzerMode,
   };
   const geometryStyles = {
     width,
@@ -302,6 +332,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
       data-mobile={mobile || undefined}
       data-shaded={shaded || undefined}
       data-themed={hue !== 0 || undefined}
+      data-youtube-visible={youtubeVisible || undefined}
       data-inactive={!window.isActive || undefined}
       style={geometryStyles}
       onDragOver={(event) => {
@@ -346,9 +377,10 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
                 widthDelta={widthDelta}
                 mobile={mobile}
                 visible={!window.isMinimized}
-                analyser={player.analyser}
+                signal={player.signal}
                 onToggleTime={toggleTime}
                 onCycleAnalyzer={cycleAnalyzer}
+                analysisAvailable={!player.track?.youtube}
               />
 
               <ModernButton
@@ -457,9 +489,13 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
                   toggleConfig={toggleConfig}
                   compact={compact}
                   openFiles={openFiles}
+                  openLinkEntry={openLinkEntry}
+                  linkEntryOpen={linkEntryOpen}
+                  closeLinkEntry={() => setLinkEntryOpen(false)}
                   hue={hue}
                   setHue={setHue}
                   visible={!window.isMinimized}
+                  youtubeVisible={window.isActive && !window.isMinimized}
                 />
               )}
               {!mobile && (
@@ -470,9 +506,9 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
         </div>
       </div>
       {showShortcuts && !shaded && <p className="winamp-feedback">{t("shortcutsText")}</p>}
-      {player.error && !shaded && (
+      {playbackFeedback && !shaded && (
         <p className="winamp-feedback" role="status">
-          {t(player.error === "activation" ? "playbackNeedsClick" : "playbackError")}
+          {t(playbackFeedback)}
         </p>
       )}
       {player.playlistError && !shaded && (

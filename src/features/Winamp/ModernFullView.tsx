@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { formatTime } from "./PlayerDisplay";
 import { ModernVisualizer } from "./ModernVisualizer";
 import { ModernConfigDeck } from "./ModernConfigDeck";
 import { handleTabKey } from "./tabNavigation";
+import { YoutubeLinkForm } from "./YoutubeLinkForm";
+import { youtubeWatchUrl } from "./youtubePlayer";
 import type { useWinampPlayer } from "./useWinampPlayer";
 
 type Player = ReturnType<typeof useWinampPlayer>;
@@ -30,9 +32,13 @@ export function ModernFullView({
   toggleConfig,
   compact,
   openFiles,
+  openLinkEntry,
+  linkEntryOpen,
+  closeLinkEntry,
   hue,
   setHue,
   visible,
+  youtubeVisible,
 }: {
   player: Player;
   configOpen: boolean;
@@ -41,11 +47,28 @@ export function ModernFullView({
   toggleConfig(): void;
   compact(): void;
   openFiles(): void;
+  openLinkEntry(): void;
+  linkEntryOpen: boolean;
+  closeLinkEntry(): void;
   hue: number;
   setHue(value: number): void;
   visible: boolean;
+  youtubeVisible: boolean;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
+  const youtube = player.track?.youtube;
+  const youtubeFailure =
+    player.error === "notEmbeddable"
+      ? "youtubeNotEmbeddable"
+      : player.error === "invalid" ||
+          player.error === "unavailable" ||
+          player.error === "loadFailed"
+        ? "youtubeUnavailable"
+        : undefined;
+  const youtubeUrl = youtube ? new URL(youtubeWatchUrl(youtube.videoId)) : undefined;
+  if (youtubeUrl && player.position > 0) {
+    youtubeUrl.searchParams.set("t", `${Math.floor(player.position)}s`);
+  }
   const [playlistSearch, setPlaylistSearch] = useState("");
   const [librarySearch, setLibrarySearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | undefined>(player.track?.id);
@@ -54,6 +77,7 @@ export function ModernFullView({
   const [libraryView, setLibraryView] = useState<LibraryView>("music");
   const [artistFilter, setArtistFilter] = useState<string | null>(null);
   const [albumFilter, setAlbumFilter] = useState<string | null>(null);
+  const pointer = useRef<string | null>(null);
   const selectedTrack = player.tracks.find(({ id }) => id === selectedId);
   const isLibrary = workspace === "mediaLibrary";
   const isRecentlyPlayed = libraryView === "recentlyPlayed";
@@ -206,9 +230,15 @@ export function ModernFullView({
                     data-track-idx={index}
                     data-current={track.id === player.track?.id}
                     data-selected={track.id === selectedId || selectedIds.has(track.id)}
-                    onClick={(event) =>
-                      toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
-                    }
+                    onPointerDown={(event) => {
+                      pointer.current = event.pointerType;
+                    }}
+                    onClick={(event) => {
+                      toggleTrackSelection(track.id, event.metaKey || event.ctrlKey);
+                      if (track.youtube && pointer.current === "touch") {
+                        player.playTrack(track.id);
+                      }
+                    }}
                     onDoubleClick={() => player.playTrack(track.id)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter") {
@@ -382,11 +412,19 @@ export function ModernFullView({
                               ? track.id === selectedHistoryId
                               : track.id === selectedId || selectedIds.has(track.id)
                           }
-                          onClick={(event) =>
-                            showingHistory
-                              ? setSelectedHistoryId(track.id)
-                              : toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
-                          }
+                          onPointerDown={(event) => {
+                            pointer.current = event.pointerType;
+                          }}
+                          onClick={(event) => {
+                            if (showingHistory) {
+                              setSelectedHistoryId(track.id);
+                            } else {
+                              toggleTrackSelection(track.id, event.metaKey || event.ctrlKey);
+                            }
+                            if (track.youtube && pointer.current === "touch") {
+                              player.playTrack(track.id);
+                            }
+                          }}
                           onDoubleClick={() => player.playTrack(track.id)}
                           onKeyDown={(event) => {
                             if (event.key === "Enter") {
@@ -423,18 +461,46 @@ export function ModernFullView({
           </div>
         )}
         {workspace === "visualizer" && (
-          <div className="wa-lcd-pane" role="tabpanel" data-workspace-panel="visualizer">
-            <ModernVisualizer
-              analyser={player.status === "playing" ? player.analyser : null}
-              visible={visible}
-            />
+          <div
+            className={youtube ? "wa-lcd-pane wa-youtube-panel" : "wa-lcd-pane"}
+            role="tabpanel"
+            data-workspace-panel="visualizer"
+          >
+            {youtube ? (
+              <>
+                {youtubeFailure ? (
+                  <div className="wa-youtube-fallback" role="status">
+                    {t(youtubeFailure)}
+                  </div>
+                ) : (
+                  <div
+                    className="winamp-youtube-player"
+                    ref={youtubeVisible ? player.setYoutubeHost : undefined}
+                  />
+                )}
+                <div className="wa-youtube-status">
+                  {!youtubeFailure && <span>{t("youtubeLocalAnalysis")}</span>}
+                  <a href={youtubeUrl?.href} target="_blank" rel="noopener noreferrer">
+                    {t("openOnYoutube")}
+                  </a>
+                </div>
+              </>
+            ) : (
+              <ModernVisualizer signal={player.signal} visible={visible} />
+            )}
           </div>
         )}
 
+        {workspace === "playlist" && linkEntryOpen && (
+          <YoutubeLinkForm onAdd={player.addYoutubeTrack} onClose={closeLinkEntry} />
+        )}
         <div className="wa-bottom-bar">
           <div className="wa-bottom-btns">
             <button type="button" className="wa-mini-pill" id="pl-btn-add" onClick={openFiles}>
               + {t("add", { defaultValue: "ADD" })}
+            </button>
+            <button type="button" className="wa-mini-pill" onClick={openLinkEntry}>
+              {t("addYoutubeLink")}
             </button>
             <button
               type="button"

@@ -97,7 +97,7 @@ export interface LcdRenderState {
   eqEnabled: boolean;
   timeRemainingMode: boolean;
   analyzerMode: AnalyzerMode;
-  liveBars18: number[] | null;
+  liveBars18: readonly number[] | null;
   waveform: Uint8Array | null;
   liveScrolling: boolean;
 }

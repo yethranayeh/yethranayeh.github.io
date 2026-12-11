@@ -20,6 +20,13 @@
     "winamp": "Fügen Sie Titel über Auswerfen oder Datei → Dateien hinzufügen hinzu. CONFIG öffnet die Optionen, PL die Wiedergabeliste. Z/X/C/V/B steuern zurück/abspielen/pause/stop/weiter; R wiederholt, S mischt, M schaltet stumm."
   },
   "winamp": {
+    "addYoutubeLink": "YouTube-Link hinzufügen…",
+    "youtubeLink": "YouTube-Link",
+    "invalidYoutubeLink": "Geben Sie einen Link zu einem YouTube-Video ein.",
+    "openOnYoutube": "Auf YouTube öffnen",
+    "youtubeLocalAnalysis": "Equalizer und Audioanalyse sind für lokale Dateien verfügbar.",
+    "youtubeNotEmbeddable": "Der Anbieter dieses Videos hat die eingebettete Wiedergabe deaktiviert.",
+    "youtubeUnavailable": "Dieses Video konnte hier nicht geladen werden.",
     "windowshade": "Fenster einrollen",
     "resize": "Winamp-Größe ändern",
     "spectrum": "LCD-Spektrumanalysator",
