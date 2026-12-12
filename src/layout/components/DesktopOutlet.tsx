@@ -15,7 +15,7 @@ export default function DesktopOutlet() {
   const startMalware = useSetAtom(startMalwareAtom);
 
   return (
-    <div className={styles.iconGrid}>
+    <div className={styles.iconGrid} data-desktop-icons="">
       {desktopApps.map((app) => (
         <DesktopIcon
           key={app.id}

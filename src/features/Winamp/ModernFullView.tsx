@@ -7,6 +7,7 @@ import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup
 import { formatTime } from "./PlayerDisplay";
 import { ModernVisualizer } from "./ModernVisualizer";
 import { ModernConfigDeck } from "./ModernConfigDeck";
+import type { ConfigTab } from "./ModernConfigDeck";
 import { handleTabKey } from "./tabNavigation";
 import { YoutubeLinkForm } from "./YoutubeLinkForm";
 import { youtubeWatchUrl } from "./youtubePlayer";
@@ -30,6 +31,8 @@ function searchTracks(tracks: Player["tracks"], search: string) {
 export function ModernFullView({
   player,
   configOpen,
+  configTab,
+  setConfigTab,
   workspace,
   setWorkspace,
   toggleConfig,
@@ -48,6 +51,8 @@ export function ModernFullView({
 }: {
   player: Player;
   configOpen: boolean;
+  configTab: ConfigTab;
+  setConfigTab(tab: ConfigTab): void;
   workspace: Workspace | null;
   setWorkspace(value: Workspace): void;
   toggleConfig(): void;
@@ -214,7 +219,14 @@ export function ModernFullView({
       className="winamp-fullview-bay"
       aria-label={t("fullView", { defaultValue: "Winamp 5 Modern Full View" })}
     >
-      <ModernConfigDeck player={player} open={configOpen} hue={hue} setHue={setHue} />
+      <ModernConfigDeck
+        player={player}
+        open={configOpen}
+        hue={hue}
+        setHue={setHue}
+        configTab={configTab}
+        setConfigTab={setConfigTab}
+      />
       <div className="wa-workspace">
         <div className="wa-tabs-header" style={{ marginBottom: 2 }}>
           <div

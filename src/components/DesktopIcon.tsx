@@ -23,6 +23,7 @@ export interface DesktopIconProps {
 
 // TODO: add Draggable with "grid" prop allow dragging icons on desktop grid
 export default function DesktopIcon({
+  id,
   title,
   iconSrc,
   onOpen,
@@ -38,6 +39,7 @@ export default function DesktopIcon({
       <Flex
         direction="column"
         role="button"
+        data-desktop-icon={id}
         tabIndex={0}
         aria-label={title}
         onKeyDown={(event) => {

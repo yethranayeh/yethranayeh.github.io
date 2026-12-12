@@ -234,7 +234,7 @@ export function Clippy() {
   const activeTip = tips.find((t) => t.id === activeTipId);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-desktop-dance-protect="">
       {isBubbleVisible && activeTip && (
         <ClippyBubble
           text={t(activeTip.i18nKey, {

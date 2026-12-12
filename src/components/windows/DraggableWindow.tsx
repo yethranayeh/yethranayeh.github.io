@@ -224,7 +224,7 @@ export const DraggableWindow = ({
         <div
           ref={windowRef}
           data-testid={`window-${title}`}
-          data-desktop-window=""
+          data-desktop-window={windowId ?? ""}
           role={appRootProps?.role ?? "dialog"}
           aria-label={appRootProps?.["aria-label"] ?? title}
           {...appRootProps}
@@ -256,7 +256,7 @@ export const DraggableWindow = ({
         <Window
           ref={windowRef}
           data-testid={`window-${title}`}
-          data-desktop-window=""
+          data-desktop-window={windowId ?? ""}
           {...slotProps?.window}
           className={[styles.window, slotProps?.window?.className, isMinimized && styles.minimized]
             .filter(Boolean)

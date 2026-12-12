@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useAtom } from "jotai";
 
 import { getRandomIntRange } from "@/utils/getRandomIntRange";
@@ -18,6 +18,7 @@ import DesktopOutlet from "./components/DesktopOutlet";
 import { Loader } from "@/components/Loader";
 import { MalwareBoundary } from "@/features/Malware/MalwareBoundary";
 import { MalwareHost } from "@/features/Malware/MalwareHost";
+import { DesktopDance } from "@/features/DesktopDance/DesktopDance";
 
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
@@ -53,6 +54,7 @@ export default function MainLayout() {
   const [loading, setLoading] = useState(!isDevMode);
   const [isLoggedIn, setIsLoggedIn] = useState(isLoggedInStorageVal);
   const [isScreensaverActive, setScreensaverActive] = useAtom(isScreensaverActiveAtom);
+  const desktopRef = useRef<HTMLElement>(null);
 
   useAssetPreload(Object.values(startMenuIcons));
 
@@ -134,7 +136,7 @@ export default function MainLayout() {
         <MalwareBoundary>
           <Navbar />
 
-          <main className={styles.main}>
+          <main ref={desktopRef} className={styles.main}>
             <DesktopOutlet />
 
             <Suspense fallback={<Loader />}>
@@ -147,6 +149,7 @@ export default function MainLayout() {
         </MalwareBoundary>
       </AuthContext.Provider>
 
+      <DesktopDance desktopRef={desktopRef} screensaverActive={!isDevMode && isScreensaverActive} />
       <MalwareHost />
 
       {!isDevMode && isScreensaverActive && (

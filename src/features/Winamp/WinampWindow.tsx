@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
 import { soundAtom } from "@/stores/soundAtom";
+import { useDesktopDanceSettings } from "@/features/DesktopDance/settings";
+import type { ConfigTab } from "./ModernConfigDeck";
 
 import { ModernFullView } from "./ModernFullView";
 import { ModernResizeGrip, useModernGeometry } from "./ModernGeometry";
@@ -46,6 +48,8 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const [preferences] = useState(loadWinampPreferences);
   const [workspace, setWorkspace] = useState<Workspace | null>(preferences.workspace);
   const [configOpen, setConfigOpen] = useState(preferences.configOpen);
+  const [configTab, setConfigTab] = useState<ConfigTab>("eq");
+  const desktopDance = useDesktopDanceSettings();
   const [linkEntryOpen, setLinkEntryOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [doubleSize, setDoubleSize] = useState(preferences.doubleSize);
@@ -197,6 +201,8 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   }
 
   function resetSettingsAndSession() {
+    desktopDance.reset();
+    setConfigTab("eq");
     const defaults = defaultWinampPreferences;
     saveWinampPreferences(defaults);
     setWorkspace(defaults.workspace);
@@ -333,6 +339,15 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
           action: () => player.setEqEnabled(!player.eqEnabled),
         },
         { label: t("remainingTime"), checked: remaining, action: toggleTime },
+        {
+          label: t("desktopEffectsMenu"),
+          action: () => {
+            setShaded(false);
+            setCustomSize(null);
+            setConfigTab("desktop-effects");
+            setConfigOpen(true);
+          },
+        },
         {
           label: t("alwaysOnTop"),
           checked: alwaysOnTop,
@@ -573,6 +588,8 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
                   onSelectPlaybackTrack={setPendingTrackId}
                   onPlayTrack={playTrack}
                   configOpen={configOpen}
+                  configTab={configTab}
+                  setConfigTab={setConfigTab}
                   workspace={workspace}
                   setWorkspace={setWorkspace}
                   toggleConfig={toggleConfig}
