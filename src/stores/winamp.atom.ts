@@ -1,6 +1,7 @@
 import { atom } from "jotai";
 import { atomWithStorage, createJSONStorage } from "jotai/utils";
 
+import { brakhageTrack } from "@/config/winampMusic";
 import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
 import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
@@ -35,7 +36,8 @@ export const demoWinampTrack: WinampTrack = {
   stereo: true,
 };
 
-export const winampTracksAtom = atom<WinampTrack[]>([demoWinampTrack]);
+export const winampInitialTracks: WinampTrack[] = [demoWinampTrack, brakhageTrack];
+export const winampTracksAtom = atom<WinampTrack[]>(winampInitialTracks);
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
 const winampPreferenceStorage = {

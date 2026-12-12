@@ -10,6 +10,7 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
+import { brakhageTrack } from "@/config/winampMusic";
 import { soundAtom } from "@/stores/soundAtom";
 
 import { ModernFullView } from "./ModernFullView";
@@ -61,6 +62,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   }, []);
   const player = useWinampPlayer({ revealVisualizer });
   const { openAssetTrack } = player;
+  const analysisAvailable = !player.track?.youtube && player.track?.id !== brakhageTrack.id;
   const youtubeVisible = workspace === "visualizer" && !!player.track?.youtube;
   const playbackFeedback =
     player.error === "activation"
@@ -241,6 +243,10 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
       items: [
         { label: t("addFiles"), shortcut: "L", action: openFiles },
         { label: t("addYoutubeLink"), action: openLinkEntry },
+        {
+          label: t("playNamedTrack", { title: brakhageTrack.title }),
+          action: () => player.playTrack(brakhageTrack.id),
+        },
       ],
     },
     {
@@ -347,7 +353,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     repeat: player.repeat,
     shuffle: player.shuffle,
     eqEnabled: player.eqEnabled,
-    analyzerMode: player.track?.youtube ? ("off" as const) : analyzerMode,
+    analyzerMode: analysisAvailable ? analyzerMode : ("off" as const),
   };
   const geometryStyles = {
     width,
@@ -412,7 +418,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
                 signal={player.signal}
                 onToggleTime={toggleTime}
                 onCycleAnalyzer={cycleAnalyzer}
-                analysisAvailable={!player.track?.youtube}
+                analysisAvailable={analysisAvailable}
               />
 
               <ModernButton

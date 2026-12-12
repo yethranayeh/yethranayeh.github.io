@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { brakhageCredit, brakhageTrack } from "@/config/winampMusic";
 import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup";
 
 import { formatTime } from "./PlayerDisplay";
@@ -60,6 +61,7 @@ export function ModernFullView({
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const youtube = player.track?.youtube;
+  const isBrakhageTrack = player.track?.id === brakhageTrack.id;
   const youtubeFailure =
     player.error === "notEmbeddable"
       ? "youtubeNotEmbeddable"
@@ -482,7 +484,7 @@ export function ModernFullView({
                         : undefined
                     }
                   >
-                    <div className="wa-youtube-track">
+                    <div className="wa-track-details">
                       <strong>{player.track?.title}</strong>
                       {player.track?.artist && <span>{player.track.artist}</span>}
                     </div>
@@ -511,6 +513,21 @@ export function ModernFullView({
                   </div>
                 )}
               </>
+            ) : isBrakhageTrack ? (
+              <div className="wa-track-credits">
+                <div className="wa-track-details">
+                  <strong>{brakhageTrack.title}</strong>
+                  <span>{brakhageTrack.artist}</span>
+                </div>
+                <div className="wa-track-credit-links">
+                  <a href={brakhageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    Free Music Archive
+                  </a>
+                  <a href={brakhageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    CC BY-NC-ND 4.0
+                  </a>
+                </div>
+              </div>
             ) : (
               <ModernVisualizer signal={player.signal} visible={visible} />
             )}

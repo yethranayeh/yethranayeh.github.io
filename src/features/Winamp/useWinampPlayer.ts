@@ -2,6 +2,7 @@ import { useAtom, useAtomValue, useStore } from "jotai";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { soundAtom } from "@/stores/soundAtom";
+import { brakhageTrack } from "@/config/winampMusic";
 import { abayYoutubeVideoId, winampStartup } from "@/config/winampStartup";
 import {
   demoWinampTrack,
@@ -11,6 +12,7 @@ import {
   winampBandsAtom,
   winampBeatMapAtom,
   winampEqEnabledAtom,
+  winampInitialTracks,
   winampMutedAtom,
   winampPreampAtom,
   winampRepeatAtom,
@@ -73,6 +75,9 @@ function seekMedia(media: HTMLAudioElement, seconds: number) {
 
 function getAssetSource(track: WinampTrack | undefined) {
   const url = track?.assetUrl;
+  if (track?.id === brakhageTrack.id) {
+    return brakhageTrack.assetUrl;
+  }
   return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : undefined;
 }
 
@@ -257,6 +262,11 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       session.trackId = id;
       media.pause();
       const src = getAssetSource(track) ?? (id && session.files.get(id)?.url);
+      if (id === brakhageTrack.id) {
+        media.crossOrigin = "anonymous";
+      } else {
+        media.removeAttribute("crossorigin");
+      }
       if (src) {
         media.src = src;
       } else {
@@ -285,7 +295,10 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       const playlist = store.get(winampTracksAtom);
       let track = playlist.find((item) => item.id === id);
       if (!track) {
-        const recent = store.get(winampRecentTracksAtom).find((item) => item.id === id);
+        const recent: WinampTrack | undefined =
+          id === brakhageTrack.id
+            ? brakhageTrack
+            : store.get(winampRecentTracksAtom).find((item) => item.id === id);
         if (
           !recent ||
           recent.id === removedStartupTrackId ||
@@ -313,6 +326,9 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         playback.wantsPlay = true;
         startYoutubeRef.current?.();
         return;
+      }
+      if (id === brakhageTrack.id) {
+        revealVisualizer();
       }
 
       const { media } = session;
@@ -631,17 +647,18 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         return;
       }
       setStatus("playing");
-      const graph = session.graph;
-      if (graph) {
-        graph.signal.start();
-        store.set(winampSignalAtom, graph.signal);
-      }
       const track = store.get(winampTracksAtom).find(({ id }) => id === session.trackId);
       if (track) {
         rememberPlayingTrack(session, track.id);
         store.set(recordWinampPlaybackAtom, track);
       }
-      if (!track || !graph || session.beatMaps.has(track.id) || session.beatMapJob) {
+      const graph = session.graph;
+      if (!graph || track?.id === brakhageTrack.id) {
+        return;
+      }
+      graph.signal.start();
+      store.set(winampSignalAtom, graph.signal);
+      if (!track || session.beatMaps.has(track.id) || session.beatMapJob) {
         return;
       }
       const job = new AbortController();
@@ -718,17 +735,21 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         if (sessionRef.current !== session) {
           return;
         }
-        let restored = saved
-          ?.filter(({ track }) => track.id !== removedStartupTrackId)
-          .map(({ track, blob }) => {
-            if (blob) {
-              session.files.set(track.id, { file: blob, url: URL.createObjectURL(blob) });
-            }
-            if (track.id === winampStartup.track.id) {
-              return { ...track, ...winampStartup.track };
-            }
-            return track.id === demoWinampTrack.id ? { ...demoWinampTrack, ...track } : track;
-          }) ?? [demoWinampTrack];
+        let restored =
+          saved
+            ?.filter(({ track }) => track.id !== removedStartupTrackId)
+            .map(({ track, blob }) => {
+              if (blob) {
+                session.files.set(track.id, { file: blob, url: URL.createObjectURL(blob) });
+              }
+              if (track.id === winampStartup.track.id) {
+                return { ...track, ...winampStartup.track };
+              }
+              if (track.id === brakhageTrack.id) {
+                return { ...track, ...brakhageTrack };
+              }
+              return track.id === demoWinampTrack.id ? { ...demoWinampTrack, ...track } : track;
+            }) ?? winampInitialTracks;
         const resume = loadWinampResume();
         const recentTrack = restored.find(
           (track) =>
