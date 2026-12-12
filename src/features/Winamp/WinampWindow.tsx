@@ -20,6 +20,7 @@ import { PlayerMenu } from "./PlayerMenu";
 import { useWinampPlayer } from "./useWinampPlayer";
 import { winampClickSoundHandlers } from "./winampClickSounds";
 import {
+  defaultWinampPreferences,
   loadWinampPreferences,
   saveWinampPreferences,
   type WinampWorkspace,
@@ -55,6 +56,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const [customSize, setCustomSize] = useState<WinampSize | null>(preferences.customSize);
   const [alwaysOnTop, setAlwaysOnTop] = useState(preferences.alwaysOnTop);
   const [pendingTrackId, setPendingTrackId] = useState<string | null>(null);
+  const [resetCount, setResetCount] = useState(0);
   const revealVisualizer = useCallback(() => {
     setShaded(false);
     setConfigOpen(false);
@@ -194,6 +196,25 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     }
   }
 
+  function resetSettingsAndSession() {
+    const defaults = defaultWinampPreferences;
+    saveWinampPreferences(defaults);
+    setWorkspace(defaults.workspace);
+    setConfigOpen(defaults.configOpen);
+    setDoubleSize(defaults.doubleSize);
+    setShaded(defaults.shaded);
+    setHue(defaults.hue);
+    setRemaining(defaults.remaining);
+    setAnalyzerMode(defaults.analyzerMode);
+    setCustomSize(defaults.customSize);
+    setAlwaysOnTop(defaults.alwaysOnTop);
+    setLinkEntryOpen(false);
+    setShowShortcuts(false);
+    setPendingTrackId(null);
+    setResetCount((count) => count + 1);
+    player.resetSession();
+  }
+
   const playTrack = useCallback(
     (id: string) => {
       setPendingTrackId(null);
@@ -317,6 +338,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
           checked: alwaysOnTop,
           action: () => setAlwaysOnTop(!alwaysOnTop),
         },
+        { label: t("resetSettingsAndSession"), action: resetSettingsAndSession },
       ],
     },
     {
@@ -545,6 +567,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
 
               {full && (
                 <ModernFullView
+                  key={resetCount}
                   player={player}
                   playbackSelectionId={selectedTrackId}
                   onSelectPlaybackTrack={setPendingTrackId}

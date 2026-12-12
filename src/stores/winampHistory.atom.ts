@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { atomWithStorage } from "jotai/utils";
+import { atomWithStorage, RESET } from "jotai/utils";
 
 import type { WinampTrack } from "./winamp.atom";
 
@@ -31,5 +31,13 @@ export const recordWinampPlaybackAtom = atom(null, (get, set, track: WinampTrack
     set(storedHistoryAtom, recent);
   } catch {
     // History stays available for this visit when the browser can't write localStorage.
+  }
+});
+
+export const resetWinampHistoryAtom = atom(null, (_get, set) => {
+  try {
+    set(storedHistoryAtom, RESET);
+  } catch {
+    // History is cleared for this visit when the browser can't write localStorage.
   }
 });

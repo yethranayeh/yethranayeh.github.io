@@ -6,6 +6,7 @@ import { abayYoutubeVideoId, winampStartup } from "@/config/winampStartup";
 import {
   demoWinampTrack,
   loadWinampPlaylist,
+  resetWinampAudioPreferencesAtom,
   saveWinampPlaylist,
   winampBalanceAtom,
   winampBandsAtom,
@@ -21,7 +22,11 @@ import {
   winampVolumeAtom,
   type WinampTrack,
 } from "@/stores/winamp.atom";
-import { recordWinampPlaybackAtom, winampRecentTracksAtom } from "@/stores/winampHistory.atom";
+import {
+  recordWinampPlaybackAtom,
+  resetWinampHistoryAtom,
+  winampRecentTracksAtom,
+} from "@/stores/winampHistory.atom";
 import { analyzeAudioBeatMap, type AudioBeatMap } from "./audioBeatMap";
 import { createAudioGraph } from "./audioGraph";
 import { useWinampMediaSession } from "./winampMediaSession";
@@ -242,7 +247,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
   const selectTrack = useCallback(
     (session: Session, track: WinampTrack | undefined, startSeconds?: number) => {
       const id = track?.id ?? null;
-      if (session.trackId === id) {
+      if (session.trackId === id && startSeconds === undefined) {
         return;
       }
       rememberPosition(session, true);
@@ -807,6 +812,28 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     }
   }
 
+  function resetSession() {
+    const { track, startSeconds } = winampStartup;
+    const session = sessionRef.current;
+    if (session) {
+      // Switching tracks normally saves the outgoing position.
+      session.resumeTrackId = undefined;
+    }
+    saveWinampResume({ trackId: track.id, seconds: startSeconds });
+    store.set(resetWinampAudioPreferencesAtom);
+    store.set(resetWinampHistoryAtom);
+
+    afterRestore((currentSession, playlist) => {
+      if (!playlist.some(({ id }) => id === track.id)) {
+        store.set(winampTracksAtom, [track, ...playlist]);
+      }
+      selectTrack(currentSession, track, startSeconds);
+      currentSession.resumeTrackId = track.id;
+      currentSession.resumePosition = startSeconds;
+      currentSession.resumeWrittenAt = -Infinity;
+    });
+  }
+
   return {
     tracks,
     libraryTracks,
@@ -828,6 +855,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     setYoutubeHost,
     error,
     playlistError,
+    resetSession,
     play: () => {
       if (trackId) {
         playTrack(trackId);

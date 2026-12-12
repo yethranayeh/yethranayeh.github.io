@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { atomWithStorage, createJSONStorage } from "jotai/utils";
+import { atomWithStorage, createJSONStorage, RESET } from "jotai/utils";
 
 import { brakhageTrack } from "@/config/winampMusic";
 import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
@@ -94,6 +94,17 @@ export const winampBandsAtom = winampPreferenceAtom<readonly number[]>(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 );
 export const winampPreampAtom = winampPreferenceAtom("portfolio-winamp-eq-preamp", 0);
+
+export const resetWinampAudioPreferencesAtom = atom(null, (_get, set) => {
+  set(winampVolumeAtom, RESET);
+  set(winampMutedAtom, RESET);
+  set(winampBalanceAtom, RESET);
+  set(winampRepeatAtom, RESET);
+  set(winampShuffleAtom, RESET);
+  set(winampEqEnabledAtom, RESET);
+  set(winampBandsAtom, RESET);
+  set(winampPreampAtom, RESET);
+});
 
 const databaseName = "portfolio-winamp-playlist-v2";
 const storeName = "playlist";
