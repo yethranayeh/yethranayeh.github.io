@@ -1,12 +1,11 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DesktopDanceControls } from "@/features/DesktopDance/DesktopDanceControls";
 
 import { EQ_FREQUENCIES } from "./audioGraph";
 import { handleTabKey } from "./tabNavigation";
 import type { useWinampPlayer } from "./useWinampPlayer";
 
-export type ConfigTab = "eq" | "themes" | "desktop-effects";
-const configTabs: ConfigTab[] = ["eq", "themes", "desktop-effects"];
+type ConfigTab = "eq" | "themes";
 
 const presets = {
   flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -27,17 +26,14 @@ export function ModernConfigDeck({
   open,
   hue,
   setHue,
-  configTab,
-  setConfigTab,
 }: {
   player: ReturnType<typeof useWinampPlayer>;
   open: boolean;
   hue: number;
   setHue: (hue: number) => void;
-  configTab: ConfigTab;
-  setConfigTab: (tab: ConfigTab) => void;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
+  const [configTab, setConfigTab] = useState<ConfigTab>("eq");
 
   const points = player.bands.map(
     (gain, index) => [8 + (index / 9) * 144, 34 - (gain / 12) * 26] as const,
@@ -70,7 +66,7 @@ export function ModernConfigDeck({
             aria-selected={configTab === "eq"}
             data-config-tab="eq"
             onClick={() => setConfigTab("eq")}
-            onKeyDown={(event) => handleTabKey(event, configTabs, configTab, setConfigTab)}
+            onKeyDown={(event) => handleTabKey(event, ["eq", "themes"], configTab, setConfigTab)}
           >
             {t("equalizer", { defaultValue: "Equalizer" })}
           </button>
@@ -81,37 +77,24 @@ export function ModernConfigDeck({
             aria-selected={configTab === "themes"}
             data-config-tab="themes"
             onClick={() => setConfigTab("themes")}
-            onKeyDown={(event) => handleTabKey(event, configTabs, configTab, setConfigTab)}
+            onKeyDown={(event) => handleTabKey(event, ["eq", "themes"], configTab, setConfigTab)}
           >
             {t("themes", { defaultValue: "Color Themes" })}
           </button>
-          <button
-            type="button"
-            className="wa-tab-btn"
-            role="tab"
-            aria-selected={configTab === "desktop-effects"}
-            data-config-tab="desktop-effects"
-            onClick={() => setConfigTab("desktop-effects")}
-            onKeyDown={(event) => handleTabKey(event, configTabs, configTab, setConfigTab)}
-          >
-            {t("desktopEffects")}
-          </button>
         </div>
-        {configTab === "eq" && (
-          <div className="wa-config-presets">
-            {Object.keys(presets).map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                className="wa-mini-pill"
-                data-eq-preset={preset}
-                onClick={() => choosePreset(preset as keyof typeof presets)}
-              >
-                {t(preset, { defaultValue: preset[0]?.toUpperCase() + preset.slice(1) })}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="wa-config-presets">
+          {Object.keys(presets).map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              className="wa-mini-pill"
+              data-eq-preset={preset}
+              onClick={() => choosePreset(preset as keyof typeof presets)}
+            >
+              {t(preset, { defaultValue: preset[0]?.toUpperCase() + preset.slice(1) })}
+            </button>
+          ))}
+        </div>
       </div>
       {configTab === "eq" ? (
         <div className="wa-eq-layout" data-config-tab-panel="eq">
@@ -207,7 +190,7 @@ export function ModernConfigDeck({
             ))}
           </div>
         </div>
-      ) : configTab === "themes" ? (
+      ) : (
         <div className="wa-theme-swatches" data-config-tab-panel="themes">
           {themes.map(({ hue: themeHue, key, label }) => (
             <button
@@ -222,8 +205,6 @@ export function ModernConfigDeck({
             </button>
           ))}
         </div>
-      ) : (
-        <DesktopDanceControls />
       )}
     </div>
   );

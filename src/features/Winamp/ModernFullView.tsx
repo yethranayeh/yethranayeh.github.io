@@ -7,7 +7,7 @@ import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup
 import { formatTime } from "./PlayerDisplay";
 import { ModernVisualizer } from "./ModernVisualizer";
 import { ModernConfigDeck } from "./ModernConfigDeck";
-import type { ConfigTab } from "./ModernConfigDeck";
+import { DesktopDanceControls } from "@/features/DesktopDance/DesktopDanceControls";
 import { handleTabKey } from "./tabNavigation";
 import { YoutubeLinkForm } from "./YoutubeLinkForm";
 import { youtubeWatchUrl } from "./youtubePlayer";
@@ -31,8 +31,6 @@ function searchTracks(tracks: Player["tracks"], search: string) {
 export function ModernFullView({
   player,
   configOpen,
-  configTab,
-  setConfigTab,
   workspace,
   setWorkspace,
   toggleConfig,
@@ -51,8 +49,6 @@ export function ModernFullView({
 }: {
   player: Player;
   configOpen: boolean;
-  configTab: ConfigTab;
-  setConfigTab(tab: ConfigTab): void;
   workspace: Workspace | null;
   setWorkspace(value: Workspace): void;
   toggleConfig(): void;
@@ -219,14 +215,7 @@ export function ModernFullView({
       className="winamp-fullview-bay"
       aria-label={t("fullView", { defaultValue: "Winamp 5 Modern Full View" })}
     >
-      <ModernConfigDeck
-        player={player}
-        open={configOpen}
-        hue={hue}
-        setHue={setHue}
-        configTab={configTab}
-        setConfigTab={setConfigTab}
-      />
+      <ModernConfigDeck player={player} open={configOpen} hue={hue} setHue={setHue} />
       <div className="wa-workspace">
         <div className="wa-tabs-header" style={{ marginBottom: 2 }}>
           <div
@@ -510,57 +499,60 @@ export function ModernFullView({
           </div>
         )}
         {workspace === "visualizer" && (
-          <div
-            className={youtube ? "wa-lcd-pane wa-youtube-panel" : "wa-lcd-pane"}
-            role="tabpanel"
-            data-workspace-panel="visualizer"
-          >
-            {youtube ? (
-              <>
-                {youtubeFailure ? (
-                  <div
-                    className="wa-youtube-fallback"
-                    style={
-                      isAbayVideo
-                        ? ({
-                            "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
-                          } as CSSProperties)
-                        : undefined
-                    }
-                  >
-                    <div className="wa-youtube-track">
-                      <strong>{player.track?.title}</strong>
-                      {player.track?.artist && <span>{player.track.artist}</span>}
-                    </div>
-                    <p role="status">{t(youtubeFailure)}</p>
-                    <a
-                      className="wa-youtube-cta"
-                      href={youtubeUrl?.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+          <>
+            <div
+              className={youtube ? "wa-lcd-pane wa-youtube-panel" : "wa-lcd-pane"}
+              role="tabpanel"
+              data-workspace-panel="visualizer"
+            >
+              {youtube ? (
+                <>
+                  {youtubeFailure ? (
+                    <div
+                      className="wa-youtube-fallback"
+                      style={
+                        isAbayVideo
+                          ? ({
+                              "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
+                            } as CSSProperties)
+                          : undefined
+                      }
                     >
-                      {t("openOnYoutube")}
-                    </a>
-                  </div>
-                ) : (
-                  <div
-                    className="winamp-youtube-player"
-                    ref={youtubeVisible ? player.setYoutubeHost : undefined}
-                  />
-                )}
-                {!youtubeFailure && (
-                  <div className="wa-youtube-status">
-                    <span>{t("youtubeLocalAnalysis")}</span>
-                    <a href={youtubeUrl?.href} target="_blank" rel="noopener noreferrer">
-                      {t("openOnYoutube")}
-                    </a>
-                  </div>
-                )}
-              </>
-            ) : (
-              <ModernVisualizer signal={player.signal} visible={visible} />
-            )}
-          </div>
+                      <div className="wa-youtube-track">
+                        <strong>{player.track?.title}</strong>
+                        {player.track?.artist && <span>{player.track.artist}</span>}
+                      </div>
+                      <p role="status">{t(youtubeFailure)}</p>
+                      <a
+                        className="wa-youtube-cta"
+                        href={youtubeUrl?.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("openOnYoutube")}
+                      </a>
+                    </div>
+                  ) : (
+                    <div
+                      className="winamp-youtube-player"
+                      ref={youtubeVisible ? player.setYoutubeHost : undefined}
+                    />
+                  )}
+                  {!youtubeFailure && (
+                    <div className="wa-youtube-status">
+                      <span>{t("youtubeLocalAnalysis")}</span>
+                      <a href={youtubeUrl?.href} target="_blank" rel="noopener noreferrer">
+                        {t("openOnYoutube")}
+                      </a>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <ModernVisualizer signal={player.signal} visible={visible} />
+              )}
+            </div>
+            <DesktopDanceControls />
+          </>
         )}
 
         {(workspace === "playlist" || isLibrary) && detailTrack && attribution && (

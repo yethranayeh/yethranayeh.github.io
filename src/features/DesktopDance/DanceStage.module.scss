@@ -7,9 +7,7 @@
 }
 
 .capture,
-.shader,
-.fallback,
-.band {
+.shader {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,23 +19,7 @@
   opacity: 0;
 }
 
-.stage:not([data-ready]) :is(.shader, .fallback),
-.stage[data-backend="native"] .fallback,
-.stage[data-backend="overlay"] .shader {
+.stage:not([data-ready]) .shader,
+.stage[data-backend="dom"] .shader {
   visibility: hidden;
-}
-
-.band {
-  opacity: 0;
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  background: #88dbff;
-}
-
-.band:first-child {
-  background: #b7ee76;
-}
-
-.band:last-child {
-  background: #a2baff;
 }

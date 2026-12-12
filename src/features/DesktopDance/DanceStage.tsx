@@ -4,7 +4,7 @@ import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
 import { createCellMap, type DanceMode } from "./cellMap";
 import { createGridShader } from "./gridShader";
-import { setOverlayGrid } from "./overlayGrid";
+import { animateLiveSurfaces, release, stagger, type DanceFrame } from "./motion";
 import { createStageCapture } from "./stageCapture";
 import { affectsStage, readStageLayout } from "./stageLayout";
 
@@ -75,7 +75,6 @@ export default function DanceStage({
   const shaderRef = useRef<HTMLCanvasElement>(null);
   const captureRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const fallbackRef = useRef<HTMLDivElement>(null);
   const intensityRef = useRef(intensity);
 
   useEffect(() => {
@@ -88,12 +87,10 @@ export default function DanceStage({
     const shaderCanvas = shaderRef.current;
     const captureCanvas = captureRef.current;
     const captureContent = contentRef.current;
-    const fallback = fallbackRef.current;
-    if (!desktop || !stage || !shaderCanvas || !captureCanvas || !captureContent || !fallback) {
+    if (!desktop || !stage || !shaderCanvas || !captureCanvas || !captureContent) {
       return;
     }
 
-    const bandsLayers = Array.from(fallback.querySelectorAll<HTMLElement>("[data-dance-band]"));
     const params = new URLSearchParams(location.search);
     const captureMode = params.get("desktopDanceCapture");
     const liveCapture = captureMode === "live";
@@ -102,6 +99,7 @@ export default function DanceStage({
 
     let shader: ReturnType<typeof createGridShader> = null;
     let capture: ReturnType<typeof createStageCapture> = null;
+    let liveMotion: ReturnType<typeof animateLiveSurfaces> | undefined;
     let capturedSource: HTMLCanvasElement | undefined;
     let scheduledRefresh: number | undefined;
     let captureTimeout: number | undefined;
@@ -111,6 +109,7 @@ export default function DanceStage({
     let disposed = false;
     let lastTimestamp: number | undefined;
     let lastOnset = -Infinity;
+    let previousOnset = -Infinity;
     const bands: [number, number, number] = [0, 0, 0];
     const observed = new Set<Element>();
     const resizeObserver = new ResizeObserver(() => invalidateScene());
@@ -124,6 +123,8 @@ export default function DanceStage({
       sceneReady = false;
       acceptingCapture = false;
       capturedSource = undefined;
+      liveMotion?.dispose();
+      liveMotion = undefined;
       stage!.removeAttribute("data-ready");
       window.clearTimeout(scheduledRefresh);
       window.clearTimeout(captureTimeout);
@@ -138,7 +139,7 @@ export default function DanceStage({
       shader?.dispose();
       shader = null;
       capturedSource = undefined;
-      stage!.dataset.backend = "overlay";
+      stage!.dataset.backend = "dom";
       invalidateScene();
     }
 
@@ -163,14 +164,13 @@ export default function DanceStage({
         }
       }
 
-      const map = createCellMap(width, height, layout.regions, mode);
       if (!capture || !shader) {
-        if (setOverlayGrid(bandsLayers, map)) {
-          showStage();
-        }
+        liveMotion = animateLiveSurfaces(layout.liveSurfaces, mode);
+        showStage();
         return;
       }
 
+      const map = createCellMap(width, height, layout.regions, mode);
       const scale = Math.min(
         window.devicePixelRatio || 1,
         1.5,
@@ -183,7 +183,7 @@ export default function DanceStage({
         shaderCanvas!.height = pixelHeight;
       }
       capturedSource = undefined;
-      shader.setCellMap(map);
+      shader.setCellMap(map, width, height);
       acceptingCapture = true;
       capture.setScene(
         width,
@@ -213,20 +213,21 @@ export default function DanceStage({
         fallBack,
       );
       if (capture) {
-        shader = createGridShader(shaderCanvas);
+        shader = createGridShader(shaderCanvas, mode);
         if (!shader) {
           capture.dispose();
           capture = null;
         }
       }
     }
-    stage.dataset.backend = shader ? "native" : "overlay";
+    stage.dataset.backend = shader ? "native" : "dom";
 
     const unsubscribe = signal.subscribe(({ levels, onset, now }) => {
       const time = now / 1000;
       const elapsed = Math.min(0.1, time - (lastTimestamp ?? time - 1 / 60));
       lastTimestamp = time;
       if (onset) {
+        previousOnset = lastOnset;
         lastOnset = time;
       }
       const targets = [levels.bass, (levels.lowMid + levels.mid) / 2, levels.high];
@@ -247,19 +248,19 @@ export default function DanceStage({
       if (!sceneReady) {
         return;
       }
-      const beat = time - lastOnset;
+      const expired = release + stagger;
+      const frame: DanceFrame = {
+        bands,
+        beats: [Math.min(expired, time - lastOnset), Math.min(expired, time - previousOnset)],
+        intensity: intensityRef.current,
+      };
       if (shader) {
-        shader.draw({ bands, beat, intensity: intensityRef.current, time });
+        shader.draw(frame);
         if (liveCapture) {
           capture?.request();
         }
       } else {
-        const pulse = Number.isFinite(beat) ? Math.exp(-beat * 9) : 0;
-        for (const [index, layer] of bandsLayers.entries()) {
-          layer.style.opacity = String(
-            intensityRef.current * Math.min(1, bands[index] + pulse * 0.14),
-          );
-        }
+        liveMotion?.draw(frame);
       }
       metrics?.frame(now);
     });
@@ -328,6 +329,7 @@ export default function DanceStage({
       shaderCanvas.removeEventListener("webglcontextlost", onContextLost);
       capture?.dispose();
       shader?.dispose();
+      liveMotion?.dispose();
       stage.removeAttribute("data-ready");
     };
   }, [desktopRef, mode, signal]);
@@ -338,11 +340,6 @@ export default function DanceStage({
         <div ref={contentRef} />
       </canvas>
       <canvas ref={shaderRef} className={styles.shader} data-dance-shader="" />
-      <div ref={fallbackRef} className={styles.fallback}>
-        <div className={styles.band} data-dance-band="bass" />
-        <div className={styles.band} data-dance-band="mid" />
-        <div className={styles.band} data-dance-band="high" />
-      </div>
     </div>
   );
 }

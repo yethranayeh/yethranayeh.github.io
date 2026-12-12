@@ -1,17 +1,12 @@
-type CellMap = { width: number; height: number; pixels: Uint8Array };
+import type { DanceMode } from "./cellMap";
+import { attack, motionRange, release, stagger, type DanceFrame } from "./motion";
 
-type GridFrame = {
-  bands: readonly [number, number, number];
-  // Beat age and animation time are both in seconds. A negative beat age is idle.
-  beat: number;
-  intensity: number;
-  time: number;
-};
+type CellMap = { width: number; height: number; pixels: Uint8Array };
 
 type GridShader = {
   setScene(source: HTMLCanvasElement): void;
-  setCellMap(map: CellMap): void;
-  draw(frame: GridFrame): void;
+  setCellMap(map: CellMap, cssWidth: number, cssHeight: number): void;
+  draw(frame: DanceFrame): void;
   dispose(): void;
 };
 
@@ -31,62 +26,46 @@ uniform sampler2D scene;
 uniform sampler2D cellMap;
 uniform vec2 viewport;
 uniform vec3 bands;
-uniform float beat;
+uniform vec2 beats;
+uniform vec4 motion;
 uniform float intensity;
-uniform float time;
 
 in vec2 uv;
 out vec4 color;
 
+float pulse(float beat, float delay) {
+  float age = beat - delay;
+  return smoothstep(0.0, ${attack}, age) *
+    (1.0 - smoothstep(${attack}, ${release}, age));
+}
+
 void main() {
   vec4 cell = texture(cellMap, uv);
-  int band = int(round(cell.r * 255.0));
-  int effect = int(round(cell.b * 255.0));
+  float code = round(cell.b * 255.0);
   color = vec4(0.0);
-  if (band < 1 || band > 3 || effect < 1 || effect > 6) {
+  if (code == 0.0 || cell.a == 0.0) {
     return;
   }
 
-  float seed = cell.a;
-  float breathing = 0.86 + 0.14 * cos(time * 1.9 + seed * 6.283185);
-  float level = smoothstep(0.04, 0.85, bands[band - 1]) * breathing;
-  float age = beat - mix(0.0, 0.055, seed);
-  float envelope = smoothstep(0.0, 0.050, age) *
-    (1.0 - smoothstep(0.050, mix(0.23, 0.36, seed), age));
-  float amount = clamp(intensity * cell.g * (0.50 * level + 0.75 * envelope), 0.0, 1.0);
-  if (amount < 0.001) {
+  bool isWindow = code >= 128.0;
+  float seed = (code - (isWindow ? 128.0 : 1.0)) / 126.0;
+  float delay = seed * ${stagger};
+  float body = isWindow ? dot(bands, vec3(0.72, 0.28, 0.0)) : dot(bands, vec3(0.45, 0.4, 0.15));
+  float lift = max(pulse(beats.x, delay), pulse(beats.y, delay));
+  float amount = intensity * min(1.0, smoothstep(0.08, 0.75, body) * 0.32 + lift * 0.82);
+  if (amount < 0.008) {
     return;
   }
 
-  vec2 pixel = uv * viewport;
-  vec2 position = uv;
-  float angle = seed * 6.283185;
-  vec2 direction = vec2(cos(angle), sin(angle));
-
-  if (effect == 1) {
-    position += direction * (7.0 * amount) / viewport;
-  } else if (effect == 2) {
-    position = mix(uv, vec2(0.5), 10.0 * amount / max(viewport.x, viewport.y));
-  } else if (effect == 5) {
-    float row = floor(pixel.y / mix(7.0, 13.0, seed));
-    float offset = fract(row * 0.618034 + seed * 9.0) * 2.0 - 1.0;
-    position.x += offset * (9.0 * amount) / viewport.x;
-  }
-
-  vec4 sampleColor = texture(scene, position);
-  if (effect == 3) {
-    vec2 separation = direction * (4.0 * amount) / viewport;
-    vec4 red = texture(scene, uv + separation);
-    vec4 blue = texture(scene, uv - separation);
-    sampleColor.r = mix(sampleColor.r, red.r, red.a);
-    sampleColor.b = mix(sampleColor.b, blue.b, blue.a);
-  } else if (effect == 4) {
-    sampleColor.rgb = mix(sampleColor.rgb, vec3(0.78, 0.94, 1.0), 0.26);
-  } else if (effect == 6) {
-    sampleColor.rgb = mix(sampleColor.rgb, 1.0 - sampleColor.rgb, 0.20 * amount);
-  }
-
-  float alpha = min(0.9, amount * 3.0) * sampleColor.a;
+  vec2 local = cell.rg * 2.0 - 1.0;
+  float flex = isWindow ? motion.w : motion.z;
+  float crest = 1.0 - local.x * local.x;
+  vec2 offset = vec2(
+    (0.5 - seed) * (1.0 + local.y * flex * 0.4),
+    (isWindow ? motion.y : motion.x) + flex * (crest * 0.45 - local.y * 0.25)
+  );
+  vec4 sampleColor = texture(scene, uv + (offset * amount * cell.a) / viewport);
+  float alpha = cell.a * sampleColor.a;
   color = vec4(sampleColor.rgb * alpha, alpha);
 }`;
 
@@ -138,7 +117,7 @@ function createTexture(gl: WebGL2RenderingContext, unit: number, filter: number)
   return texture;
 }
 
-export function createGridShader(canvas: HTMLCanvasElement): GridShader | null {
+export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): GridShader | null {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: false,
@@ -168,9 +147,16 @@ export function createGridShader(canvas: HTMLCanvasElement): GridShader | null {
   gl.uniform1i(gl.getUniformLocation(program, "cellMap"), 1);
   const viewportLocation = gl.getUniformLocation(program, "viewport");
   const bandsLocation = gl.getUniformLocation(program, "bands");
-  const beatLocation = gl.getUniformLocation(program, "beat");
+  const beatsLocation = gl.getUniformLocation(program, "beats");
   const intensityLocation = gl.getUniformLocation(program, "intensity");
-  const timeLocation = gl.getUniformLocation(program, "time");
+  const range = motionRange(mode);
+  gl.uniform4f(
+    gl.getUniformLocation(program, "motion"),
+    range.iconLift,
+    range.windowLift,
+    range.iconBend,
+    range.windowBend,
+  );
   gl.clearColor(0, 0, 0, 0);
 
   let sceneWidth = 0;
@@ -193,10 +179,11 @@ export function createGridShader(canvas: HTMLCanvasElement): GridShader | null {
         sceneHeight = source.height;
       }
     },
-    setCellMap({ width, height, pixels }) {
+    setCellMap({ width, height, pixels }, cssWidth, cssHeight) {
       if (disposed) {
         return;
       }
+      gl.uniform2f(viewportLocation, cssWidth, cssHeight);
       gl.activeTexture(gl.TEXTURE1);
       if (mapWidth === width && mapHeight === height) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -226,11 +213,9 @@ export function createGridShader(canvas: HTMLCanvasElement): GridShader | null {
       }
       const { drawingBufferWidth: width, drawingBufferHeight: height } = gl;
       gl.viewport(0, 0, width, height);
-      gl.uniform2f(viewportLocation, width, height);
       gl.uniform3f(bandsLocation, ...frame.bands);
-      gl.uniform1f(beatLocation, frame.beat);
+      gl.uniform2f(beatsLocation, ...frame.beats);
       gl.uniform1f(intensityLocation, Math.min(1, frame.intensity));
-      gl.uniform1f(timeLocation, frame.time);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {

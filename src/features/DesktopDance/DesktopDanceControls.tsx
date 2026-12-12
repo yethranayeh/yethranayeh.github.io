@@ -14,9 +14,18 @@ export function DesktopDanceControls() {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const { mode, intensity, setMode, setIntensity } = useDesktopDanceSettings();
   return (
-    <div className="wa-desktop-effects" data-config-tab-panel="desktop-effects" role="tabpanel">
-      <fieldset className="wa-desktop-effects-modes">
-        <legend>{t("desktopEffectsMode")}</legend>
+    <div
+      className="wa-desktop-effects"
+      data-desktop-effects-controls
+      aria-label={t("desktopEffects")}
+      role="group"
+    >
+      <strong className="wa-desktop-effects-title">{t("desktopEffects")}</strong>
+      <div
+        className="wa-desktop-effects-modes"
+        role="radiogroup"
+        aria-label={t("desktopEffectsMode")}
+      >
         {modes.map(({ value, key }) => (
           <label key={value}>
             <input
@@ -29,7 +38,7 @@ export function DesktopDanceControls() {
             {t(key)}
           </label>
         ))}
-      </fieldset>
+      </div>
       <label className="wa-desktop-effects-intensity">
         <span>
           {t("desktopEffectsIntensity")}: {intensity}%
@@ -39,6 +48,8 @@ export function DesktopDanceControls() {
           min={0}
           max={100}
           value={intensity}
+          aria-label={t("desktopEffectsIntensity")}
+          aria-valuetext={`${intensity}%`}
           onChange={(event) => setIntensity(Number(event.currentTarget.value))}
         />
       </label>

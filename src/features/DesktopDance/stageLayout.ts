@@ -1,4 +1,5 @@
 import type { StageRect, StageRegion } from "./cellMap";
+import type { LiveSurface } from "./motion";
 import type { StageCaptureSource } from "./stageCapture";
 
 const windowSelector = "[data-desktop-window]";
@@ -16,9 +17,33 @@ function getStackingLevel(element: HTMLElement) {
   return Number(getComputedStyle(element).zIndex) || 0;
 }
 
+function getIconBounds(icon: HTMLElement) {
+  const bounds = visibleRect(icon);
+  if (!bounds) {
+    return;
+  }
+  // Long desktop captions can extend past the grid item's nominal height.
+  let { x, y } = bounds;
+  let right = x + bounds.width;
+  let bottom = y + bounds.height;
+  for (const child of icon.children) {
+    if (child instanceof HTMLElement) {
+      const rect = visibleRect(child);
+      if (rect) {
+        x = Math.min(x, rect.x);
+        y = Math.min(y, rect.y);
+        right = Math.max(right, rect.x + rect.width);
+        bottom = Math.max(bottom, rect.y + rect.height);
+      }
+    }
+  }
+  return { x, y, width: right - x, height: bottom - y };
+}
+
 export function readStageLayout(desktop: HTMLElement) {
   const sources: StageCaptureSource[] = [];
   const regions: StageRegion[] = [];
+  const liveSurfaces: LiveSurface[] = [];
   const observed = [desktop];
   const icons = desktop.querySelector<HTMLElement>("[data-desktop-icons]");
   const iconBounds = icons && visibleRect(icons);
@@ -26,9 +51,11 @@ export function readStageLayout(desktop: HTMLElement) {
     sources.push({ element: icons, ...iconBounds });
     observed.push(icons);
     for (const icon of icons.querySelectorAll<HTMLElement>("[data-desktop-icon]")) {
-      const rect = visibleRect(icon);
+      const rect = getIconBounds(icon);
       if (rect) {
-        regions.push({ id: icon.dataset.desktopIcon ?? "", kind: "icons", rect });
+        const id = icon.dataset.desktopIcon ?? "";
+        regions.push({ id, kind: "icons", rect });
+        liveSurfaces.push({ element: icon, id, kind: "icons" });
       }
     }
   }
@@ -54,6 +81,7 @@ export function readStageLayout(desktop: HTMLElement) {
     regions.push({ id, kind: protectedWindow ? "protected" : "window", rect });
     if (!protectedWindow) {
       sources.push({ element, ...rect });
+      liveSurfaces.push({ element, id, kind: "window" });
     }
   }
 
@@ -71,7 +99,7 @@ export function readStageLayout(desktop: HTMLElement) {
     }
   }
 
-  return { sources, regions, observed };
+  return { sources, regions, observed, liveSurfaces };
 }
 
 export function affectsStage(mutation: MutationRecord) {
