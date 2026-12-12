@@ -4,7 +4,7 @@ import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
 import { createCellMap, type DanceMode } from "./cellMap";
 import { createGridShader } from "./gridShader";
-import { animateLiveSurfaces, release, stagger, type DanceFrame } from "./motion";
+import { animateLiveSurfaces, createDanceMotion, type DanceMix } from "./motion";
 import { createStageCapture } from "./stageCapture";
 import { affectsStage, readStageLayout } from "./stageLayout";
 
@@ -20,6 +20,15 @@ function isDesktopInput(target: EventTarget | null, desktop: HTMLElement) {
     desktop.contains(target) &&
     !target.closest("[data-desktop-window='winamp']")
   );
+}
+
+function responseGains(intensity: number, mix: DanceMix): DanceMix {
+  const gain = intensity / 100;
+  return {
+    lift: gain * (mix.lift / 100),
+    wave: gain * (mix.wave / 100),
+    color: gain * (mix.color / 100),
+  };
 }
 
 function measureFrames(element: HTMLElement) {
@@ -64,22 +73,24 @@ export default function DanceStage({
   desktopRef,
   mode,
   intensity,
+  mix,
   signal,
 }: {
   desktopRef: RefObject<HTMLElement>;
   mode: DanceMode;
   intensity: number;
+  mix: DanceMix;
   signal: WinampSignal;
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const shaderRef = useRef<HTMLCanvasElement>(null);
   const captureRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const intensityRef = useRef(intensity);
+  const gains = useRef(responseGains(intensity, mix));
 
   useEffect(() => {
-    intensityRef.current = intensity;
-  }, [intensity]);
+    gains.current = responseGains(intensity, mix);
+  }, [intensity, mix]);
 
   useEffect(() => {
     const desktop = desktopRef.current;
@@ -107,10 +118,7 @@ export default function DanceStage({
     let sceneReady = false;
     let acceptingCapture = false;
     let disposed = false;
-    let lastTimestamp: number | undefined;
-    let lastOnset = -Infinity;
-    let previousOnset = -Infinity;
-    const bands: [number, number, number] = [0, 0, 0];
+    const motion = createDanceMotion();
     const observed = new Set<Element>();
     const resizeObserver = new ResizeObserver(() => invalidateScene());
 
@@ -183,15 +191,10 @@ export default function DanceStage({
         shaderCanvas!.height = pixelHeight;
       }
       capturedSource = undefined;
-      shader.setCellMap(map, width, height);
+      const background = getComputedStyle(document.body).backgroundColor;
+      shader.setCellMap(map, width, height, background);
       acceptingCapture = true;
-      capture.setScene(
-        width,
-        height,
-        scale,
-        getComputedStyle(document.body).backgroundColor,
-        layout.sources,
-      );
+      capture.setScene(width, height, scale, background, layout.sources);
       if (capture) {
         capture.request();
         captureTimeout = window.setTimeout(fallBack, captureTimeoutMs);
@@ -222,20 +225,8 @@ export default function DanceStage({
     }
     stage.dataset.backend = shader ? "native" : "dom";
 
-    const unsubscribe = signal.subscribe(({ levels, onset, now }) => {
-      const time = now / 1000;
-      const elapsed = Math.min(0.1, time - (lastTimestamp ?? time - 1 / 60));
-      lastTimestamp = time;
-      if (onset) {
-        previousOnset = lastOnset;
-        lastOnset = time;
-      }
-      const targets = [levels.bass, (levels.lowMid + levels.mid) / 2, levels.high];
-      for (let index = 0; index < bands.length; index += 1) {
-        const response = targets[index] > bands[index] ? 0.04 : 0.18;
-        bands[index] += (targets[index] - bands[index]) * (1 - Math.exp(-elapsed / response));
-      }
-
+    const unsubscribe = signal.subscribe(({ reactions, now }) => {
+      const frame = motion.sample(now, reactions, gains.current);
       if (shader && capturedSource) {
         try {
           shader.setScene(capturedSource);
@@ -248,12 +239,6 @@ export default function DanceStage({
       if (!sceneReady) {
         return;
       }
-      const expired = release + stagger;
-      const frame: DanceFrame = {
-        bands,
-        beats: [Math.min(expired, time - lastOnset), Math.min(expired, time - previousOnset)],
-        intensity: intensityRef.current,
-      };
       if (shader) {
         shader.draw(frame);
         if (liveCapture) {

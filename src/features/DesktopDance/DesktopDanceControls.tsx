@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { isHtmlInCanvasBlocked } from "@/vendor/canvasui/html-in-canvas";
+
 import type { DanceMode } from "./cellMap";
 import { useDesktopDanceSettings } from "./settings";
 
@@ -10,9 +12,19 @@ const modes: { value: DanceMode; key: string }[] = [
   { value: "windows", key: "desktopEffectsWindows" },
 ];
 
+const responses = [
+  ["lift", "desktopEffectsLift"],
+  ["wave", "desktopEffectsWave"],
+  ["color", "desktopEffectsColor"],
+] as const;
+
 export function DesktopDanceControls() {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
-  const { mode, intensity, setMode, setIntensity } = useDesktopDanceSettings();
+  const { mode, intensity, mix, setMode, setIntensity, setMix } = useDesktopDanceSettings();
+  const nativeCapture =
+    !isHtmlInCanvasBlocked() &&
+    "drawElementImage" in CanvasRenderingContext2D.prototype &&
+    "requestPaint" in HTMLCanvasElement.prototype;
   return (
     <div
       className="wa-desktop-effects"
@@ -53,6 +65,34 @@ export function DesktopDanceControls() {
           onChange={(event) => setIntensity(Number(event.currentTarget.value))}
         />
       </label>
+      <details className="wa-desktop-effects-mix">
+        <summary>{t("desktopEffectsMix")}</summary>
+        <div className="wa-desktop-effects-responses">
+          {responses.map(([response, label]) => {
+            const requiresCapture = response === "color" && !nativeCapture;
+            return (
+              <label
+                key={response}
+                title={requiresCapture ? t("desktopEffectsColorCapture") : undefined}
+              >
+                <span>{t(label)}</span>
+                <span>{mix[response]}%</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={mix[response]}
+                  data-dance-response={response}
+                  aria-label={t(label)}
+                  aria-valuetext={`${mix[response]}%`}
+                  disabled={requiresCapture}
+                  onChange={(event) => setMix(response, Number(event.currentTarget.value))}
+                />
+              </label>
+            );
+          })}
+        </div>
+      </details>
     </div>
   );
 }

@@ -560,6 +560,34 @@
     accent-color: #3c69c4;
   }
 
+  .wa-desktop-effects-mix {
+    flex-basis: 100%;
+  }
+
+  .wa-desktop-effects-mix summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  .wa-desktop-effects-responses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(89px / var(--winamp-scale)), 1fr));
+    gap: calc(6px / var(--winamp-scale)) calc(12px / var(--winamp-scale));
+    margin-top: calc(6px / var(--winamp-scale));
+  }
+
+  .wa-desktop-effects-responses label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+  }
+
+  .wa-desktop-effects-responses input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #3c69c4;
+  }
+
   /* Sculpted silver tab bar (<ui-tabs>) */
   .wa-tabs-header {
     display: flex;

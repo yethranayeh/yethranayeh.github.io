@@ -14,7 +14,7 @@ export type StageRegion = {
 };
 
 const MAX_EDGE = 1024;
-const PROTECT_GUARD_PX = 16;
+const PROTECT_GUARD_PX = 22;
 
 function hashString(value: string): number {
   let hash = 2166136261;
@@ -79,8 +79,9 @@ export function createCellMap(
       continue;
     }
     const protectedSurface = region.kind === "protected";
+    // Keep room for simultaneous lift, refraction, and the color samples at an edge.
     const fullCoveragePadding =
-      mode === "subtle" ? (region.kind === "icons" ? 9 : 6) : region.kind === "icons" ? 17 : 13;
+      mode === "subtle" ? (region.kind === "icons" ? 12 : 9) : region.kind === "icons" ? 22 : 20;
     const padding = protectedSurface ? PROTECT_GUARD_PX : fullCoveragePadding + 8;
     const left = clamp(Math.floor((rect.x - padding) / stepX), 0, mapWidth);
     const top = clamp(Math.floor((rect.y - padding) / stepY), 0, mapHeight);

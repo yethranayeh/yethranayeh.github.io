@@ -25,7 +25,7 @@ export function DesktopDance({
   desktopRef: RefObject<HTMLElement>;
   screensaverActive: boolean;
 }) {
-  const { mode, intensity } = useDesktopDanceSettings();
+  const { mode, intensity, mix } = useDesktopDanceSettings();
   const signal = useAtomValue(winampSignalAtom);
   const visible = useSyncExternalStore(subscribeVisibility, isPageVisible);
   const { phase } = useAtomValue(malwareAtom);
@@ -39,6 +39,7 @@ export function DesktopDance({
     player.minimized ||
     mode === "off" ||
     intensity === 0 ||
+    (mix.lift === 0 && mix.wave === 0 && mix.color === 0) ||
     screensaverActive ||
     phase !== "idle"
   ) {
@@ -47,7 +48,13 @@ export function DesktopDance({
 
   return (
     <Suspense fallback={null}>
-      <DanceStage desktopRef={desktopRef} mode={mode} intensity={intensity / 100} signal={signal} />
+      <DanceStage
+        desktopRef={desktopRef}
+        mode={mode}
+        intensity={intensity}
+        mix={mix}
+        signal={signal}
+      />
     </Suspense>
   );
 }

@@ -1,11 +1,11 @@
 import type { DanceMode } from "./cellMap";
-import { attack, motionRange, release, stagger, type DanceFrame } from "./motion";
+import { motionRange, type DanceFrame } from "./motion";
 
 type CellMap = { width: number; height: number; pixels: Uint8Array };
 
 type GridShader = {
   setScene(source: HTMLCanvasElement): void;
-  setCellMap(map: CellMap, cssWidth: number, cssHeight: number): void;
+  setCellMap(map: CellMap, cssWidth: number, cssHeight: number, background: string): void;
   draw(frame: DanceFrame): void;
   dispose(): void;
 };
@@ -25,18 +25,43 @@ precision highp float;
 uniform sampler2D scene;
 uniform sampler2D cellMap;
 uniform vec2 viewport;
-uniform vec3 bands;
-uniform vec2 beats;
+uniform vec3 backdrop;
+uniform vec4 lift;
+uniform vec4 wavePhases;
+uniform vec4 waveStrengths;
 uniform vec4 motion;
-uniform float intensity;
+uniform float edgeColorLimit;
+uniform float body;
+uniform float chroma;
+uniform float time;
 
 in vec2 uv;
 out vec4 color;
 
-float pulse(float beat, float delay) {
-  float age = beat - delay;
-  return smoothstep(0.0, ${attack}, age) *
-    (1.0 - smoothstep(${attack}, ${release}, age));
+vec2 membraneSlope(vec2 local, float seed) {
+  vec2 slope = vec2(0.0);
+  if (body > 0.0) {
+    vec2 center = vec2(0.35 * sin(time * 1.6 + seed * 2.4), -0.12);
+    vec2 point = local - center;
+    slope -= 2.8 * point * (body * 0.47 * exp(-1.4 * dot(point, point)));
+  }
+
+  // A diagonal crest crosses the horizontal chrome as well as the contents.
+  vec2 travel = normalize(vec2(1.0, mix(0.55, 0.9, seed)));
+  vec2 across = vec2(-travel.y, travel.x);
+  float span = dot(local, travel);
+  float flank = dot(local, across) + 0.12;
+  for (int i = 0; i < 4; i++) {
+    if (waveStrengths[i] <= 0.0) {
+      continue;
+    }
+    float leadingEdge = mix(-1.72, 1.72, wavePhases[i]);
+    float distanceToCrest = span - leadingEdge;
+    float height = waveStrengths[i] *
+      exp(-7.0 * distanceToCrest * distanceToCrest - 1.25 * flank * flank);
+    slope -= height * (14.0 * distanceToCrest * travel + 2.5 * flank * across);
+  }
+  return slope / (2.1 + length(slope));
 }
 
 void main() {
@@ -49,22 +74,38 @@ void main() {
 
   bool isWindow = code >= 128.0;
   float seed = (code - (isWindow ? 128.0 : 1.0)) / 126.0;
-  float delay = seed * ${stagger};
-  float body = isWindow ? dot(bands, vec3(0.72, 0.28, 0.0)) : dot(bands, vec3(0.45, 0.4, 0.15));
-  float lift = max(pulse(beats.x, delay), pulse(beats.y, delay));
-  float amount = intensity * min(1.0, smoothstep(0.08, 0.75, body) * 0.32 + lift * 0.82);
-  if (amount < 0.008) {
+  int group = min(3, int(seed * 4.0));
+  float rise = lift[group];
+  float wave = dot(waveStrengths, vec4(1.0));
+  if (rise + body + wave + chroma == 0.0) {
     return;
   }
 
   vec2 local = cell.rg * 2.0 - 1.0;
+  vec2 slope = membraneSlope(local, seed);
   float flex = isWindow ? motion.w : motion.z;
-  float crest = 1.0 - local.x * local.x;
-  vec2 offset = vec2(
-    (0.5 - seed) * (1.0 + local.y * flex * 0.4),
-    (isWindow ? motion.y : motion.x) + flex * (crest * 0.45 - local.y * 0.25)
-  );
-  vec4 sampleColor = texture(scene, uv + (offset * amount * cell.a) / viewport);
+  vec2 offset = slope * flex + vec2((0.5 - seed) * rise, (isWindow ? motion.y : motion.x) * rise);
+  vec2 at = uv + offset * cell.a / viewport;
+  vec4 sampleColor = texture(scene, at);
+
+  if (chroma > 0.0) {
+    // Refraction separates the sampled edges. Flat areas keep their color.
+    vec2 fringe = vec2(1.0, mix(-0.20, 0.35, seed)) * chroma * edgeColorLimit * cell.a / viewport;
+    sampleColor.r = texture(scene, at + fringe).r;
+    sampleColor.b = texture(scene, at - fringe).b;
+  }
+
+  if (body + wave > 0.0) {
+    vec3 surface = normalize(vec3(-slope, 1.0));
+    vec3 light = normalize(vec3(-0.45, -0.55, 1.0));
+    float relief = clamp(dot(surface, light) - light.z, -0.4, 0.24);
+    float material = smoothstep(0.02, 0.18, distance(sampleColor.rgb, backdrop));
+    // Keep relief on the surface, even where the motion map pads an overlapping window.
+    float interior = 1.0 - smoothstep(0.82, 1.0, max(abs(local.x), abs(local.y)));
+    // The light and the compression use the same slope.
+    sampleColor.rgb = clamp(sampleColor.rgb * (1.0 + relief * material * interior * 0.36), 0.0, 1.0);
+  }
+
   float alpha = cell.a * sampleColor.a;
   color = vec4(sampleColor.rgb * alpha, alpha);
 }`;
@@ -146,9 +187,14 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   gl.uniform1i(gl.getUniformLocation(program, "scene"), 0);
   gl.uniform1i(gl.getUniformLocation(program, "cellMap"), 1);
   const viewportLocation = gl.getUniformLocation(program, "viewport");
-  const bandsLocation = gl.getUniformLocation(program, "bands");
-  const beatsLocation = gl.getUniformLocation(program, "beats");
-  const intensityLocation = gl.getUniformLocation(program, "intensity");
+  const backdropLocation = gl.getUniformLocation(program, "backdrop");
+  const liftLocation = gl.getUniformLocation(program, "lift");
+  const phasesLocation = gl.getUniformLocation(program, "wavePhases");
+  const wavesLocation = gl.getUniformLocation(program, "waveStrengths");
+  const bodyLocation = gl.getUniformLocation(program, "body");
+  const chromaLocation = gl.getUniformLocation(program, "chroma");
+  const timeLocation = gl.getUniformLocation(program, "time");
+  gl.uniform1f(gl.getUniformLocation(program, "edgeColorLimit"), mode === "subtle" ? 0.9 : 1.8);
   const range = motionRange(mode);
   gl.uniform4f(
     gl.getUniformLocation(program, "motion"),
@@ -179,11 +225,13 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
         sceneHeight = source.height;
       }
     },
-    setCellMap({ width, height, pixels }, cssWidth, cssHeight) {
+    setCellMap({ width, height, pixels }, cssWidth, cssHeight, background) {
       if (disposed) {
         return;
       }
       gl.uniform2f(viewportLocation, cssWidth, cssHeight);
+      const [red = 0, green = 0, blue = 0] = background.match(/[\d.]+/g) ?? [];
+      gl.uniform3f(backdropLocation, Number(red) / 255, Number(green) / 255, Number(blue) / 255);
       gl.activeTexture(gl.TEXTURE1);
       if (mapWidth === width && mapHeight === height) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -207,15 +255,18 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       if (disposed) {
         return;
       }
-      if (sceneWidth === 0 || mapWidth === 0 || frame.intensity <= 0) {
+      if (sceneWidth === 0 || mapWidth === 0) {
         gl.clear(gl.COLOR_BUFFER_BIT);
         return;
       }
       const { drawingBufferWidth: width, drawingBufferHeight: height } = gl;
       gl.viewport(0, 0, width, height);
-      gl.uniform3f(bandsLocation, ...frame.bands);
-      gl.uniform2f(beatsLocation, ...frame.beats);
-      gl.uniform1f(intensityLocation, Math.min(1, frame.intensity));
+      gl.uniform4f(liftLocation, ...frame.lift);
+      gl.uniform4f(phasesLocation, ...frame.wavePhases);
+      gl.uniform4f(wavesLocation, ...frame.waveStrengths);
+      gl.uniform1f(bodyLocation, frame.body);
+      gl.uniform1f(chromaLocation, frame.color);
+      gl.uniform1f(timeLocation, frame.time);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {
