@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup";
 
 import { formatTime } from "./PlayerDisplay";
 import { ModernVisualizer } from "./ModernVisualizer";
@@ -469,7 +472,16 @@ export function ModernFullView({
             {youtube ? (
               <>
                 {youtubeFailure ? (
-                  <div className="wa-youtube-fallback">
+                  <div
+                    className="wa-youtube-fallback"
+                    style={
+                      youtube.videoId === abayYoutubeVideoId
+                        ? ({
+                            "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
+                          } as CSSProperties)
+                        : undefined
+                    }
+                  >
                     <div className="wa-youtube-track">
                       <strong>{player.track?.title}</strong>
                       {player.track?.artist && <span>{player.track.artist}</span>}

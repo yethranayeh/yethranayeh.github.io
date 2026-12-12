@@ -1,6 +1,7 @@
 import type { WinampTrack } from "@/stores/winamp.atom";
 
 export const abayYoutubeVideoId = "2HxvijNqD0Y";
+export const abayYoutubeThumbnail = `https://i.ytimg.com/vi/${abayYoutubeVideoId}/sddefault.jpg`;
 const startSeconds = 96;
 
 export const winampStartup = {
