@@ -1,8 +1,7 @@
 import { useAtom, useAtomValue, useStore } from "jotai";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { soundAtom } from "@/stores/soundAtom";
-import { brakhageTrack } from "@/config/winampMusic";
 import { abayYoutubeVideoId, winampStartup } from "@/config/winampStartup";
 import {
   demoWinampTrack,
@@ -11,8 +10,8 @@ import {
   winampBalanceAtom,
   winampBandsAtom,
   winampBeatMapAtom,
+  winampBuiltInTracks,
   winampEqEnabledAtom,
-  winampInitialTracks,
   winampMutedAtom,
   winampPreampAtom,
   winampRepeatAtom,
@@ -73,11 +72,16 @@ function seekMedia(media: HTMLAudioElement, seconds: number) {
   return media.currentTime;
 }
 
+function findBuiltInTrack(id: string | undefined) {
+  return winampBuiltInTracks.find((track) => track.id === id);
+}
+
 function getAssetSource(track: WinampTrack | undefined) {
-  const url = track?.assetUrl;
-  if (track?.id === brakhageTrack.id) {
-    return brakhageTrack.assetUrl;
+  const builtInUrl = findBuiltInTrack(track?.id)?.assetUrl;
+  if (builtInUrl) {
+    return builtInUrl;
   }
+  const url = track?.assetUrl;
   return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : undefined;
 }
 
@@ -150,11 +154,18 @@ function detachYoutubePlayer(playback: YoutubePlayback) {
 export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => void }) {
   const store = useStore();
   const tracks = useAtomValue(winampTracksAtom);
+  const libraryTracks = useMemo(
+    () => [
+      ...tracks,
+      ...winampBuiltInTracks.filter((builtIn) => !tracks.some(({ id }) => id === builtIn.id)),
+    ],
+    [tracks],
+  );
   const history = useAtomValue(winampRecentTracksAtom);
   const recentTracks = history
     .filter(({ id }) => id !== removedStartupTrackId)
     .flatMap((entry) => {
-      const track = tracks.find(({ id }) => id === entry.id);
+      const track = libraryTracks.find(({ id }) => id === entry.id);
       return track || getAssetSource(entry) || entry.youtube ? [track ?? entry] : [];
     });
   const [volume, setVolume] = useAtom(winampVolumeAtom);
@@ -262,7 +273,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       session.trackId = id;
       media.pause();
       const src = getAssetSource(track) ?? (id && session.files.get(id)?.url);
-      if (id === brakhageTrack.id) {
+      if (src?.startsWith("https://")) {
         media.crossOrigin = "anonymous";
       } else {
         media.removeAttribute("crossorigin");
@@ -295,18 +306,16 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       const playlist = store.get(winampTracksAtom);
       let track = playlist.find((item) => item.id === id);
       if (!track) {
-        const recent: WinampTrack | undefined =
-          id === brakhageTrack.id
-            ? brakhageTrack
-            : store.get(winampRecentTracksAtom).find((item) => item.id === id);
+        const available =
+          findBuiltInTrack(id) ?? store.get(winampRecentTracksAtom).find((item) => item.id === id);
         if (
-          !recent ||
-          recent.id === removedStartupTrackId ||
-          (!getAssetSource(recent) && !recent.youtube)
+          !available ||
+          available.id === removedStartupTrackId ||
+          (!getAssetSource(available) && !available.youtube)
         ) {
           return;
         }
-        track = recent;
+        track = available;
         updatePlaylist(session, [...playlist, track]);
       }
 
@@ -327,10 +336,6 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         startYoutubeRef.current?.();
         return;
       }
-      if (id === brakhageTrack.id) {
-        revealVisualizer();
-      }
-
       const { media } = session;
       try {
         if (!session.graph) {
@@ -653,7 +658,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         store.set(recordWinampPlaybackAtom, track);
       }
       const graph = session.graph;
-      if (!graph || track?.id === brakhageTrack.id) {
+      if (!graph || track?.visualizationDisabled) {
         return;
       }
       graph.signal.start();
@@ -745,11 +750,12 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
               if (track.id === winampStartup.track.id) {
                 return { ...track, ...winampStartup.track };
               }
-              if (track.id === brakhageTrack.id) {
-                return { ...track, ...brakhageTrack };
+              if (track.id === demoWinampTrack.id) {
+                return { ...demoWinampTrack, ...track, title: demoWinampTrack.title };
               }
-              return track.id === demoWinampTrack.id ? { ...demoWinampTrack, ...track } : track;
-            }) ?? winampInitialTracks;
+              const builtIn = findBuiltInTrack(track.id);
+              return builtIn ? { ...track, ...builtIn } : track;
+            }) ?? winampBuiltInTracks;
         const resume = loadWinampResume();
         const recentTrack = restored.find(
           (track) =>
@@ -803,8 +809,10 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
 
   return {
     tracks,
+    libraryTracks,
     recentTracks,
     track: activeTrack,
+    analysisAvailable: !activeTrack?.youtube && !activeTrack?.visualizationDisabled,
     status,
     position,
     duration,

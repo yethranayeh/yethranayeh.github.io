@@ -16,7 +16,7 @@ export type WinampPreferences = {
 };
 
 export const defaultWinampPreferences: WinampPreferences = {
-  workspace: "visualizer",
+  workspace: "playlist",
   configOpen: false,
   doubleSize: false,
   shaded: false,

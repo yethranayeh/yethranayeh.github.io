@@ -10,7 +10,6 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
-import { brakhageTrack } from "@/config/winampMusic";
 import { soundAtom } from "@/stores/soundAtom";
 
 import { ModernFullView } from "./ModernFullView";
@@ -55,14 +54,19 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const [analyzerMode, setAnalyzerMode] = useState<AnalyzerMode>(preferences.analyzerMode);
   const [customSize, setCustomSize] = useState<WinampSize | null>(preferences.customSize);
   const [alwaysOnTop, setAlwaysOnTop] = useState(preferences.alwaysOnTop);
+  const [pendingTrackId, setPendingTrackId] = useState<string | null>(null);
   const revealVisualizer = useCallback(() => {
     setShaded(false);
     setConfigOpen(false);
     setWorkspace("visualizer");
   }, []);
   const player = useWinampPlayer({ revealVisualizer });
-  const { openAssetTrack } = player;
-  const analysisAvailable = !player.track?.youtube && player.track?.id !== brakhageTrack.id;
+  const { openAssetTrack, analysisAvailable, playTrack: startTrack } = player;
+  const hasPendingTrack =
+    pendingTrackId !== null &&
+    (player.libraryTracks.some(({ id }) => id === pendingTrackId) ||
+      player.recentTracks.some(({ id }) => id === pendingTrackId));
+  const selectedTrackId = hasPendingTrack ? pendingTrackId : null;
   const youtubeVisible = workspace === "visualizer" && !!player.track?.youtube;
   const playbackFeedback =
     player.error === "activation"
@@ -115,6 +119,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
 
   useEffect(() => {
     if (openTrack) {
+      setPendingTrackId(null);
       openAssetTrack(openTrack);
     }
   }, [openTrack, openAssetTrack]);
@@ -189,6 +194,35 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     }
   }
 
+  const playTrack = useCallback(
+    (id: string) => {
+      setPendingTrackId(null);
+      startTrack(id);
+    },
+    [startTrack],
+  );
+  const runTransportAction = useCallback(
+    (name: (typeof transport)[number][0]) => {
+      if (name === "play" && selectedTrackId !== null) {
+        playTrack(selectedTrackId);
+        return;
+      }
+      if (name === "play" || name === "previous" || name === "next") {
+        setPendingTrackId(null);
+      }
+      player[name]();
+    },
+    [playTrack, player, selectedTrackId],
+  );
+  const transportControls = transport.map(([name, icon, shortcut]) => ({
+    name,
+    icon,
+    label: t(name),
+    shortcut,
+    action: () => runTransportAction(name),
+    disabled: !player.track && (name !== "play" || selectedTrackId === null),
+  }));
+
   useEffect(() => {
     if (window.isMinimized || !window.isActive) {
       return;
@@ -216,11 +250,11 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
       }
 
       const commands: Record<string, () => void> = {
-        z: player.previous,
-        x: player.play,
-        c: player.pause,
-        v: player.stop,
-        b: player.next,
+        z: () => runTransportAction("previous"),
+        x: () => runTransportAction("play"),
+        c: () => runTransportAction("pause"),
+        v: () => runTransportAction("stop"),
+        b: () => runTransportAction("next"),
         l: () => fileInput.current?.click(),
         r: () => player.setRepeat(!player.repeat),
         s: () => player.setShuffle(!player.shuffle),
@@ -234,7 +268,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
 
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
-  }, [window.isActive, window.isMinimized, player, full, mobile]);
+  }, [window.isActive, window.isMinimized, player, runTransportAction, full, mobile]);
 
   const menu: PlayerMenuGroup[] = [
     {
@@ -243,21 +277,12 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
       items: [
         { label: t("addFiles"), shortcut: "L", action: openFiles },
         { label: t("addYoutubeLink"), action: openLinkEntry },
-        {
-          label: t("playNamedTrack", { title: brakhageTrack.title }),
-          action: () => player.playTrack(brakhageTrack.id),
-        },
       ],
     },
     {
       id: "play",
       label: t("playMenu"),
-      items: transport.map(([name, , shortcut]) => ({
-        label: t(name),
-        shortcut,
-        action: player[name],
-        disabled: !player.track,
-      })),
+      items: transportControls,
     },
     {
       id: "options",
@@ -480,16 +505,16 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
               </ModernButton>
 
               <div className="winamp-transport" role="group" aria-label={t("playMenu")}>
-                {transport.map(([name, icon, key]) => (
+                {transportControls.map(({ name, icon, label, shortcut, disabled, action }) => (
                   <ModernButton
                     key={name}
                     className={`metal-round-btn btn-${name === "previous" ? "prev" : name}`}
                     icon={icon}
-                    label={t(name)}
-                    title={t("shortcutLabel", { label: t(name), key })}
-                    aria-keyshortcuts={key}
-                    disabled={!player.track}
-                    onClick={() => player[name]()}
+                    label={label}
+                    title={t("shortcutLabel", { label, key: shortcut })}
+                    aria-keyshortcuts={shortcut}
+                    disabled={disabled}
+                    onClick={action}
                   />
                 ))}
               </div>
@@ -521,6 +546,9 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
               {full && (
                 <ModernFullView
                   player={player}
+                  playbackSelectionId={selectedTrackId}
+                  onSelectPlaybackTrack={setPendingTrackId}
+                  onPlayTrack={playTrack}
                   configOpen={configOpen}
                   workspace={workspace}
                   setWorkspace={setWorkspace}

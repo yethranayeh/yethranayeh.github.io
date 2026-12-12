@@ -10,6 +10,14 @@ export interface WinampTrack {
   title: string;
   assetUrl?: string;
   youtube?: { videoId: string; startSeconds: number };
+  visualizationDisabled?: boolean;
+  attribution?: {
+    sourceName: string;
+    sourceUrl: string;
+    licenseName: string;
+    licenseUrl: string;
+    encodedBitrate?: number;
+  };
   artist?: string;
   album?: string;
   addedAt?: number;
@@ -26,7 +34,7 @@ export interface SavedWinampTrack {
 
 export const demoWinampTrack: WinampTrack = {
   id: "winamp-demo",
-  title: "DJ Mike Llama – Llama Whippin' Intro",
+  title: "Llama Whippin' Intro",
   assetUrl: "/audio/winamp.mp3",
   artist: "DJ Mike Llama",
   album: "Beats of Burdon",
@@ -36,8 +44,8 @@ export const demoWinampTrack: WinampTrack = {
   stereo: true,
 };
 
-export const winampInitialTracks: WinampTrack[] = [demoWinampTrack, brakhageTrack];
-export const winampTracksAtom = atom<WinampTrack[]>(winampInitialTracks);
+export const winampBuiltInTracks: WinampTrack[] = [demoWinampTrack, brakhageTrack];
+export const winampTracksAtom = atom<WinampTrack[]>(winampBuiltInTracks);
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
 const winampPreferenceStorage = {

@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { brakhageCredit, brakhageTrack } from "@/config/winampMusic";
 import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup";
 
 import { formatTime } from "./PlayerDisplay";
@@ -43,6 +42,9 @@ export function ModernFullView({
   setHue,
   visible,
   youtubeVisible,
+  playbackSelectionId,
+  onSelectPlaybackTrack,
+  onPlayTrack,
 }: {
   player: Player;
   configOpen: boolean;
@@ -58,11 +60,13 @@ export function ModernFullView({
   setHue(value: number): void;
   visible: boolean;
   youtubeVisible: boolean;
+  playbackSelectionId: string | null;
+  onSelectPlaybackTrack(id: string | null): void;
+  onPlayTrack(id: string): void;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const youtube = player.track?.youtube;
   const isAbayVideo = youtube?.videoId === abayYoutubeVideoId;
-  const isBrakhageTrack = player.track?.id === brakhageTrack.id;
   const youtubeFailure =
     player.error === "notEmbeddable"
       ? "youtubeNotEmbeddable"
@@ -77,18 +81,30 @@ export function ModernFullView({
   }
   const [playlistSearch, setPlaylistSearch] = useState("");
   const [librarySearch, setLibrarySearch] = useState("");
-  const [selectedId, setSelectedId] = useState<string | undefined>(player.track?.id);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [selectedId, setSelectedId] = useState(playbackSelectionId);
+  const [selectedIds, setSelectedIds] = useState(
+    () => new Set(playbackSelectionId ? [playbackSelectionId] : []),
+  );
   const [selectedHistoryId, setSelectedHistoryId] = useState<string>();
   const [libraryView, setLibraryView] = useState<LibraryView>("music");
   const [artistFilter, setArtistFilter] = useState<string | null>(null);
   const [albumFilter, setAlbumFilter] = useState<string | null>(null);
-  const pointer = useRef<string | null>(null);
-  const selectedTrack = player.tracks.find(({ id }) => id === selectedId);
+  const selectedPlaylistIndex = player.tracks.findIndex(({ id }) => id === selectedId);
+  const removableTracks = player.tracks.filter(({ id }) => selectedIds.has(id));
+  const pendingTrack =
+    player.libraryTracks.find(({ id }) => id === playbackSelectionId) ??
+    player.recentTracks.find(({ id }) => id === playbackSelectionId);
+  const detailTrack = pendingTrack ?? player.track;
+  const attribution = detailTrack?.attribution;
   const isLibrary = workspace === "mediaLibrary";
   const isRecentlyPlayed = libraryView === "recentlyPlayed";
   const showingHistory = isLibrary && isRecentlyPlayed;
-  const libraryTracks = isRecentlyPlayed ? player.recentTracks : player.tracks;
+  const libraryTracks =
+    libraryView === "playlist"
+      ? player.tracks
+      : isRecentlyPlayed
+        ? player.recentTracks
+        : player.libraryTracks;
   const artists = [
     ...new Set(
       libraryTracks.map(({ artist }) => artist).filter((value): value is string => Boolean(value)),
@@ -128,12 +144,6 @@ export function ModernFullView({
   const allTracksSelected =
     selectableTracks.length > 0 && selectableTracks.every(({ id }) => selectedIds.has(id));
 
-  useEffect(() => {
-    if (!selectedId || !player.tracks.some(({ id }) => id === selectedId)) {
-      setSelectedId(player.track?.id ?? player.tracks[0]?.id);
-    }
-  }, [player.track?.id, player.tracks, selectedId]);
-
   function selectWorkspace(value: Workspace) {
     setWorkspace(value);
   }
@@ -146,25 +156,57 @@ export function ModernFullView({
   }
 
   function toggleTrackSelection(id: string, additive: boolean) {
-    setSelectedId(id);
-    setSelectedIds((current) => {
-      const updated = additive ? new Set(current) : new Set<string>();
-      if (additive && updated.has(id)) {
-        updated.delete(id);
-      } else {
-        updated.add(id);
+    if (showingHistory) {
+      setSelectedHistoryId(id);
+      onSelectPlaybackTrack(id);
+      return;
+    }
+
+    const updated = additive ? new Set(selectedIds) : new Set<string>();
+    let nextSelectedId: string | null = id;
+    if (updated.has(id)) {
+      updated.delete(id);
+      nextSelectedId = selectedId === id ? ([...updated].at(-1) ?? null) : selectedId;
+    } else {
+      updated.add(id);
+    }
+    setSelectedIds(updated);
+    setSelectedId(nextSelectedId);
+    onSelectPlaybackTrack(nextSelectedId);
+  }
+
+  function playTrack(id: string) {
+    if (showingHistory) {
+      setSelectedHistoryId(id);
+    } else {
+      setSelectedId(id);
+      if (!selectedIds.has(id)) {
+        setSelectedIds(new Set([id]));
       }
-      return updated;
-    });
+    }
+    onPlayTrack(id);
   }
 
   function removeSelection() {
-    const ids = selectedIds.size > 0 ? [...selectedIds] : selectedId ? [selectedId] : [];
-    for (const id of ids) {
+    for (const { id } of removableTracks) {
       player.removeTrack(id);
     }
     setSelectedIds(new Set());
-    setSelectedId(undefined);
+    setSelectedId(null);
+    onSelectPlaybackTrack(null);
+  }
+
+  function toggleAllTracks() {
+    const updated = allTracksSelected
+      ? new Set<string>()
+      : new Set(selectableTracks.map(({ id }) => id));
+    setSelectedIds(updated);
+    if (selectedId && !updated.has(selectedId)) {
+      setSelectedId(null);
+    }
+    if (playbackSelectionId && !updated.has(playbackSelectionId)) {
+      onSelectPlaybackTrack(null);
+    }
   }
 
   return (
@@ -235,27 +277,22 @@ export function ModernFullView({
                     data-track-id={track.id}
                     data-track-idx={index}
                     data-current={track.id === player.track?.id}
-                    data-selected={track.id === selectedId || selectedIds.has(track.id)}
-                    onPointerDown={(event) => {
-                      pointer.current = event.pointerType;
-                    }}
-                    onClick={(event) => {
-                      toggleTrackSelection(track.id, event.metaKey || event.ctrlKey);
-                      if (track.youtube && pointer.current === "touch") {
-                        player.playTrack(track.id);
-                      }
-                    }}
-                    onDoubleClick={() => player.playTrack(track.id)}
+                    data-selected={selectedIds.has(track.id)}
+                    aria-pressed={selectedIds.has(track.id)}
+                    onClick={(event) =>
+                      toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
+                    }
+                    onDoubleClick={() => playTrack(track.id)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter") {
                         event.preventDefault();
-                        player.playTrack(track.id);
+                        playTrack(track.id);
                       }
                     }}
                   >
                     <span>
-                      {track.id === selectedId ? "• " : ""}
-                      {index + 1}. {track.title}
+                      {track.id === playbackSelectionId ? "• " : ""}
+                      {index + 1}. {track.artist ? `${track.artist} – ${track.title}` : track.title}
                     </span>
                     <span>{duration === undefined ? "–:––" : formatTime(duration)}</span>
                   </button>
@@ -402,7 +439,8 @@ export function ModernFullView({
                   </thead>
                   <tbody>
                     {filteredLibrary.map((track, rowIndex) => {
-                      const index = showingHistory ? rowIndex : player.tracks.indexOf(track);
+                      const index =
+                        libraryView === "playlist" ? player.tracks.indexOf(track) : rowIndex;
                       const duration =
                         track.id === player.track?.id && player.duration > 0
                           ? player.duration
@@ -416,26 +454,19 @@ export function ModernFullView({
                           data-selected={
                             showingHistory
                               ? track.id === selectedHistoryId
-                              : track.id === selectedId || selectedIds.has(track.id)
+                              : selectedIds.has(track.id)
                           }
-                          onPointerDown={(event) => {
-                            pointer.current = event.pointerType;
-                          }}
-                          onClick={(event) => {
-                            if (showingHistory) {
-                              setSelectedHistoryId(track.id);
-                            } else {
-                              toggleTrackSelection(track.id, event.metaKey || event.ctrlKey);
-                            }
-                            if (track.youtube && pointer.current === "touch") {
-                              player.playTrack(track.id);
-                            }
-                          }}
-                          onDoubleClick={() => player.playTrack(track.id)}
+                          onClick={(event) =>
+                            toggleTrackSelection(track.id, event.metaKey || event.ctrlKey)
+                          }
+                          onDoubleClick={() => playTrack(track.id)}
                           onKeyDown={(event) => {
                             if (event.key === "Enter") {
                               event.preventDefault();
-                              player.playTrack(track.id);
+                              playTrack(track.id);
+                            } else if (event.key === " ") {
+                              event.preventDefault();
+                              toggleTrackSelection(track.id, event.metaKey || event.ctrlKey);
                             }
                           }}
                           tabIndex={0}
@@ -449,11 +480,11 @@ export function ModernFullView({
                         </tr>
                       );
                     })}
-                    {showingHistory && filteredLibrary.length === 0 && (
+                    {filteredLibrary.length === 0 && (
                       <tr>
                         <td colSpan={6}>
                           <div className="wa-empty-message" role="status">
-                            {libraryTracks.length === 0
+                            {showingHistory && libraryTracks.length === 0
                               ? t("noRecentlyPlayed")
                               : t("noTracksFound")}
                           </div>
@@ -485,30 +516,19 @@ export function ModernFullView({
                         : undefined
                     }
                   >
-                    <div className="wa-track-details">
+                    <div className="wa-youtube-track">
                       <strong>{player.track?.title}</strong>
                       {player.track?.artist && <span>{player.track.artist}</span>}
                     </div>
                     <p role="status">{t(youtubeFailure)}</p>
-                    <div className="wa-youtube-fallback-actions">
-                      {isAbayVideo && (
-                        <button
-                          type="button"
-                          className="wa-brakhage-cta"
-                          onClick={() => player.playTrack(brakhageTrack.id)}
-                        >
-                          {t("playBrakhage")}
-                        </button>
-                      )}
-                      <a
-                        className="wa-youtube-cta"
-                        href={youtubeUrl?.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {t("openOnYoutube")}
-                      </a>
-                    </div>
+                    <a
+                      className="wa-youtube-cta"
+                      href={youtubeUrl?.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("openOnYoutube")}
+                    </a>
                   </div>
                 ) : (
                   <div
@@ -525,28 +545,29 @@ export function ModernFullView({
                   </div>
                 )}
               </>
-            ) : isBrakhageTrack ? (
-              <div className="wa-track-credits">
-                <div className="wa-track-details">
-                  <strong>{brakhageTrack.title}</strong>
-                  <span>{brakhageTrack.artist}</span>
-                </div>
-                <div className="wa-track-credit-links">
-                  <a href={brakhageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    Free Music Archive
-                  </a>
-                  <a href={brakhageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">
-                    CC BY-NC-ND 4.0
-                  </a>
-                </div>
-                <p className="wa-track-credit-note">{t("brakhageEncoding")}</p>
-              </div>
             ) : (
               <ModernVisualizer signal={player.signal} visible={visible} />
             )}
           </div>
         )}
 
+        {(workspace === "playlist" || isLibrary) && detailTrack && attribution && (
+          <div className="wa-track-credits">
+            <div className="wa-track-credit-title">
+              <strong>{detailTrack.title}</strong>
+              {detailTrack.artist && <span> · {detailTrack.artist}</span>}
+            </div>
+            <a href={attribution.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {attribution.sourceName}
+            </a>
+            <a href={attribution.licenseUrl} target="_blank" rel="noopener noreferrer">
+              {attribution.licenseName}
+            </a>
+            {attribution.encodedBitrate !== undefined && (
+              <span>{t("trackEncoding", { bitrate: attribution.encodedBitrate })}</span>
+            )}
+          </div>
+        )}
         {workspace === "playlist" && linkEntryOpen && (
           <YoutubeLinkForm onAdd={player.addYoutubeTrack} onClose={closeLinkEntry} />
         )}
@@ -562,7 +583,7 @@ export function ModernFullView({
               type="button"
               className="wa-mini-pill"
               id="pl-btn-rem"
-              disabled={showingHistory || !selectedTrack}
+              disabled={showingHistory || removableTracks.length === 0}
               onClick={removeSelection}
             >
               − {t("remove", { defaultValue: "REM" })}
@@ -573,11 +594,7 @@ export function ModernFullView({
               id="pl-btn-sel"
               disabled={showingHistory}
               aria-pressed={!showingHistory && allTracksSelected}
-              onClick={() =>
-                setSelectedIds(
-                  allTracksSelected ? new Set() : new Set(selectableTracks.map(({ id }) => id)),
-                )
-              }
+              onClick={toggleAllTracks}
             >
               {t("selectAll", { defaultValue: "SEL ALL" })}
             </button>
@@ -585,10 +602,8 @@ export function ModernFullView({
               type="button"
               className="wa-mini-pill"
               id="pl-btn-up"
-              disabled={
-                showingHistory || !selectedTrack || player.tracks.indexOf(selectedTrack) <= 0
-              }
-              onClick={() => selectedTrack && player.moveTrack(selectedTrack.id, -1)}
+              disabled={showingHistory || selectedPlaylistIndex <= 0}
+              onClick={() => selectedId && player.moveTrack(selectedId, -1)}
             >
               ↑
             </button>
@@ -598,10 +613,10 @@ export function ModernFullView({
               id="pl-btn-down"
               disabled={
                 showingHistory ||
-                !selectedTrack ||
-                player.tracks.indexOf(selectedTrack) >= player.tracks.length - 1
+                selectedPlaylistIndex < 0 ||
+                selectedPlaylistIndex >= player.tracks.length - 1
               }
-              onClick={() => selectedTrack && player.moveTrack(selectedTrack.id, 1)}
+              onClick={() => selectedId && player.moveTrack(selectedId, 1)}
             >
               ↓
             </button>

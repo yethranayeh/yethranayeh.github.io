@@ -1,7 +1,5 @@
 import type { WinampTrack } from "@/stores/winamp.atom";
 
-const albumPath = "Brakhage/Invitation_to_an_Emergency_Deluxe_edition";
-
 export const brakhageTrack = {
   id: "fma:brakhage-no-coincidence-instrumental",
   title: "No Coincidence (Instrumental)",
@@ -13,9 +11,13 @@ export const brakhageTrack = {
   kbps: 128,
   khz: 44.1,
   stereo: true,
+  visualizationDisabled: true,
+  attribution: {
+    sourceName: "Free Music Archive",
+    sourceUrl:
+      "https://freemusicarchive.org/music/Brakhage/Invitation_to_an_Emergency_Deluxe_edition/No_Coincidence_instru/",
+    licenseName: "CC BY-NC-ND 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    encodedBitrate: 128,
+  },
 } satisfies WinampTrack;
-
-export const brakhageCredit = {
-  sourceUrl: `https://freemusicarchive.org/music/${albumPath}/No_Coincidence_instru/`,
-  licenseUrl: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-};
