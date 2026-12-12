@@ -20,3 +20,24 @@ export const brakhageTrack = {
     encodedBitrate: 128,
   },
 } satisfies WinampTrack;
+
+export const yshwaTrack = {
+  id: "fma:yshwa-cantelope-instrumental",
+  title: "cantelope instrumental",
+  artist: "Yshwa",
+  album: "Melody Ln. Instrumentals",
+  assetUrl:
+    "https://res.cloudinary.com/drwbqceye/video/upload/v1797105377/Yshwa_-_cantelope_instrumental_-_128_kbps_dz4ilx.mp3",
+  duration: 190.654512,
+  kbps: 128,
+  khz: 44.1,
+  stereo: true,
+  attribution: {
+    sourceName: "Free Music Archive",
+    sourceUrl:
+      "https://freemusicarchive.org/music/Yshwa/Melody_Ln_Instrumentals/cantelope_completely_instrumental/",
+    licenseName: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    encodedBitrate: 128,
+  },
+} satisfies WinampTrack;
