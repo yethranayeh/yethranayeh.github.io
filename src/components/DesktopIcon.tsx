@@ -2,7 +2,7 @@ import ClickAwayListener from "react-click-away-listener";
 import clsx from "clsx";
 
 import { useSelectableItem } from "@/hooks/useSelectableItem";
-import { Flex, Text } from "./Styled";
+import { Flex } from "./Styled";
 import { ImgIcon } from "./ImgIcon";
 
 import styles from "./DesktopIcon.module.scss";
@@ -15,22 +15,11 @@ export interface DesktopIconProps {
   title: string;
   iconSrc: string;
   onOpen: () => void;
-  /** Label box size, for file names longer than a normal icon caption. */
-  boxWidth?: number;
-  boxHeight?: number;
   className?: string;
 }
 
 // TODO: add Draggable with "grid" prop allow dragging icons on desktop grid
-export default function DesktopIcon({
-  id,
-  title,
-  iconSrc,
-  onOpen,
-  boxWidth = 75,
-  boxHeight = 75,
-  className,
-}: DesktopIconProps) {
+export default function DesktopIcon({ id, title, iconSrc, onOpen, className }: DesktopIconProps) {
   "use memo";
   const { isSelected, onSelect, onDeselect } = useSelectableItem();
 
@@ -42,6 +31,7 @@ export default function DesktopIcon({
         data-desktop-icon={id}
         tabIndex={0}
         aria-label={title}
+        title={title}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
@@ -52,19 +42,10 @@ export default function DesktopIcon({
         onClick={isTouchDevice ? onOpen : onSelect}
         align="center"
         gap={4}
-        style={{ height: boxHeight, width: boxWidth }}
         className={clsx("no-select", styles.icon, isSelected && styles.selected, className)}
       >
         <ImgIcon strictSizing src={iconSrc} size={48} alt={title} />
-        <Text
-          light
-          variant="small"
-          style={{
-            textAlign: "center",
-          }}
-        >
-          {title}
-        </Text>
+        <span className={styles.label}>{title}</span>
       </Flex>
     </ClickAwayListener>
   );

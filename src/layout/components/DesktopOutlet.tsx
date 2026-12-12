@@ -29,8 +29,6 @@ export default function DesktopOutlet() {
         id={malwareIcon.id}
         title={t(malwareIcon.titleI18nKey)}
         iconSrc={malwareIcon.iconSrc}
-        boxWidth={96}
-        boxHeight={86}
         onOpen={startMalware}
         className={styles.malwareIcon}
       />

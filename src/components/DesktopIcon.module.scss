@@ -1,12 +1,29 @@
-@use "../styles/variables.module.scss";
 @use "../styles/mixins.scss";
 
 .icon {
   @include mixins.selectable-item;
+  box-sizing: border-box;
+  inline-size: var(--desktop-icon-width, 75px);
+  block-size: 92px;
+  padding: 4px 3px;
   justify-self: center;
 
   &:focus-visible {
     outline: 1px dotted white;
     outline-offset: 2px;
   }
+}
+
+.label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  flex: 0 0 32px;
+  inline-size: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--color-header-text);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
 }
