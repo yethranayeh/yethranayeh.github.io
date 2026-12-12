@@ -11,7 +11,6 @@ export const brakhageTrack = {
   kbps: 128,
   khz: 44.1,
   stereo: true,
-  visualizationDisabled: true,
   attribution: {
     sourceName: "Free Music Archive",
     sourceUrl:

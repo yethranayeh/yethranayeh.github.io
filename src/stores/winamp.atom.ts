@@ -10,7 +10,6 @@ export interface WinampTrack {
   title: string;
   assetUrl?: string;
   youtube?: { videoId: string; startSeconds: number };
-  visualizationDisabled?: boolean;
   attribution?: {
     sourceName: string;
     sourceUrl: string;

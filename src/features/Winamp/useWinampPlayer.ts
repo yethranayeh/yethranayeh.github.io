@@ -95,7 +95,7 @@ async function loadTrackBytes(track: WinampTrack, file: Blob | undefined, signal
     return file.arrayBuffer();
   }
   const assetUrl = getAssetSource(track);
-  if (assetUrl) {
+  if (assetUrl?.startsWith("/")) {
     const response = await fetch(assetUrl, { signal });
     if (response.ok) {
       return response.arrayBuffer();
@@ -652,8 +652,17 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         }
       }
     };
+    const stopSignal = () => {
+      session.graph?.signal.stop();
+      store.set(winampSignalAtom, null);
+    };
+    const onWaiting = () => {
+      if (!session.youtube) {
+        stopSignal();
+      }
+    };
     const onPlaying = () => {
-      if (session.youtube) {
+      if (session.youtube || media.paused) {
         return;
       }
       setStatus("playing");
@@ -663,7 +672,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         store.set(recordWinampPlaybackAtom, track);
       }
       const graph = session.graph;
-      if (!graph || track?.visualizationDisabled) {
+      if (!graph) {
         return;
       }
       graph.signal.start();
@@ -693,24 +702,21 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     const onPause = () => {
       if (!session.youtube && media.paused) {
         rememberPosition(session, true);
-        session.graph?.signal.stop();
-        store.set(winampSignalAtom, null);
+        stopSignal();
         setStatus(session.stopping ? "stopped" : "paused");
       }
     };
     const onEnded = () => {
       if (!session.youtube && media.ended) {
         rememberPosition(session, true);
-        session.graph?.signal.stop();
-        store.set(winampSignalAtom, null);
+        stopSignal();
         setStatus("paused");
       }
     };
     const onSeek = () => session.graph?.signal.reset();
     const onError = () => {
       if (!session.youtube && media.hasAttribute("src")) {
-        session.graph?.signal.stop();
-        store.set(winampSignalAtom, null);
+        stopSignal();
         setError("playback");
       }
     };
@@ -718,6 +724,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       loadedmetadata: onMetadata,
       timeupdate: onTime,
       playing: onPlaying,
+      waiting: onWaiting,
       pause: onPause,
       ended: onEnded,
       seeking: onSeek,
@@ -839,7 +846,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     libraryTracks,
     recentTracks,
     track: activeTrack,
-    analysisAvailable: !activeTrack?.youtube && !activeTrack?.visualizationDisabled,
+    analysisAvailable: !activeTrack?.youtube,
     status,
     position,
     duration,
