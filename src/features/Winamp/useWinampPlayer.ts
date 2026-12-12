@@ -6,7 +6,7 @@ import { abayYoutubeVideoId, winampStartup } from "@/config/winampStartup";
 import {
   demoWinampTrack,
   loadWinampPlaylist,
-  resetWinampAudioPreferencesAtom,
+  resetWinampPlaybackPreferencesAtom,
   saveWinampPlaylist,
   winampBalanceAtom,
   winampBandsAtom,
@@ -14,6 +14,7 @@ import {
   winampBuiltInTracks,
   winampEqEnabledAtom,
   winampMutedAtom,
+  winampPlaybackStatusAtom,
   winampPreampAtom,
   winampRepeatAtom,
   winampShuffleAtom,
@@ -33,7 +34,6 @@ import { useWinampMediaSession } from "./winampMediaSession";
 import { loadWinampResume, saveWinampResume } from "./winampResume";
 import { mountYoutubePlayer, type YoutubePlayer, type YoutubePlayerError } from "./youtubePlayer";
 
-export type PlaybackStatus = "playing" | "paused" | "stopped";
 export type WinampAssetRequest = { requestId: string; url: string; title: string };
 type PlaybackError = "playback" | "activation" | YoutubePlayerError | false;
 
@@ -185,7 +185,8 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
   const sessionRef = useRef<Session | null>(null);
   const startYoutubeRef = useRef<(() => void) | null>(null);
   const [trackId, setTrackId] = useState<string | null>(null);
-  const [status, setStatus] = useState<PlaybackStatus>("stopped");
+  const [playbackStatus, setStatus] = useAtom(winampPlaybackStatusAtom);
+  const status = playbackStatus === "buffering" ? "playing" : playbackStatus;
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const signal = useAtomValue(winampSignalAtom);
@@ -298,7 +299,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       setStatus(session.stopping ? "stopped" : "paused");
       setError(session.youtube?.failure ?? false);
     },
-    [store],
+    [setStatus, store],
   );
 
   const playTrack = useCallback(
@@ -387,7 +388,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     rememberPosition(session, true);
     setPosition(0);
     setStatus("stopped");
-  }, []);
+  }, [setStatus]);
 
   useEffect(() => {
     const session = sessionRef.current;
@@ -479,7 +480,11 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
           playback.anchor = undefined;
           playback.ended = state === "ended";
           setPosition(playback.position);
-          if (state !== "buffering") {
+          if (state === "buffering") {
+            if (store.get(winampPlaybackStatusAtom) === "playing") {
+              setStatus("buffering");
+            }
+          } else {
             rememberPosition(session, true);
             setStatus(session.stopping ? "stopped" : "paused");
           }
@@ -560,7 +565,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         setStatus("paused");
       }
     };
-  }, [store, trackId, updatePlaylist, youtubeHost]);
+  }, [setStatus, store, trackId, updatePlaylist, youtubeHost]);
 
   const openAssetTrack = useCallback(
     ({ requestId, url, title }: WinampAssetRequest) => {
@@ -659,6 +664,9 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     const onWaiting = () => {
       if (!session.youtube) {
         stopSignal();
+        if (!media.paused && store.get(winampPlaybackStatusAtom) === "playing") {
+          setStatus("buffering");
+        }
       }
     };
     const onPlaying = () => {
@@ -717,6 +725,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
     const onError = () => {
       if (!session.youtube && media.hasAttribute("src")) {
         stopSignal();
+        setStatus(session.stopping ? "stopped" : "paused");
         setError("playback");
       }
     };
@@ -803,10 +812,11 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       }
       session.beatMapJob?.abort();
       session.graph?.dispose();
+      setStatus("stopped");
       store.set(winampSignalAtom, null);
       store.set(winampBeatMapAtom, null);
     };
-  }, [selectTrack, store, updatePlaylist]);
+  }, [selectTrack, setStatus, store, updatePlaylist]);
 
   function afterRestore(change: (session: Session, playlist: WinampTrack[]) => void) {
     const session = sessionRef.current;
@@ -827,7 +837,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       session.resumeTrackId = undefined;
     }
     saveWinampResume({ trackId: track.id, seconds: startSeconds });
-    store.set(resetWinampAudioPreferencesAtom);
+    store.set(resetWinampPlaybackPreferencesAtom);
     store.set(resetWinampHistoryAtom);
 
     afterRestore((currentSession, playlist) => {

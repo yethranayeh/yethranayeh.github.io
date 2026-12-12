@@ -82,6 +82,7 @@
     "desktopEffectsWindows": "Windows only",
     "desktopEffectsIntensity": "Intensity",
     "resetSettingsAndSession": "Reset settings and session",
+    "preventScreensaverDuringPlayback": "Prevent screensaver during playback",
     "view": "View",
     "help": "Help",
     "addFiles": "Add Files…",

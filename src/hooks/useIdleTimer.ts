@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 
 const EVENTS: Array<keyof WindowEventMap> = [
   "mousemove",
@@ -8,42 +8,35 @@ const EVENTS: Array<keyof WindowEventMap> = [
   "scroll",
 ];
 
-export function useIdleTimer(timeoutMs: number, onIdle: () => void) {
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
-  const enabledRef = useRef(true);
+export function useIdleTimer(timeoutMs: number, onIdle: () => void, enabled = true) {
   const onIdleRef = useRef(onIdle);
 
   useEffect(() => {
     onIdleRef.current = onIdle;
   });
 
-  const reset = useCallback(() => {
-    if (!enabledRef.current) {
+  useEffect(() => {
+    if (!enabled) {
       return;
     }
 
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => onIdleRef.current(), timeoutMs);
-  }, [timeoutMs]);
+    let timer: ReturnType<typeof setTimeout>;
+    function reset() {
+      clearTimeout(timer);
+      timer = setTimeout(() => onIdleRef.current(), timeoutMs);
+    }
 
-  useEffect(() => {
-    timerRef.current = setTimeout(() => onIdleRef.current(), timeoutMs);
-
-    const handlers = EVENTS.map((event) => {
-      const handler = () => reset();
-      window.addEventListener(event, handler, { passive: true });
-      return { event, handler };
-    });
+    reset();
+    for (const event of EVENTS) {
+      window.addEventListener(event, reset, { passive: true });
+    }
 
     return () => {
-      enabledRef.current = false;
-      clearTimeout(timerRef.current);
+      clearTimeout(timer);
 
-      for (const { event, handler } of handlers) {
-        window.removeEventListener(event, handler);
+      for (const event of EVENTS) {
+        window.removeEventListener(event, reset);
       }
     };
-  }, [timeoutMs, reset]);
-
-  return { reset };
+  }, [enabled, timeoutMs]);
 }

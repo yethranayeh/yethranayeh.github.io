@@ -6,11 +6,12 @@ import type { WinampSize } from "./ModernGeometry";
 import type { WinampAssetRequest } from "./useWinampPlayer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
 import { soundAtom } from "@/stores/soundAtom";
+import { winampPreventsScreensaverAtom } from "@/stores/winamp.atom";
 import { useDesktopDanceSettings } from "@/features/DesktopDance/settings";
 
 import { ModernFullView } from "./ModernFullView";
@@ -44,6 +45,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const { isPinned, setPinned } = window;
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
+  const [preventsScreensaver, setPreventsScreensaver] = useAtom(winampPreventsScreensaverAtom);
   const [preferences] = useState(loadWinampPreferences);
   const [workspace, setWorkspace] = useState<Workspace | null>(preferences.workspace);
   const [configOpen, setConfigOpen] = useState(preferences.configOpen);
@@ -336,6 +338,11 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
           action: () => player.setEqEnabled(!player.eqEnabled),
         },
         { label: t("remainingTime"), checked: remaining, action: toggleTime },
+        {
+          label: t("preventScreensaverDuringPlayback"),
+          checked: preventsScreensaver,
+          action: () => setPreventsScreensaver(!preventsScreensaver),
+        },
         {
           label: t("desktopEffectsMenu"),
           action: () => {

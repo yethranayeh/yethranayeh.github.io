@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
-import type { WinampTrack } from "@/stores/winamp.atom";
-import type { PlaybackStatus } from "./useWinampPlayer";
+import type { PlaybackStatus, WinampTrack } from "@/stores/winamp.atom";
 
 const artwork = [{ src: "/icon/winamp.svg", sizes: "42x48", type: "image/svg+xml" }];
 

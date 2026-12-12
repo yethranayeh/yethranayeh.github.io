@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { useAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
 import { getRandomIntRange } from "@/utils/getRandomIntRange";
 import { setBodyLoadingState } from "@/utils/setBodyLoadingState";
@@ -8,7 +8,11 @@ import { useAssetPreload } from "@/hooks/useAssetPreload";
 import { useIdleTimer } from "@/hooks/useIdleTimer";
 import { startMenuIcons } from "@/config/startMenu";
 import { preloadLightWindowContent } from "@/config/windowContent";
-import { isScreensaverActiveAtom } from "@/stores/screensaver.atom";
+import {
+  automaticScreensaverInhibitedAtom,
+  isScreensaverActiveAtom,
+  startAutomaticScreensaverAtom,
+} from "@/stores/screensaver.atom";
 
 import { Navbar } from "./components/Navbar";
 import { LoadingScreen } from "./components/LoadingScreen";
@@ -53,25 +57,33 @@ const loadingTime = isDevMode
 export default function MainLayout() {
   const [loading, setLoading] = useState(!isDevMode);
   const [isLoggedIn, setIsLoggedIn] = useState(isLoggedInStorageVal);
-  const [isScreensaverActive, setScreensaverActive] = useAtom(isScreensaverActiveAtom);
+  const isScreensaverActive = useAtomValue(isScreensaverActiveAtom);
+  const automaticScreensaverInhibited = useAtomValue(automaticScreensaverInhibitedAtom);
+  const startAutomaticScreensaver = useSetAtom(startAutomaticScreensaverAtom);
+  const screensaverEnabled = !isDevMode && isLoggedIn && !loading;
   const desktopRef = useRef<HTMLElement>(null);
 
   useAssetPreload(Object.values(startMenuIcons));
 
-  useIdleTimer(30_000, () => {
-    setScreensaverActive(true);
-  });
+  useIdleTimer(
+    30_000,
+    startAutomaticScreensaver,
+    screensaverEnabled && !automaticScreensaverInhibited,
+  );
 
   useEffect(() => {
+    if (!screensaverEnabled) {
+      return;
+    }
     const handleVisibility = () => {
       if (document.hidden) {
-        setScreensaverActive(true);
+        startAutomaticScreensaver();
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, [setScreensaverActive]);
+  }, [screensaverEnabled, startAutomaticScreensaver]);
 
   // Warm the light window chunks while the loading screen holds the visitor.
   // Everything else on the open path is render work, which no prefetch can move.

@@ -31,6 +31,8 @@ export interface SavedWinampTrack {
   blob: Blob | null;
 }
 
+export type PlaybackStatus = "playing" | "paused" | "stopped";
+
 export const demoWinampTrack: WinampTrack = {
   id: "winamp-demo",
   title: "Llama Whippin' Intro",
@@ -45,6 +47,7 @@ export const demoWinampTrack: WinampTrack = {
 
 export const winampBuiltInTracks: WinampTrack[] = [demoWinampTrack, brakhageTrack];
 export const winampTracksAtom = atom<WinampTrack[]>(winampBuiltInTracks);
+export const winampPlaybackStatusAtom = atom<PlaybackStatus | "buffering">("stopped");
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
 const winampPreferenceStorage = {
@@ -84,6 +87,10 @@ function winampPreferenceAtom<Value>(key: string, initialValue: Value) {
 
 export const winampVolumeAtom = winampPreferenceAtom("portfolio-winamp-volume", 80);
 export const winampMutedAtom = winampPreferenceAtom("portfolio-winamp-muted", false);
+export const winampPreventsScreensaverAtom = winampPreferenceAtom(
+  "portfolio-winamp-prevent-screensaver",
+  true,
+);
 export const winampBalanceAtom = winampPreferenceAtom("portfolio-winamp-balance", 0);
 export const winampRepeatAtom = winampPreferenceAtom("portfolio-winamp-repeat", false);
 export const winampShuffleAtom = winampPreferenceAtom("portfolio-winamp-shuffle", false);
@@ -94,9 +101,10 @@ export const winampBandsAtom = winampPreferenceAtom<readonly number[]>(
 );
 export const winampPreampAtom = winampPreferenceAtom("portfolio-winamp-eq-preamp", 0);
 
-export const resetWinampAudioPreferencesAtom = atom(null, (_get, set) => {
+export const resetWinampPlaybackPreferencesAtom = atom(null, (_get, set) => {
   set(winampVolumeAtom, RESET);
   set(winampMutedAtom, RESET);
+  set(winampPreventsScreensaverAtom, RESET);
   set(winampBalanceAtom, RESET);
   set(winampRepeatAtom, RESET);
   set(winampShuffleAtom, RESET);
