@@ -766,13 +766,20 @@
     outline-offset: 2px;
   }
 
+  .wa-track-credit-note,
   .wa-youtube-fallback p {
     margin: 0;
     color: #c1d0ed;
     font: calc(13px / var(--winamp-scale)) / 1.45 var(--winamp-font-ui);
   }
 
-  .wa-youtube-cta {
+  .wa-youtube-fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8px / var(--winamp-scale));
+  }
+
+  :is(.wa-youtube-cta, .wa-brakhage-cta) {
     display: inline-flex;
     align-items: center;
     min-height: calc(36px / var(--winamp-scale));
@@ -792,7 +799,17 @@
     background: linear-gradient(180deg, #5a83c5, #36588f);
   }
 
-  .wa-youtube-cta:focus-visible {
+  .wa-brakhage-cta {
+    background: linear-gradient(180deg, #f1f6ff, #b6ccf4);
+    color: #142f61;
+    cursor: pointer;
+  }
+
+  .wa-brakhage-cta:hover {
+    background: linear-gradient(180deg, #fff, #d2e1ff);
+  }
+
+  :is(.wa-youtube-cta, .wa-brakhage-cta):focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }

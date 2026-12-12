@@ -61,6 +61,7 @@ export function ModernFullView({
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const youtube = player.track?.youtube;
+  const isAbayVideo = youtube?.videoId === abayYoutubeVideoId;
   const isBrakhageTrack = player.track?.id === brakhageTrack.id;
   const youtubeFailure =
     player.error === "notEmbeddable"
@@ -477,7 +478,7 @@ export function ModernFullView({
                   <div
                     className="wa-youtube-fallback"
                     style={
-                      youtube.videoId === abayYoutubeVideoId
+                      isAbayVideo
                         ? ({
                             "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
                           } as CSSProperties)
@@ -489,14 +490,25 @@ export function ModernFullView({
                       {player.track?.artist && <span>{player.track.artist}</span>}
                     </div>
                     <p role="status">{t(youtubeFailure)}</p>
-                    <a
-                      className="wa-youtube-cta"
-                      href={youtubeUrl?.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("openOnYoutube")}
-                    </a>
+                    <div className="wa-youtube-fallback-actions">
+                      {isAbayVideo && (
+                        <button
+                          type="button"
+                          className="wa-brakhage-cta"
+                          onClick={() => player.playTrack(brakhageTrack.id)}
+                        >
+                          {t("playBrakhage")}
+                        </button>
+                      )}
+                      <a
+                        className="wa-youtube-cta"
+                        href={youtubeUrl?.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("openOnYoutube")}
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   <div
@@ -527,6 +539,7 @@ export function ModernFullView({
                     CC BY-NC-ND 4.0
                   </a>
                 </div>
+                <p className="wa-track-credit-note">{t("brakhageEncoding")}</p>
               </div>
             ) : (
               <ModernVisualizer signal={player.signal} visible={visible} />

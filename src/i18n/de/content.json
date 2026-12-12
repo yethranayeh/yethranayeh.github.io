@@ -24,6 +24,8 @@
     "youtubeLink": "YouTube-Link",
     "invalidYoutubeLink": "Geben Sie einen Link zu einem YouTube-Video ein.",
     "openOnYoutube": "Auf YouTube öffnen",
+    "playBrakhage": "Brakhage abspielen",
+    "brakhageEncoding": "Audio als MP3 mit 128 kbps neu kodiert.",
     "youtubeLocalAnalysis": "Equalizer und Audioanalyse sind für lokale Dateien verfügbar.",
     "youtubeNotEmbeddable": "Der Anbieter dieses Videos hat die eingebettete Wiedergabe deaktiviert.",
     "youtubeUnavailable": "Dieses Video konnte hier nicht geladen werden.",

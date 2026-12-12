@@ -24,6 +24,8 @@
     "youtubeLink": "YouTube link",
     "invalidYoutubeLink": "Enter a link to a YouTube video.",
     "openOnYoutube": "Open on YouTube",
+    "playBrakhage": "Play Brakhage",
+    "brakhageEncoding": "Audio re-encoded as 128 kbps MP3.",
     "youtubeLocalAnalysis": "EQ and audio analysis are available for local files.",
     "youtubeNotEmbeddable": "The owner of this video disabled embedded playback.",
     "youtubeUnavailable": "This video could not load here.",

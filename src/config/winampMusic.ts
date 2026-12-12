@@ -7,9 +7,10 @@ export const brakhageTrack = {
   title: "No Coincidence (Instrumental)",
   artist: "Brakhage",
   album: "Invitation to an Emergency (Deluxe edition)",
-  assetUrl: `https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/${albumPath}/Brakhage_-_10_-_No_Coincidence_Instrumental.mp3`,
-  duration: 162.7596,
-  kbps: 320,
+  assetUrl:
+    "https://res.cloudinary.com/drwbqceye/video/upload/v1797078487/Brakhage_-_No_Coincidence_Instrumental_-_128_kbps_y1ejic.mp3",
+  duration: 162.899592,
+  kbps: 128,
   khz: 44.1,
   stereo: true,
 } satisfies WinampTrack;

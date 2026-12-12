@@ -24,6 +24,8 @@
     "youtubeLink": "YouTube bağlantısı",
     "invalidYoutubeLink": "Bir YouTube videosunun bağlantısını girin.",
     "openOnYoutube": "YouTube’da aç",
+    "playBrakhage": "Brakhage’i çal",
+    "brakhageEncoding": "Ses, 128 kbps MP3 olarak yeniden kodlandı.",
     "youtubeLocalAnalysis": "Ekolayzır ve ses analizi yerel dosyalar için kullanılabilir.",
     "youtubeNotEmbeddable": "Bu videonun sahibi yerleşik oynatmayı devre dışı bıraktı.",
     "youtubeUnavailable": "Bu video burada yüklenemedi.",
