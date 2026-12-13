@@ -52,7 +52,8 @@ function smoothstep(edge0: number, edge1: number, value: number): number {
 /**
  * Creates a deterministic low-resolution motion field for actual stage regions.
  * R/G encode clamped local coordinates, B identifies a region and A feathers
- * coverage around its bounds. Regions are composited in back-to-front order.
+ * coverage around its bounds. Regions are composited in back-to-front order,
+ * with an icon's bounds taking priority over another icon's padding.
  */
 export function createCellMap(
   width: number,
@@ -71,17 +72,18 @@ export function createCellMap(
     return { width: mapWidth, height: mapHeight, pixels };
   }
 
+  const iconBounds = new Uint8Array(mapWidth * mapHeight);
   const stepX = cssWidth / mapWidth;
   const stepY = cssHeight / mapHeight;
   for (const region of regions) {
     const rect = region.rect;
-    if (!validRect(rect) || (mode === "windows" && region.kind === "icons")) {
+    const isIcon = region.kind === "icons";
+    if (!validRect(rect) || (mode === "windows" && isIcon)) {
       continue;
     }
     const protectedSurface = region.kind === "protected";
     // Keep room for simultaneous lift, refraction, and the color samples at an edge.
-    const fullCoveragePadding =
-      mode === "subtle" ? (region.kind === "icons" ? 12 : 9) : region.kind === "icons" ? 22 : 20;
+    const fullCoveragePadding = mode === "subtle" ? (isIcon ? 12 : 9) : isIcon ? 22 : 20;
     const padding = protectedSurface ? PROTECT_GUARD_PX : fullCoveragePadding + 8;
     const left = clamp(Math.floor((rect.x - padding) / stepX), 0, mapWidth);
     const top = clamp(Math.floor((rect.y - padding) / stepY), 0, mapHeight);
@@ -89,13 +91,16 @@ export function createCellMap(
     const bottom = clamp(Math.ceil((rect.y + rect.height + padding) / stepY), 0, mapHeight);
     if (protectedSurface) {
       for (let y = top; y < bottom; y += 1) {
-        pixels.fill(0, (y * mapWidth + left) * 4, (y * mapWidth + right) * 4);
+        const start = y * mapWidth + left;
+        const end = y * mapWidth + right;
+        pixels.fill(0, start * 4, end * 4);
+        iconBounds.fill(0, start, end);
       }
       continue;
     }
 
     const seedCode = Math.min(126, Math.floor(regionSeed(region.id) * 127));
-    const regionCode = region.kind === "icons" ? 1 + seedCode : 128 + seedCode;
+    const regionCode = isIcon ? 1 + seedCode : 128 + seedCode;
 
     for (let y = top; y < bottom; y += 1) {
       const sampleY = (y + 0.5) * stepY;
@@ -106,7 +111,9 @@ export function createCellMap(
         const sampleX = (x + 0.5) * stepX;
         const outsideX = Math.max(rect.x - sampleX, sampleX - (rect.x + rect.width), 0);
         const distance = Math.hypot(outsideX, outsideY);
-        if (distance > padding) {
+        const inside = distance === 0;
+        const pixel = y * mapWidth + x;
+        if (distance > padding || (isIcon && !inside && iconBounds[pixel])) {
           continue;
         }
 
@@ -119,11 +126,12 @@ export function createCellMap(
         }
 
         const localX = clamp((sampleX - rect.x) / rect.width, 0, 1);
-        const offset = (y * mapWidth + x) * 4;
+        const offset = pixel * 4;
         pixels[offset] = Math.round(localX * 255);
         pixels[offset + 1] = Math.round(localY * 255);
         pixels[offset + 2] = regionCode;
         pixels[offset + 3] = Math.round(coverage * 255);
+        iconBounds[pixel] = isIcon && inside ? 1 : 0;
       }
     }
   }
