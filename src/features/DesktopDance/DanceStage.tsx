@@ -335,7 +335,7 @@ export default function DanceStage({
       <canvas ref={shaderRef} className={styles.shader} data-dance-shader="" />
       <div className={styles.debugLegend} data-avs-debug-legend="">
         <span>Protected shape</span>
-        <span>Shadow</span>
+        <span>Shadow hatching</span>
         <span>Motion coverage</span>
       </div>
     </div>

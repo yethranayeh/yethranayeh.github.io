@@ -69,20 +69,22 @@ vec2 membraneSlope(vec2 local, float seed) {
 }
 
 vec4 maskOverlay(float covered, float shadow, float motionCoverage) {
+  float visible = 1.0 - covered;
+  float motionAlpha = motionCoverage * visible * 0.25;
+  vec4 overlay = vec4(vec3(0.49, 0.89, 0.54) * motionAlpha, motionAlpha);
+
+  // Hatch the shadow over motion coverage so even its faint tail cannot hide the green.
+  float diagonal = dot(uv, viewport);
+  float stripe = abs(mod(diagonal + 4.0, 8.0) - 4.0);
+  float hatch = 1.0 - smoothstep(0.5, 1.5, stripe);
+  float shadowAlpha = min(shadow * 2.4, 0.55) * visible * hatch;
+  overlay = vec4(vec3(1.0, 0.67, 0.25) * shadowAlpha, shadowAlpha) +
+    overlay * (1.0 - shadowAlpha);
+
   float edge = clamp(fwidth(covered), 0.0, 1.0);
-  vec3 tint;
-  float alpha;
-  if (covered > 0.0 || edge > 0.0) {
-    tint = vec3(0.24, 0.83, 1.0);
-    alpha = max(covered * 0.30, edge * 0.95);
-  } else if (shadow > 0.0) {
-    tint = vec3(1.0, 0.67, 0.25);
-    alpha = min(shadow * 2.4, 0.55);
-  } else {
-    tint = vec3(0.49, 0.89, 0.54);
-    alpha = motionCoverage * 0.25;
-  }
-  return vec4(tint * alpha, alpha);
+  float protectionAlpha = max(covered * 0.30, edge * 0.95);
+  return vec4(vec3(0.24, 0.83, 1.0) * protectionAlpha, protectionAlpha) +
+    overlay * (1.0 - protectionAlpha);
 }
 
 void main() {
