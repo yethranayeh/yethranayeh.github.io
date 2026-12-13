@@ -51,6 +51,9 @@
       "starfield": "Sternenfeld",
       "plasma": "Plasma",
       "maze": "3D-Labyrinth",
+      "gravity": "Gravitation",
+      "gravityDescription": "Kollidierende Scherwellen. Die Konturen zeigen die Scherung und die Schattierung das lokale Volumen.",
+      "gravityCredit": "Gravitationsmodell nach numga von Eelco Hoogendoorn (MIT)",
       "unavailable": "Diese Visualisierung ist nicht verfügbar. Wähle einen anderen Modus."
     },
     "configuration": "Konfiguration",

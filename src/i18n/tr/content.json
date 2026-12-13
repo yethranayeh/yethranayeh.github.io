@@ -51,6 +51,9 @@
       "starfield": "Yıldız Tarlası",
       "plasma": "Plazma",
       "maze": "3B Labirent",
+      "gravity": "Kütleçekimi",
+      "gravityDescription": "Çarpışan kayma dalgaları. Konturlar kaymayı, gölgelendirme yerel hacmi gösterir.",
+      "gravityCredit": "Kütleçekimi modeli Eelco Hoogendoorn’un numga projesinden uyarlandı (MIT)",
       "unavailable": "Bu görselleştirme kullanılamıyor. Başka bir mod seçin."
     },
     "configuration": "Yapılandırma",

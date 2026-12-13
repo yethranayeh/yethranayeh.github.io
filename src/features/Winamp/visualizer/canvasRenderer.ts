@@ -1,7 +1,7 @@
 import type { GpuMode, VisualizerMode } from "./modes";
 import type { VisualizerRenderer } from "./renderer";
 
-type CanvasMode = Exclude<VisualizerMode, GpuMode>;
+type CanvasMode = Exclude<VisualizerMode, GpuMode | "gravity">;
 
 const stars = Array.from({ length: 170 }, (_, index) => {
   const fraction = (value: number) => value - Math.floor(value);

@@ -27,6 +27,16 @@
   font: 13px var(--winamp-font-ui, sans-serif);
 }
 
+.credit {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  padding: 2px var(--space-4);
+  color: #d3ddfa;
+  background: #080e22b8;
+  font: 11px var(--winamp-font-ui, sans-serif);
+}
+
 .picker {
   min-width: 0;
   max-width: 100%;

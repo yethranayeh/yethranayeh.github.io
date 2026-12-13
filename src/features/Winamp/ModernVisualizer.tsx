@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { WinampSignal, WinampSignalFrame } from "./winampSignal";
@@ -15,6 +15,7 @@ import type { VisualizerRenderer } from "./visualizer/renderer";
 import styles from "./visualizer/Visualizer.module.scss";
 
 type VisibleMode = VisualizerMode | "video";
+const GravityVisualizer = lazy(() => import("./visualizer/gravity/GravityVisualizer"));
 
 export function VisualizerPicker({
   mode,
@@ -64,6 +65,13 @@ type SurfaceProps = {
 };
 
 export function ModernVisualizer({ mode, signal, visible }: SurfaceProps) {
+  if (mode === "gravity") {
+    return (
+      <Suspense fallback={<div className={styles.surface} aria-hidden="true" />}>
+        <GravityVisualizer visible={visible} />
+      </Suspense>
+    );
+  }
   return (
     <VisualizerCanvas
       key={mode}
@@ -74,7 +82,11 @@ export function ModernVisualizer({ mode, signal, visible }: SurfaceProps) {
   );
 }
 
-function VisualizerCanvas({ mode, signal, visible }: SurfaceProps) {
+function VisualizerCanvas({
+  mode,
+  signal,
+  visible,
+}: SurfaceProps & { mode: Exclude<VisualizerMode, "gravity"> }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp.visualizer" });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [unavailable, setUnavailable] = useState(false);

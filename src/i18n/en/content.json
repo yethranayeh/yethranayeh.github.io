@@ -51,6 +51,9 @@
       "starfield": "Starfield",
       "plasma": "Plasma",
       "maze": "3D Maze",
+      "gravity": "Gravity",
+      "gravityDescription": "Colliding shear waves. Contours show shear and shading shows local volume.",
+      "gravityCredit": "Gravity model adapted from numga by Eelco Hoogendoorn (MIT)",
       "unavailable": "This visualizer is unavailable. Choose another mode."
     },
     "configuration": "Configuration",

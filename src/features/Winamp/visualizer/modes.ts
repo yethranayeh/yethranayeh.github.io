@@ -1,5 +1,5 @@
 export const reactiveModes = ["spectrum", "oscilloscope", "peakMeter", "feedback"] as const;
-export const ambientModes = ["starfield", "plasma", "maze"] as const;
+export const ambientModes = ["starfield", "plasma", "maze", "gravity"] as const;
 
 export type ReactiveMode = (typeof reactiveModes)[number];
 export type AmbientMode = (typeof ambientModes)[number];
