@@ -7,7 +7,7 @@ type GridShader = {
   setScene(source: HTMLCanvasElement): void;
   setCellMap(map: CellMap, cssWidth: number, cssHeight: number, background: string): void;
   setOcclusion(mask: HTMLCanvasElement, shadows: HTMLCanvasElement): void;
-  draw(frame: DanceFrame): void;
+  draw(frame: DanceFrame, inspectMask: boolean): void;
   dispose(): void;
 };
 
@@ -37,6 +37,7 @@ uniform float edgeColorLimit;
 uniform float body;
 uniform float chroma;
 uniform float time;
+uniform bool inspectMask;
 
 in vec2 uv;
 out vec4 color;
@@ -67,11 +68,30 @@ vec2 membraneSlope(vec2 local, float seed) {
   return slope / (2.1 + length(slope));
 }
 
+vec4 maskOverlay(float covered, float shadow, float motionCoverage) {
+  float edge = clamp(fwidth(covered), 0.0, 1.0);
+  vec3 tint;
+  float alpha;
+  if (covered > 0.0 || edge > 0.0) {
+    tint = vec3(0.24, 0.83, 1.0);
+    alpha = max(covered * 0.30, edge * 0.95);
+  } else if (shadow > 0.0) {
+    tint = vec3(1.0, 0.67, 0.25);
+    alpha = min(shadow * 2.4, 0.55);
+  } else {
+    tint = vec3(0.49, 0.89, 0.54);
+    alpha = motionCoverage * 0.25;
+  }
+  return vec4(tint * alpha, alpha);
+}
+
 void main() {
   vec4 cell = texture(cellMap, uv);
   float code = round(cell.b * 255.0);
-  color = vec4(0.0);
-  float visible = 1.0 - texture(occlusion, uv).a;
+  float covered = texture(occlusion, uv).a;
+  float visible = 1.0 - covered;
+  vec4 overlay = inspectMask ? maskOverlay(covered, texture(windowShadows, uv).a, cell.a) : vec4(0.0);
+  color = overlay;
   if (code == 0.0 || cell.a == 0.0 || visible <= 0.0) {
     return;
   }
@@ -114,7 +134,7 @@ void main() {
   vec4 shadow = texture(windowShadows, uv);
   sampleColor.rgb = shadow.rgb + sampleColor.rgb * (1.0 - shadow.a);
   float alpha = cell.a * sampleColor.a * visible;
-  color = vec4(sampleColor.rgb * alpha, alpha);
+  color = overlay + vec4(sampleColor.rgb * alpha, alpha) * (1.0 - overlay.a);
 }`;
 
 function compileShader(gl: WebGL2RenderingContext, type: number, source: string) {
@@ -205,6 +225,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   const bodyLocation = gl.getUniformLocation(program, "body");
   const chromaLocation = gl.getUniformLocation(program, "chroma");
   const timeLocation = gl.getUniformLocation(program, "time");
+  const inspectMaskLocation = gl.getUniformLocation(program, "inspectMask");
   gl.uniform1f(gl.getUniformLocation(program, "edgeColorLimit"), mode === "subtle" ? 0.9 : 1.8);
   const range = motionRange(mode);
   gl.uniform4f(
@@ -273,7 +294,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
         mapHeight = height;
       }
     },
-    draw(frame) {
+    draw(frame, inspectMask) {
       if (disposed) {
         return;
       }
@@ -289,6 +310,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       gl.uniform1f(bodyLocation, frame.body);
       gl.uniform1f(chromaLocation, frame.color);
       gl.uniform1f(timeLocation, frame.time);
+      gl.uniform1i(inspectMaskLocation, inspectMask ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {

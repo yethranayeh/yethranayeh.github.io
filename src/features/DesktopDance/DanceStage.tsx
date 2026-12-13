@@ -245,7 +245,10 @@ export default function DanceStage({
         return;
       }
       if (shader) {
-        shader.draw(frame);
+        const inspectMask =
+          stage.dataset.debug === "true" ||
+          document.documentElement.matches('[data-debug~="avs"], [data-debug~="all"]');
+        shader.draw(frame, inspectMask);
         if (liveCapture) {
           capture?.request();
         }
@@ -330,6 +333,11 @@ export default function DanceStage({
         <div ref={contentRef} />
       </canvas>
       <canvas ref={shaderRef} className={styles.shader} data-dance-shader="" />
+      <div className={styles.debugLegend} data-avs-debug-legend="">
+        <span>Protected shape</span>
+        <span>Shadow</span>
+        <span>Motion coverage</span>
+      </div>
     </div>
   );
 }
