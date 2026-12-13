@@ -175,12 +175,18 @@ export default function DanceStage({
       }
 
       if (!capture || !shader || !occlusion) {
+        motion.setIcons(
+          mode === "windows"
+            ? []
+            : layout.liveSurfaces.filter(({ kind }) => kind === "icons").map(({ id }) => id),
+        );
         liveMotion = animateLiveSurfaces(layout.liveSurfaces, mode);
         showStage();
         return;
       }
 
       const map = createCellMap(width, height, layout.regions, mode);
+      motion.setIcons(map.iconIds);
       const scale = Math.min(
         window.devicePixelRatio || 1,
         1.5,

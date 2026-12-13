@@ -6,6 +6,7 @@ export type DanceMix = Readonly<{ lift: number; wave: number; color: number }>;
 
 export type DanceFrame = {
   lift: readonly [number, number, number, number];
+  iconLift: Float32Array;
   wavePhases: readonly [number, number, number, number];
   waveStrengths: readonly [number, number, number, number];
   body: number;
@@ -34,6 +35,7 @@ function smoothstep(start: number, end: number, value: number) {
 
 type Spring = { position: number; velocity: number };
 type TimedEvent = { at: number; amount: number };
+type LiftSpring = Spring & { pending: TimedEvent[] };
 
 function settleSpring(spring: Spring, elapsed: number) {
   if (elapsed <= 0) {
@@ -48,6 +50,31 @@ function settleSpring(spring: Spring, elapsed: number) {
   if (Math.abs(spring.position) < 0.0001 && Math.abs(spring.velocity) < 0.001) {
     spring.position = 0;
     spring.velocity = 0;
+  }
+}
+
+function createLiftSpring(): LiftSpring {
+  return { position: 0, velocity: 0, pending: [] };
+}
+
+function scheduleLift(spring: LiftSpring, at: number, amount: number) {
+  spring.pending.push({ at, amount });
+  spring.pending.sort((left, right) => left.at - right.at);
+}
+
+function advanceLift(spring: LiftSpring, previous: number, now: number) {
+  let advancedTo = previous;
+  while (spring.pending[0]?.at <= now) {
+    const event = spring.pending[0];
+    spring.pending.shift();
+    settleSpring(spring, event.at - advancedTo);
+    advancedTo = event.at;
+    spring.velocity = Math.min(MAX_KICK_VELOCITY, spring.velocity + event.amount);
+  }
+  settleSpring(spring, now - advancedTo);
+  if (spring.position > 1) {
+    spring.position = 1;
+    spring.velocity = Math.min(0, spring.velocity);
   }
 }
 
@@ -83,13 +110,11 @@ export function createDepthMotion() {
 
 /** Stateful, deterministic audio-to-motion mapping. `nowMs` is a monotonic clock. */
 export function createDanceMotion() {
-  const springs: [Spring, Spring, Spring, Spring] = [
-    { position: 0, velocity: 0 },
-    { position: 0, velocity: 0 },
-    { position: 0, velocity: 0 },
-    { position: 0, velocity: 0 },
-  ];
-  const pendingLift: TimedEvent[][] = [[], [], [], []];
+  const windows = Array.from({ length: 4 }, createLiftSpring);
+  let icons: LiftSpring[] = [];
+  let iconIds: readonly string[] = [];
+  let iconLift: Float32Array = new Float32Array();
+  let nextLeadIcon = 0;
   const waveEvents: TimedEvent[] = [];
   let lastTime: number | undefined;
   let body = 0;
@@ -97,18 +122,28 @@ export function createDanceMotion() {
   let colorHit: TimedEvent | undefined;
 
   function reset() {
-    for (const spring of springs) {
+    for (const spring of [...windows, ...icons]) {
       spring.position = 0;
       spring.velocity = 0;
+      spring.pending.length = 0;
     }
-    for (const events of pendingLift) {
-      events.length = 0;
-    }
+    nextLeadIcon = 0;
     waveEvents.length = 0;
     lastTime = undefined;
     body = 0;
     color = 0;
     colorHit = undefined;
+  }
+
+  function setIcons(ids: readonly string[]) {
+    if (ids.length === iconIds.length && ids.every((id, index) => id === iconIds[index])) {
+      return;
+    }
+    const previous = new Map(iconIds.map((id, index) => [id, icons[index]]));
+    icons = ids.map((id) => previous.get(id) ?? createLiftSpring());
+    iconIds = ids;
+    iconLift = new Float32Array(ids.length);
+    nextLeadIcon %= Math.max(1, icons.length);
   }
 
   function sample(
@@ -130,35 +165,34 @@ export function createDanceMotion() {
     const waveGain = clamp(gains.wave);
     const colorGain = clamp(gains.color);
 
-    // Impulses carry through existing motion, with a slight delay between surface groups.
     if (kick > 0 && liftGain > 0) {
-      for (let index = 0; index < 4; index += 1) {
+      const impulse = (0.5 + kick * 0.5) * MAX_KICK_VELOCITY;
+      for (let index = 0; index < windows.length; index += 1) {
         const weight = 0.78 + index * 0.055;
-        const amount = (0.5 + kick * 0.5) * weight * MAX_KICK_VELOCITY;
-        pendingLift[index].push({ at: now + index * 0.027, amount });
+        scheduleLift(windows[index], now + index * 0.027, impulse * weight);
       }
+
+      // Spread each hit across part of the grid and advance who leads on the next hit.
+      const responders = Math.min(4, Math.ceil(icons.length / 2));
+      for (let order = 0; order < responders; order += 1) {
+        const index =
+          (nextLeadIcon + Math.floor((order * icons.length) / responders)) % icons.length;
+        scheduleLift(icons[index], now + order * 0.048, impulse * (0.96 - order * 0.05));
+      }
+      nextLeadIcon = (nextLeadIcon + 1) % Math.max(1, icons.length);
     }
 
     if (wave > 0 && waveGain > 0) {
       waveEvents.push({ at: now, amount: 0.42 + wave * 0.58 });
     }
 
-    for (let index = 0; index < 4; index += 1) {
-      const spring = springs[index];
-      const events = pendingLift[index];
-      let advancedTo = lastTime;
-      while (events[0]?.at <= now) {
-        const event = events[0];
-        events.shift();
-        settleSpring(spring, event.at - advancedTo);
-        advancedTo = event.at;
-        spring.velocity = Math.min(MAX_KICK_VELOCITY, spring.velocity + event.amount);
-      }
-      settleSpring(spring, now - advancedTo);
-      if (spring.position > 1) {
-        spring.position = 1;
-        spring.velocity = Math.min(0, spring.velocity);
-      }
+    for (const spring of windows) {
+      advanceLift(spring, lastTime, now);
+    }
+    for (let index = 0; index < icons.length; index += 1) {
+      const spring = icons[index];
+      advanceLift(spring, lastTime, now);
+      iconLift[index] = spring.position * liftGain;
     }
 
     const bodyTarget = bodyInput > 0.075 ? bodyInput : 0;
@@ -191,11 +225,12 @@ export function createDanceMotion() {
     lastTime = now;
     return {
       lift: [
-        springs[0].position * liftGain,
-        springs[1].position * liftGain,
-        springs[2].position * liftGain,
-        springs[3].position * liftGain,
+        windows[0].position * liftGain,
+        windows[1].position * liftGain,
+        windows[2].position * liftGain,
+        windows[3].position * liftGain,
       ],
+      iconLift,
       wavePhases: phases,
       waveStrengths: strengths,
       body: body < 0.002 ? 0 : body * waveGain,
@@ -204,26 +239,33 @@ export function createDanceMotion() {
     };
   }
 
-  return { sample };
+  return { sample, setIcons };
 }
 
 export type LiveSurface = { element: HTMLElement; id: string; kind: SurfaceKind };
 
 export function animateLiveSurfaces(surfaces: readonly LiveSurface[], mode: DanceMode) {
   const range = motionRange(mode);
+  let nextIcon = 0;
   const animations = surfaces
     .filter(({ kind }) => mode !== "windows" || kind === "window")
     .map(({ element, id, kind }) => {
       const seed = regionSeed(id);
       const effect = new KeyframeEffect(element, [], { duration: 1, fill: "both" });
       const animation = new Animation(effect, document.timeline);
-      return { animation, effect, kind, seed, group: Math.min(3, Math.floor(seed * 4)) };
+      return {
+        animation,
+        effect,
+        kind,
+        seed,
+        liftIndex: kind === "icons" ? nextIcon++ : Math.min(3, Math.floor(seed * 4)),
+      };
     });
 
   return {
     draw(frame: DanceFrame) {
-      for (const { animation, effect, kind, seed, group } of animations) {
-        const lift = frame.lift[group];
+      for (const { animation, effect, kind, seed, liftIndex } of animations) {
+        const lift = kind === "icons" ? frame.iconLift[liftIndex] : frame.lift[liftIndex];
         let wave = 0;
         for (let index = 0; index < frame.waveStrengths.length; index += 1) {
           const crest = frame.wavePhases[index] * 1.8 - 0.4;

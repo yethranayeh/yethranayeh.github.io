@@ -14,6 +14,7 @@ export type StageRegion = {
 };
 
 const MAX_EDGE = 1024;
+export const MAX_ICON_SLOTS = 127;
 
 function hashString(value: string): number {
   let hash = 2166136261;
@@ -29,6 +30,10 @@ function hashString(value: string): number {
 /** Stable normalized identity value shared by canvas and DOM motion paths. */
 export function regionSeed(id: string): number {
   return hashString(id) / 0xffffffff;
+}
+
+export function regionSeedCode(id: string): number {
+  return Math.min(126, Math.floor(regionSeed(id) * 127));
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -50,8 +55,8 @@ function smoothstep(edge0: number, edge1: number, value: number): number {
 
 /**
  * Creates a deterministic low-resolution motion field for actual stage regions.
- * R/G encode clamped local coordinates, B identifies a region and A feathers
- * coverage around its bounds. Regions are composited in back-to-front order,
+ * R/G encode clamped local coordinates, B carries an icon slot or window seed,
+ * and A feathers coverage around its bounds. Regions are composited in back-to-front order,
  * with an icon's bounds taking priority over another icon's padding.
  */
 export function createCellMap(
@@ -59,16 +64,17 @@ export function createCellMap(
   height: number,
   regions: readonly StageRegion[],
   mode: DanceMode,
-): { width: number; height: number; pixels: Uint8Array } {
+) {
   const cssWidth = Math.max(0, Number.isFinite(width) ? width : 0);
   const cssHeight = Math.max(0, Number.isFinite(height) ? height : 0);
   const scale = Math.max(1, Math.max(cssWidth, cssHeight) / MAX_EDGE);
   const mapWidth = Math.ceil(cssWidth / scale);
   const mapHeight = Math.ceil(cssHeight / scale);
   const pixels = new Uint8Array(mapWidth * mapHeight * 4);
+  const iconIds: string[] = [];
 
   if (mapWidth === 0 || mapHeight === 0 || mode === "off") {
-    return { width: mapWidth, height: mapHeight, pixels };
+    return { width: mapWidth, height: mapHeight, pixels, iconIds };
   }
 
   const iconBounds = new Uint8Array(mapWidth * mapHeight);
@@ -87,8 +93,13 @@ export function createCellMap(
     const top = clamp(Math.floor((rect.y - padding) / stepY), 0, mapHeight);
     const right = clamp(Math.ceil((rect.x + rect.width + padding) / stepX), 0, mapWidth);
     const bottom = clamp(Math.ceil((rect.y + rect.height + padding) / stepY), 0, mapHeight);
-    const seedCode = Math.min(126, Math.floor(regionSeed(region.id) * 127));
-    const regionCode = isIcon ? 1 + seedCode : 128 + seedCode;
+    if (isIcon && iconIds.length === MAX_ICON_SLOTS) {
+      continue;
+    }
+    const regionCode = isIcon ? iconIds.length + 1 : 128 + regionSeedCode(region.id);
+    if (isIcon) {
+      iconIds.push(region.id);
+    }
 
     for (let y = top; y < bottom; y += 1) {
       const sampleY = (y + 0.5) * stepY;
@@ -124,5 +135,5 @@ export function createCellMap(
     }
   }
 
-  return { width: mapWidth, height: mapHeight, pixels };
+  return { width: mapWidth, height: mapHeight, pixels, iconIds };
 }

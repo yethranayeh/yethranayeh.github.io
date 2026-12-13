@@ -1,7 +1,7 @@
-import type { DanceMode } from "./cellMap";
+import { MAX_ICON_SLOTS, regionSeedCode, type createCellMap, type DanceMode } from "./cellMap";
 import { motionRange, type DanceFrame } from "./motion";
 
-type CellMap = { width: number; height: number; pixels: Uint8Array };
+type CellMap = ReturnType<typeof createCellMap>;
 
 type GridShader = {
   setScene(source: HTMLCanvasElement): void;
@@ -30,6 +30,7 @@ uniform sampler2D windowShadows;
 uniform vec2 viewport;
 uniform vec3 backdrop;
 uniform vec4 lift;
+uniform vec2 iconMotion[${MAX_ICON_SLOTS}];
 uniform vec4 wavePhases;
 uniform vec4 waveStrengths;
 uniform vec4 motion;
@@ -99,9 +100,16 @@ void main() {
   }
 
   bool isWindow = code >= 128.0;
-  float seed = (code - (isWindow ? 128.0 : 1.0)) / 126.0;
-  int group = min(3, int(seed * 4.0));
-  float rise = lift[group];
+  float seed;
+  float rise;
+  if (isWindow) {
+    seed = (code - 128.0) / 126.0;
+    rise = lift[min(3, int(seed * 4.0))];
+  } else {
+    vec2 icon = iconMotion[int(code) - 1];
+    seed = icon.x;
+    rise = icon.y;
+  }
   float wave = dot(waveStrengths, vec4(1.0));
   if (rise + body + wave + chroma == 0.0) {
     return;
@@ -222,6 +230,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   const viewportLocation = gl.getUniformLocation(program, "viewport");
   const backdropLocation = gl.getUniformLocation(program, "backdrop");
   const liftLocation = gl.getUniformLocation(program, "lift");
+  const iconMotionLocation = gl.getUniformLocation(program, "iconMotion[0]");
   const phasesLocation = gl.getUniformLocation(program, "wavePhases");
   const wavesLocation = gl.getUniformLocation(program, "waveStrengths");
   const bodyLocation = gl.getUniformLocation(program, "body");
@@ -243,6 +252,8 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   let sceneHeight = 0;
   let mapWidth = 0;
   let mapHeight = 0;
+  let iconCount = 0;
+  const iconMotion = new Float32Array(MAX_ICON_SLOTS * 2);
   let disposed = false;
 
   return {
@@ -270,13 +281,17 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shadows);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     },
-    setCellMap({ width, height, pixels }, cssWidth, cssHeight, background) {
+    setCellMap({ width, height, pixels, iconIds }, cssWidth, cssHeight, background) {
       if (disposed) {
         return;
       }
       gl.uniform2f(viewportLocation, cssWidth, cssHeight);
       const [red = 0, green = 0, blue = 0] = background.match(/[\d.]+/g) ?? [];
       gl.uniform3f(backdropLocation, Number(red) / 255, Number(green) / 255, Number(blue) / 255);
+      iconCount = iconIds.length;
+      for (let index = 0; index < iconCount; index += 1) {
+        iconMotion[2 * index] = regionSeedCode(iconIds[index]) / 126;
+      }
       gl.activeTexture(gl.TEXTURE1);
       if (mapWidth === width && mapHeight === height) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -307,6 +322,12 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       const { drawingBufferWidth: width, drawingBufferHeight: height } = gl;
       gl.viewport(0, 0, width, height);
       gl.uniform4f(liftLocation, ...frame.lift);
+      if (iconCount > 0) {
+        for (let index = 0; index < iconCount; index += 1) {
+          iconMotion[2 * index + 1] = frame.iconLift[index];
+        }
+        gl.uniform2fv(iconMotionLocation, iconMotion, 0, iconCount * 2);
+      }
       gl.uniform4f(phasesLocation, ...frame.wavePhases);
       gl.uniform4f(wavesLocation, ...frame.waveStrengths);
       gl.uniform1f(bodyLocation, frame.body);
