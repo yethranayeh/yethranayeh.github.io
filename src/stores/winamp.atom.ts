@@ -3,6 +3,7 @@ import { atomWithStorage, createJSONStorage, RESET } from "jotai/utils";
 
 import { brakhageTrack, yshwaTrack } from "@/config/winampMusic";
 import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
+import type { VisualizerMode } from "@/features/Winamp/visualizer/modes";
 import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
 export interface WinampTrack {
@@ -47,6 +48,11 @@ export const demoWinampTrack: WinampTrack = {
 
 export const winampBuiltInTracks: WinampTrack[] = [demoWinampTrack, brakhageTrack, yshwaTrack];
 export const winampTracksAtom = atom<WinampTrack[]>(winampBuiltInTracks);
+export const winampTrackIdAtom = atom<string | null>(null);
+export const winampCurrentTrackAtom = atom((get) => {
+  const trackId = get(winampTrackIdAtom);
+  return get(winampTracksAtom).find(({ id }) => id === trackId);
+});
 export const winampPlaybackStatusAtom = atom<PlaybackStatus | "buffering">("stopped");
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
@@ -100,6 +106,10 @@ export const winampBandsAtom = winampPreferenceAtom<readonly number[]>(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 );
 export const winampPreampAtom = winampPreferenceAtom("portfolio-winamp-eq-preamp", 0);
+export const winampVisualizerModeAtom = winampPreferenceAtom<VisualizerMode>(
+  "portfolio-winamp-visualizer-mode",
+  "spectrum",
+);
 
 export const resetWinampPlaybackPreferencesAtom = atom(null, (_get, set) => {
   set(winampVolumeAtom, RESET);
@@ -111,6 +121,7 @@ export const resetWinampPlaybackPreferencesAtom = atom(null, (_get, set) => {
   set(winampEqEnabledAtom, RESET);
   set(winampBandsAtom, RESET);
   set(winampPreampAtom, RESET);
+  set(winampVisualizerModeAtom, RESET);
 });
 
 const databaseName = "portfolio-winamp-playlist-v2";

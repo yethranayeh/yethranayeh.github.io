@@ -1,14 +1,17 @@
 import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
+import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { abayYoutubeThumbnail, abayYoutubeVideoId } from "@/config/winampStartup";
+import { winampVisualizerModeAtom } from "@/stores/winamp.atom";
 
 import { formatTime } from "./PlayerDisplay";
-import { ModernVisualizer } from "./ModernVisualizer";
+import { ModernVisualizer, VisualizerPicker } from "./ModernVisualizer";
 import { ModernConfigDeck } from "./ModernConfigDeck";
 import { DesktopDanceControls } from "@/features/DesktopDance/DesktopDanceControls";
 import { handleTabKey } from "./tabNavigation";
+import { resolveMode } from "./visualizer/modes";
 import { YoutubeLinkForm } from "./YoutubeLinkForm";
 import { youtubeWatchUrl } from "./youtubePlayer";
 import type { useWinampPlayer } from "./useWinampPlayer";
@@ -43,6 +46,9 @@ export function ModernFullView({
   setHue,
   visible,
   youtubeVisible,
+  youtubeAmbient,
+  setYoutubeAmbient,
+  openVisualizerWindow,
   playbackSelectionId,
   onSelectPlaybackTrack,
   onPlayTrack,
@@ -61,12 +67,17 @@ export function ModernFullView({
   setHue(value: number): void;
   visible: boolean;
   youtubeVisible: boolean;
+  youtubeAmbient: boolean;
+  setYoutubeAmbient(value: boolean): void;
+  openVisualizerWindow(): void;
   playbackSelectionId: string | null;
   onSelectPlaybackTrack(id: string | null): void;
   onPlayTrack(id: string): void;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const youtube = player.track?.youtube;
+  const [preferredMode, setMode] = useAtom(winampVisualizerModeAtom);
+  const visualizerMode = resolveMode(preferredMode, Boolean(youtube));
   const isAbayVideo = youtube?.videoId === abayYoutubeVideoId;
   const youtubeFailure =
     player.error === "notEmbeddable"
@@ -249,16 +260,44 @@ export function ModernFullView({
               </button>
             ))}
           </div>
-          <input
-            className="wa-search-input"
-            type="search"
-            value={isLibrary ? librarySearch : playlistSearch}
-            onChange={(event) =>
-              (isLibrary ? setLibrarySearch : setPlaylistSearch)(event.currentTarget.value)
-            }
-            placeholder={t("searchTracks", { defaultValue: "Search tracks, artists…" })}
-            aria-label={t("searchMediaLibrary", { defaultValue: "Search Media Library" })}
-          />
+          {workspace === "visualizer" ? (
+            <div className="wa-avs-controls">
+              <VisualizerPicker
+                mode={youtube && !youtubeAmbient ? "video" : visualizerMode}
+                ambientOnly={Boolean(youtube)}
+                videoOption={Boolean(youtube)}
+                onChange={(mode) => {
+                  if (mode === "video") {
+                    setYoutubeAmbient(false);
+                  } else {
+                    setMode(mode);
+                    if (youtube) {
+                      setYoutubeAmbient(true);
+                    }
+                  }
+                }}
+              />
+              <button
+                type="button"
+                className="wa-mini-pill"
+                onClick={openVisualizerWindow}
+                data-avs-open-window=""
+              >
+                {t("visualizer.openWindow")}
+              </button>
+            </div>
+          ) : (
+            <input
+              className="wa-search-input"
+              type="search"
+              value={isLibrary ? librarySearch : playlistSearch}
+              onChange={(event) =>
+                (isLibrary ? setLibrarySearch : setPlaylistSearch)(event.currentTarget.value)
+              }
+              placeholder={t("searchTracks", { defaultValue: "Search tracks, artists…" })}
+              aria-label={t("searchMediaLibrary", { defaultValue: "Search Media Library" })}
+            />
+          )}
         </div>
 
         {workspace === "playlist" && (
@@ -501,43 +540,50 @@ export function ModernFullView({
         {workspace === "visualizer" && (
           <>
             <div
-              className={youtube ? "wa-lcd-pane wa-youtube-panel" : "wa-lcd-pane"}
+              className={
+                youtube ? "wa-lcd-pane wa-youtube-panel" : "wa-lcd-pane wa-visualizer-panel"
+              }
               role="tabpanel"
               data-workspace-panel="visualizer"
             >
               {youtube ? (
                 <>
-                  {youtubeFailure ? (
-                    <div
-                      className="wa-youtube-fallback"
-                      style={
-                        isAbayVideo
-                          ? ({
-                              "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
-                            } as CSSProperties)
-                          : undefined
-                      }
-                    >
-                      <div className="wa-youtube-track">
-                        <strong>{player.track?.title}</strong>
-                        {player.track?.artist && <span>{player.track.artist}</span>}
-                      </div>
-                      <p role="status">{t(youtubeFailure)}</p>
-                      <a
-                        className="wa-youtube-cta"
-                        href={youtubeUrl?.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                  <div className="wa-youtube-media" data-ambient={youtubeAmbient || undefined}>
+                    {youtubeFailure ? (
+                      <div
+                        className="wa-youtube-fallback"
+                        style={
+                          isAbayVideo
+                            ? ({
+                                "--wa-youtube-thumbnail": `url("${abayYoutubeThumbnail}")`,
+                              } as CSSProperties)
+                            : undefined
+                        }
                       >
-                        {t("openOnYoutube")}
-                      </a>
-                    </div>
-                  ) : (
-                    <div
-                      className="winamp-youtube-player"
-                      ref={youtubeVisible ? player.setYoutubeHost : undefined}
-                    />
-                  )}
+                        <div className="wa-youtube-track">
+                          <strong>{player.track?.title}</strong>
+                          {player.track?.artist && <span>{player.track.artist}</span>}
+                        </div>
+                        <p role="status">{t(youtubeFailure)}</p>
+                        <a
+                          className="wa-youtube-cta"
+                          href={youtubeUrl?.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {t("openOnYoutube")}
+                        </a>
+                      </div>
+                    ) : (
+                      <div
+                        className="winamp-youtube-player"
+                        ref={youtubeVisible ? player.setYoutubeHost : undefined}
+                      />
+                    )}
+                    {youtubeAmbient && (
+                      <ModernVisualizer mode={visualizerMode} signal={null} visible={visible} />
+                    )}
+                  </div>
                   {!youtubeFailure && (
                     <div className="wa-youtube-status">
                       <span>{t("youtubeLocalAnalysis")}</span>
@@ -548,7 +594,7 @@ export function ModernFullView({
                   )}
                 </>
               ) : (
-                <ModernVisualizer signal={player.signal} visible={visible} />
+                <ModernVisualizer mode={visualizerMode} signal={player.signal} visible={visible} />
               )}
             </div>
             <DesktopDanceControls />

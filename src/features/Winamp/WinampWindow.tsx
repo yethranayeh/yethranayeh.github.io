@@ -6,12 +6,15 @@ import type { WinampSize } from "./ModernGeometry";
 import type { WinampAssetRequest } from "./useWinampPlayer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
+import { winampVisualizerWindow } from "@/config/windowRegistry";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { soundAtom } from "@/stores/soundAtom";
 import { winampPreventsScreensaverAtom } from "@/stores/winamp.atom";
+import { addWindowAtom } from "@/stores/window.atom";
 import { useDesktopDanceSettings } from "@/features/DesktopDance/settings";
 
 import { ModernFullView } from "./ModernFullView";
@@ -42,9 +45,11 @@ const transport = [
 export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
+  const fullscreenShell = useIsMobile();
   const { isPinned, setPinned } = window;
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
+  const addWindow = useSetAtom(addWindowAtom);
   const [preventsScreensaver, setPreventsScreensaver] = useAtom(winampPreventsScreensaverAtom);
   const [preferences] = useState(loadWinampPreferences);
   const [workspace, setWorkspace] = useState<Workspace | null>(preferences.workspace);
@@ -52,6 +57,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
   const desktopDance = useDesktopDanceSettings();
   const [linkEntryOpen, setLinkEntryOpen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [youtubeAmbient, setYoutubeAmbient] = useState(false);
   const [doubleSize, setDoubleSize] = useState(preferences.doubleSize);
   const [shaded, setShaded] = useState(preferences.shaded);
   const [hue, setHue] = useState(preferences.hue);
@@ -121,7 +127,18 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     compactHeight,
     maxWidth,
     maxHeight,
-  } = useModernGeometry(full, doubleSize, customSize, youtubeVisible);
+  } = useModernGeometry(
+    full,
+    doubleSize,
+    customSize,
+    youtubeVisible
+      ? youtubeAmbient
+        ? "videoAndAmbient"
+        : "video"
+      : workspace === "visualizer"
+        ? "audio"
+        : null,
+  );
 
   useEffect(() => {
     if (openTrack) {
@@ -137,6 +154,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     );
   }, []);
   const toggleShade = () => setShaded((value) => !value);
+  const openVisualizerWindow = () => addWindow(winampVisualizerWindow);
   const openFiles = () => fileInput.current?.click();
 
   function openLinkEntry() {
@@ -215,6 +233,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     setAlwaysOnTop(defaults.alwaysOnTop);
     setLinkEntryOpen(false);
     setShowShortcuts(false);
+    setYoutubeAmbient(false);
     setPendingTrackId(null);
     setResetCount((count) => count + 1);
     player.resetSession();
@@ -381,6 +400,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
           checked: workspace === "visualizer",
           action: () => toggleFullView("visualizer"),
         },
+        { label: t("visualizer.openWindow"), action: openVisualizerWindow },
         ...(mobile ? [] : [{ label: t("doubleSize"), checked: doubleSize, action: toggleSize }]),
         { label: t("windowshade"), checked: shaded, action: toggleShade },
       ],
@@ -602,8 +622,11 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
                   closeLinkEntry={() => setLinkEntryOpen(false)}
                   hue={hue}
                   setHue={setHue}
-                  visible={!window.isMinimized}
+                  visible={!window.isMinimized && (!fullscreenShell || window.isActive)}
                   youtubeVisible={window.isActive && !window.isMinimized}
+                  youtubeAmbient={youtubeAmbient}
+                  setYoutubeAmbient={setYoutubeAmbient}
+                  openVisualizerWindow={openVisualizerWindow}
                 />
               )}
               {!mobile && (

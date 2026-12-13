@@ -19,6 +19,7 @@ import {
   winampRepeatAtom,
   winampShuffleAtom,
   winampSignalAtom,
+  winampTrackIdAtom,
   winampTracksAtom,
   winampVolumeAtom,
   type WinampTrack,
@@ -184,7 +185,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
   const { enabled: desktopSoundEnabled } = useAtomValue(soundAtom);
   const sessionRef = useRef<Session | null>(null);
   const startYoutubeRef = useRef<(() => void) | null>(null);
-  const [trackId, setTrackId] = useState<string | null>(null);
+  const trackId = useAtomValue(winampTrackIdAtom);
   const [playbackStatus, setStatus] = useAtom(winampPlaybackStatusAtom);
   const status = playbackStatus === "buffering" ? "playing" : playbackStatus;
   const [position, setPosition] = useState(0);
@@ -293,7 +294,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       if (src && startSeconds !== undefined) {
         media.currentTime = startSeconds;
       }
-      setTrackId(id);
+      store.set(winampTrackIdAtom, id);
       setPosition(session.youtube?.position ?? startSeconds ?? 0);
       setDuration(track?.duration ?? 0);
       setStatus(session.stopping ? "stopped" : "paused");
@@ -813,6 +814,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       session.beatMapJob?.abort();
       session.graph?.dispose();
       setStatus("stopped");
+      store.set(winampTrackIdAtom, null);
       store.set(winampSignalAtom, null);
       store.set(winampBeatMapAtom, null);
     };

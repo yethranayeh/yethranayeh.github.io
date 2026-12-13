@@ -1,7 +1,38 @@
 import type { AppWindow } from "@/stores/window.atom";
 
 import { desktopApps, malwareIcon } from "./desktop";
-import { HelpDialogContent, ShutdownDialogContent, VigenereCipherContent } from "./windowContent";
+import {
+  HelpDialogContent,
+  ShutdownDialogContent,
+  VigenereCipherContent,
+  WinampVisualizerContent,
+} from "./windowContent";
+
+export const winampVisualizerWindow: AppWindow = {
+  id: "winamp-visualizer",
+  titleI18nKey: "content:winamp.visualizer.windowTitle",
+  minimized: false,
+  iconSrc: "/icon/winamp.svg",
+  content: WinampVisualizerContent,
+  WindowProps: {
+    slotProps: {
+      window: {
+        style: {
+          width: "min(960px, calc(100vw - 130px))",
+          height: "min(520px, calc(100svh - 156px))",
+          maxWidth: "calc(100vw - 32px)",
+          maxHeight: "calc(100svh - 100px)",
+          minHeight: 180,
+          display: "flex",
+          flexDirection: "column",
+          resize: "both",
+          overflow: "hidden",
+        },
+      },
+      draggable: { defaultPosition: { x: 104, y: 82 } },
+    },
+  },
+};
 export const helpWindow: AppWindow = {
   id: "help",
   titleI18nKey: "menu:nav.help",
@@ -54,7 +85,12 @@ export function createAppWindow(appKey: AppKey): AppWindow | undefined {
 
 export const appKeys = Object.keys(Apps) as Array<AppKey>;
 
-const allWindows: AppWindow[] = [...desktopApps, helpWindow, shutdownWindow];
+const allWindows: AppWindow[] = [
+  ...desktopApps,
+  helpWindow,
+  shutdownWindow,
+  winampVisualizerWindow,
+];
 
 export function getWindowById(id: string) {
   return allWindows.find((w) => w.id === id);

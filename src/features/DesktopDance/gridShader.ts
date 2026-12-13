@@ -1,5 +1,6 @@
+import { createProgram, createTexture } from "@/utils/webgl";
+
 import type { createCellMap, DanceMode } from "./cellMap";
-import { createProgram, createTexture } from "./glResources";
 import type { IconAtlas } from "./iconAtlas";
 import { createIconShader } from "./iconShader";
 import { membraneShader } from "./membraneShader";

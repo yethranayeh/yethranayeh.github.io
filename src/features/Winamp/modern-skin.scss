@@ -767,15 +767,34 @@
     flex-direction: column;
   }
 
-  .wa-workspace:has(.wa-youtube-panel) {
-    flex-shrink: 0;
+  .wa-workspace:has([data-workspace-panel="visualizer"]) {
+    flex: 1 0 auto;
     overflow: visible;
+  }
+
+  .wa-visualizer-panel {
+    min-height: calc(96px / var(--winamp-scale));
   }
 
   .wa-youtube-panel {
     flex: none;
     gap: 8px;
     padding: 8px 10px;
+  }
+
+  .wa-youtube-media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wa-youtube-media[data-ambient] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 8px;
+  }
+
+  .wa-youtube-media [data-avs-mode] {
+    border-radius: 6px;
   }
 
   .winamp-youtube-player,
@@ -1148,11 +1167,19 @@
     color: #ffffff;
   }
 
-  /* Visualizer Canvas */
-  .wa-vis-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
+  .wa-avs-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wa-avs-controls select {
+    color: #23375e;
+    background: linear-gradient(180deg, #f8fbff, #c4cde1);
+    border: 1px solid #8794ad;
+    border-radius: 5px;
+    padding: 3px 4px;
   }
 
   /* Authentic Winamp 5 Modern Bottom Action Bar (pledit-normal.xml: +ADD, -REM, SEL, MISC, LCD Time) */
@@ -1540,7 +1567,7 @@
       width: 548px;
       overflow-y: auto;
     }
-    .wa-workspace {
+    .wa-workspace:not(:has([data-workspace-panel="visualizer"])) {
       flex: 1 0 175px;
     }
     .wa-bottom-bar {
@@ -1561,6 +1588,15 @@
     }
     .wa-desktop-effects-responses {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wa-youtube-media[data-ambient] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wa-visualizer-panel {
+      min-height: calc(126px / var(--winamp-scale));
+    }
+    .wa-youtube-media [data-avs-mode] {
+      min-height: calc(100px / var(--winamp-scale));
     }
   }
 

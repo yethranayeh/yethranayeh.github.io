@@ -39,6 +39,10 @@ export const windowContent = {
       default: m.ExperiencesWindow,
     })),
   winamp: () => import("@/features/Winamp/WinampWindow").then((m) => ({ default: m.WinampWindow })),
+  winampVisualizer: () =>
+    import("@/features/Winamp/visualizer/VisualizerWindow").then((m) => ({
+      default: m.VisualizerWindow,
+    })),
 
   helpDialog: () =>
     import("@/layout/components/Navbar/StartMenu/HelpDialogContent").then((m) => ({
@@ -118,6 +122,7 @@ export const ComputerContent = lazy(windowContent.computer);
 export const TerminalContent = lazy(windowContent.terminal);
 export const ExperiencesContent = lazy(windowContent.experiences);
 export const WinampContent = lazy(windowContent.winamp);
+export const WinampVisualizerContent = lazy(windowContent.winampVisualizer);
 
 export const HelpDialogContent = lazy(windowContent.helpDialog);
 export const ShutdownDialogContent = lazy(windowContent.shutdownDialog);

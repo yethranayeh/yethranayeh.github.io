@@ -1,79 +1,238 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { WinampSignal, WinampSignalFrame } from "./winampSignal";
+import { createCanvasRenderer } from "./visualizer/canvasRenderer";
+import {
+  ambientModes,
+  isReactive,
+  reactiveModes,
+  usesWebGL,
+  type VisualizerMode,
+} from "./visualizer/modes";
+import type { VisualizerRenderer } from "./visualizer/renderer";
 
-const idleBars = [1, 2, 3, 2, 4, 3, 5, 4, 3, 2, 3, 2, 1, 2, 1, 1, 1, 0.5];
+import styles from "./visualizer/Visualizer.module.scss";
 
-// AVS artwork adapted from rauchg/winamp-ui-sdk src/main.ts at eba07e2 (MIT).
-export function ModernVisualizer({
-  signal,
-  visible,
+type VisibleMode = VisualizerMode | "video";
+
+export function VisualizerPicker({
+  mode,
+  ambientOnly,
+  videoOption = false,
+  onChange,
 }: {
+  mode: VisibleMode;
+  ambientOnly: boolean;
+  videoOption?: boolean;
+  onChange(mode: VisibleMode): void;
+}) {
+  const { t } = useTranslation("content", { keyPrefix: "winamp.visualizer" });
+  return (
+    <select
+      aria-label={t("mode")}
+      className={styles.picker}
+      data-avs-mode-select=""
+      value={mode}
+      onChange={(event) => onChange(event.target.value as VisibleMode)}
+    >
+      {videoOption && <option value="video">{t("video")}</option>}
+      {!ambientOnly && (
+        <optgroup label={t("reactive")}>
+          {reactiveModes.map((name) => (
+            <option key={name} value={name}>
+              {t(name)}
+            </option>
+          ))}
+        </optgroup>
+      )}
+      <optgroup label={t("ambient")}>
+        {ambientModes.map((name) => (
+          <option key={name} value={name}>
+            {t(name)}
+          </option>
+        ))}
+      </optgroup>
+    </select>
+  );
+}
+
+type SurfaceProps = {
+  mode: VisualizerMode;
   signal: WinampSignal | null;
   visible: boolean;
-}) {
-  const { t } = useTranslation("content", { keyPrefix: "winamp" });
+};
+
+export function ModernVisualizer({ mode, signal, visible }: SurfaceProps) {
+  return (
+    <VisualizerCanvas
+      key={mode}
+      mode={mode}
+      signal={isReactive(mode) ? signal : null}
+      visible={visible}
+    />
+  );
+}
+
+function VisualizerCanvas({ mode, signal, visible }: SurfaceProps) {
+  const { t } = useTranslation("content", { keyPrefix: "winamp.visualizer" });
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context || !visible) {
+    if (!canvas || !visible || unavailable) {
       return;
     }
-    const { width, height } = canvas;
+    const surface = canvas;
+    const reactive = isReactive(mode);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let renderer: VisualizerRenderer | null = null;
+    let disposed = false;
+    let inViewport = false;
+    let timestamp: number | undefined;
+    let seconds = 0;
+    let request = 0;
+    let sized = false;
+    let unsubscribe: (() => void) | undefined;
 
-    const draw = (frame?: WinampSignalFrame) => {
-      if (!frame) {
-        context.clearRect(0, 0, width, height);
-      }
-      context.fillStyle = "rgba(10, 22, 54, 0.32)";
-      context.fillRect(0, 0, width, height);
-      const bars = frame?.bars ?? idleBars;
-      const barWidth = (width - 48) / 36;
-      for (let index = 0; index < 36; index++) {
-        const level = Math.min(6, bars[Math.floor(index / 2)]);
-        const barHeight = (level / 6) * height * 0.68;
-        const x = 24 + index * barWidth;
-        const gradient = context.createLinearGradient(0, height - 16 - barHeight, 0, height - 16);
-        gradient.addColorStop(0, "#eef6ff");
-        gradient.addColorStop(0.45, "#74a8ff");
-        gradient.addColorStop(1, "#2652b8");
-        context.fillStyle = gradient;
-        context.fillRect(x + 2, height - 16 - barHeight, barWidth - 4, barHeight);
-      }
+    function stop() {
+      window.cancelAnimationFrame(request);
+      unsubscribe?.();
+      request = 0;
+      unsubscribe = undefined;
+      timestamp = undefined;
+    }
 
-      context.strokeStyle = "#e6f2ff";
-      context.lineWidth = 2.4;
-      context.beginPath();
-      const samples = 96;
-      const wave = frame?.waveform;
-      for (let index = 0; index < samples; index++) {
-        const x = 24 + (index / (samples - 1)) * (width - 48);
-        const offset = wave
-          ? ((wave[Math.floor((index / samples) * wave.length)] - 128) / 128) * 58
-          : 0;
-        const y = height * 0.38 + offset;
-        if (index === 0) {
-          context.moveTo(x, y);
-        } else {
-          context.lineTo(x, y);
+    function fail() {
+      stop();
+      setUnavailable(true);
+    }
+
+    function paint(now: number, frame?: WinampSignalFrame) {
+      if (!renderer) {
+        return;
+      }
+      const elapsed = timestamp === undefined ? 0 : Math.min(0.06, (now - timestamp) / 1000);
+      seconds += elapsed;
+      timestamp = now;
+      renderer.draw(seconds, elapsed, frame);
+    }
+
+    function tick(now: number) {
+      paint(now);
+      request = window.requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      stop();
+      if (!renderer || !inViewport || document.hidden || !resize()) {
+        return;
+      }
+      // Quiet reactive modes get one resting frame. The audio signal owns their clock.
+      if (reactive && signal) {
+        unsubscribe = signal.subscribe((frame) => paint(frame.now, frame));
+      } else if (!reactive && !reducedMotion.matches) {
+        request = window.requestAnimationFrame(tick);
+      } else {
+        paint(performance.now());
+      }
+    }
+
+    function resize() {
+      const { width, height } = surface.getBoundingClientRect();
+      if (!renderer || !width || !height) {
+        return false;
+      }
+      const maxPixels = mode === "maze" ? 260_000 : 600_000;
+      const scale = Math.min(
+        window.devicePixelRatio || 1,
+        1.5,
+        Math.sqrt(maxPixels / (width * height)),
+      );
+      const nextWidth = Math.max(1, Math.round(width * scale));
+      const nextHeight = Math.max(1, Math.round(height * scale));
+      if (surface.width !== nextWidth || surface.height !== nextHeight) {
+        surface.width = nextWidth;
+        surface.height = nextHeight;
+        sized = false;
+      }
+      if (!sized) {
+        try {
+          renderer.resize();
+          sized = true;
+        } catch {
+          fail();
+          return false;
         }
       }
-      context.stroke();
+      return true;
+    }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting;
+      sync();
+    });
+    const dimensions = new ResizeObserver(sync);
+    intersection.observe(surface);
+    dimensions.observe(surface);
+    document.addEventListener("visibilitychange", sync);
+    reducedMotion.addEventListener("change", sync);
+    window.addEventListener("resize", sync);
+    surface.addEventListener("webglcontextlost", fail);
+
+    const pending = usesWebGL(mode)
+      ? import("./visualizer/glRenderer").then(({ createGlRenderer }) => {
+          return disposed ? null : createGlRenderer(surface, mode);
+        })
+      : Promise.resolve(createCanvasRenderer(surface, mode));
+
+    void pending
+      .then((result) => {
+        if (disposed) {
+          result?.dispose?.();
+        } else if (result) {
+          renderer = result;
+          sync();
+        } else {
+          fail();
+        }
+      })
+      .catch(() => {
+        if (!disposed) {
+          fail();
+        }
+      });
+
+    return () => {
+      disposed = true;
+      stop();
+      renderer?.dispose?.();
+      intersection.disconnect();
+      dimensions.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reducedMotion.removeEventListener("change", sync);
+      window.removeEventListener("resize", sync);
+      surface.removeEventListener("webglcontextlost", fail);
     };
-    draw();
-    return signal?.subscribe(draw);
-  }, [signal, visible]);
+  }, [mode, signal, unavailable, visible]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="wa-vis-canvas"
-      width={880}
-      height={240}
-      aria-label={t("audioVisualizer")}
-    />
+    <div className={styles.surface} data-avs-mode={mode}>
+      {unavailable ? (
+        <p className={styles.message} role="status">
+          {t("unavailable")}
+        </p>
+      ) : (
+        <canvas
+          className={styles.canvas}
+          ref={canvasRef}
+          width={1}
+          height={1}
+          role="img"
+          aria-label={t(mode)}
+        />
+      )}
+    </div>
   );
 }
