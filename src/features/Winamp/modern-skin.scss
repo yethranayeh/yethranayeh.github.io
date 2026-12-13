@@ -1227,9 +1227,8 @@
   .winamp-menu-popup {
     position: absolute;
     z-index: 1;
-    top: 37px;
-    left: var(--menu-x);
     display: grid;
+    width: max-content;
     font-size: 19px;
 
     button {
@@ -1243,12 +1242,6 @@
     }
   }
 
-  .winamp-menu-popup[data-menu="view"],
-  .winamp-menu-popup[data-menu="help"] {
-    left: auto;
-    right: 12px;
-  }
-
   .winamp-menubar:is(:lang(de), :lang(tr)) {
     display: flex;
     gap: 5px;
@@ -1259,14 +1252,6 @@
     }
     .winamp-menu-trigger-btn {
       position: relative;
-      left: auto;
-    }
-    .winamp-menu-popup {
-      left: 0;
-      right: auto;
-    }
-    > div:last-child .winamp-menu-popup {
-      right: 0;
       left: auto;
     }
   }

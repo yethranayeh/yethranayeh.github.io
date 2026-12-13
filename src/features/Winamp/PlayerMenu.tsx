@@ -1,5 +1,4 @@
-import type { CSSProperties } from "react";
-
+import { autoUpdate, shift, useFloating } from "@floating-ui/react-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -12,11 +11,15 @@ export type MenuItem = {
 };
 export type PlayerMenuGroup = { id: string; label: string; items: MenuItem[] };
 
-const menuPositions = [16, 96, 187, 317, 418];
-
 export function PlayerMenu({ groups }: { groups: PlayerMenuGroup[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const { i18n } = useTranslation();
+  const { refs, floatingStyles } = useFloating<HTMLButtonElement>({
+    placement: "bottom-start",
+    middleware: [shift({ padding: 8 })],
+    whileElementsMounted: autoUpdate,
+    transform: false,
+  });
 
   return (
     <nav className="winamp-menubar" aria-label="Winamp" lang={i18n.resolvedLanguage}>
@@ -58,6 +61,7 @@ export function PlayerMenu({ groups }: { groups: PlayerMenuGroup[] }) {
         >
           <button
             type="button"
+            ref={open === index ? refs.setReference : undefined}
             className={`winamp-menu-trigger-btn winamp-menu-trigger--${id}`}
             aria-expanded={open === index}
             onClick={() => setOpen(open === index ? null : index)}
@@ -67,10 +71,11 @@ export function PlayerMenu({ groups }: { groups: PlayerMenuGroup[] }) {
           </button>
           {open === index && (
             <div
+              ref={refs.setFloating}
               className="winamp-menu-popup"
               data-slot="menu-content"
               data-menu={id}
-              style={{ "--menu-x": `${menuPositions[index]}px` } as CSSProperties}
+              style={floatingStyles}
             >
               {items.map((item) => (
                 <button
