@@ -6,6 +6,7 @@ type CellMap = { width: number; height: number; pixels: Uint8Array };
 type GridShader = {
   setScene(source: HTMLCanvasElement): void;
   setCellMap(map: CellMap, cssWidth: number, cssHeight: number, background: string): void;
+  setOcclusion(mask: HTMLCanvasElement, shadows: HTMLCanvasElement): void;
   draw(frame: DanceFrame): void;
   dispose(): void;
 };
@@ -24,6 +25,8 @@ precision highp float;
 
 uniform sampler2D scene;
 uniform sampler2D cellMap;
+uniform sampler2D occlusion;
+uniform sampler2D windowShadows;
 uniform vec2 viewport;
 uniform vec3 backdrop;
 uniform vec4 lift;
@@ -68,7 +71,8 @@ void main() {
   vec4 cell = texture(cellMap, uv);
   float code = round(cell.b * 255.0);
   color = vec4(0.0);
-  if (code == 0.0 || cell.a == 0.0) {
+  float visible = 1.0 - texture(occlusion, uv).a;
+  if (code == 0.0 || cell.a == 0.0 || visible <= 0.0) {
     return;
   }
 
@@ -106,7 +110,10 @@ void main() {
     sampleColor.rgb = clamp(sampleColor.rgb * (1.0 + relief * material * interior * 0.36), 0.0, 1.0);
   }
 
-  float alpha = cell.a * sampleColor.a;
+  // Shadows stay in screen space while the desktop moves underneath them.
+  vec4 shadow = texture(windowShadows, uv);
+  sampleColor.rgb = shadow.rgb + sampleColor.rgb * (1.0 - shadow.a);
+  float alpha = cell.a * sampleColor.a * visible;
   color = vec4(sampleColor.rgb * alpha, alpha);
 }`;
 
@@ -176,9 +183,11 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   }
   const sceneTexture = createTexture(gl, gl.TEXTURE0, gl.LINEAR);
   const mapTexture = createTexture(gl, gl.TEXTURE1, gl.NEAREST);
-  if (!sceneTexture || !mapTexture) {
-    gl.deleteTexture(sceneTexture);
-    gl.deleteTexture(mapTexture);
+  const maskTexture = createTexture(gl, gl.TEXTURE2, gl.NEAREST);
+  const shadowTexture = createTexture(gl, gl.TEXTURE3, gl.LINEAR);
+  const textures = [sceneTexture, mapTexture, maskTexture, shadowTexture];
+  if (textures.some((texture) => !texture)) {
+    textures.forEach((texture) => gl.deleteTexture(texture));
     gl.deleteProgram(program);
     return null;
   }
@@ -186,6 +195,8 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   gl.useProgram(program);
   gl.uniform1i(gl.getUniformLocation(program, "scene"), 0);
   gl.uniform1i(gl.getUniformLocation(program, "cellMap"), 1);
+  gl.uniform1i(gl.getUniformLocation(program, "occlusion"), 2);
+  gl.uniform1i(gl.getUniformLocation(program, "windowShadows"), 3);
   const viewportLocation = gl.getUniformLocation(program, "viewport");
   const backdropLocation = gl.getUniformLocation(program, "backdrop");
   const liftLocation = gl.getUniformLocation(program, "lift");
@@ -224,6 +235,17 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
         sceneWidth = source.width;
         sceneHeight = source.height;
       }
+    },
+    setOcclusion(mask, shadows) {
+      if (disposed) {
+        return;
+      }
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shadows);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     },
     setCellMap({ width, height, pixels }, cssWidth, cssHeight, background) {
       if (disposed) {
@@ -276,8 +298,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       disposed = true;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(null);
-      gl.deleteTexture(sceneTexture);
-      gl.deleteTexture(mapTexture);
+      textures.forEach((texture) => gl.deleteTexture(texture));
       gl.deleteProgram(program);
     },
   };

@@ -1,6 +1,7 @@
 import type { StageRect, StageRegion } from "./cellMap";
 import type { LiveSurface } from "./motion";
 import type { StageCaptureSource } from "./stageCapture";
+import { playerOverlaySelector, readOcclusion, type OcclusionLayer } from "./stageOcclusion";
 
 const windowSelector = "[data-desktop-window]";
 const specialContent = "canvas, iframe, video, object, embed";
@@ -43,6 +44,7 @@ function getIconBounds(icon: HTMLElement) {
 export function readStageLayout(desktop: HTMLElement) {
   const sources: StageCaptureSource[] = [];
   const regions: StageRegion[] = [];
+  const occlusion: OcclusionLayer[] = [];
   const liveSurfaces: LiveSurface[] = [];
   const observed = [desktop];
   const icons = desktop.querySelector<HTMLElement>("[data-desktop-icons]");
@@ -78,33 +80,44 @@ export function readStageLayout(desktop: HTMLElement) {
     const protectedWindow =
       element.dataset.desktopWindow === "winamp" || Boolean(element.querySelector(specialContent));
     const id = element.dataset.desktopWindow || element.dataset.testid || `window-${index}`;
-    regions.push({ id, kind: protectedWindow ? "protected" : "window", rect });
+    occlusion.push(readOcclusion(visualRoot, rect, protectedWindow));
     if (!protectedWindow) {
+      regions.push({ id, kind: "window", rect });
       sources.push({ element, ...rect });
       liveSurfaces.push({ element, id, kind: "window" });
     }
   }
 
-  for (const [index, layer] of Array.from(
-    desktop.querySelectorAll<HTMLElement>(protectedSelector),
-  ).entries()) {
+  for (const layer of desktop.querySelectorAll<HTMLElement>(protectedSelector)) {
     observed.push(layer);
-    for (const [childIndex, child] of Array.from(layer.children).entries()) {
+    for (const child of layer.children) {
       if (child instanceof HTMLElement) {
         const rect = visibleRect(child);
         if (rect) {
-          regions.push({ id: `overlay-${index}-${childIndex}`, kind: "protected", rect });
+          occlusion.push(readOcclusion(child, rect, true));
         }
       }
     }
   }
 
-  return { sources, regions, observed, liveSurfaces };
+  return { sources, regions, occlusion, observed, liveSurfaces };
 }
 
 export function affectsStage(mutation: MutationRecord) {
   const target = mutation.target;
   const element = target instanceof Element ? target : target.parentElement;
   const player = element?.closest("[data-desktop-window='winamp']");
-  return !player || target === player || element?.matches("[data-winamp-modern]") === true;
+  if (
+    !player ||
+    target === player ||
+    element?.matches(`[data-winamp-modern], ${playerOverlaySelector}`)
+  ) {
+    return true;
+  }
+  return (
+    mutation.type === "childList" &&
+    [...mutation.addedNodes, ...mutation.removedNodes].some(
+      (node) => node instanceof Element && node.matches(playerOverlaySelector),
+    )
+  );
 }

@@ -9,12 +9,11 @@ export type StageRect = {
 
 export type StageRegion = {
   id: string;
-  kind: "icons" | "window" | "protected";
+  kind: "icons" | "window";
   rect: StageRect;
 };
 
 const MAX_EDGE = 1024;
-const PROTECT_GUARD_PX = 22;
 
 function hashString(value: string): number {
   let hash = 2166136261;
@@ -81,24 +80,13 @@ export function createCellMap(
     if (!validRect(rect) || (mode === "windows" && isIcon)) {
       continue;
     }
-    const protectedSurface = region.kind === "protected";
     // Keep room for simultaneous lift, refraction, and the color samples at an edge.
     const fullCoveragePadding = mode === "subtle" ? (isIcon ? 12 : 9) : isIcon ? 22 : 20;
-    const padding = protectedSurface ? PROTECT_GUARD_PX : fullCoveragePadding + 8;
+    const padding = fullCoveragePadding + 8;
     const left = clamp(Math.floor((rect.x - padding) / stepX), 0, mapWidth);
     const top = clamp(Math.floor((rect.y - padding) / stepY), 0, mapHeight);
     const right = clamp(Math.ceil((rect.x + rect.width + padding) / stepX), 0, mapWidth);
     const bottom = clamp(Math.ceil((rect.y + rect.height + padding) / stepY), 0, mapHeight);
-    if (protectedSurface) {
-      for (let y = top; y < bottom; y += 1) {
-        const start = y * mapWidth + left;
-        const end = y * mapWidth + right;
-        pixels.fill(0, start * 4, end * 4);
-        iconBounds.fill(0, start, end);
-      }
-      continue;
-    }
-
     const seedCode = Math.min(126, Math.floor(regionSeed(region.id) * 127));
     const regionCode = isIcon ? 1 + seedCode : 128 + seedCode;
 

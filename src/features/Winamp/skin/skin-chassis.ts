@@ -263,7 +263,7 @@ export function renderChassisSvg(): string {
     </defs>
 
     <!-- Outer window frame (shadow handled by GPU-composited CSS on <winamp-window> to avoid SVG filter thrash during resize) -->
-    <rect id="chassis-shadow-rect" x="3" y="6" width="920" height="423" rx="19" ry="19" fill="#1b2030" />
+    <rect id="chassis-shadow-rect" data-avs-outline="" x="3" y="6" width="920" height="423" rx="19" ry="19" fill="#1b2030" />
 
     <g clip-path="url(#windowClip)">
       <!-- Integrated Winamp 5 Modern Full View Lower Metallic Hull (visible when dH > 0) -->

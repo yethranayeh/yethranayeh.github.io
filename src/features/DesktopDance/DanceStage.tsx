@@ -7,6 +7,7 @@ import { createGridShader } from "./gridShader";
 import { animateLiveSurfaces, createDanceMotion, type DanceMix } from "./motion";
 import { createStageCapture } from "./stageCapture";
 import { affectsStage, readStageLayout } from "./stageLayout";
+import { createOcclusionRaster } from "./stageOcclusion";
 
 import styles from "./DanceStage.module.scss";
 
@@ -109,6 +110,7 @@ export default function DanceStage({
     stage.dataset.captureMode = liveCapture ? "live" : "snapshot";
 
     let shader: ReturnType<typeof createGridShader> = null;
+    let occlusion: ReturnType<typeof createOcclusionRaster> = null;
     let capture: ReturnType<typeof createStageCapture> = null;
     let liveMotion: ReturnType<typeof animateLiveSurfaces> | undefined;
     let capturedSource: HTMLCanvasElement | undefined;
@@ -172,7 +174,7 @@ export default function DanceStage({
         }
       }
 
-      if (!capture || !shader) {
+      if (!capture || !shader || !occlusion) {
         liveMotion = animateLiveSurfaces(layout.liveSurfaces, mode);
         showStage();
         return;
@@ -193,6 +195,8 @@ export default function DanceStage({
       capturedSource = undefined;
       const background = getComputedStyle(document.body).backgroundColor;
       shader.setCellMap(map, width, height, background);
+      occlusion.draw(layout.occlusion, pixelWidth, pixelHeight, width, height);
+      shader.setOcclusion(occlusion.mask, occlusion.shadows);
       acceptingCapture = true;
       capture.setScene(width, height, scale, background, layout.sources);
       if (capture) {
@@ -216,7 +220,8 @@ export default function DanceStage({
         fallBack,
       );
       if (capture) {
-        shader = createGridShader(shaderCanvas, mode);
+        occlusion = createOcclusionRaster();
+        shader = occlusion ? createGridShader(shaderCanvas, mode) : null;
         if (!shader) {
           capture.dispose();
           capture = null;
