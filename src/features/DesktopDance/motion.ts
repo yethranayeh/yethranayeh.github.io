@@ -2,13 +2,14 @@ import { regionSeed, type DanceMode } from "./cellMap";
 
 type SurfaceKind = "icons" | "window";
 
-export type DanceMix = Readonly<{ lift: number; wave: number; color: number }>;
+export type DanceMix = Readonly<{ lift: number; wave: number; color: number; depth: number }>;
 
 export type DanceFrame = {
   lift: readonly [number, number, number, number];
   iconLift: Float32Array;
   wavePhases: readonly [number, number, number, number];
   waveStrengths: readonly [number, number, number, number];
+  depth: { approach: number; retreat: number };
   body: number;
   color: number;
   time: number;
@@ -20,8 +21,8 @@ const MAX_KICK_VELOCITY = SPRING_OMEGA * Math.E;
 
 export function motionRange(mode: DanceMode) {
   return mode === "subtle"
-    ? { iconLift: 8, windowLift: 4, iconBend: 3, windowBend: 4 }
-    : { iconLift: 14, windowLift: 9, iconBend: 6, windowBend: 9 };
+    ? { iconLift: 8, windowLift: 4, iconBend: 3, windowBend: 4, iconDepth: 0.035 }
+    : { iconLift: 14, windowLift: 9, iconBend: 6, windowBend: 9, iconDepth: 0.06 };
 }
 
 function clamp(value: number, min = 0, max = 1) {
@@ -78,7 +79,7 @@ function advanceLift(spring: LiftSpring, previous: number, now: number) {
   }
 }
 
-export function createDepthMotion() {
+function createDepthMotion() {
   const approach = { position: 0, velocity: 0 };
   const retreat = { position: 0, velocity: 0 };
   let lastTime: number | undefined;
@@ -108,8 +109,13 @@ export function createDepthMotion() {
   };
 }
 
+export function iconDepthScale(slot: number, depth: DanceFrame["depth"], range: number) {
+  return 1 + range * (slot % 2 === 0 ? depth.approach : -depth.retreat);
+}
+
 /** Stateful, deterministic audio-to-motion mapping. `nowMs` is a monotonic clock. */
 export function createDanceMotion() {
+  const sampleDepth = createDepthMotion();
   const windows = Array.from({ length: 4 }, createLiftSpring);
   let icons: LiftSpring[] = [];
   let iconIds: readonly string[] = [];
@@ -223,6 +229,8 @@ export function createDanceMotion() {
     }
 
     lastTime = now;
+    const depth = sampleDepth(now * 1000, { kick, wave });
+    const depthGain = clamp(gains.depth);
     return {
       lift: [
         windows[0].position * liftGain,
@@ -233,6 +241,7 @@ export function createDanceMotion() {
       iconLift,
       wavePhases: phases,
       waveStrengths: strengths,
+      depth: { approach: depth.approach * depthGain, retreat: depth.retreat * depthGain },
       body: body < 0.002 ? 0 : body * waveGain,
       color: color < 0.002 ? 0 : color * colorGain,
       time: now,
@@ -273,7 +282,9 @@ export function animateLiveSurfaces(surfaces: readonly LiveSurface[], mode: Danc
           wave += frame.waveStrengths[index] * Math.exp(-20 * distance * distance);
         }
         const sway = Math.min(1, wave + frame.body * 0.18);
-        if (lift + sway < 0.003) {
+        const depth =
+          kind === "icons" ? iconDepthScale(liftIndex, frame.depth, range.iconDepth) : 1;
+        if (lift + sway < 0.003 && Math.abs(depth - 1) < 0.0005) {
           if (animation.currentTime !== null) {
             animation.cancel();
           }
@@ -285,7 +296,11 @@ export function animateLiveSurfaces(surfaces: readonly LiveSurface[], mode: Danc
         const y = -rise * lift - flex * sway * 0.3;
         const stretch = Math.min(0.018, (flex * sway) / (kind === "window" ? 270 : 140));
         effect.setKeyframes([
-          { translate: `${x}px ${y}px`, scale: `${1 + stretch} ${1 - stretch * 0.4}`, offset: 0 },
+          {
+            translate: `${x}px ${y}px`,
+            scale: `${depth * (1 + stretch)} ${depth * (1 - stretch * 0.4)}`,
+            offset: 0,
+          },
         ]);
         animation.currentTime = 0;
       }

@@ -1,4 +1,4 @@
-export type DanceMode = "off" | "subtle" | "full" | "depth" | "windows";
+export type DanceMode = "off" | "subtle" | "full" | "windows";
 
 export type StageRect = {
   x: number;

@@ -18,7 +18,7 @@ function getStackingLevel(element: HTMLElement) {
   return Number(getComputedStyle(element).zIndex) || 0;
 }
 
-export function getIconBounds(icon: HTMLElement) {
+function getIconBounds(icon: HTMLElement) {
   const bounds = visibleRect(icon);
   if (!bounds) {
     return;
@@ -43,6 +43,7 @@ export function getIconBounds(icon: HTMLElement) {
 
 export function readStageLayout(desktop: HTMLElement) {
   const sources: StageCaptureSource[] = [];
+  const iconSources: StageCaptureSource[] = [];
   const regions: StageRegion[] = [];
   const occlusion: OcclusionLayer[] = [];
   const liveSurfaces: LiveSurface[] = [];
@@ -57,6 +58,7 @@ export function readStageLayout(desktop: HTMLElement) {
       if (rect) {
         const id = icon.dataset.desktopIcon ?? "";
         regions.push({ id, kind: "icons", rect });
+        iconSources.push({ element: icon, ...rect });
         liveSurfaces.push({ element: icon, id, kind: "icons" });
       }
     }
@@ -100,7 +102,7 @@ export function readStageLayout(desktop: HTMLElement) {
     }
   }
 
-  return { sources, regions, occlusion, observed, liveSurfaces };
+  return { sources, iconSources, regions, occlusion, observed, liveSurfaces };
 }
 
 export function affectsStage(mutation: MutationRecord) {

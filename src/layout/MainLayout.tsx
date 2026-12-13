@@ -62,7 +62,6 @@ export default function MainLayout() {
   const startAutomaticScreensaver = useSetAtom(startAutomaticScreensaverAtom);
   const screensaverEnabled = !isDevMode && isLoggedIn && !loading;
   const desktopRef = useRef<HTMLElement>(null);
-  const [depthRoot, setDepthRoot] = useState<HTMLDivElement | null>(null);
 
   useAssetPreload(Object.values(startMenuIcons));
 
@@ -151,7 +150,6 @@ export default function MainLayout() {
 
           <main ref={desktopRef} className={styles.main}>
             <DesktopOutlet />
-            <div ref={setDepthRoot} />
 
             <Suspense fallback={<Loader />}>
               <Outlet />
@@ -163,11 +161,7 @@ export default function MainLayout() {
         </MalwareBoundary>
       </AuthContext.Provider>
 
-      <DesktopDance
-        desktopRef={desktopRef}
-        depthRoot={depthRoot}
-        screensaverActive={!isDevMode && isScreensaverActive}
-      />
+      <DesktopDance desktopRef={desktopRef} screensaverActive={!isDevMode && isScreensaverActive} />
       <MalwareHost />
 
       {!isDevMode && isScreensaverActive && (

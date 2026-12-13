@@ -1,6 +1,5 @@
 import { useAtomValue } from "jotai";
 import { lazy, Suspense, useSyncExternalStore, type RefObject } from "react";
-import { createPortal } from "react-dom";
 
 import { malwareAtom } from "@/features/Malware/state";
 import { winampSignalAtom } from "@/stores/winamp.atom";
@@ -9,7 +8,6 @@ import { windowsAtom } from "@/stores/window.atom";
 import { useDesktopDanceSettings } from "./settings";
 
 const DanceStage = lazy(() => import("./DanceStage"));
-const DepthStage = lazy(() => import("./DepthStage"));
 
 function subscribeVisibility(listener: () => void) {
   document.addEventListener("visibilitychange", listener);
@@ -22,11 +20,9 @@ function isPageVisible() {
 
 export function DesktopDance({
   desktopRef,
-  depthRoot,
   screensaverActive,
 }: {
   desktopRef: RefObject<HTMLElement>;
-  depthRoot: HTMLElement | null;
   screensaverActive: boolean;
 }) {
   const { mode, intensity, mix } = useDesktopDanceSettings();
@@ -43,7 +39,10 @@ export function DesktopDance({
     player.minimized ||
     mode === "off" ||
     intensity === 0 ||
-    (mix.lift === 0 && mix.wave === 0 && (mode === "depth" || mix.color === 0)) ||
+    (mix.lift === 0 &&
+      mix.wave === 0 &&
+      mix.color === 0 &&
+      (mix.depth === 0 || mode === "windows")) ||
     screensaverActive ||
     phase !== "idle"
   ) {
@@ -52,21 +51,13 @@ export function DesktopDance({
 
   return (
     <Suspense fallback={null}>
-      {mode === "depth" ? (
-        depthRoot &&
-        createPortal(
-          <DepthStage desktopRef={desktopRef} intensity={intensity} mix={mix} signal={signal} />,
-          depthRoot,
-        )
-      ) : (
-        <DanceStage
-          desktopRef={desktopRef}
-          mode={mode}
-          intensity={intensity}
-          mix={mix}
-          signal={signal}
-        />
-      )}
+      <DanceStage
+        desktopRef={desktopRef}
+        mode={mode}
+        intensity={intensity}
+        mix={mix}
+        signal={signal}
+      />
     </Suspense>
   );
 }

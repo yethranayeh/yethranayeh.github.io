@@ -1,13 +1,18 @@
-import { MAX_ICON_SLOTS, regionSeedCode, type createCellMap, type DanceMode } from "./cellMap";
+import type { createCellMap, DanceMode } from "./cellMap";
+import { createProgram, createTexture } from "./glResources";
+import type { IconAtlas } from "./iconAtlas";
+import { createIconShader } from "./iconShader";
+import { membraneShader } from "./membraneShader";
 import { motionRange, type DanceFrame } from "./motion";
 
 type CellMap = ReturnType<typeof createCellMap>;
 
 type GridShader = {
   setScene(source: HTMLCanvasElement): void;
+  setIconAtlas(source: HTMLCanvasElement, atlas: IconAtlas): void;
   setCellMap(map: CellMap, cssWidth: number, cssHeight: number, background: string): void;
   setOcclusion(mask: HTMLCanvasElement, shadows: HTMLCanvasElement): void;
-  draw(frame: DanceFrame, inspectMask: boolean): void;
+  draw(frame: DanceFrame, inspectMask: boolean): boolean;
   dispose(): void;
 };
 
@@ -27,47 +32,20 @@ uniform sampler2D scene;
 uniform sampler2D cellMap;
 uniform sampler2D occlusion;
 uniform sampler2D windowShadows;
+uniform sampler2D iconLayer;
 uniform vec2 viewport;
 uniform vec3 backdrop;
 uniform vec4 lift;
-uniform vec2 iconMotion[${MAX_ICON_SLOTS}];
-uniform vec4 wavePhases;
-uniform vec4 waveStrengths;
-uniform vec4 motion;
+uniform vec2 windowMotion;
 uniform float edgeColorLimit;
-uniform float body;
 uniform float chroma;
-uniform float time;
 uniform bool inspectMask;
+uniform bool composeIcons;
 
 in vec2 uv;
 out vec4 color;
 
-vec2 membraneSlope(vec2 local, float seed) {
-  vec2 slope = vec2(0.0);
-  if (body > 0.0) {
-    vec2 center = vec2(0.35 * sin(time * 1.6 + seed * 2.4), -0.12);
-    vec2 point = local - center;
-    slope -= 2.8 * point * (body * 0.47 * exp(-1.4 * dot(point, point)));
-  }
-
-  // A diagonal crest crosses the horizontal chrome as well as the contents.
-  vec2 travel = normalize(vec2(1.0, mix(0.55, 0.9, seed)));
-  vec2 across = vec2(-travel.y, travel.x);
-  float span = dot(local, travel);
-  float flank = dot(local, across) + 0.12;
-  for (int i = 0; i < 4; i++) {
-    if (waveStrengths[i] <= 0.0) {
-      continue;
-    }
-    float leadingEdge = mix(-1.72, 1.72, wavePhases[i]);
-    float distanceToCrest = span - leadingEdge;
-    float height = waveStrengths[i] *
-      exp(-7.0 * distanceToCrest * distanceToCrest - 1.25 * flank * flank);
-    slope -= height * (14.0 * distanceToCrest * travel + 2.5 * flank * across);
-  }
-  return slope / (2.1 + length(slope));
-}
+${membraneShader}
 
 vec4 maskOverlay(float covered, float shadow, float motionCoverage) {
   float visible = 1.0 - covered;
@@ -93,23 +71,27 @@ void main() {
   float code = round(cell.b * 255.0);
   float covered = texture(occlusion, uv).a;
   float visible = 1.0 - covered;
-  vec4 overlay = inspectMask ? maskOverlay(covered, texture(windowShadows, uv).a, cell.a) : vec4(0.0);
+  vec4 shadow = texture(windowShadows, uv);
+  vec4 icons = composeIcons ? texture(iconLayer, vec2(uv.x, 1.0 - uv.y)) : vec4(0.0);
+  vec4 overlay = inspectMask ? maskOverlay(covered, shadow.a, max(cell.a, icons.a)) : vec4(0.0);
   color = overlay;
-  if (code == 0.0 || cell.a == 0.0 || visible <= 0.0) {
+  if (visible <= 0.0) {
     return;
   }
 
-  bool isWindow = code >= 128.0;
-  float seed;
-  float rise;
-  if (isWindow) {
-    seed = (code - 128.0) / 126.0;
-    rise = lift[min(3, int(seed * 4.0))];
-  } else {
-    vec2 icon = iconMotion[int(code) - 1];
-    seed = icon.x;
-    rise = icon.y;
+  // Where no warped window is drawn, the live window still sits in front of the icons.
+  vec4 exposedIcons = vec4(0.0);
+  if (icons.a > 0.0) {
+    float exposed = (1.0 - texture(scene, uv).a) * visible;
+    exposedIcons = vec4(shadow.rgb * icons.a + icons.rgb * (1.0 - shadow.a), icons.a) * exposed;
   }
+  color = overlay + exposedIcons * (1.0 - overlay.a);
+  if (code < 128.0 || cell.a == 0.0) {
+    return;
+  }
+
+  float seed = (code - 128.0) / 126.0;
+  float rise = lift[min(3, int(seed * 4.0))];
   float wave = dot(waveStrengths, vec4(1.0));
   if (rise + body + wave + chroma == 0.0) {
     return;
@@ -117,16 +99,16 @@ void main() {
 
   vec2 local = cell.rg * 2.0 - 1.0;
   vec2 slope = membraneSlope(local, seed);
-  float flex = isWindow ? motion.w : motion.z;
-  vec2 offset = slope * flex + vec2((0.5 - seed) * rise, (isWindow ? motion.y : motion.x) * rise);
+  vec2 offset = slope * windowMotion.y + vec2((0.5 - seed) * rise, windowMotion.x * rise);
   vec2 at = uv + offset * cell.a / viewport;
   vec4 sampleColor = texture(scene, at);
 
   if (chroma > 0.0) {
     // Refraction separates the sampled edges. Flat areas keep their color.
     vec2 fringe = vec2(1.0, mix(-0.20, 0.35, seed)) * chroma * edgeColorLimit * cell.a / viewport;
-    sampleColor.r = texture(scene, at + fringe).r;
-    sampleColor.b = texture(scene, at - fringe).b;
+    vec4 red = texture(scene, at + fringe);
+    vec4 blue = texture(scene, at - fringe);
+    sampleColor = vec4(red.r, sampleColor.g, blue.b, max(sampleColor.a, max(red.a, blue.a)));
   }
 
   if (body + wave > 0.0) {
@@ -140,60 +122,16 @@ void main() {
     sampleColor.rgb = clamp(sampleColor.rgb * (1.0 + relief * material * interior * 0.36), 0.0, 1.0);
   }
 
-  // Shadows stay in screen space while the desktop moves underneath them.
-  vec4 shadow = texture(windowShadows, uv);
+  if (composeIcons) {
+    // The pair of transparent captures lets a moving window reveal the icon underneath.
+    vec3 desktop = icons.rgb + backdrop * (1.0 - icons.a);
+    sampleColor = vec4(sampleColor.rgb + desktop * (1.0 - sampleColor.a), 1.0);
+  }
   sampleColor.rgb = shadow.rgb + sampleColor.rgb * (1.0 - shadow.a);
   float alpha = cell.a * sampleColor.a * visible;
-  color = overlay + vec4(sampleColor.rgb * alpha, alpha) * (1.0 - overlay.a);
+  color = overlay + (vec4(sampleColor.rgb * alpha, alpha) + exposedIcons * (1.0 - cell.a)) *
+    (1.0 - overlay.a);
 }`;
-
-function compileShader(gl: WebGL2RenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) {
-    return null;
-  }
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-function createProgram(gl: WebGL2RenderingContext) {
-  const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-  const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
-  const program = vertex && fragment ? gl.createProgram() : null;
-  if (program && vertex && fragment) {
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    gl.detachShader(program, vertex);
-    gl.detachShader(program, fragment);
-  }
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
-  if (program && !gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  return program;
-}
-
-function createTexture(gl: WebGL2RenderingContext, unit: number, filter: number) {
-  const texture = gl.createTexture();
-  if (!texture) {
-    return null;
-  }
-  gl.activeTexture(unit);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  return texture;
-}
 
 export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): GridShader | null {
   const gl = canvas.getContext("webgl2", {
@@ -207,7 +145,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
     return null;
   }
 
-  const program = createProgram(gl);
+  const program = createProgram(gl, vertexSource, fragmentSource);
   if (!program) {
     return null;
   }
@@ -221,6 +159,12 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
     gl.deleteProgram(program);
     return null;
   }
+  const icons = mode === "windows" ? null : createIconShader(gl, mode);
+  if (mode !== "windows" && !icons) {
+    textures.forEach((texture) => gl.deleteTexture(texture));
+    gl.deleteProgram(program);
+    return null;
+  }
 
   gl.useProgram(program);
   gl.uniform1i(gl.getUniformLocation(program, "scene"), 0);
@@ -230,7 +174,8 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   const viewportLocation = gl.getUniformLocation(program, "viewport");
   const backdropLocation = gl.getUniformLocation(program, "backdrop");
   const liftLocation = gl.getUniformLocation(program, "lift");
-  const iconMotionLocation = gl.getUniformLocation(program, "iconMotion[0]");
+  const iconLayerLocation = gl.getUniformLocation(program, "iconLayer");
+  const composeLocation = gl.getUniformLocation(program, "composeIcons");
   const phasesLocation = gl.getUniformLocation(program, "wavePhases");
   const wavesLocation = gl.getUniformLocation(program, "waveStrengths");
   const bodyLocation = gl.getUniformLocation(program, "body");
@@ -239,21 +184,15 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
   const inspectMaskLocation = gl.getUniformLocation(program, "inspectMask");
   gl.uniform1f(gl.getUniformLocation(program, "edgeColorLimit"), mode === "subtle" ? 0.9 : 1.8);
   const range = motionRange(mode);
-  gl.uniform4f(
-    gl.getUniformLocation(program, "motion"),
-    range.iconLift,
-    range.windowLift,
-    range.iconBend,
-    range.windowBend,
-  );
+  gl.uniform2f(gl.getUniformLocation(program, "windowMotion"), range.windowLift, range.windowBend);
   gl.clearColor(0, 0, 0, 0);
 
   let sceneWidth = 0;
   let sceneHeight = 0;
   let mapWidth = 0;
   let mapHeight = 0;
-  let iconCount = 0;
-  const iconMotion = new Float32Array(MAX_ICON_SLOTS * 2);
+  let stageWidth = 0;
+  let stageHeight = 0;
   let disposed = false;
 
   return {
@@ -262,12 +201,19 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
         return;
       }
       gl.activeTexture(gl.TEXTURE0);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       if (sceneWidth === source.width && sceneHeight === source.height) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
       } else {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
         sceneWidth = source.width;
         sceneHeight = source.height;
+      }
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    },
+    setIconAtlas(source, atlas) {
+      if (!disposed) {
+        icons?.setAtlas(source, atlas);
       }
     },
     setOcclusion(mask, shadows) {
@@ -281,17 +227,15 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shadows);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     },
-    setCellMap({ width, height, pixels, iconIds }, cssWidth, cssHeight, background) {
+    setCellMap({ width, height, pixels }, cssWidth, cssHeight, background) {
       if (disposed) {
         return;
       }
       gl.uniform2f(viewportLocation, cssWidth, cssHeight);
+      stageWidth = cssWidth;
+      stageHeight = cssHeight;
       const [red = 0, green = 0, blue = 0] = background.match(/[\d.]+/g) ?? [];
       gl.uniform3f(backdropLocation, Number(red) / 255, Number(green) / 255, Number(blue) / 255);
-      iconCount = iconIds.length;
-      for (let index = 0; index < iconCount; index += 1) {
-        iconMotion[2 * index] = regionSeedCode(iconIds[index]) / 126;
-      }
       gl.activeTexture(gl.TEXTURE1);
       if (mapWidth === width && mapHeight === height) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -313,21 +257,27 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
     },
     draw(frame, inspectMask) {
       if (disposed) {
-        return;
+        return false;
       }
       if (sceneWidth === 0 || mapWidth === 0) {
         gl.clear(gl.COLOR_BUFFER_BIT);
-        return;
+        return false;
       }
       const { drawingBufferWidth: width, drawingBufferHeight: height } = gl;
+      const active =
+        frame.body > 0 ||
+        frame.color > 0 ||
+        frame.depth.approach > 0.008 ||
+        frame.depth.retreat > 0.008 ||
+        frame.waveStrengths.some((value) => value > 0) ||
+        frame.iconLift.some((value) => value > 0) ||
+        frame.lift.some((value) => value > 0);
+      const compose = !!(active && icons?.draw(frame, width, height, stageWidth, stageHeight));
+      gl.useProgram(program);
       gl.viewport(0, 0, width, height);
+      gl.uniform1i(iconLayerLocation, compose ? 4 : 0);
+      gl.uniform1i(composeLocation, compose ? 1 : 0);
       gl.uniform4f(liftLocation, ...frame.lift);
-      if (iconCount > 0) {
-        for (let index = 0; index < iconCount; index += 1) {
-          iconMotion[2 * index + 1] = frame.iconLift[index];
-        }
-        gl.uniform2fv(iconMotionLocation, iconMotion, 0, iconCount * 2);
-      }
       gl.uniform4f(phasesLocation, ...frame.wavePhases);
       gl.uniform4f(wavesLocation, ...frame.waveStrengths);
       gl.uniform1f(bodyLocation, frame.body);
@@ -335,6 +285,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       gl.uniform1f(timeLocation, frame.time);
       gl.uniform1i(inspectMaskLocation, inspectMask ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return compose;
     },
     dispose() {
       if (disposed) {
@@ -343,6 +294,7 @@ export function createGridShader(canvas: HTMLCanvasElement, mode: DanceMode): Gr
       disposed = true;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(null);
+      icons?.dispose();
       textures.forEach((texture) => gl.deleteTexture(texture));
       gl.deleteProgram(program);
     },

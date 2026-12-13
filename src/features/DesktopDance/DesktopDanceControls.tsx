@@ -9,7 +9,6 @@ const modes: { value: DanceMode; key: string }[] = [
   { value: "off", key: "desktopEffectsOff" },
   { value: "subtle", key: "desktopEffectsSubtle" },
   { value: "full", key: "desktopEffectsFull" },
-  { value: "depth", key: "desktopEffectsDepth" },
   { value: "windows", key: "desktopEffectsWindows" },
 ];
 
@@ -17,11 +16,7 @@ const responses = [
   ["lift", "desktopEffectsLift"],
   ["wave", "desktopEffectsWave"],
   ["color", "desktopEffectsColor"],
-] as const;
-
-const depthResponses = [
-  ["lift", "desktopEffectsDepthApproach"],
-  ["wave", "desktopEffectsDepthRetreat"],
+  ["depth", "desktopEffectsDepth"],
 ] as const;
 
 export function DesktopDanceControls() {
@@ -74,12 +69,19 @@ export function DesktopDanceControls() {
       <details className="wa-desktop-effects-mix">
         <summary>{t("desktopEffectsMix")}</summary>
         <div className="wa-desktop-effects-responses">
-          {(mode === "depth" ? depthResponses : responses).map(([response, label]) => {
+          {responses.map(([response, label]) => {
             const requiresCapture = response === "color" && !nativeCapture;
+            const requiresIcons = response === "depth" && mode === "windows";
             return (
               <label
                 key={response}
-                title={requiresCapture ? t("desktopEffectsColorCapture") : undefined}
+                title={
+                  requiresCapture
+                    ? t("desktopEffectsColorCapture")
+                    : requiresIcons
+                      ? t("desktopEffectsDepthIcons")
+                      : undefined
+                }
               >
                 <span>{t(label)}</span>
                 <span>{mix[response]}%</span>
@@ -91,7 +93,7 @@ export function DesktopDanceControls() {
                   data-dance-response={response}
                   aria-label={t(label)}
                   aria-valuetext={`${mix[response]}%`}
-                  disabled={requiresCapture}
+                  disabled={requiresCapture || requiresIcons}
                   onChange={(event) => setMix(response, Number(event.currentTarget.value))}
                 />
               </label>

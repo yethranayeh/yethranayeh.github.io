@@ -4,6 +4,7 @@ import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
 import { createCellMap, type DanceMode } from "./cellMap";
 import { createGridShader } from "./gridShader";
+import { packIconAtlas, type IconAtlas } from "./iconAtlas";
 import { animateLiveSurfaces, createDanceMotion, type DanceMix } from "./motion";
 import { createStageCapture } from "./stageCapture";
 import { affectsStage, readStageLayout } from "./stageLayout";
@@ -29,6 +30,7 @@ function responseGains(intensity: number, mix: DanceMix): DanceMix {
     lift: gain * (mix.lift / 100),
     wave: gain * (mix.wave / 100),
     color: gain * (mix.color / 100),
+    depth: gain * (mix.depth / 100),
   };
 }
 
@@ -87,6 +89,8 @@ export default function DanceStage({
   const shaderRef = useRef<HTMLCanvasElement>(null);
   const captureRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const iconCaptureRef = useRef<HTMLCanvasElement>(null);
+  const iconContentRef = useRef<HTMLDivElement>(null);
   const gains = useRef(responseGains(intensity, mix));
 
   useEffect(() => {
@@ -99,6 +103,8 @@ export default function DanceStage({
     const shaderCanvas = shaderRef.current;
     const captureCanvas = captureRef.current;
     const captureContent = contentRef.current;
+    const iconCanvas = iconCaptureRef.current;
+    const iconContent = iconContentRef.current;
     if (!desktop || !stage || !shaderCanvas || !captureCanvas || !captureContent) {
       return;
     }
@@ -112,8 +118,11 @@ export default function DanceStage({
     let shader: ReturnType<typeof createGridShader> = null;
     let occlusion: ReturnType<typeof createOcclusionRaster> = null;
     let capture: ReturnType<typeof createStageCapture> = null;
+    let iconCapture: ReturnType<typeof createStageCapture> = null;
+    let atlas: IconAtlas | undefined;
     let liveMotion: ReturnType<typeof animateLiveSurfaces> | undefined;
     let capturedSource: HTMLCanvasElement | undefined;
+    let capturedIcons: HTMLCanvasElement | undefined;
     let scheduledRefresh: number | undefined;
     let captureTimeout: number | undefined;
     let pointerId: number | undefined;
@@ -121,6 +130,7 @@ export default function DanceStage({
     let acceptingCapture = false;
     let disposed = false;
     const motion = createDanceMotion();
+    const iconGrid = desktop.querySelector("[data-desktop-icons]");
     const observed = new Set<Element>();
     const resizeObserver = new ResizeObserver(() => invalidateScene());
 
@@ -133,6 +143,8 @@ export default function DanceStage({
       sceneReady = false;
       acceptingCapture = false;
       capturedSource = undefined;
+      capturedIcons = undefined;
+      iconGrid?.removeAttribute("data-avs-sprites");
       liveMotion?.dispose();
       liveMotion = undefined;
       stage!.removeAttribute("data-ready");
@@ -146,6 +158,8 @@ export default function DanceStage({
     function fallBack() {
       capture?.dispose();
       capture = null;
+      iconCapture?.dispose();
+      iconCapture = null;
       shader?.dispose();
       shader = null;
       capturedSource = undefined;
@@ -204,10 +218,24 @@ export default function DanceStage({
       occlusion.draw(layout.occlusion, pixelWidth, pixelHeight, width, height);
       shader.setOcclusion(occlusion.mask, occlusion.shadows);
       acceptingCapture = true;
-      capture.setScene(width, height, scale, background, layout.sources);
+      atlas = iconCapture ? packIconAtlas(layout.iconSources) : undefined;
+      const sceneSources = atlas
+        ? layout.sources.filter(({ element }) => element !== iconGrid)
+        : layout.sources;
+      capture.setScene(width, height, scale, atlas ? null : background, sceneSources);
+      if (atlas && iconCapture) {
+        iconCapture.setScene(
+          atlas.width,
+          atlas.height,
+          scale,
+          null,
+          atlas.tiles.map(({ source }) => source),
+        );
+      }
       if (capture) {
-        capture.request();
         captureTimeout = window.setTimeout(fallBack, captureTimeoutMs);
+        capture.request();
+        iconCapture?.request();
       }
     }
 
@@ -219,18 +247,35 @@ export default function DanceStage({
           if (!acceptingCapture) {
             return;
           }
-          window.clearTimeout(captureTimeout);
           capturedSource = source;
           metrics?.capture(cost);
         },
         fallBack,
       );
       if (capture) {
+        if (mode !== "windows" && iconCanvas && iconContent) {
+          iconCapture = createStageCapture(
+            iconCanvas,
+            iconContent,
+            (source, cost) => {
+              if (acceptingCapture) {
+                capturedIcons = source;
+                metrics?.capture(cost);
+              }
+            },
+            fallBack,
+          );
+        }
         occlusion = createOcclusionRaster();
-        shader = occlusion ? createGridShader(shaderCanvas, mode) : null;
+        shader =
+          occlusion && (mode === "windows" || iconCapture)
+            ? createGridShader(shaderCanvas, mode)
+            : null;
         if (!shader) {
           capture.dispose();
           capture = null;
+          iconCapture?.dispose();
+          iconCapture = null;
         }
       }
     }
@@ -238,9 +283,14 @@ export default function DanceStage({
 
     const unsubscribe = signal.subscribe(({ reactions, now }) => {
       const frame = motion.sample(now, reactions, gains.current);
-      if (shader && capturedSource) {
+      if (shader && capturedSource && (!iconCapture || sceneReady || capturedIcons)) {
         try {
           shader.setScene(capturedSource);
+          if (capturedIcons && atlas) {
+            shader.setIconAtlas(capturedIcons, atlas);
+            capturedIcons = undefined;
+          }
+          window.clearTimeout(captureTimeout);
           showStage();
         } catch {
           fallBack();
@@ -254,7 +304,12 @@ export default function DanceStage({
         const inspectMask =
           stage.dataset.debug === "true" ||
           document.documentElement.matches('[data-debug~="avs"], [data-debug~="all"]');
-        shader.draw(frame, inspectMask);
+        try {
+          iconGrid?.toggleAttribute("data-avs-sprites", shader.draw(frame, inspectMask));
+        } catch {
+          fallBack();
+          return;
+        }
         if (liveCapture) {
           capture?.request();
         }
@@ -327,8 +382,10 @@ export default function DanceStage({
       window.removeEventListener("resize", invalidateScene);
       shaderCanvas.removeEventListener("webglcontextlost", onContextLost);
       capture?.dispose();
+      iconCapture?.dispose();
       shader?.dispose();
       liveMotion?.dispose();
+      iconGrid?.removeAttribute("data-avs-sprites");
       stage.removeAttribute("data-ready");
     };
   }, [desktopRef, mode, signal]);
@@ -338,6 +395,11 @@ export default function DanceStage({
       <canvas ref={captureRef} className={styles.capture}>
         <div ref={contentRef} />
       </canvas>
+      {mode !== "windows" && (
+        <canvas ref={iconCaptureRef} className={styles.capture} data-avs-atlas="">
+          <div ref={iconContentRef} />
+        </canvas>
+      )}
       <canvas ref={shaderRef} className={styles.shader} data-dance-shader="" />
       <div className={styles.debugLegend} data-avs-debug-legend="">
         <span>Protected shape</span>

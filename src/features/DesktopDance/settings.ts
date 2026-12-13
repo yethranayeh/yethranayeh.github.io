@@ -5,10 +5,22 @@ import { useSyncExternalStore } from "react";
 import type { DanceMode } from "./cellMap";
 import type { DanceMix } from "./motion";
 
-type Settings = { mode: DanceMode | null; intensity: number; mix?: DanceMix };
+type Settings = { mode: DanceMode | "depth" | null; intensity: number; mix?: Partial<DanceMix> };
 const defaults: Settings = { mode: null, intensity: 60 };
-const defaultMix: DanceMix = { lift: 100, wave: 75, color: 45 };
+const defaultMix: DanceMix = { lift: 100, wave: 75, color: 45, depth: 0 };
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function readMix({ mode, intensity, mix: saved }: Settings) {
+  const mix = { ...defaultMix, ...saved };
+  if (mode === "depth") {
+    return {
+      mode: "full" as const,
+      intensity,
+      mix: { lift: 0, wave: 0, color: 0, depth: Math.max(mix.lift, mix.wave) },
+    };
+  }
+  return { mode, intensity, mix };
+}
 
 function subscribeMotion(listener: () => void) {
   reducedMotion.addEventListener("change", listener);
@@ -48,20 +60,21 @@ const settingsAtom = atomWithStorage("portfolio-desktop-dance", defaults, storag
 });
 
 export function useDesktopDanceSettings() {
-  const [settings, setSettings] = useAtom(settingsAtom);
+  const [stored, setSettings] = useAtom(settingsAtom);
+  const settings = readMix(stored);
   const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion);
   return {
     mode: settings.mode ?? (reduced ? "off" : "subtle"),
     intensity: settings.intensity,
-    mix: settings.mix ?? defaultMix,
-    setMode: (mode: DanceMode) => setSettings((current) => ({ ...current, mode })),
+    mix: settings.mix,
+    setMode: (mode: DanceMode) => setSettings((current) => ({ ...readMix(current), mode })),
     setIntensity: (percent: number) =>
-      setSettings((current) => ({ ...current, intensity: percent })),
+      setSettings((current) => ({ ...readMix(current), intensity: percent })),
     setMix: (response: keyof DanceMix, percent: number) =>
-      setSettings((current) => ({
-        ...current,
-        mix: { ...(current.mix ?? defaultMix), [response]: percent },
-      })),
+      setSettings((current) => {
+        const settings = readMix(current);
+        return { ...settings, mix: { ...settings.mix, [response]: percent } };
+      }),
     reset: () => setSettings(RESET),
   };
 }
