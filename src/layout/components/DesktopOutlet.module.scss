@@ -16,6 +16,10 @@
   padding: variables.$spacing-3;
 }
 
+.iconGrid[data-depth-sprites] > [data-desktop-icon] > * {
+  opacity: 0;
+}
+
 // Reserve the top cell of the last visible column for the desktop file.
 .malwareIcon {
   --desktop-icon-width: 96px;

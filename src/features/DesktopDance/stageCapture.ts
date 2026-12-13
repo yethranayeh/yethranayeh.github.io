@@ -22,7 +22,7 @@ export type StageCapture = {
     width: number,
     height: number,
     scale: number,
-    background: string,
+    background: string | null,
     sources: readonly StageCaptureSource[],
   ): void;
   request(): void;
@@ -81,6 +81,9 @@ function makeMirror(source: StageCaptureSource) {
   if (source.element.hasAttribute("data-desktop-icons")) {
     clone.style.setProperty("height", `${source.height}px`, "important");
   }
+  if (source.element.hasAttribute("data-desktop-icon")) {
+    clone.style.setProperty("background", "transparent", "important");
+  }
   // Preserve window auto-height so percentage-sized panes lay out as they do live.
   clone.style.setProperty("clip-path", "inset(0)", "important");
   clone.style.setProperty("margin", "0", "important");
@@ -123,7 +126,7 @@ export function createStageCapture(
   const originalAriaHidden = canvas.getAttribute("aria-hidden");
   let disposed = false;
   let captureRequested = false;
-  let sceneBackground = "#000";
+  let sceneBackground: string | null = "#000";
 
   canvas.style.position = "fixed";
   // Chrome culls drawable children of a canvas placed outside the viewport.
@@ -150,8 +153,10 @@ export function createStageCapture(
     try {
       const captureStartedAt = performance.now();
       context.reset();
-      context.fillStyle = sceneBackground;
-      context.fillRect(0, 0, canvas.width, canvas.height);
+      if (sceneBackground !== null) {
+        context.fillStyle = sceneBackground;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      }
       drawHtmlInCanvas(canvas, context, content);
       const costMs = performance.now() - captureStartedAt;
       onCapture(canvas, costMs);

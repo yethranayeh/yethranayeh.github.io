@@ -51,6 +51,36 @@ function settleSpring(spring: Spring, elapsed: number) {
   }
 }
 
+export function createDepthMotion() {
+  const approach = { position: 0, velocity: 0 };
+  const retreat = { position: 0, velocity: 0 };
+  let lastTime: number | undefined;
+
+  function advance(spring: Spring, elapsed: number, attack: number) {
+    if (elapsed < 0 || elapsed > 1) {
+      spring.position = 0;
+      spring.velocity = 0;
+    } else {
+      settleSpring(spring, elapsed);
+    }
+    if (attack > 0) {
+      const impulse = (0.55 + clamp(attack) * 0.45) * MAX_KICK_VELOCITY;
+      spring.velocity = Math.min(MAX_KICK_VELOCITY, spring.velocity + impulse);
+    }
+    return clamp(spring.position);
+  }
+
+  return (nowMs: number, { kick, wave }: { kick: number; wave: number }) => {
+    const now = nowMs / 1000;
+    const elapsed = now - (lastTime ?? now);
+    lastTime = now;
+    return {
+      approach: advance(approach, elapsed, kick),
+      retreat: advance(retreat, elapsed, wave),
+    };
+  };
+}
+
 /** Stateful, deterministic audio-to-motion mapping. `nowMs` is a monotonic clock. */
 export function createDanceMotion() {
   const springs: [Spring, Spring, Spring, Spring] = [

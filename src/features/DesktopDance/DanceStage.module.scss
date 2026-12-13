@@ -1,13 +1,18 @@
-.stage {
+.stage,
+.depthStage {
   position: fixed;
   inset: 0;
-  z-index: 20;
   pointer-events: none;
   overflow: clip;
 }
 
+.stage {
+  z-index: 20;
+}
+
 .capture,
-.shader {
+.shader,
+.depthSprites {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -20,7 +25,8 @@
 }
 
 .stage:not([data-ready]) .shader,
-.stage[data-backend="dom"] .shader {
+.stage[data-backend="dom"] .shader,
+.depthStage:not([data-ready]) .depthSprites {
   visibility: hidden;
 }
 

@@ -9,6 +9,7 @@ const modes: { value: DanceMode; key: string }[] = [
   { value: "off", key: "desktopEffectsOff" },
   { value: "subtle", key: "desktopEffectsSubtle" },
   { value: "full", key: "desktopEffectsFull" },
+  { value: "depth", key: "desktopEffectsDepth" },
   { value: "windows", key: "desktopEffectsWindows" },
 ];
 
@@ -16,6 +17,11 @@ const responses = [
   ["lift", "desktopEffectsLift"],
   ["wave", "desktopEffectsWave"],
   ["color", "desktopEffectsColor"],
+] as const;
+
+const depthResponses = [
+  ["lift", "desktopEffectsDepthApproach"],
+  ["wave", "desktopEffectsDepthRetreat"],
 ] as const;
 
 export function DesktopDanceControls() {
@@ -68,7 +74,7 @@ export function DesktopDanceControls() {
       <details className="wa-desktop-effects-mix">
         <summary>{t("desktopEffectsMix")}</summary>
         <div className="wa-desktop-effects-responses">
-          {responses.map(([response, label]) => {
+          {(mode === "depth" ? depthResponses : responses).map(([response, label]) => {
             const requiresCapture = response === "color" && !nativeCapture;
             return (
               <label

@@ -18,7 +18,7 @@ function getStackingLevel(element: HTMLElement) {
   return Number(getComputedStyle(element).zIndex) || 0;
 }
 
-function getIconBounds(icon: HTMLElement) {
+export function getIconBounds(icon: HTMLElement) {
   const bounds = visibleRect(icon);
   if (!bounds) {
     return;
