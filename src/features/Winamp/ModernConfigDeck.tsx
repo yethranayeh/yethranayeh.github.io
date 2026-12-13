@@ -6,12 +6,15 @@ import { handleTabKey } from "./tabNavigation";
 import type { useWinampPlayer } from "./useWinampPlayer";
 
 type ConfigTab = "eq" | "themes";
+type EqualizerPreset = { name: string; bands: readonly number[]; preamp?: number };
 
-const presets = {
-  flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  rock: [5, 4, 2, -1, -2, 1, 3, 5, 6, 6],
-  club: [6, 5, 3, 1, 0, 1, 3, 4, 4, 3],
-} as const;
+const presets: readonly EqualizerPreset[] = [
+  { name: "flat", bands: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { name: "rock", bands: [5, 4, 2, -1, -2, 1, 3, 5, 6, 6] },
+  { name: "club", bands: [6, 5, 3, 1, 0, 1, 3, 4, 4, 3] },
+  // Filter gains in EQ_FREQUENCIES order. The preamp leaves headroom for the combined boost.
+  { name: "bassBoost", bands: [6, 4, 2, 0, 0, 0, 0, 0, 0, 0], preamp: -8 },
+];
 
 const themes = [
   { hue: 0, key: "defaultCobalt", label: "Default Cobalt" },
@@ -46,9 +49,12 @@ export function ModernConfigDeck({
     return `${path} C ${middle} ${previous[1]}, ${middle} ${point[1]}, ${point[0]} ${point[1]}`;
   }, `M ${first[0]} ${first[1]}`);
 
-  function choosePreset(name: keyof typeof presets) {
+  function choosePreset({ bands, preamp }: EqualizerPreset) {
+    player.setBands(bands);
+    if (preamp !== undefined) {
+      player.setPreamp(preamp);
+    }
     player.setEqEnabled(true);
-    player.setBands(presets[name]);
   }
 
   return (
@@ -83,15 +89,15 @@ export function ModernConfigDeck({
           </button>
         </div>
         <div className="wa-config-presets">
-          {Object.keys(presets).map((preset) => (
+          {presets.map((preset) => (
             <button
-              key={preset}
+              key={preset.name}
               type="button"
               className="wa-mini-pill"
-              data-eq-preset={preset}
-              onClick={() => choosePreset(preset as keyof typeof presets)}
+              data-eq-preset={preset.name}
+              onClick={() => choosePreset(preset)}
             >
-              {t(preset, { defaultValue: preset[0]?.toUpperCase() + preset.slice(1) })}
+              {t(preset.name)}
             </button>
           ))}
         </div>
