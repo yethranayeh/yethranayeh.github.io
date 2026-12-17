@@ -6,6 +6,7 @@ import { useWindowTitle } from "@/hooks/useWindowTitle";
 import { removeWindowAtom } from "@/stores/window.atom";
 
 import { ExperienceFrame } from "./ExperienceFrame";
+import { ExplorerWebMcpTools } from "./ExplorerWebMcpTools";
 import { LinksBar } from "./LinksBar";
 import { NavigatorChrome } from "./NavigatorChrome";
 import { homePage, pageTitle, resolveUrl } from "./pages";
@@ -56,6 +57,7 @@ export function ExperiencesWindow({ windowId, initialUrl, requestKey }: Experien
       onToggleSidebar={() => setSidebarOpen((value) => !value)}
       beforeViewport={<LinksBar nav={nav} />}
     >
+      {import.meta.env.DEV && <ExplorerWebMcpTools nav={nav} title={title} />}
       {sidebarOpen && <Sidebar nav={nav} />}
       <div className={styles.framePane}>
         <ExperienceFrame nav={nav} iframeRef={iframeRef} />
