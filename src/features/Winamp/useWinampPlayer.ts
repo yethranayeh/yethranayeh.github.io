@@ -354,21 +354,30 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
         }
         const { context } = session.graph;
         const resume = context.state === "running" ? Promise.resolve() : context.resume();
-        void Promise.all([resume, media.play()]).catch((reason: unknown) => {
-          if (sessionRef.current !== session || session.trackId !== id) {
-            return;
-          }
-          if (reason instanceof DOMException && reason.name === "AbortError") {
-            return;
-          }
-          setError(
-            reason instanceof DOMException && reason.name === "NotAllowedError"
-              ? "activation"
-              : "playback",
-          );
-        });
+        return Promise.all([resume, media.play()]).then(
+          () =>
+            sessionRef.current === session && session.trackId === id && !media.paused
+              ? "playing"
+              : "interrupted",
+          (reason: unknown) => {
+            if (
+              sessionRef.current !== session ||
+              session.trackId !== id ||
+              (reason instanceof DOMException && reason.name === "AbortError")
+            ) {
+              return "interrupted";
+            }
+            const error =
+              reason instanceof DOMException && reason.name === "NotAllowedError"
+                ? "activation"
+                : "playback";
+            setError(error);
+            return error;
+          },
+        );
       } catch {
         setError("playback");
+        return "playback";
       }
     },
     [applyGraphSettings, revealVisualizer, selectTrack, store, updatePlaylist],
@@ -881,6 +890,14 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
       }
     },
     playTrack,
+    async playLibraryTrack(id: string) {
+      const session = sessionRef.current;
+      if (!session) {
+        return "interrupted";
+      }
+      await session.ready;
+      return sessionRef.current === session ? playTrack(id) : "interrupted";
+    },
     openAssetTrack,
     pause: () => {
       const session = sessionRef.current;

@@ -23,6 +23,7 @@ import { ModernButton, ModernChassis, ModernRange, ModernTitlebar } from "./Mode
 import { analyzerModes, formatTime, PlayerDisplay } from "./PlayerDisplay";
 import { PlayerMenu } from "./PlayerMenu";
 import { useWinampPlayer } from "./useWinampPlayer";
+import { WinampWebMcpTools } from "./WinampWebMcpTools";
 import { winampClickSoundHandlers } from "./winampClickSounds";
 import {
   defaultWinampPreferences,
@@ -471,6 +472,14 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
         }
       }}
     >
+      {import.meta.env.DEV && (
+        <WinampWebMcpTools
+          playTrack={player.playLibraryTrack}
+          pause={player.pause}
+          revealVisualizer={revealVisualizer}
+          openVisualizerWindow={openVisualizerWindow}
+        />
+      )}
       <input
         ref={fileInput}
         type="file"

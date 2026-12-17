@@ -3,7 +3,7 @@ export type WebMcpTool = {
   description: string;
   inputSchema: object;
   annotations?: { readOnlyHint?: boolean };
-  execute: (input: unknown) => object;
+  execute: (input: unknown) => object | Promise<object>;
 };
 
 type ModelContext = {

@@ -2,7 +2,12 @@ import { useEffect } from "react";
 import { useStore } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { desktopApps, getWindowById, helpWindow } from "@/config/windowRegistry";
+import {
+  desktopApps,
+  getWindowById,
+  helpWindow,
+  winampVisualizerWindow,
+} from "@/config/windowRegistry";
 import {
   activeWindowIdAtom,
   activateWindowAtom,
@@ -15,7 +20,7 @@ import {
 
 import { registerWebMcpTools, type WebMcpTool } from "./model-context";
 
-const desktopWindows = [...desktopApps, helpWindow];
+const desktopWindows = [...desktopApps, helpWindow, winampVisualizerWindow];
 const windowIdSchema = {
   type: "object",
   properties: { id: { type: "string", description: "Window ID from list_windows." } },
