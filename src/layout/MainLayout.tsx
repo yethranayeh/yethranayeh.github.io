@@ -23,6 +23,7 @@ import { Loader } from "@/components/Loader";
 import { MalwareBoundary } from "@/features/Malware/MalwareBoundary";
 import { MalwareHost } from "@/features/Malware/MalwareHost";
 import { DesktopDance } from "@/features/DesktopDance/DesktopDance";
+import { DesktopWebMcpTools } from "@/features/WebMcp/DesktopWebMcpTools";
 
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
@@ -146,6 +147,7 @@ export default function MainLayout() {
     <div className={[styles.container, styles.fadeIn].join(" ")}>
       <AuthContext.Provider value={authContextValue}>
         <MalwareBoundary>
+          {isDevMode && <DesktopWebMcpTools />}
           <Navbar />
 
           <main ref={desktopRef} className={styles.main}>
