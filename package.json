@@ -21,6 +21,7 @@
     "zinn:release-audit": "node tools/zinn-release/audit.mjs",
     "test:zinn-clean": "node tools/zinn-release/verify-clean.mjs",
     "experiences:sync": "node tools/sync-experiences.mjs",
+    "white-room:check": "node tools/check-white-room.mjs",
     "check:window-budget": "node tools/check-window-budget.mjs"
   },
   "dependencies": {
@@ -44,6 +45,7 @@
     "react-router-dom": "^6.4.3",
     "react95": "4",
     "styled-components": "^5.3.6",
+    "three": "0.173.0",
     "use-sound": "^4.0.1",
     "uuid": "14.0.3",
     "zod": "4.6.7"
@@ -54,6 +56,7 @@
     "@types/react": "^18.0.24",
     "@types/react-dom": "^18.0.8",
     "@types/styled-components": "^5.1.26",
+    "@types/three": "0.173.0",
     "@vitejs/plugin-react": "^5.0.3",
     "@zinn-dev/cli": "0.44.0",
     "babel-plugin-react-compiler": "1.0.0",

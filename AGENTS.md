@@ -121,6 +121,10 @@ The manifest is `src/config/experiences.json`; display copy is in `src/i18n/{lan
 `explorer.blurbs`. The generated folders are committed: CI checks out only this repo, so the sibling checkout
 is never a build dependency.
 
+`public/white-room/` (the room shown after Shut Down, `src/features/WhiteRoom`) is made by the sibling checkout
+`../white-room` (`make-room.mjs`) and copied by hand; its `manifest.json` lists each file's SHA-256 and the
+recipe commit. `npm run white-room:check` verifies the copied files against it.
+
 ## Lint, format and React Compiler
 
 - oxlint (`.oxlintrc.json`) uses the `react` plugin plus React Compiler diagnostics from

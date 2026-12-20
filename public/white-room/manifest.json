@@ -1,0 +1,21 @@
+{
+  "recipe": {
+    "commit": "3a9772ba4e644409d54b9de9be616e5faf9c681f",
+    "uncommittedChanges": false
+  },
+  "made": "2026-12-20T17:31:21.545Z",
+  "files": {
+    "room.glb": {
+      "bytes": 984516,
+      "sha256": "3c6541605af8d05641f4f94111f47f2beb8b3d51c5f633afab7726a2dc1152c7"
+    },
+    "shutdown-text.json": {
+      "bytes": 174,
+      "sha256": "b0af29b1c0329a673af97f5812d7cbfc1452a1bc0e1038e1eff1f0f9e3f25049"
+    },
+    "shutdown-text.webp": {
+      "bytes": 8546,
+      "sha256": "e59e898605c037b87d8bfdba13c75ae4ecb9a4cdbd928b7068861fcdafb5ea4c"
+    }
+  }
+}

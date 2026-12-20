@@ -252,7 +252,9 @@
   "shutdown": {
     "message": "Emin misiniz?",
     "option-restart": "Sayfayı yeniden başlat",
-    "option-shutdown": "Sayfayı kapat",
+    "option-shutdown": "Bilgisayarı kapat",
+    "safe-to-turn-off": "Artık bilgisayarınızı kapatabilirsiniz.",
+    "turn-on": "Bilgisayarı aç",
     "title": "Kapat"
   },
   "user": {

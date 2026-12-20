@@ -27,6 +27,7 @@ import { DesktopWebMcpTools } from "@/features/WebMcp/DesktopWebMcpTools";
 
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
+import { poweredOffAtom } from "@/stores/power.atom";
 
 import styles from "./MainLayout.module.scss";
 
@@ -34,6 +35,9 @@ const isDevMode = import.meta.env.DEV;
 
 const LoginPage = lazy(() =>
   import("@/features/LoginPage/LoginPage").then((module) => ({ default: module.LoginPage })),
+);
+const WhiteRoom = lazy(() =>
+  import("@/features/WhiteRoom/WhiteRoom").then((module) => ({ default: module.WhiteRoom })),
 );
 const ScreenSaver = lazy(() =>
   import("@/features/ScreenSaver/ScreenSaver").then((module) => ({
@@ -59,6 +63,7 @@ export default function MainLayout() {
   const [loading, setLoading] = useState(!isDevMode);
   const [isLoggedIn, setIsLoggedIn] = useState(isLoggedInStorageVal);
   const isScreensaverActive = useAtomValue(isScreensaverActiveAtom);
+  const poweredOff = useAtomValue(poweredOffAtom);
   const automaticScreensaverInhibited = useAtomValue(automaticScreensaverInhibitedAtom);
   const startAutomaticScreensaver = useSetAtom(startAutomaticScreensaverAtom);
   const screensaverEnabled = !isDevMode && isLoggedIn && !loading;
@@ -124,6 +129,15 @@ export default function MainLayout() {
 
     return () => clearTimeout(timeout);
   }, [isLoggedIn]);
+
+  // After Shut Down only the white room shows: the desktop and the room are never on screen together.
+  if (poweredOff) {
+    return (
+      <Suspense fallback={null}>
+        <WhiteRoom />
+      </Suspense>
+    );
+  }
 
   if (loading) {
     return (

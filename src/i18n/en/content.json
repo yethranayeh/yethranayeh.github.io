@@ -252,7 +252,9 @@
   "shutdown": {
     "message": "Are you sure you want to:",
     "option-restart": "Restart the page?",
-    "option-shutdown": "Shut down the page?",
+    "option-shutdown": "Shut down the computer?",
+    "safe-to-turn-off": "It's now safe to turn off your computer.",
+    "turn-on": "Turn the computer on",
     "title": "Shut Down"
   },
   "user": {

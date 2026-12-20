@@ -252,7 +252,9 @@
   "shutdown": {
     "message": "Sind Sie sicher, dass Sie:",
     "option-restart": "Die Seite neu starten?",
-    "option-shutdown": "Die Seite herunterfahren?",
+    "option-shutdown": "Den Computer herunterfahren?",
+    "safe-to-turn-off": "Sie können den Computer jetzt ausschalten.",
+    "turn-on": "Den Computer einschalten",
     "title": "Herunterfahren"
   },
   "user": {

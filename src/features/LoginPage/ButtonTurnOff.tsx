@@ -1,13 +1,18 @@
 // https://codepen.io/jkantner/pen/oNPRMQY
 
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { computer } from "@/lib/computer";
+import { preloadWhiteRoom } from "@/features/WhiteRoom/preload";
 
 import styles from "./ButtonTurnOff.module.scss";
 
 export function ButtonTurnOff() {
   const { t } = useTranslation("content");
+
+  // This button has no dialog before it: fetch what a shutdown shows while it is on screen (PORT-82).
+  useEffect(() => preloadWhiteRoom(), []);
 
   return (
     <button

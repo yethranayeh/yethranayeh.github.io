@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button, Radio, WindowContent } from "react95";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAtom } from "jotai";
 
 import { removeWindowAtom } from "@/stores/window.atom";
@@ -8,6 +8,7 @@ import { removeWindowAtom } from "@/stores/window.atom";
 import { ImgIcon } from "@/components/ImgIcon";
 import { Flex } from "@/components/Styled";
 import { computer } from "@/lib/computer";
+import { preloadWhiteRoom } from "@/features/WhiteRoom/preload";
 
 type ShutdownChoice = "shutdown" | "restart";
 
@@ -16,6 +17,9 @@ export default function ShutdownDialogContent() {
   const [choice, setChoice] = useState<ShutdownChoice>("shutdown");
 
   const [_, closeWindow] = useAtom(removeWindowAtom);
+
+  // A shutdown may follow: fetch what it shows (PORT-82).
+  useEffect(() => preloadWhiteRoom(), []);
 
   return (
     <WindowContent>
