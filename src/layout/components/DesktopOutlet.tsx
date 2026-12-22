@@ -1,7 +1,8 @@
 import { useAtom, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { desktopApps, malwareIcon } from "@/config/windowRegistry";
+import { terminalWindow } from "@/config/desktop";
+import { atomBatIcon, desktopApps, malwareIcon } from "@/config/windowRegistry";
 import { addWindowAtom } from "@/stores/window.atom";
 import { startMalwareAtom } from "@/features/Malware/state";
 
@@ -25,6 +26,17 @@ export default function DesktopOutlet() {
           onOpen={() => addWindow(app)}
         />
       ))}
+      <DesktopIcon
+        id={atomBatIcon.id}
+        title={t(atomBatIcon.titleI18nKey)}
+        iconSrc={atomBatIcon.iconSrc}
+        onOpen={() =>
+          addWindow({
+            ...terminalWindow,
+            contentProps: { initialCommand: "splash", launchId: Date.now() },
+          })
+        }
+      />
       <DesktopIcon
         id={malwareIcon.id}
         title={t(malwareIcon.titleI18nKey)}

@@ -269,9 +269,14 @@ test("Ctrl+C cannot release an in-flight Zinn callback before it completes", asy
   assert.equal((await shell.execute("echo retry", ctx)).stdout, "retry\n");
 });
 
-test("only released SGR styling reaches the display and the accessible transcript is plain", () => {
-  const colored = "\x1b[32mgreen\x1b[39m\n";
-  assert.equal(styledTerminalText(colored), colored.replace("\n", "\r\n"));
-  assert.equal(plainTerminalText(colored), "green\r\n");
+test("only whitelisted SGR styling reaches the display and the accessible transcript is plain", () => {
+  const colored = "\x1b[32mgreen\x1b[39m";
+  assert.equal(styledTerminalText(colored), colored);
+  assert.equal(plainTerminalText(colored), "green");
+  const truecolor = "\x1b[38;2;56;189;248m⠿\x1b[39m";
+  assert.equal(styledTerminalText(truecolor), truecolor);
+  assert.equal(plainTerminalText(truecolor), "⠿");
   assert.equal(styledTerminalText("\x1b]52;clipboard\x07\x1b[2J"), "]52;clipboard[2J");
+  assert.equal(styledTerminalText("\x1b[38;5;196mred\x1b[39m"), "[38;5;196mred\x1b[39m");
+  assert.equal(styledTerminalText("\x1b[1;1Hmove\x1b[2J"), "[1;1Hmove[2J");
 });

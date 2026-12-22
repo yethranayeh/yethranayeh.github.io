@@ -1,6 +1,6 @@
 import type { AppWindow } from "@/stores/window.atom";
 
-import { desktopApps, malwareIcon } from "./desktop";
+import { atomBatIcon, desktopApps, malwareIcon } from "./desktop";
 import {
   HelpDialogContent,
   ShutdownDialogContent,
@@ -96,4 +96,4 @@ export function getWindowById(id: string) {
   return allWindows.find((w) => w.id === id);
 }
 
-export { desktopApps, malwareIcon };
+export { atomBatIcon, desktopApps, malwareIcon };

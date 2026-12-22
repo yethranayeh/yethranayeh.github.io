@@ -140,6 +140,16 @@ export const desktopApps: Array<AppWindow> = [
 ];
 
 /**
+ * Desktop batch file that opens Terminal with the startup splash. Not part of
+ * `desktopApps` because it opens Terminal rather than a window of its own.
+ */
+export const atomBatIcon = {
+  id: "atom-bat",
+  titleI18nKey: "menu:window.atomBat",
+  iconSrc: "/icon/batch.ico",
+};
+
+/**
  * Deliberately not part of `desktopApps`: this is a desktop file rather than
  * an app window, and opening it starts the easter egg directly.
  */

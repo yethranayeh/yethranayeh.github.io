@@ -39,6 +39,7 @@ export const commandNames = [
   "exit",
   "about",
   "projects",
+  "splash",
   "open",
   "zinn",
   "download",
@@ -53,21 +54,20 @@ export function terminalText(text: string): string {
   return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, "").replace(/\r?\n/g, "\r\n");
 }
 
-// Only the four styles used by the pinned released renderer may reach Ghostty.
-// All other controls retain terminalText's existing handling.
+// Released SGR styles plus 24-bit foreground colour, used by terminal visuals.
+const STYLED_SGR_SOURCE = "\x1b\\[(?:1|2|22|90|39|32|38;2;\\d{1,3};\\d{1,3};\\d{1,3})m";
+const STYLED_SGR = new RegExp(`^${STYLED_SGR_SOURCE}$`);
+const STYLED_SGR_GLOBAL = new RegExp(STYLED_SGR_SOURCE, "g");
+const STYLED_SGR_SPLIT = new RegExp(`(${STYLED_SGR_SOURCE})`, "g");
+
+// Only whitelisted foreground SGR may reach Ghostty. All other controls retain terminalText's handling.
 export function styledTerminalText(text: string): string {
-  return (
-    text
-      // oxlint-disable-next-line no-control-regex -- Allow only released SGR styles.
-      .split(/(\x1b\[(?:1|2|22|90|39|32)m)/g)
-      .map((part) =>
-        // oxlint-disable-next-line no-control-regex -- Allow only released SGR styles.
-        /^\x1b\[(?:1|2|22|90|39|32)m$/.test(part) ? part : terminalText(part),
-      )
-      .join("")
-  );
+  return text
+    .split(STYLED_SGR_SPLIT)
+    .map((part) => (STYLED_SGR.test(part) ? part : terminalText(part)))
+    .join("");
 }
 export function plainTerminalText(text: string): string {
-  // oxlint-disable-next-line no-control-regex -- Remove released SGR from the plain transcript.
-  return terminalText(text.replace(/\x1b\[(?:1|2|22|90|39|32)m/g, ""));
+  // Remove whitelisted SGR from the plain transcript.
+  return terminalText(text.replace(STYLED_SGR_GLOBAL, ""));
 }

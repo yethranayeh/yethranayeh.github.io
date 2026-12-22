@@ -4,6 +4,7 @@ import { parseExtension } from "./zinn-extensions";
 import { zinnCommand } from "../../../proofs/zinn-shell-bridge/commands-adapter.js";
 import type { InvocationContext } from "./zinn-client";
 import { VisitorWorkspace, workspacePath, textContent } from "../VisitorWorkspace/workspace";
+import { splash } from "./splash";
 
 const home = "/home/guest";
 
@@ -23,6 +24,7 @@ const commandHelp =
     "  zinn export [file]    Export a backup (browser extension)",
     "  zinn import <file>    Import a backup (browser extension)",
     "  about / projects      About this portfolio",
+    "  splash                Show the startup screen",
     "  open <app|file>       Open a desktop app or a visitor text file",
     "  download <file>       Save a virtual file to your computer",
     "  history               Show this session's command history",
@@ -78,6 +80,7 @@ export class TerminalShell {
         "Alper Halil\nSoftware developer working with TypeScript, React, and a little nostalgia.\nTry projects or open resume.\n",
       projects: () =>
         "Zinn             A kanban workflow in the terminal\nPlayerType       An interactive game map and player-type quiz\nSarmal           An animated curve library\nShades of Space  Color palettes drawn from NASA's picture of the day\n\nUse open projects to browse, or zinn to run Zinn.\n",
+      splash: () => splash,
       open: ({ argv, cwd }) => {
         if (argv.length !== 1) throw new Error("Usage: open <app|file>");
         const path = workspacePath(argv[0], cwd);
