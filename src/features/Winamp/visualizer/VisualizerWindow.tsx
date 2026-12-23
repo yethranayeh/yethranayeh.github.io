@@ -13,8 +13,8 @@ import { resolveMode } from "./modes";
 
 import styles from "./Visualizer.module.scss";
 
-export function VisualizerWindow({ isVisible }: { isVisible: boolean }) {
-  const { isActive } = useWindowContext();
+export function VisualizerWindow() {
+  const { isActive, isMinimized } = useWindowContext();
   const fullscreenShell = useIsMobile();
   const signal = useAtomValue(winampSignalAtom);
   const track = useAtomValue(winampCurrentTrackAtom);
@@ -38,7 +38,7 @@ export function VisualizerWindow({ isVisible }: { isVisible: boolean }) {
       <ModernVisualizer
         mode={mode}
         signal={signal}
-        visible={isVisible && (!fullscreenShell || isActive)}
+        visible={!isMinimized && (!fullscreenShell || isActive)}
       />
     </div>
   );

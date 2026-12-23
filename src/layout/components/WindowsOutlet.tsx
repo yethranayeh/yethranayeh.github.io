@@ -35,30 +35,20 @@ function WindowContextProvider({
   const closeWindow = useSetAtom(removeWindowAtom);
   const activateWindow = useSetAtom(activateWindowAtom);
   const setPinned = useSetAtom(setWindowAlwaysOnTopAtom);
-  const setTitles = useSetAtom(windowTitlesAtom);
   const isPinned = useAtomValue(alwaysOnTopWindowIdsAtom).has(windowId);
-  const value = useMemo<WindowContextValue>(
+  // Apart from the state, so that focusing or minimizing a window keeps its callbacks the same.
+  const actions = useMemo(
     () => ({
-      isActive,
-      isMinimized,
-      isPinned,
       minimize: () => minimizeWindow(windowId),
       close: () => closeWindow(windowId),
       activate: () => activateWindow({ windowId, requestFocus: true }),
-      setPinned: (pinned) => setPinned({ id: windowId, pinned }),
-      setTitle: (title) => setTitles((current) => ({ ...current, [windowId]: title })),
+      setPinned: (pinned: boolean) => setPinned({ id: windowId, pinned }),
     }),
-    [
-      isActive,
-      isMinimized,
-      windowId,
-      isPinned,
-      minimizeWindow,
-      closeWindow,
-      activateWindow,
-      setPinned,
-      setTitles,
-    ],
+    [windowId, minimizeWindow, closeWindow, activateWindow, setPinned],
+  );
+  const value = useMemo<WindowContextValue>(
+    () => ({ id: windowId, isActive, isMinimized, isPinned, ...actions }),
+    [windowId, isActive, isMinimized, isPinned, actions],
   );
   return <WindowContext.Provider value={value}>{children}</WindowContext.Provider>;
 }
@@ -102,12 +92,7 @@ export function WindowsOutlet() {
               minimizable={w.minimizable}
             >
               <Suspense fallback={<Loader />}>
-                <Content
-                  {...(w.contentProps ?? {})}
-                  windowId={w.id}
-                  isVisible={!w.minimized}
-                  {...(w.id === "terminal" ? { isActive } : {})}
-                />
+                <Content {...w.contentProps} />
               </Suspense>
             </DraggableWindow>
           </WindowContextProvider>

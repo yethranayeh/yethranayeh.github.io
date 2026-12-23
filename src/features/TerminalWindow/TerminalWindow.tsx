@@ -7,7 +7,8 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
 import { desktopWindows } from "@/config/desktop";
 import { windows } from "@/config/windows";
-import { addWindowAtom, removeWindowAtom } from "@/stores/window.atom";
+import { useWindowContext } from "@/components/windows/WindowContext";
+import { addWindowAtom } from "@/stores/window.atom";
 import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
 import { prompt, plainTerminalText, styledTerminalText, welcome } from "./shell";
 import { inputText, LineEditor } from "./line-editor";
@@ -74,17 +75,14 @@ function positionInput(terminal: Terminal) {
 export function TerminalWindow({
   initialCommand,
   launchId,
-  isVisible = true,
-  isActive = true,
 }: {
   initialCommand?: string;
   launchId?: number;
-  isVisible?: boolean;
-  isActive?: boolean;
 }) {
   const { t } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
-  const closeWindow = useSetAtom(removeWindowAtom);
+  const { isActive, isMinimized, close } = useWindowContext();
+  const isVisible = !isMinimized;
   const hostRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const fallbackRef = useRef<HTMLInputElement>(null);
@@ -226,7 +224,7 @@ export function TerminalWindow({
         if (result.clear) clear();
         append(result.stdout);
         append(result.stderr);
-        if (result.exit) closeWindow("terminal");
+        if (result.exit) close();
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
           append("The shell download was cancelled.\n");
@@ -241,7 +239,7 @@ export function TerminalWindow({
         if (focusedRef.current) focusEditor();
       }
     },
-    [addWindow, append, clear, closeWindow, editor, loadShell, redraw, focusEditor],
+    [addWindow, append, clear, close, editor, loadShell, redraw, focusEditor],
   );
 
   const receive = useCallback(
@@ -607,7 +605,7 @@ export function TerminalWindow({
           clear();
           focusEditor();
         }}
-        onClose={() => closeWindow("terminal")}
+        onClose={close}
         onHelp={() => {
           focusEditor();
           void run("help");

@@ -6,6 +6,7 @@ import PlayIcon from "pixelarticons/svg/play.svg?react";
 
 import StopIcon from "@/assets/icons/stop.svg?react";
 import { SVGIcon } from "@/components/SVGIcon";
+import { useWindowContext } from "@/components/windows/WindowContext";
 
 import styles from "./VideoPlayer.module.scss";
 
@@ -18,10 +19,10 @@ function formatTime(secs: number): string {
 
 interface VideoPlayerProps {
   src: string;
-  isVisible?: boolean;
 }
 
-export function VideoPlayer({ src, isVisible = true }: VideoPlayerProps) {
+export function VideoPlayer({ src }: VideoPlayerProps) {
+  const { isMinimized } = useWindowContext();
   const { t } = useTranslation("content");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -65,10 +66,10 @@ export function VideoPlayer({ src, isVisible = true }: VideoPlayerProps) {
   }, [updateProgress]);
 
   useEffect(() => {
-    if (!isVisible) {
+    if (isMinimized) {
       videoRef.current?.pause();
     }
-  }, [isVisible]);
+  }, [isMinimized]);
 
   const togglePlay = () => {
     const video = videoRef.current;

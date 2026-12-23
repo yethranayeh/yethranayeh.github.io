@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useSetAtom } from "jotai";
 
+import { useWindowContext } from "@/components/windows/WindowContext";
 import { windowTitlesAtom } from "@/stores/window.atom";
 
 /**
@@ -9,18 +10,17 @@ import { windowTitlesAtom } from "@/stores/window.atom";
  * The window's `title` stays the fallback — a window that never calls
  * this keeps its translated title.
  */
-export function useWindowTitle(windowId: string | undefined, title: string) {
+export function useWindowTitle(title: string) {
+  const { id: windowId } = useWindowContext();
   const setTitles = useSetAtom(windowTitlesAtom);
 
   useEffect(() => {
-    if (!windowId) return;
     setTitles((current) =>
       current[windowId] === title ? current : { ...current, [windowId]: title },
     );
   }, [setTitles, title, windowId]);
 
   useEffect(() => {
-    if (!windowId) return;
     return () => {
       setTitles((current) => {
         if (!(windowId in current)) return current;

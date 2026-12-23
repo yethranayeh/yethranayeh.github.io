@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 
 export type WindowContextValue = {
+  id: string;
   isActive: boolean;
   isMinimized: boolean;
   isPinned: boolean;
@@ -8,7 +9,6 @@ export type WindowContextValue = {
   close: () => void;
   activate: () => void;
   setPinned: (pinned: boolean) => void;
-  setTitle: (title: string) => void;
 };
 
 export const WindowContext = createContext<WindowContextValue | null>(null);

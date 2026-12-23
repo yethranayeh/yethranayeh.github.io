@@ -1,9 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Button, Radio, WindowContent } from "react95";
 import { useEffect, useState } from "react";
-import { useAtom } from "jotai";
 
-import { removeWindowAtom } from "@/stores/window.atom";
+import { useWindowContext } from "@/components/windows/WindowContext";
 
 import { ImgIcon } from "@/components/ImgIcon";
 import { Flex } from "@/components/Styled";
@@ -16,7 +15,7 @@ export default function ShutdownDialogContent() {
   const { t } = useTranslation();
   const [choice, setChoice] = useState<ShutdownChoice>("shutdown");
 
-  const [_, closeWindow] = useAtom(removeWindowAtom);
+  const { close } = useWindowContext();
 
   // A shutdown may follow: fetch what it shows (PORT-82).
   useEffect(() => preloadWhiteRoom(), []);
@@ -61,14 +60,7 @@ export default function ShutdownDialogContent() {
             >
               {t("btn.yes")}
             </Button>
-            <Button
-              onClick={() =>
-                // ? Maybe this component should not be aware of the window id; its responsibility should be to just render the content
-                closeWindow("shutdown-dialog")
-              }
-            >
-              {t("btn.no")}
-            </Button>
+            <Button onClick={close}>{t("btn.no")}</Button>
           </Flex>
         </Flex>
       </Flex>
