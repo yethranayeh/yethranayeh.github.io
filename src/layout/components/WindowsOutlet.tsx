@@ -17,6 +17,7 @@ import {
 
 import { DraggableWindow } from "@/components/windows/DraggableWindow";
 import { Loader } from "@/components/Loader";
+import { windowComponents } from "@/config/windowContent";
 import { WindowContext, type WindowContextValue } from "@/components/windows/WindowContext";
 
 function WindowContextProvider({
@@ -80,7 +81,7 @@ export function WindowsOutlet() {
     <>
       {stackedWindows.map((w) => {
         const isActive = w.id === activeWindowId;
-        const Content = w.content;
+        const Content = windowComponents[w.content];
         return (
           <WindowContextProvider
             key={w.id}

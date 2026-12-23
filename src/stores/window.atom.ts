@@ -1,5 +1,5 @@
-import type { ComponentType, LazyExoticComponent } from "react";
 import type { DraggableWindowProps } from "@/components/windows/DraggableWindow";
+import type { WindowContentKey } from "@/config/windowContent";
 import type { Getter, Setter } from "jotai";
 
 import { atom } from "jotai";
@@ -14,8 +14,7 @@ export type AppWindow = {
   minimized: boolean;
   icon: string;
   openIcon?: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  content: LazyExoticComponent<ComponentType<any>>;
+  content: WindowContentKey;
   contentProps?: Record<string, unknown>;
   /** Text behind the ? button. Defaults to the generic help. */
   help?: TextKey;

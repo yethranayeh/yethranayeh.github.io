@@ -1,19 +1,13 @@
 import type { AppWindow } from "@/stores/window.atom";
 
 import { atomBatIcon, desktopApps, malwareIcon } from "./desktop";
-import {
-  HelpDialogContent,
-  ShutdownDialogContent,
-  VigenereCipherContent,
-  WinampVisualizerContent,
-} from "./windowContent";
 
 export const winampVisualizerWindow: AppWindow = {
   id: "winamp-visualizer",
   title: "content:winamp.visualizer.windowTitle",
   minimized: false,
   icon: "/icon/winamp.svg",
-  content: WinampVisualizerContent,
+  content: "winampVisualizer",
   windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
@@ -37,7 +31,7 @@ export const winampVisualizerWindow: AppWindow = {
 export const helpWindow: AppWindow = {
   id: "help",
   title: "menu:nav.help",
-  content: HelpDialogContent,
+  content: "helpDialog",
   minimized: false,
   icon: "/icon/book.ico",
 };
@@ -45,7 +39,7 @@ export const helpWindow: AppWindow = {
 export const shutdownWindow: AppWindow = {
   id: "shutdown-dialog",
   title: "content:shutdown.title",
-  content: ShutdownDialogContent,
+  content: "shutdownDialog",
   minimized: false,
   icon: "/icon/shut_down_with_computer.ico",
   windowProps: {
@@ -66,7 +60,7 @@ const Apps = {
     title: "content:vigenere-cipher.title",
     help: "content:windowHelp.vigenereCipher",
     icon: "/icon/program.ico",
-    Element: VigenereCipherContent,
+    content: "vigenereCipher",
   },
 } as const;
 
@@ -82,7 +76,7 @@ export function createAppWindow(appKey: AppKey): AppWindow | undefined {
     help: app.help,
     icon: app.icon,
     minimized: false,
-    content: app.Element,
+    content: app.content,
   };
 }
 

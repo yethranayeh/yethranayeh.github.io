@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, LazyExoticComponent } from "react";
 
 import { lazy } from "react";
 
@@ -114,24 +114,12 @@ export function preloadLightWindowContent() {
   return Promise.allSettled(lightWindowContent.map((key) => windowContent[key]()));
 }
 
-export const ResumeContent = lazy(windowContent.resume);
-export const ProjectsContent = lazy(windowContent.projects);
-export const AppsContent = lazy(windowContent.apps);
-export const MediaContent = lazy(windowContent.media);
-export const ComputerContent = lazy(windowContent.computer);
-export const TerminalContent = lazy(windowContent.terminal);
-export const ExperiencesContent = lazy(windowContent.experiences);
-export const WinampContent = lazy(windowContent.winamp);
-export const WinampVisualizerContent = lazy(windowContent.winampVisualizer);
+/** One lazy component per entry. Always take it from here: a second `lazy()` would be a different component. */
+export const windowComponents = Object.fromEntries(
+  Object.entries(windowContent).map(([key, load]) => [key, lazy<AnyComponent>(load)]),
+) as Record<WindowContentKey, LazyExoticComponent<AnyComponent>>;
 
-export const HelpDialogContent = lazy(windowContent.helpDialog);
-export const ShutdownDialogContent = lazy(windowContent.shutdownDialog);
-export const VigenereCipherContent = lazy(windowContent.vigenereCipher);
-
-export const ZinnContent = lazy(windowContent.projectZinn);
-export const PlayerTypeContent = lazy(windowContent.projectPlayerType);
-export const SarmalContent = lazy(windowContent.projectSarmal);
-export const ShadesOfSpaceContent = lazy(windowContent.projectShadesOfSpace);
-
-export const VideoPlayerContent = lazy(windowContent.videoPlayer);
-export const ImageViewerContent = lazy(windowContent.imageViewer);
+export const ZinnContent = windowComponents.projectZinn;
+export const PlayerTypeContent = windowComponents.projectPlayerType;
+export const SarmalContent = windowComponents.projectSarmal;
+export const ShadesOfSpaceContent = windowComponents.projectShadesOfSpace;

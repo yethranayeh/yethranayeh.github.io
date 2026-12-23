@@ -1,23 +1,12 @@
 import type { AppWindow } from "@/stores/window.atom";
 
-import {
-  AppsContent,
-  ComputerContent,
-  ExperiencesContent,
-  MediaContent,
-  ProjectsContent,
-  ResumeContent,
-  TerminalContent,
-  WinampContent,
-} from "@/config/windowContent";
-
 export const terminalWindow: AppWindow = {
   id: "terminal",
   title: "menu:window.terminal",
   help: "content:windowHelp.terminal",
   minimized: false,
   icon: "/icon/terminal.svg",
-  content: TerminalContent,
+  content: "terminal",
   windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
@@ -45,7 +34,7 @@ export const projectsWindow: AppWindow = {
   help: "content:windowHelp.projects",
   minimized: false,
   icon: "/icon/desktop.ico",
-  content: ProjectsContent,
+  content: "projects",
 };
 
 export const experiencesWindow: AppWindow = {
@@ -54,7 +43,7 @@ export const experiencesWindow: AppWindow = {
   help: "content:windowHelp.experiences",
   minimized: false,
   icon: "/icon/internet_explorer.ico",
-  content: ExperiencesContent,
+  content: "experiences",
   windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
@@ -83,7 +72,7 @@ export const winampWindow: AppWindow = {
   minimized: false,
   icon: "/icon/winamp.svg",
   chrome: "app",
-  content: WinampContent,
+  content: "winamp",
   windowProps: {
     slotProps: {
       appRoot: { style: { minWidth: 0, maxWidth: "none", maxHeight: "none" } },
@@ -99,7 +88,7 @@ export const desktopApps: Array<AppWindow> = [
     help: "content:windowHelp.computer",
     minimized: false,
     icon: "/icon/program.ico",
-    content: ComputerContent,
+    content: "computer",
     windowProps: {
       slotProps: {
         window: {
@@ -121,7 +110,7 @@ export const desktopApps: Array<AppWindow> = [
     help: "content:windowHelp.resume",
     minimized: false,
     icon: "/icon/user_card.ico",
-    content: ResumeContent,
+    content: "resume",
     windowProps: {
       slotProps: { window: { as: "section", style: { minWidth: "22.7cm", maxWidth: "unset" } } },
     },
@@ -133,7 +122,7 @@ export const desktopApps: Array<AppWindow> = [
     minimized: false,
     icon: "/icon/folder.ico",
     openIcon: "/icon/folder_open.ico",
-    content: AppsContent,
+    content: "apps",
   },
   {
     id: "media",
@@ -142,7 +131,7 @@ export const desktopApps: Array<AppWindow> = [
     minimized: false,
     icon: "/icon/folder-media.svg",
     openIcon: "/icon/folder-media-open.svg",
-    content: MediaContent,
+    content: "media",
   },
   terminalWindow,
   experiencesWindow,

@@ -9,7 +9,6 @@ import { addWindowAtom } from "@/stores/window.atom";
 import { Flex } from "@/components/Styled";
 import { browserBookmarks, pageKey, pageUrl } from "@/features/ExperiencesWindow/pages";
 import { experiencesWindow, winampWindow } from "@/config/desktop";
-import { ImageViewerContent, VideoPlayerContent } from "@/config/windowContent";
 import { MediaItem } from "./MediaItem";
 import { WindowURL } from "@/components/windows/WindowURL";
 import windowStyles from "@/components/windows/Window.module.scss";
@@ -146,8 +145,7 @@ export function MediaWindow() {
                           : "content:windowHelp.videoPlayer",
                       minimized: false,
                       icon: "/icon/media-player.svg",
-                      content:
-                        entry.mediaType === "image" ? ImageViewerContent : VideoPlayerContent,
+                      content: entry.mediaType === "image" ? "imageViewer" : "videoPlayer",
                       contentProps: {
                         src: entry.path,
                         ...(isSpiderGif && { lunge: true, fullscreen: true }),
