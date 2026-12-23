@@ -1,11 +1,23 @@
 import type { PublicFile } from "virtual:public-files";
-import type { DraggableWindowProps } from "@/components/windows/DraggableWindow";
 import type { WindowContentKey, WindowContentProps } from "@/config/windowContent";
-
-import windowStyles from "@/components/windows/Window.module.scss";
 
 /** An i18n key with its namespace, so every caller resolves it to the same text. */
 export type TextKey = `${"general" | "menu" | "content"}:${string}`;
+
+/** Sizes are CSS lengths. No window opens larger than the desktop area less a 32 px margin. */
+export type WindowLayout =
+  /** As wide as its content between 340 and 450 px, or at least `width`, and as tall as its content. */
+  | { kind: "auto"; width?: string }
+  /** A preferred size that the content fills. */
+  | {
+      kind: "sized";
+      width: string;
+      height: string;
+      minWidth?: number;
+      minHeight?: number;
+      resizable?: boolean;
+    }
+  | { kind: "fullscreen" };
 
 export interface WindowDefinition {
   /** Matched by Clippy tips, the terminal's `open` command and WebMCP. Do not rename. */
@@ -21,7 +33,11 @@ export interface WindowDefinition {
   minimizable?: boolean;
   /** "app" content draws its own title bar and buttons. */
   chrome?: "shell" | "app";
-  windowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
+  /** Defaults to `{ kind: "auto" }`. "app" windows size themselves. */
+  layout?: WindowLayout;
+  /** For content without a height of its own. On phones other windows are as tall as their content. */
+  fillHeightOnMobile?: boolean;
+  defaultPosition?: { x: number; y: number };
 }
 
 const definitions = {
@@ -31,19 +47,7 @@ const definitions = {
     icon: "/icon/program.ico",
     content: "computer",
     help: "content:windowHelp.computer",
-    windowProps: {
-      slotProps: {
-        window: {
-          style: {
-            width: "min(620px, calc(100vw - 32px))",
-            maxWidth: "unset",
-            height: "min(520px, calc(100svh - 120px))",
-            display: "flex",
-            flexDirection: "column",
-          },
-        },
-      },
-    },
+    layout: { kind: "sized", width: "620px", height: "520px" },
   },
   projects: {
     id: "projects",
@@ -58,9 +62,7 @@ const definitions = {
     icon: "/icon/user_card.ico",
     content: "resume",
     help: "content:windowHelp.resume",
-    windowProps: {
-      slotProps: { window: { as: "section", style: { minWidth: "22.7cm", maxWidth: "unset" } } },
-    },
+    layout: { kind: "auto", width: "22.7cm" },
   },
   apps: {
     id: "apps",
@@ -84,25 +86,9 @@ const definitions = {
     icon: "/icon/terminal.svg",
     content: "terminal",
     help: "content:windowHelp.terminal",
-    windowProps: {
-      fillHeightOnMobile: true,
-      slotProps: {
-        window: {
-          style: {
-            width: "min(760px, calc(100vw - 32px))",
-            maxWidth: "unset",
-            maxHeight: "unset",
-            height: "min(550px, calc(100svh - 120px))",
-            minHeight: 300,
-            display: "flex",
-            flexDirection: "column",
-            resize: "both",
-            overflow: "hidden",
-          },
-        },
-        draggable: { defaultPosition: { x: 24, y: 70 } },
-      },
-    },
+    layout: { kind: "sized", width: "760px", height: "550px", minHeight: 300, resizable: true },
+    fillHeightOnMobile: true,
+    defaultPosition: { x: 24, y: 70 },
   },
   experiences: {
     id: "experiences",
@@ -110,25 +96,9 @@ const definitions = {
     icon: "/icon/internet_explorer.ico",
     content: "experiences",
     help: "content:windowHelp.experiences",
-    windowProps: {
-      fillHeightOnMobile: true,
-      slotProps: {
-        window: {
-          style: {
-            width: "min(1000px, calc(100vw - 44px))",
-            height: "min(720px, calc(100svh - 120px))",
-            maxWidth: "unset",
-            maxHeight: "unset",
-            minWidth: 520,
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            resize: "both",
-          },
-        },
-        draggable: { defaultPosition: { x: 112, y: 78 } },
-      },
-    },
+    layout: { kind: "sized", width: "1000px", height: "720px", minWidth: 520, resizable: true },
+    fillHeightOnMobile: true,
+    defaultPosition: { x: 112, y: 78 },
   },
   winamp: {
     id: "winamp",
@@ -137,37 +107,16 @@ const definitions = {
     content: "winamp",
     help: "content:windowHelp.winamp",
     chrome: "app",
-    windowProps: {
-      slotProps: {
-        appRoot: { style: { minWidth: 0, maxWidth: "none", maxHeight: "none" } },
-        draggable: { defaultPosition: { x: 16, y: 58 } },
-      },
-    },
+    defaultPosition: { x: 16, y: 58 },
   },
   winampVisualizer: {
     id: "winamp-visualizer",
     title: "content:winamp.visualizer.windowTitle",
     icon: "/icon/winamp.svg",
     content: "winampVisualizer",
-    windowProps: {
-      fillHeightOnMobile: true,
-      slotProps: {
-        window: {
-          style: {
-            width: "min(960px, calc(100vw - 130px))",
-            height: "min(520px, calc(100svh - 156px))",
-            maxWidth: "calc(100vw - 32px)",
-            maxHeight: "calc(100svh - 100px)",
-            minHeight: 180,
-            display: "flex",
-            flexDirection: "column",
-            resize: "both",
-            overflow: "hidden",
-          },
-        },
-        draggable: { defaultPosition: { x: 104, y: 82 } },
-      },
-    },
+    layout: { kind: "sized", width: "960px", height: "520px", minHeight: 180, resizable: true },
+    fillHeightOnMobile: true,
+    defaultPosition: { x: 104, y: 82 },
   },
   help: {
     id: "help",
@@ -175,6 +124,7 @@ const definitions = {
     icon: "/icon/book.ico",
     content: "helpDialog",
     help: false,
+    layout: { kind: "sized", width: "450px", height: "480px" },
   },
   shutdown: {
     id: "shutdown-dialog",
@@ -183,15 +133,9 @@ const definitions = {
     content: "shutdownDialog",
     help: false,
     minimizable: false,
-    windowProps: {
-      slotProps: {
-        draggable: {
-          defaultPosition: {
-            x: (document.body.clientWidth - 340) / 2,
-            y: (document.body.clientHeight - 230) / 2,
-          },
-        },
-      },
+    defaultPosition: {
+      x: (document.body.clientWidth - 340) / 2,
+      y: (document.body.clientHeight - 230) / 2,
     },
   },
   vigenereCipher: {
@@ -237,13 +181,6 @@ export function mediaViewerWindow(
     icon: "/icon/media-player.svg",
     content: isImage ? "imageViewer" : "videoPlayer",
     help: isImage ? "content:windowHelp.imageViewer" : "content:windowHelp.videoPlayer",
-    ...(fullscreen && {
-      windowProps: {
-        slotProps: {
-          window: { className: `${windowStyles.window} ${windowStyles.fullscreen}` },
-          draggable: { disabled: true, defaultPosition: { x: 0, y: 0 } },
-        },
-      },
-    }),
+    layout: { kind: fullscreen ? "fullscreen" : "auto" },
   };
 }

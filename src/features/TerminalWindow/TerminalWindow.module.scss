@@ -4,7 +4,6 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  height: min(510px, calc(100svh - 150px));
   min-height: 0;
   min-width: 0;
 }
@@ -203,11 +202,6 @@
 }
 
 @include mixins.media-max-md {
-  .window {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-  }
   .screen {
     padding: 6px;
   }

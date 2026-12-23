@@ -1,11 +1,12 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { WindowContent, Button, Slider } from "react95";
+import { Button, Slider } from "react95";
 import PauseIcon from "pixelarticons/svg/pause.svg?react";
 import PlayIcon from "pixelarticons/svg/play.svg?react";
 
 import StopIcon from "@/assets/icons/stop.svg?react";
 import { SVGIcon } from "@/components/SVGIcon";
+import { WindowBody } from "@/components/windows/WindowBody";
 import { useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 
@@ -97,7 +98,7 @@ export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
   };
 
   return (
-    <WindowContent as="article" className={styles.wrapper}>
+    <WindowBody as="article" className={styles.wrapper}>
       <video ref={videoRef} className={styles.player} src={src} preload="auto" playsInline />
       <div className={styles.controls}>
         <Button
@@ -118,6 +119,6 @@ export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
           {formatTime(currentTime)} / {formatTime(duration)}
         </span>
       </div>
-    </WindowContent>
+    </WindowBody>
   );
 }

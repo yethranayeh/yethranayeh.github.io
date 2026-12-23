@@ -1,6 +1,7 @@
 import { BlinkingEyesAvatar } from "@/components/BlinkingEyesAvatar";
 import { Flex, Text } from "@/components/Styled";
-import { ScrollView, WindowContent } from "react95";
+import { WindowBody } from "@/components/windows/WindowBody";
+import { ScrollView } from "react95";
 import styled from "styled-components";
 import { useTranslation } from "react-i18next";
 
@@ -30,8 +31,9 @@ const Li = styled.li`
 const HelpDialogContent = () => {
   const { t } = useTranslation("content");
   return (
-    <WindowContent>
-      <ScrollView style={{ height: 400 }}>
+    <WindowBody>
+      {/* 400 px where the window is as tall as its content (phones), else the rest of the window. */}
+      <ScrollView style={{ flex: "1 1 400px", minHeight: 0 }}>
         <div
           style={{
             background: "#ffffe1",
@@ -89,7 +91,7 @@ const HelpDialogContent = () => {
           </Flex>
         </div>
       </ScrollView>
-    </WindowContent>
+    </WindowBody>
   );
 };
 

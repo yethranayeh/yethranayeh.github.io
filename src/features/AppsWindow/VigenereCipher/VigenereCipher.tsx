@@ -1,14 +1,14 @@
 import { useCallback, useState } from "react";
-import { Frame, GroupBox, Hourglass, Radio, TextInput, WindowContent } from "react95";
+import { Frame, GroupBox, Hourglass, Radio, TextInput } from "react95";
 import { useTranslation } from "react-i18next";
 
 import { handleVigenere } from "./utils";
 
 import { Flex, Text } from "@/components/Styled";
 import { AudioButton } from "@/components/AudioButton";
+import { WindowBody } from "@/components/windows/WindowBody";
 import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
 
-import windowStyles from "@/components/windows/Window.module.scss";
 import styles from "./VigenereCipher.module.scss";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // TODO: make alphabet user customizable
@@ -39,7 +39,7 @@ export function VigenereCipher() {
   }, [method, key, input]);
 
   return (
-    <WindowContent className={windowStyles.content}>
+    <WindowBody>
       <GroupBox label={t("vigenere-cipher.method")} className={styles.radioGroup_P4859}>
         <Radio
           label={t("vigenere-cipher.encrypt")}
@@ -107,6 +107,6 @@ export function VigenereCipher() {
       <AudioButton disabled={isLoading || !key || !input} onClick={handleSubmit}>
         {isLoading ? <Hourglass /> : t(`vigenere-cipher.${method}`)}
       </AudioButton>
-    </WindowContent>
+    </WindowBody>
   );
 }

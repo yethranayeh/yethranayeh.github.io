@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { WindowContent, Frame, Anchor } from "react95";
+import { Frame, Anchor } from "react95";
 
 import { useIsMobile } from "@/hooks/useIsMobile";
 
 import { Flex } from "@/components/Styled";
 import { SocialLink } from "@/components/SocialLink";
 import { MailLink } from "@/components/MailLink";
+import { WindowBody } from "@/components/windows/WindowBody";
 
 import Github from "@/assets/icons/github.svg?react";
 import LinkedIn from "@/assets/icons/linkedin.svg?react";
@@ -74,7 +75,7 @@ export function ResumeWindow() {
 
   return (
     <>
-      <WindowContent as="article" className={styles.content}>
+      <WindowBody as="article">
         <Anchor href={resumeUrl} target="_blank" rel="noopener noreferrer">
           {t("resume.openExternal")}
         </Anchor>
@@ -89,7 +90,7 @@ export function ResumeWindow() {
             style={isMobile ? mobileIframeStyle : desktopIframeStyle}
           />
         </Frame>
-      </WindowContent>
+      </WindowBody>
       <Frame variant="well" className={styles.frame}>
         <Flex gap={12} justify="space-between">
           <MailLink />

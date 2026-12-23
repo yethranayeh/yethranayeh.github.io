@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Button, Radio, WindowContent } from "react95";
+import { Button, Radio } from "react95";
 import { useEffect, useState } from "react";
 
+import { WindowBody } from "@/components/windows/WindowBody";
 import { useWindowContext } from "@/components/windows/WindowContext";
 
 import { ImgIcon } from "@/components/ImgIcon";
@@ -21,7 +22,7 @@ export default function ShutdownDialogContent() {
   useEffect(() => preloadWhiteRoom(), []);
 
   return (
-    <WindowContent>
+    <WindowBody>
       <Flex gap={12}>
         <ImgIcon size={44} src="/icon/shut_down_with_computer.ico" />
         <Flex direction="column" align="flex-end" gap={16}>
@@ -64,6 +65,6 @@ export default function ShutdownDialogContent() {
           </Flex>
         </Flex>
       </Flex>
-    </WindowContent>
+    </WindowBody>
   );
 }

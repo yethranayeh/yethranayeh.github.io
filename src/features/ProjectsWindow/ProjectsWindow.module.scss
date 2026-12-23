@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   min-width: 300px;
-  min-height: 350px;
+  min-height: min(350px, calc(100svh - 200px));
+  overflow-y: auto;
 }
 
 button[role="tab"] {
@@ -14,7 +15,6 @@ button[role="tab"] {
 @include mixins.media-max-md {
   .tabBody {
     min-height: 0;
-    overflow-y: auto;
   }
 
   .tabList {

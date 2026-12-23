@@ -83,8 +83,10 @@ export function WindowsOutlet() {
             isMinimized={w.minimized}
           >
             <DraggableWindow
-              {...w.windowProps}
-              chrome={w.chrome ?? "shell"}
+              chrome={w.chrome}
+              layout={w.layout}
+              fillHeightOnMobile={w.fillHeightOnMobile}
+              defaultPosition={w.defaultPosition}
               windowId={w.id}
               isActive={isActive}
               isMinimized={w.minimized}

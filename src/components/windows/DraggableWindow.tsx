@@ -3,16 +3,17 @@ import type {
   CSSProperties,
   ComponentProps,
   FocusEvent as ReactFocusEvent,
-  HTMLAttributes,
   PointerEvent as ReactPointerEvent,
   PropsWithChildren,
 } from "react";
 
+import clsx from "clsx";
 import { useContext, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Draggable from "react-draggable";
 import { Window, WindowHeader } from "react95";
 
+import type { WindowLayout } from "@/config/windows";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { Flex } from "../Styled";
 import { WindowTitleText } from "./WindowTitleText";
@@ -35,16 +36,14 @@ export type DraggableWindowProps = PropsWithChildren<{
   /** The ? button only shows when there is text. */
   helpText?: string;
   minimizable?: boolean;
-  /** For content without a height of its own, such as the terminal. Other windows fit their content. */
+  layout?: WindowLayout;
   fillHeightOnMobile?: boolean;
+  defaultPosition?: { x: number; y: number };
   slotProps?: {
-    draggable?: ComponentProps<typeof Draggable>;
-    window?: ComponentProps<typeof Window>;
     header?: ComponentProps<typeof WindowHeader>;
     minimizeButton?: ButtonProps;
     closeButton?: ButtonProps;
     helpButton?: ButtonProps;
-    appRoot?: HTMLAttributes<HTMLDivElement>;
   };
 }>;
 
@@ -52,6 +51,20 @@ function focusTaskbarButton(windowId: string) {
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-window-taskbar-id]");
   const button = [...buttons].find((candidate) => candidate.dataset.windowTaskbarId === windowId);
   button?.focus();
+}
+
+function layoutVariables(layout: WindowLayout) {
+  if (layout.kind === "fullscreen") {
+    return undefined;
+  }
+  return {
+    "--window-width": layout.width,
+    ...(layout.kind === "sized" && {
+      "--window-height": layout.height,
+      "--window-min-width": layout.minWidth && `${layout.minWidth}px`,
+      "--window-min-height": layout.minHeight && `${layout.minHeight}px`,
+    }),
+  } as CSSProperties;
 }
 
 export const DraggableWindow = ({
@@ -64,7 +77,9 @@ export const DraggableWindow = ({
   onActivate,
   helpText,
   minimizable = true,
+  layout = { kind: "auto" },
   fillHeightOnMobile = false,
+  defaultPosition = { x: 50, y: 100 },
   slotProps,
   children,
 }: DraggableWindowProps) => {
@@ -78,15 +93,9 @@ export const DraggableWindow = ({
   const isMobile = useIsMobile();
   const isAppChrome = chrome === "app";
   const [showHelp, setShowHelp] = useState(false);
-  const [appPosition, setAppPosition] = useState(
-    () => slotProps?.draggable?.defaultPosition ?? { x: 50, y: 100 },
-  );
-  const trackAppPosition = isAppChrome && !isMobile && !slotProps?.draggable?.position;
-
-  const baseStyle: CSSProperties = slotProps?.window?.style ?? {};
-  const windowStyle: CSSProperties = isMobile
-    ? (({ minWidth: _mw, maxWidth: _xw, width: _w, ...rest }) => rest as CSSProperties)(baseStyle)
-    : baseStyle;
+  const [appPosition, setAppPosition] = useState(defaultPosition);
+  const trackAppPosition = isAppChrome && !isMobile;
+  const isFixed = isMobile || layout.kind === "fullscreen";
   const headerIsActive = isActive ?? slotProps?.header?.active ?? true;
 
   useLayoutEffect(() => {
@@ -143,8 +152,6 @@ export const DraggableWindow = ({
   }, [focusRequestVersion, isActive, windowId]);
 
   const handlePointerDownCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
-    slotProps?.window?.onPointerDownCapture?.(event);
-
     const startedOnHeader =
       event.target instanceof Element &&
       event.target.closest(isAppChrome ? "[data-window-drag-handle]" : `.${styles.header}`) !==
@@ -155,9 +162,7 @@ export const DraggableWindow = ({
     }
   };
 
-  const handlePointerUpCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
-    slotProps?.window?.onPointerUpCapture?.(event);
-
+  const handlePointerUpCapture = () => {
     if (!headerPointerDownRef.current) {
       return;
     }
@@ -169,60 +174,44 @@ export const DraggableWindow = ({
   };
 
   const handleFocusCapture = (event: ReactFocusEvent<HTMLDivElement>) => {
-    slotProps?.window?.onFocusCapture?.(event);
     if (event.target instanceof HTMLElement && event.target !== windowRef.current) {
       lastFocusedElementRef.current = event.target;
     }
     onActivate?.(false);
   };
 
-  const handleDragStart: NonNullable<ComponentProps<typeof Draggable>["onStart"]> = (
-    event,
-    data,
-  ) => {
-    const shouldStart = slotProps?.draggable?.onStart?.(event, data);
-    if (shouldStart === false) {
-      return false;
-    }
-
+  const handleDragStart = () => {
     dragStartedRef.current = true;
     onActivate?.(true);
-    return shouldStart;
   };
 
-  const handleDragStop: NonNullable<ComponentProps<typeof Draggable>["onStop"]> = (event, data) => {
+  const handleDragStop: NonNullable<ComponentProps<typeof Draggable>["onStop"]> = (
+    _event,
+    data,
+  ) => {
     dragStartedRef.current = false;
     headerPointerDownRef.current = false;
-    const result = slotProps?.draggable?.onStop?.(event, data);
-    if (trackAppPosition && result !== false) {
+    if (trackAppPosition) {
       setAppPosition({ x: data.x, y: data.y });
     }
-    return result;
   };
 
   const onMinimize = slotProps?.minimizeButton?.onClick ?? windowContext?.minimize;
   const onClose = slotProps?.closeButton?.onClick ?? windowContext?.close;
-  const appRootProps = slotProps?.appRoot;
 
   return (
     <Draggable
-      defaultPosition={{ x: 50, y: 100 }}
-      {...slotProps?.draggable}
+      defaultPosition={isFixed ? { x: 0, y: 0 } : defaultPosition}
+      disabled={isFixed}
       {...(trackAppPosition && { position: appPosition })}
-      {...(isMobile && { defaultPosition: { x: 0, y: 0 }, disabled: true })}
       onStart={handleDragStart}
       onStop={handleDragStop}
       bounds="main"
       handle={isAppChrome ? "[data-window-drag-handle]" : "." + styles.header}
       cancel={
         isAppChrome
-          ? [
-              "button,input,textarea,select,option,a,[contenteditable='true'],[data-window-drag-cancel]",
-              slotProps?.draggable?.cancel,
-            ]
-              .filter(Boolean)
-              .join(",")
-          : slotProps?.draggable?.cancel
+          ? "button,input,textarea,select,option,a,[contenteditable='true'],[data-window-drag-cancel]"
+          : undefined
       }
       nodeRef={windowRef}
     >
@@ -231,30 +220,12 @@ export const DraggableWindow = ({
           ref={windowRef}
           data-testid={`window-${title}`}
           data-desktop-window={windowId ?? ""}
-          role={appRootProps?.role ?? "dialog"}
-          aria-label={appRootProps?.["aria-label"] ?? title}
-          {...appRootProps}
-          className={[
-            styles.window,
-            styles.appWindow,
-            appRootProps?.className,
-            isMinimized && styles.minimized,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          onPointerDownCapture={(event) => {
-            appRootProps?.onPointerDownCapture?.(event);
-            handlePointerDownCapture(event);
-          }}
-          onPointerUpCapture={(event) => {
-            appRootProps?.onPointerUpCapture?.(event);
-            handlePointerUpCapture(event);
-          }}
-          onFocusCapture={(event) => {
-            appRootProps?.onFocusCapture?.(event);
-            handleFocusCapture(event);
-          }}
-          style={appRootProps?.style}
+          role="dialog"
+          aria-label={title}
+          className={clsx(styles.window, styles.appWindow, isMinimized && styles.minimized)}
+          onPointerDownCapture={handlePointerDownCapture}
+          onPointerUpCapture={handlePointerUpCapture}
+          onFocusCapture={handleFocusCapture}
         >
           {children}
         </div>
@@ -263,19 +234,18 @@ export const DraggableWindow = ({
           ref={windowRef}
           data-testid={`window-${title}`}
           data-desktop-window={windowId ?? ""}
-          {...slotProps?.window}
-          className={[
+          className={clsx(
             styles.window,
+            styles[layout.kind],
+            layout.kind === "auto" && layout.width && styles.hasWidth,
+            layout.kind === "sized" && layout.resizable && styles.resizable,
             fillHeightOnMobile && styles.fillHeight,
-            slotProps?.window?.className,
             isMinimized && styles.minimized,
-          ]
-            .filter(Boolean)
-            .join(" ")}
+          )}
           onPointerDownCapture={handlePointerDownCapture}
           onPointerUpCapture={handlePointerUpCapture}
           onFocusCapture={handleFocusCapture}
-          style={windowStyle}
+          style={layoutVariables(layout)}
         >
           <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
             <WindowTitleText>{title}</WindowTitleText>
@@ -307,7 +277,7 @@ export const DraggableWindow = ({
             </Flex>
           </WindowHeader>
 
-          {children}
+          <div className={styles.body}>{children}</div>
         </Window>
       )}
     </Draggable>

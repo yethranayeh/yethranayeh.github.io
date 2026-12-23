@@ -2,14 +2,45 @@
 @use "../../styles/mixins.scss";
 
 .window {
+  --window-cap-width: calc(100vw - 32px);
+  --window-cap-height: calc(100svh - #{variables.$navbar-height} - 32px);
+
   position: absolute !important;
-  // top: $spacing-6;
-  // left: $spacing-6;
   top: 0;
   left: 0;
+}
+
+// ── Layout presets (WindowLayout in config/windows.ts) ───────────────────────
+// Two classes each, to win over react95's own `display` whatever order the styles load in.
+.window.auto,
+.window.sized {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--window-cap-height);
+}
+
+.auto {
   min-width: 340px;
   max-width: 450px;
-  max-height: 600px;
+}
+
+// A little wider than asked for when the content needs it, as the resume's fixed page does.
+.auto.hasWidth {
+  min-width: min(var(--window-width), var(--window-cap-width));
+  max-width: var(--window-cap-width);
+}
+
+.sized {
+  width: var(--window-width);
+  min-width: var(--window-min-width, 340px);
+  max-width: var(--window-cap-width);
+  height: var(--window-height);
+  min-height: var(--window-min-height, 0);
+}
+
+.resizable {
+  overflow: hidden;
+  resize: both;
 }
 
 .appWindow {
@@ -17,6 +48,14 @@
   background: transparent;
   box-shadow: none;
   color: inherit;
+}
+
+// Takes the space under the title bar and shrinks once the window reaches its cap.
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .header {
@@ -28,14 +67,6 @@
 .helpContainer {
   position: relative;
   display: flex;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-
-  max-height: 440px; // 600 for the container window, minus all other content. result is 440
 }
 
 .frame {
@@ -57,13 +88,6 @@
   flex-direction: column !important;
   overflow: hidden !important;
   z-index: 9999 !important;
-}
-
-.window.fullscreen .content {
-  max-height: unset !important;
-  flex: 1 1 0 !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
 }
 
 .window.minimized {
@@ -94,12 +118,5 @@
   .fillHeight,
   .appWindow {
     height: calc(100svh - variables.$navbar-height) !important;
-  }
-
-  .content {
-    max-height: unset !important;
-    flex: 0 1 auto !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
   }
 }

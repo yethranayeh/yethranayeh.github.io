@@ -1,10 +1,8 @@
-import { WindowContent } from "react95";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { DraggableWindow } from "./DraggableWindow";
-
-import styles from "./Window.module.scss";
+import { WindowBody } from "./WindowBody";
 
 export function NotFoundWindow() {
   const { t } = useTranslation("content");
@@ -20,7 +18,7 @@ export function NotFoundWindow() {
         },
       }}
     >
-      <WindowContent className={styles.content}>{t("404.descripton", { path })}</WindowContent>
+      <WindowBody>{t("404.descripton", { path })}</WindowBody>
     </DraggableWindow>
   );
 }

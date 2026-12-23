@@ -1,5 +1,4 @@
-import { WindowContent } from "react95";
-
+import { WindowBody } from "@/components/windows/WindowBody";
 import type { WindowContentProps } from "@/config/windowContent";
 
 import styles from "./ImageViewer.module.scss";
@@ -9,17 +8,13 @@ export function ImageViewer({ src, lunge, fullscreen }: WindowContentProps["imag
     .filter(Boolean)
     .join(" ");
 
-  const imgClass = [
-    styles.image,
-    fullscreen && styles.cover,
-    lunge && styles.lunge,
-  ]
+  const imgClass = [styles.image, fullscreen && styles.cover, lunge && styles.lunge]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <WindowContent className={wrapperClass}>
+    <WindowBody className={wrapperClass}>
       <img src={src} className={imgClass} alt="" />
-    </WindowContent>
+    </WindowBody>
   );
 }

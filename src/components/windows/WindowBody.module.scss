@@ -1,0 +1,12 @@
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+// No specificity, so that a content's own class wins whatever order the styles load in.
+:where(.body) {
+  flex-direction: column;
+  gap: var(--space-12);
+  overflow-y: auto;
+}
