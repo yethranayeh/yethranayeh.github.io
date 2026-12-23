@@ -43,7 +43,7 @@ Run the three checks before handing off, plus `npm run test:terminal` when you c
 `src/features/VisitorWorkspace` or `src/vendor`.
 
 There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
-window is full screen under the navbar.
+window is full width under the navbar and as tall as its content, or full height with `fillHeightOnMobile`.
 
 ## Architecture
 

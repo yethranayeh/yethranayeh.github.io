@@ -70,7 +70,7 @@
   display: none !important;
 }
 
-// ── Mobile: full-screen windows ──────────────────────────────────────────────
+// ── Mobile: full-width windows ──────────────────────────────────────────────
 @include mixins.media-max-md {
   .window {
     position: fixed !important;
@@ -81,9 +81,9 @@
     width: 100vw !important;
     min-width: unset !important;
     max-width: 100vw !important;
-    height: calc(100svh - variables.$navbar-height) !important;
+    height: auto !important;
     max-height: calc(100svh - variables.$navbar-height) !important;
-    // Flex column so header / content / footer fill the available height
+    // Flex column so the content shrinks and scrolls once the window reaches the full height
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
@@ -91,9 +91,14 @@
     z-index: 10 !important;
   }
 
+  .fillHeight,
+  .appWindow {
+    height: calc(100svh - variables.$navbar-height) !important;
+  }
+
   .content {
     max-height: unset !important;
-    flex: 1 1 0 !important;
+    flex: 0 1 auto !important;
     min-height: 0 !important;
     overflow-y: auto !important;
   }

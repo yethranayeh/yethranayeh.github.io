@@ -33,6 +33,8 @@ export type DraggableWindowProps = PropsWithChildren<{
   focusRequestVersion?: number;
   onActivate?: (requestFocus: boolean) => void;
   helpText?: string;
+  /** For content without a height of its own, such as the terminal. Other windows fit their content. */
+  fillHeightOnMobile?: boolean;
   slotProps?: {
     draggable?: ComponentProps<typeof Draggable>;
     window?: ComponentProps<typeof Window>;
@@ -59,6 +61,7 @@ export const DraggableWindow = ({
   focusRequestVersion = 0,
   onActivate,
   helpText,
+  fillHeightOnMobile = false,
   slotProps,
   children,
 }: DraggableWindowProps) => {
@@ -258,7 +261,12 @@ export const DraggableWindow = ({
           data-testid={`window-${title}`}
           data-desktop-window={windowId ?? ""}
           {...slotProps?.window}
-          className={[styles.window, slotProps?.window?.className, isMinimized && styles.minimized]
+          className={[
+            styles.window,
+            fillHeightOnMobile && styles.fillHeight,
+            slotProps?.window?.className,
+            isMinimized && styles.minimized,
+          ]
             .filter(Boolean)
             .join(" ")}
           onPointerDownCapture={handlePointerDownCapture}

@@ -18,6 +18,7 @@ export const terminalWindow: AppWindow = {
   iconSrc: "/icon/terminal.svg",
   content: TerminalContent,
   WindowProps: {
+    fillHeightOnMobile: true,
     slotProps: {
       window: {
         style: {
@@ -52,6 +53,7 @@ export const experiencesWindow: AppWindow = {
   iconSrc: "/icon/internet_explorer.ico",
   content: ExperiencesContent,
   WindowProps: {
+    fillHeightOnMobile: true,
     slotProps: {
       window: {
         style: {

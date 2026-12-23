@@ -12,8 +12,14 @@ button[role="tab"] {
 }
 
 @include mixins.media-max-md {
+  .tabBody {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
   .tabList {
     position: relative;
+    flex-shrink: 0;
     z-index: 1;
     overflow-x: auto;
     overflow-y: hidden;

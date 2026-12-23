@@ -1,5 +1,11 @@
 import { useRef, useState, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { WindowContent, Button, Slider } from "react95";
+import PauseIcon from "pixelarticons/svg/pause.svg?react";
+import PlayIcon from "pixelarticons/svg/play.svg?react";
+
+import StopIcon from "@/assets/icons/stop.svg?react";
+import { SVGIcon } from "@/components/SVGIcon";
 
 import styles from "./VideoPlayer.module.scss";
 
@@ -16,6 +22,7 @@ interface VideoPlayerProps {
 }
 
 export function VideoPlayer({ src, isVisible = true }: VideoPlayerProps) {
+  const { t } = useTranslation("content");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -93,13 +100,18 @@ export function VideoPlayer({ src, isVisible = true }: VideoPlayerProps) {
 
   return (
     <WindowContent as="article" className={styles.wrapper}>
-      <video ref={videoRef} className={styles.player} src={src} preload="auto" />
+      <video ref={videoRef} className={styles.player} src={src} preload="auto" playsInline />
       <div className={styles.controls}>
-        <Button size="sm" onClick={togglePlay}>
-          {playing ? "⏸" : "▶"}
+        <Button
+          size="sm"
+          square
+          aria-label={t(playing ? "winamp.pause" : "winamp.play")}
+          onClick={togglePlay}
+        >
+          <SVGIcon Icon={playing ? PauseIcon : PlayIcon} aria-hidden />
         </Button>
-        <Button size="sm" onClick={handleStop}>
-          ⏹
+        <Button size="sm" square aria-label={t("winamp.stop")} onClick={handleStop}>
+          <SVGIcon Icon={StopIcon} aria-hidden />
         </Button>
         <div className={styles.sliderWrap}>
           <Slider min={0} max={100} step={1} value={progress} onChange={handleSeek} />

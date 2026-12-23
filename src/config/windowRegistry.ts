@@ -15,6 +15,7 @@ export const winampVisualizerWindow: AppWindow = {
   iconSrc: "/icon/winamp.svg",
   content: WinampVisualizerContent,
   WindowProps: {
+    fillHeightOnMobile: true,
     slotProps: {
       window: {
         style: {
