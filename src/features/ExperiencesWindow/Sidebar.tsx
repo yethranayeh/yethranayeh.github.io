@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { experiences } from "./experiences";
-import { homePage, pageKey } from "./pages";
+import { blogPage, homePage, pageKey, pageTitle } from "./pages";
 import type { Page } from "./pages";
 import type { Navigator } from "./useNavigator";
 
@@ -15,6 +15,7 @@ export function Sidebar({ nav }: SidebarProps) {
   const { t } = useTranslation("content");
   const rows: Array<{ page: Page; label: string; icon: string }> = [
     { page: homePage, label: t("explorer.homePage"), icon: "/icon/internet_explorer.ico" },
+    { page: blogPage, label: pageTitle(blogPage), icon: "/icon/internet_document.ico" },
     ...experiences.map((item) => ({
       page: { kind: "experience", slug: item.slug } as Page,
       label: item.title,

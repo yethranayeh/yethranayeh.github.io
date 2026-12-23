@@ -8,6 +8,7 @@ import { experiences, experienceHref, experienceSrc, homeUrl } from "./experienc
 export type Page =
   | { kind: "home" }
   | { kind: "experience"; slug: string }
+  | { kind: "blog" }
   | { kind: "iq-tester" }
   | { kind: "web-surfer-test" };
 
@@ -19,6 +20,8 @@ export type PageContent =
   | { type: "web-surfer-test" };
 
 export const homePage: Page = { kind: "home" };
+export const blogPage: Page = { kind: "blog" };
+export const blogUrl = "https://blog.aktasalper.com/";
 export const iqTesterPage: Page = { kind: "iq-tester" };
 export const webSurferTestPage: Page = { kind: "web-surfer-test" };
 export const iqTesterUrl = new URL("../iq-tester/", homeUrl).href;
@@ -32,6 +35,7 @@ type BrowserBookmark = {
 
 /** Browser bookmarks include experiences and browser-only pages. */
 export const browserBookmarks: Array<BrowserBookmark> = [
+  { label: "Blog", page: blogPage, descriptionKey: "explorer.blogDescription" },
   ...experiences.map((item) => {
     const page: Page = { kind: "experience", slug: item.slug };
     return {
@@ -69,6 +73,9 @@ export const pageUrl = (page: Page) => {
   if (page.kind === "experience") {
     return experienceHref(page.slug);
   }
+  if (page.kind === "blog") {
+    return blogUrl;
+  }
   if (page.kind === "iq-tester") {
     return iqTesterUrl;
   }
@@ -79,6 +86,9 @@ export const pageUrl = (page: Page) => {
 export const pageTitle = (page: Page) => {
   if (page.kind === "home") {
     return "";
+  }
+  if (page.kind === "blog") {
+    return "Blog";
   }
   if (page.kind === "iq-tester") {
     return "IQ Tester";
@@ -95,6 +105,7 @@ export const pageTitle = (page: Page) => {
  */
 const routes: Array<{ url: string; page: Page }> = [
   { url: homeUrl, page: homePage },
+  { url: blogUrl, page: blogPage },
   { url: iqTesterUrl, page: iqTesterPage },
   { url: webSurferTestUrl, page: webSurferTestPage },
   ...experiences.map((item) => ({
@@ -108,6 +119,14 @@ export function resolveUrl(raw: string): Page | null {
   return routes.find((route) => route.url === url)?.page ?? null;
 }
 
+/** The real address behind a page, for opening it in its own tab. */
+export const pageSource = (page: Page) => {
+  if (page.kind === "experience") {
+    return experienceSrc(page.slug);
+  }
+  return page.kind === "blog" ? blogUrl : null;
+};
+
 export function pageContent(page: Page): PageContent {
   if (page.kind === "iq-tester") {
     return { type: "iq-tester" };
@@ -117,6 +136,9 @@ export function pageContent(page: Page): PageContent {
   }
   if (page.kind === "home") {
     return { type: "home" };
+  }
+  if (page.kind === "blog") {
+    return { type: "frame", src: blogUrl, title: pageTitle(page) };
   }
   return { type: "frame", src: experienceSrc(page.slug), title: pageTitle(page) };
 }

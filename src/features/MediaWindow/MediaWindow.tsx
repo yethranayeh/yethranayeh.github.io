@@ -7,7 +7,7 @@ import { tree } from "virtual:public-files";
 
 import { addWindowAtom } from "@/stores/window.atom";
 import { Flex } from "@/components/Styled";
-import { experiences, experienceHref } from "@/features/ExperiencesWindow/experiences";
+import { browserBookmarks, pageKey, pageUrl } from "@/features/ExperiencesWindow/pages";
 import { experiencesWindow, winampWindow } from "@/config/desktop";
 import { ImageViewerContent, VideoPlayerContent } from "@/config/windowContent";
 import { MediaItem } from "./MediaItem";
@@ -41,7 +41,15 @@ function findFolder(root: PublicFolder, targetPath: string): PublicFolder {
   return current;
 }
 
+// public/experiences holds the raw HTML that the browser shows. Its folder appears
+// as Favorites and lists the browser's bookmarks instead of the files on disk.
+const favoritesPath = "/experiences";
+
 function getIconSrc(entry: PublicEntry) {
+  if (entry.path === favoritesPath) {
+    return "/icon/folder_favorites.ico";
+  }
+
   if (entry.kind === "folder") {
     return "/icon/folder.ico";
   }
@@ -64,9 +72,7 @@ export function MediaWindow() {
   const [, addWindow] = useAtom(addWindowAtom);
   const [currentPath, setCurrentPath] = useState("/");
   const currentFolder = findFolder(tree, currentPath);
-  // public/experiences holds the raw HTML; the browser owns them, so this
-  // folder shows one shortcut per entry instead of the files on disk.
-  const isExperiencesFolder = currentFolder.path === "/experiences";
+  const isFavoritesFolder = currentFolder.path === favoritesPath;
 
   const navigateUp = () => {
     const parts = currentPath.split("/").filter(Boolean);
@@ -84,17 +90,17 @@ export function MediaWindow() {
       </Flex>
       <ScrollView className={styles.scroll}>
         <div className={styles.grid}>
-          {isExperiencesFolder
-            ? experiences.map((item) => (
+          {isFavoritesFolder
+            ? browserBookmarks.map((bookmark) => (
                 <MediaItem
-                  key={item.slug}
-                  name={`${item.title}.url`}
+                  key={pageKey(bookmark.page)}
+                  name={`${bookmark.label}.url`}
                   iconSrc="/icon/internet_document.ico"
                   onOpen={() => {
                     addWindow({
                       ...experiencesWindow,
                       contentProps: {
-                        initialUrl: experienceHref(item.slug),
+                        initialUrl: pageUrl(bookmark.page),
                         requestKey: (shortcutRequest += 1),
                       },
                     });
@@ -104,7 +110,7 @@ export function MediaWindow() {
             : currentFolder.children.filter(isVisible).map((entry) => (
                 <MediaItem
                   key={entry.path}
-                  name={entry.name}
+                  name={entry.path === favoritesPath ? "favorites" : entry.name}
                   iconSrc={getIconSrc(entry)}
                   onOpen={() => {
                     if (entry.kind === "folder") {

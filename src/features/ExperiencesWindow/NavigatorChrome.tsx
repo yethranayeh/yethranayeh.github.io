@@ -10,8 +10,8 @@ import Home from "pixelarticons/svg/home.svg?react";
 import Print from "pixelarticons/svg/print.svg?react";
 import Reload from "pixelarticons/svg/reload.svg?react";
 
-import { experiences, experienceSrc } from "./experiences";
-import { browserBookmarks } from "./pages";
+import { experiences } from "./experiences";
+import { browserBookmarks, pageSource } from "./pages";
 import { MenuBar } from "./MenuBar";
 
 import type { MenuDef } from "./MenuBar";
@@ -110,6 +110,7 @@ export function NavigatorChrome({
   };
 
   const currentPage = nav.page;
+  const source = pageSource(currentPage);
   const currentCredit =
     currentPage.kind === "experience"
       ? (experiences.find((item) => item.slug === currentPage.slug)?.credit ?? null)
@@ -127,11 +128,11 @@ export function NavigatorChrome({
         {
           label: t("explorer.menuItem.openSource"),
           onSelect: () => {
-            if (currentPage.kind === "experience") {
-              window.open(experienceSrc(currentPage.slug), "_blank", "noopener,noreferrer");
+            if (source) {
+              window.open(source, "_blank", "noopener,noreferrer");
             }
           },
-          disabled: currentPage.kind === "home",
+          disabled: !source,
         },
         { separator: true },
         { label: t("explorer.menuItem.close"), onSelect: onClose, disabled: !onClose },
@@ -202,17 +203,18 @@ export function NavigatorChrome({
         <ToolButton
           icon={asIcon(Folder)}
           label={t("explorer.tool.open")}
-          disabled={nav.page.kind === "home"}
+          disabled={!source}
           onClick={() => {
-            if (currentPage.kind === "experience") {
-              window.open(experienceSrc(currentPage.slug), "_blank", "noopener,noreferrer");
+            if (source) {
+              window.open(source, "_blank", "noopener,noreferrer");
             }
           }}
         />
         <ToolButton
           icon={asIcon(Print)}
           label={t("explorer.tool.print")}
-          disabled={!iframeRef || nav.page.kind === "home"}
+          // The blog is on another origin, so the browser does not let us print its frame.
+          disabled={!iframeRef || nav.page.kind === "home" || nav.page.kind === "blog"}
           onClick={() => iframeRef?.current?.contentWindow?.print()}
         />
       </div>

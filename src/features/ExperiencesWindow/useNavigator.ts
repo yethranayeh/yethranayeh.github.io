@@ -3,8 +3,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { pageKey, pageUrl, resolveUrl } from "./pages";
 import type { Page } from "./pages";
 
-import { homeUrl } from "./experiences";
-
 export type StatusMessage = { key: string; params?: Record<string, unknown> };
 
 type Status = "idle" | "loading";
@@ -88,9 +86,9 @@ const replaceMarker = (session: string, index: number) => {
   }
 };
 
-const transferMessage = (): StatusMessage => ({
+const transferMessage = (page: Page): StatusMessage => ({
   key: "explorer.status.transferring",
-  params: { host: new URL(homeUrl).host },
+  params: { host: new URL(pageUrl(page)).host },
 });
 
 export function useNavigator(initial: Page, trail: Array<Page> = []) {
@@ -147,7 +145,7 @@ export function useNavigator(initial: Page, trail: Array<Page> = []) {
     startedAt.current = performance.now();
     setLoadId((id) => id + 1);
     setStatus(next.kind === "home" ? "idle" : "loading");
-    setMessage(next.kind === "home" ? { key: "explorer.status.done" } : transferMessage());
+    setMessage(next.kind === "home" ? { key: "explorer.status.done" } : transferMessage(next));
   }, []);
 
   useEffect(() => {
@@ -274,7 +272,7 @@ export function useNavigator(initial: Page, trail: Array<Page> = []) {
     startedAt.current = performance.now();
     setLoadId((id) => id + 1);
     setStatus(page.kind === "home" ? "idle" : "loading");
-    setMessage(page.kind === "home" ? { key: "explorer.status.done" } : transferMessage());
+    setMessage(page.kind === "home" ? { key: "explorer.status.done" } : transferMessage(page));
   }, [page]);
 
   const reject = useCallback(() => {

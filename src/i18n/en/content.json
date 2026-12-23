@@ -380,6 +380,7 @@
       "visitor": "You are visitor no.",
       "bestViewed": "Best viewed at 800 × 600."
     },
+    "blogDescription": "My blog, with notes on web development.",
     "blurbs": {
       "omp-poster-sun": "A dithered radial bloom behind a starfield arc, with a motion toggle and a speed dial.",
       "globe-spinners": "Four SVG globes with latitude, tilt and colour variants."
