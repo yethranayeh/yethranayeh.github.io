@@ -29,7 +29,8 @@ export function ResumeWindow() {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const [scale, setScale] = useState(1);
-  const resumeUrl = "https://www.aktasalper.com/resume/#/" + i18n.language;
+  const resumeUrl =
+    "https://resume.aktasalper.com/" + (i18n.language === "en" ? "" : `${i18n.language}/`);
 
   useEffect(() => {
     if (!isMobile) {
