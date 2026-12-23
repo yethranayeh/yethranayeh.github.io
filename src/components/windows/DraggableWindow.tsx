@@ -32,7 +32,9 @@ export type DraggableWindowProps = PropsWithChildren<{
   isMinimized?: boolean;
   focusRequestVersion?: number;
   onActivate?: (requestFocus: boolean) => void;
+  /** The ? button only shows when there is text. */
   helpText?: string;
+  minimizable?: boolean;
   /** For content without a height of its own, such as the terminal. Other windows fit their content. */
   fillHeightOnMobile?: boolean;
   slotProps?: {
@@ -61,6 +63,7 @@ export const DraggableWindow = ({
   focusRequestVersion = 0,
   onActivate,
   helpText,
+  minimizable = true,
   fillHeightOnMobile = false,
   slotProps,
   children,
@@ -288,7 +291,7 @@ export const DraggableWindow = ({
                 </div>
               )}
               <Flex>
-                {(slotProps?.minimizeButton || windowContext) && (
+                {minimizable && (slotProps?.minimizeButton || windowContext) && (
                   <MinimizeButton
                     aria-label={t("windowControls.minimize")}
                     onClick={onMinimize}

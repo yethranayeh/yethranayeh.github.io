@@ -15,8 +15,10 @@ export interface WindowDefinition {
   /** Taskbar icon while the window is active. */
   openIcon?: string;
   content: WindowContentKey;
-  /** Text behind the ? button. Defaults to the generic help. */
-  help?: TextKey;
+  /** Text behind the ? button. Defaults to the generic help; `false` hides the button. */
+  help?: TextKey | false;
+  /** `false` hides the minimize button. */
+  minimizable?: boolean;
   /** "app" content draws its own title bar and buttons. */
   chrome?: "shell" | "app";
   windowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
@@ -172,12 +174,15 @@ const definitions = {
     title: "menu:nav.help",
     icon: "/icon/book.ico",
     content: "helpDialog",
+    help: false,
   },
   shutdown: {
     id: "shutdown-dialog",
     title: "content:shutdown.title",
     icon: "/icon/shut_down_with_computer.ico",
     content: "shutdownDialog",
+    help: false,
+    minimizable: false,
     windowProps: {
       slotProps: {
         draggable: {

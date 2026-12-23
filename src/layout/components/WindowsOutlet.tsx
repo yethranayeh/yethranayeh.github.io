@@ -98,7 +98,8 @@ export function WindowsOutlet() {
               focusRequestVersion={focusRequest.windowId === w.id ? focusRequest.version : 0}
               onActivate={(requestFocus) => activateWindow({ windowId: w.id, requestFocus })}
               title={titles[w.id] ?? t(w.title)}
-              helpText={t(w.help ?? "content:windowHelp.generic")}
+              helpText={w.help === false ? undefined : t(w.help ?? "content:windowHelp.generic")}
+              minimizable={w.minimizable}
             >
               <Suspense fallback={<Loader />}>
                 <Content
