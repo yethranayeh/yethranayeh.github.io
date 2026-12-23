@@ -2,17 +2,13 @@ import type { Getter, Setter } from "jotai";
 
 import { atom } from "jotai";
 import { windows as windowDefinitions } from "@/config/windows";
-import type { WindowDefinition, WindowKey } from "@/config/windows";
+import type { OpenWindowRequest, WindowDefinition } from "@/config/windows";
 
 /** A window that is open or minimized. */
 export type AppWindow = WindowDefinition & {
   minimized: boolean;
   contentProps?: Record<string, unknown>;
 };
-
-type OpenWindowRequest =
-  | WindowKey
-  | { window: WindowKey | WindowDefinition; props?: Record<string, unknown> };
 
 const initialWindow: AppWindow = { ...windowDefinitions.projects, minimized: false };
 

@@ -1,14 +1,10 @@
 import { WindowContent } from "react95";
 
+import type { WindowContentProps } from "@/config/windowContent";
+
 import styles from "./ImageViewer.module.scss";
 
-interface ImageViewerProps {
-  src: string;
-  lunge?: boolean;
-  fullscreen?: boolean;
-}
-
-export function ImageViewer({ src, lunge, fullscreen }: ImageViewerProps) {
+export function ImageViewer({ src, lunge, fullscreen }: WindowContentProps["imageViewer"]) {
   const wrapperClass = [styles.wrapper, fullscreen && styles.fullscreenWrapper]
     .filter(Boolean)
     .join(" ");

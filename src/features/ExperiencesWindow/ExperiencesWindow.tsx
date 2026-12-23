@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
+import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
 
 import { ExperienceFrame } from "./ExperienceFrame";
@@ -14,18 +15,11 @@ import { useNavigator } from "./useNavigator";
 
 import styles from "./Navigator.module.scss";
 
-interface ExperiencesWindowProps {
-  /** Opened from a shortcut: the address to start on. */
-  initialUrl?: string;
-  /** New on every shortcut activation, including a repeat of the same one. */
-  requestKey?: number;
-}
-
 /**
  * The browser window's content. The frame, title bar, taskbar entry and
  * close/minimize controls come from the window manager (`WindowsOutlet`).
  */
-export function ExperiencesWindow({ initialUrl, requestKey }: ExperiencesWindowProps) {
+export function ExperiencesWindow({ initialUrl, requestKey }: WindowContentProps["experiences"]) {
   const { t } = useTranslation("content");
   const requested = initialUrl ? resolveUrl(initialUrl) : null;
   const nav = useNavigator(requested ?? homePage);

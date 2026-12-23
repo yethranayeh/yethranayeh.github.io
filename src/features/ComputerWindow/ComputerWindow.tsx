@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, ScrollView } from "react95";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:public-files";
+import type { WindowContentProps } from "@/config/windowContent";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
@@ -24,13 +25,7 @@ function findFolder(root: SrcFolder, path: string): SrcFolder {
 type FileItem = { path: string; name: string; folder: boolean; source?: SrcEntry };
 type Document = { path: string; text: string; bytes: Uint8Array; readOnly: boolean };
 
-export function ComputerWindow({
-  initialPath,
-  launchId,
-}: {
-  initialPath?: string;
-  launchId?: number;
-}) {
+export function ComputerWindow({ initialPath, launchId }: WindowContentProps["computer"]) {
   const { t } = useTranslation("content");
   const workspace = useWorkspace();
   const [drive, setDrive] = useState<"visitor" | "source">("visitor");

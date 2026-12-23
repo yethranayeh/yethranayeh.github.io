@@ -3,13 +3,13 @@ import type { PlayerMenuGroup } from "./PlayerMenu";
 import type { AnalyzerMode } from "./skin/lcd-renderer";
 import type { WinampIconName } from "./ModernSurface";
 import type { WinampSize } from "./ModernGeometry";
-import type { WinampAssetRequest } from "./useWinampPlayer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
+import type { WindowContentProps } from "@/config/windowContent";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { soundAtom } from "@/stores/soundAtom";
 import { winampPreventsScreensaverAtom } from "@/stores/winamp.atom";
@@ -42,7 +42,7 @@ const transport = [
   ["next", "next", "B"],
 ] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) {
+export function WinampWindow({ openTrack }: WindowContentProps["winamp"]) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
   const fullscreenShell = useIsMobile();

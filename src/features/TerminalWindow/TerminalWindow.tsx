@@ -6,6 +6,7 @@ import { FitAddon, Ghostty, Terminal } from "ghostty-web";
 import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
 import { desktopWindows } from "@/config/desktop";
+import type { WindowContentProps } from "@/config/windowContent";
 import { windows } from "@/config/windows";
 import { useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
@@ -72,13 +73,7 @@ function positionInput(terminal: Terminal) {
   textarea.style.height = `${metrics.height}px`;
 }
 
-export function TerminalWindow({
-  initialCommand,
-  launchId,
-}: {
-  initialCommand?: string;
-  launchId?: number;
-}) {
+export function TerminalWindow({ initialCommand, launchId }: WindowContentProps["terminal"]) {
   const { t } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
   const { isActive, isMinimized, close } = useWindowContext();

@@ -7,6 +7,7 @@ import PlayIcon from "pixelarticons/svg/play.svg?react";
 import StopIcon from "@/assets/icons/stop.svg?react";
 import { SVGIcon } from "@/components/SVGIcon";
 import { useWindowContext } from "@/components/windows/WindowContext";
+import type { WindowContentProps } from "@/config/windowContent";
 
 import styles from "./VideoPlayer.module.scss";
 
@@ -17,11 +18,7 @@ function formatTime(secs: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-interface VideoPlayerProps {
-  src: string;
-}
-
-export function VideoPlayer({ src }: VideoPlayerProps) {
+export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
   const { isMinimized } = useWindowContext();
   const { t } = useTranslation("content");
   const videoRef = useRef<HTMLVideoElement>(null);

@@ -1,4 +1,5 @@
 import type { ComponentType, LazyExoticComponent } from "react";
+import type { WinampAssetRequest } from "@/features/Winamp/useWinampPlayer";
 
 import { lazy } from "react";
 
@@ -77,6 +78,16 @@ export const windowContent = {
 } satisfies Record<string, () => Promise<{ default: AnyComponent }>>;
 
 export type WindowContentKey = keyof typeof windowContent;
+
+/** Props a caller may pass when it opens a window. Content that is not listed takes none. */
+export interface WindowContentProps {
+  terminal: { initialCommand?: string; launchId?: number };
+  computer: { initialPath?: string; launchId?: number };
+  experiences: { initialUrl?: string; requestKey?: number };
+  winamp: { openTrack?: WinampAssetRequest };
+  imageViewer: { src: string; lunge?: boolean; fullscreen?: boolean };
+  videoPlayer: { src: string };
+}
 
 /**
  * Windows that are cheap enough to fetch without guessing which one comes

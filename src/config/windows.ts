@@ -1,6 +1,6 @@
 import type { PublicFile } from "virtual:public-files";
 import type { DraggableWindowProps } from "@/components/windows/DraggableWindow";
-import type { WindowContentKey } from "@/config/windowContent";
+import type { WindowContentKey, WindowContentProps } from "@/config/windowContent";
 
 import windowStyles from "@/components/windows/Window.module.scss";
 
@@ -207,6 +207,21 @@ export type WindowKey = keyof typeof definitions;
 
 export const windows: Record<WindowKey, WindowDefinition> = definitions;
 
+type MediaViewerContent = "imageViewer" | "videoPlayer";
+type MediaViewerWindow = WindowDefinition & { content: MediaViewerContent };
+
+type PropsOf<Content extends WindowContentKey> = Content extends keyof WindowContentProps
+  ? WindowContentProps[Content]
+  : never;
+
+/** What `addWindowAtom` opens: a key, or a window together with the props its content accepts. */
+export type OpenWindowRequest =
+  | WindowKey
+  | {
+      [Key in WindowKey]: { window: Key; props: PropsOf<(typeof definitions)[Key]["content"]> };
+    }[WindowKey]
+  | { window: MediaViewerWindow; props: PropsOf<MediaViewerContent> };
+
 /** Programs listed in the Apps window. */
 export const programWindows: WindowKey[] = ["vigenereCipher"];
 
@@ -214,7 +229,7 @@ export const programWindows: WindowKey[] = ["vigenereCipher"];
 export function mediaViewerWindow(
   entry: PublicFile,
   { fullscreen = false }: { fullscreen?: boolean } = {},
-): WindowDefinition {
+): MediaViewerWindow {
   const isImage = entry.mediaType === "image";
   return {
     id: `media:${entry.path}`,
