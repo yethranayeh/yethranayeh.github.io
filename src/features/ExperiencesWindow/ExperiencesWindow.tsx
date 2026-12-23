@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
@@ -39,7 +39,7 @@ export function ExperiencesWindow({ windowId, initialUrl, requestKey }: Experien
   // every activation, so clicking the same shortcut again reloads it instead
   // of being swallowed as "already handled".
   const handledRequest = useRef(requestKey);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!requested || requestKey === undefined || requestKey === handledRequest.current) return;
     handledRequest.current = requestKey;
     nav.navigate(requested);
