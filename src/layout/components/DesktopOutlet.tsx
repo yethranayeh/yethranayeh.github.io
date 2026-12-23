@@ -21,15 +21,15 @@ export default function DesktopOutlet() {
         <DesktopIcon
           key={app.id}
           id={app.id}
-          title={t(app.titleI18nKey)}
-          iconSrc={app.iconSrc}
+          title={t(app.title)}
+          iconSrc={app.icon}
           onOpen={() => addWindow(app)}
         />
       ))}
       <DesktopIcon
         id={atomBatIcon.id}
-        title={t(atomBatIcon.titleI18nKey)}
-        iconSrc={atomBatIcon.iconSrc}
+        title={t(atomBatIcon.title)}
+        iconSrc={atomBatIcon.icon}
         onOpen={() =>
           addWindow({
             ...terminalWindow,
@@ -39,8 +39,8 @@ export default function DesktopOutlet() {
       />
       <DesktopIcon
         id={malwareIcon.id}
-        title={t(malwareIcon.titleI18nKey)}
-        iconSrc={malwareIcon.iconSrc}
+        title={t(malwareIcon.title)}
+        iconSrc={malwareIcon.icon}
         onOpen={startMalware}
         className={styles.malwareIcon}
       />

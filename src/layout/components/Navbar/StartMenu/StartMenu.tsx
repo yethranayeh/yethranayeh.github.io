@@ -82,16 +82,12 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
       <MenuList className={styles.list} onClick={onClose}>
         <ListItem
           onClick={() => addWindow(terminalWindow)}
-          iconSrc={terminalWindow.iconSrc}
+          iconSrc={terminalWindow.icon}
           iconSize={24}
         >
           {t("window.terminal")}
         </ListItem>
-        <ListItem
-          onClick={() => addWindow(winampWindow)}
-          iconSrc={winampWindow.iconSrc}
-          iconSize={24}
-        >
+        <ListItem onClick={() => addWindow(winampWindow)} iconSrc={winampWindow.icon} iconSize={24}>
           {t("window.winamp")}
         </ListItem>
         <ListItem

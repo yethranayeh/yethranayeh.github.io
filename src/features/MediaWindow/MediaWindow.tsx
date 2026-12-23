@@ -136,16 +136,16 @@ export function MediaWindow() {
 
                     addWindow({
                       id: `media:${entry.path}`,
-                      titleI18nKey:
+                      title:
                         entry.mediaType === "image"
                           ? "menu:window.imageViewer"
                           : "menu:window.videoPlayer",
-                      helpTextI18nKey:
+                      help:
                         entry.mediaType === "image"
                           ? "content:windowHelp.imageViewer"
                           : "content:windowHelp.videoPlayer",
                       minimized: false,
-                      iconSrc: "/icon/media-player.svg",
+                      icon: "/icon/media-player.svg",
                       content:
                         entry.mediaType === "image" ? ImageViewerContent : VideoPlayerContent,
                       contentProps: {
@@ -153,7 +153,7 @@ export function MediaWindow() {
                         ...(isSpiderGif && { lunge: true, fullscreen: true }),
                       },
                       ...(isSpiderGif && {
-                        WindowProps: {
+                        windowProps: {
                           slotProps: {
                             window: {
                               className: `${windowStyles.window} ${windowStyles.fullscreen}`,

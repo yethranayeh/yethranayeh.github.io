@@ -13,11 +13,12 @@ import {
 
 export const terminalWindow: AppWindow = {
   id: "terminal",
-  titleI18nKey: "menu:window.terminal",
+  title: "menu:window.terminal",
+  help: "content:windowHelp.terminal",
   minimized: false,
-  iconSrc: "/icon/terminal.svg",
+  icon: "/icon/terminal.svg",
   content: TerminalContent,
-  WindowProps: {
+  windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
       window: {
@@ -40,19 +41,21 @@ export const terminalWindow: AppWindow = {
 
 export const projectsWindow: AppWindow = {
   id: "projects",
-  titleI18nKey: "menu:window.projects",
+  title: "menu:window.projects",
+  help: "content:windowHelp.projects",
   minimized: false,
-  iconSrc: "/icon/desktop.ico",
+  icon: "/icon/desktop.ico",
   content: ProjectsContent,
 };
 
 export const experiencesWindow: AppWindow = {
   id: "experiences",
-  titleI18nKey: "menu:window.experiences",
+  title: "menu:window.experiences",
+  help: "content:windowHelp.experiences",
   minimized: false,
-  iconSrc: "/icon/internet_explorer.ico",
+  icon: "/icon/internet_explorer.ico",
   content: ExperiencesContent,
-  WindowProps: {
+  windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
       window: {
@@ -75,12 +78,13 @@ export const experiencesWindow: AppWindow = {
 
 export const winampWindow: AppWindow = {
   id: "winamp",
-  titleI18nKey: "menu:window.winamp",
+  title: "menu:window.winamp",
+  help: "content:windowHelp.winamp",
   minimized: false,
-  iconSrc: "/icon/winamp.svg",
+  icon: "/icon/winamp.svg",
   chrome: "app",
   content: WinampContent,
-  WindowProps: {
+  windowProps: {
     slotProps: {
       appRoot: { style: { minWidth: 0, maxWidth: "none", maxHeight: "none" } },
       draggable: { defaultPosition: { x: 16, y: 58 } },
@@ -91,11 +95,12 @@ export const winampWindow: AppWindow = {
 export const desktopApps: Array<AppWindow> = [
   {
     id: "computer",
-    titleI18nKey: "menu:window.myComputer",
+    title: "menu:window.myComputer",
+    help: "content:windowHelp.computer",
     minimized: false,
-    iconSrc: "/icon/program.ico",
+    icon: "/icon/program.ico",
     content: ComputerContent,
-    WindowProps: {
+    windowProps: {
       slotProps: {
         window: {
           style: {
@@ -112,28 +117,31 @@ export const desktopApps: Array<AppWindow> = [
   projectsWindow,
   {
     id: "resume",
-    titleI18nKey: "menu:window.resume",
+    title: "menu:window.resume",
+    help: "content:windowHelp.resume",
     minimized: false,
-    iconSrc: "/icon/user_card.ico",
+    icon: "/icon/user_card.ico",
     content: ResumeContent,
-    WindowProps: {
+    windowProps: {
       slotProps: { window: { as: "section", style: { minWidth: "22.7cm", maxWidth: "unset" } } },
     },
   },
   {
     id: "apps",
-    titleI18nKey: "menu:window.apps",
+    title: "menu:window.apps",
+    help: "content:windowHelp.apps",
     minimized: false,
-    iconSrc: "/icon/folder.ico",
-    openWindowIconSrc: "/icon/folder_open.ico",
+    icon: "/icon/folder.ico",
+    openIcon: "/icon/folder_open.ico",
     content: AppsContent,
   },
   {
     id: "media",
-    titleI18nKey: "menu:window.media",
+    title: "menu:window.media",
+    help: "content:windowHelp.media",
     minimized: false,
-    iconSrc: "/icon/folder-media.svg",
-    openWindowIconSrc: "/icon/folder-media-open.svg",
+    icon: "/icon/folder-media.svg",
+    openIcon: "/icon/folder-media-open.svg",
     content: MediaContent,
   },
   terminalWindow,
@@ -147,8 +155,8 @@ export const desktopApps: Array<AppWindow> = [
  */
 export const atomBatIcon = {
   id: "atom-bat",
-  titleI18nKey: "menu:window.atomBat",
-  iconSrc: "/icon/batch.ico",
+  title: "menu:window.atomBat",
+  icon: "/icon/batch.ico",
 };
 
 /**
@@ -157,6 +165,6 @@ export const atomBatIcon = {
  */
 export const malwareIcon = {
   id: "loveletter",
-  titleI18nKey: "menu:window.loveLetter",
-  iconSrc: "/icon/love_letter.ico",
+  title: "menu:window.loveLetter",
+  icon: "/icon/love_letter.ico",
 };

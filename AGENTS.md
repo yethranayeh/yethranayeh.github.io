@@ -68,7 +68,7 @@ focus requests and runtime titles, with actions to add (or restore and raise), r
 window, and to handle taskbar clicks.
 
 Definitions are in `src/config`: the desktop windows in `desktop.ts`, Help, Shut Down and the Apps programs in
-`windowRegistry.ts`, help text keys in `windowHelp.ts`. Content components are lazy imports in
+`windowRegistry.ts`. Title and help keys carry their namespace. Content components are lazy imports in
 `windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
 renders each open window in `src/components/windows/DraggableWindow.tsx`.
 

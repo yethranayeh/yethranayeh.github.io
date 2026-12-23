@@ -28,8 +28,8 @@ export function AppsWindow() {
           return (
             <App
               key={appWindow.id}
-              name={t(appWindow.titleI18nKey)}
-              iconSrc={appWindow.iconSrc}
+              name={t(appWindow.title)}
+              iconSrc={appWindow.icon}
               onDoubleClick={() => addWindow(appWindow)}
             />
           );

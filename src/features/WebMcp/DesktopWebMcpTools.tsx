@@ -37,7 +37,7 @@ function createDesktopTools(
     const state = window ? (window.minimized ? "minimized" : "open") : "closed";
     return {
       id: app.id,
-      title: translate(app.titleI18nKey),
+      title: translate(app.title),
       state,
       active: store.get(activeWindowIdAtom) === app.id,
       // These windows can have unsaved drafts in their mounted editors.

@@ -6,7 +6,7 @@ import { windowTitlesAtom } from "@/stores/window.atom";
 /**
  * Lets a window's content drive its title bar and taskbar entry.
  *
- * The window's `titleI18nKey` stays the fallback — a window that never calls
+ * The window's `title` stays the fallback — a window that never calls
  * this keeps its translated title.
  */
 export function useWindowTitle(windowId: string | undefined, title: string) {

@@ -28,8 +28,8 @@ export function WindowTabs() {
           windowId={w.id}
           onClick={() => handleTaskbarClick(w.id)}
           isActive={w.id === activeWindowId}
-          iconSrc={w.id === activeWindowId ? (w.openWindowIconSrc ?? w.iconSrc) : w.iconSrc}
-          text={titles[w.id] ?? t(w.titleI18nKey)}
+          iconSrc={w.id === activeWindowId ? (w.openIcon ?? w.icon) : w.icon}
+          text={titles[w.id] ?? t(w.title)}
         />
       ))}
     </Flex>

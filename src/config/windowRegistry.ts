@@ -10,11 +10,11 @@ import {
 
 export const winampVisualizerWindow: AppWindow = {
   id: "winamp-visualizer",
-  titleI18nKey: "content:winamp.visualizer.windowTitle",
+  title: "content:winamp.visualizer.windowTitle",
   minimized: false,
-  iconSrc: "/icon/winamp.svg",
+  icon: "/icon/winamp.svg",
   content: WinampVisualizerContent,
-  WindowProps: {
+  windowProps: {
     fillHeightOnMobile: true,
     slotProps: {
       window: {
@@ -36,19 +36,19 @@ export const winampVisualizerWindow: AppWindow = {
 };
 export const helpWindow: AppWindow = {
   id: "help",
-  titleI18nKey: "menu:nav.help",
+  title: "menu:nav.help",
   content: HelpDialogContent,
   minimized: false,
-  iconSrc: "/icon/book.ico",
+  icon: "/icon/book.ico",
 };
 
 export const shutdownWindow: AppWindow = {
   id: "shutdown-dialog",
-  titleI18nKey: "content:shutdown.title",
+  title: "content:shutdown.title",
   content: ShutdownDialogContent,
   minimized: false,
-  iconSrc: "/icon/shut_down_with_computer.ico",
-  WindowProps: {
+  icon: "/icon/shut_down_with_computer.ico",
+  windowProps: {
     slotProps: {
       draggable: {
         defaultPosition: {
@@ -63,8 +63,9 @@ export const shutdownWindow: AppWindow = {
 const Apps = {
   VigenereCipher: {
     name: "vigenère cipher",
-    titleI18nKey: "vigenere-cipher.title",
-    iconSrc: "/icon/program.ico",
+    title: "content:vigenere-cipher.title",
+    help: "content:windowHelp.vigenereCipher",
+    icon: "/icon/program.ico",
     Element: VigenereCipherContent,
   },
 } as const;
@@ -77,8 +78,9 @@ export function createAppWindow(appKey: AppKey): AppWindow | undefined {
 
   return {
     id: `app:${app.name}`,
-    titleI18nKey: app.titleI18nKey,
-    iconSrc: app.iconSrc,
+    title: app.title,
+    help: app.help,
+    icon: app.icon,
     minimized: false,
     content: app.Element,
   };

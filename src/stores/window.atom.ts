@@ -5,18 +5,22 @@ import type { Getter, Setter } from "jotai";
 import { atom } from "jotai";
 import { projectsWindow } from "@/config/desktop";
 
+/** An i18n key with its namespace, so every caller resolves it to the same text. */
+export type TextKey = `${"general" | "menu" | "content"}:${string}`;
+
 export type AppWindow = {
   id: string;
-  titleI18nKey: string;
+  title: TextKey;
   minimized: boolean;
-  iconSrc: string;
-  openWindowIconSrc?: string;
+  icon: string;
+  openIcon?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   content: LazyExoticComponent<ComponentType<any>>;
   contentProps?: Record<string, unknown>;
-  helpTextI18nKey?: string;
+  /** Text behind the ? button. Defaults to the generic help. */
+  help?: TextKey;
   chrome?: "shell" | "app";
-  WindowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
+  windowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
 };
 
 export const windowsAtom = atom<Array<AppWindow>>([projectsWindow]);

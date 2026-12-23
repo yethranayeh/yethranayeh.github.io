@@ -17,7 +17,6 @@ import {
 
 import { DraggableWindow } from "@/components/windows/DraggableWindow";
 import { Loader } from "@/components/Loader";
-import { getWindowHelpTextKey } from "@/config/windowHelp";
 import { WindowContext, type WindowContextValue } from "@/components/windows/WindowContext";
 
 function WindowContextProvider({
@@ -90,15 +89,15 @@ export function WindowsOutlet() {
             isMinimized={w.minimized}
           >
             <DraggableWindow
-              {...w.WindowProps}
+              {...w.windowProps}
               chrome={w.chrome ?? "shell"}
               windowId={w.id}
               isActive={isActive}
               isMinimized={w.minimized}
               focusRequestVersion={focusRequest.windowId === w.id ? focusRequest.version : 0}
               onActivate={(requestFocus) => activateWindow({ windowId: w.id, requestFocus })}
-              title={titles[w.id] ?? t(w.titleI18nKey)}
-              helpText={t(w.helpTextI18nKey ?? getWindowHelpTextKey(w.id))}
+              title={titles[w.id] ?? t(w.title)}
+              helpText={t(w.help ?? "content:windowHelp.generic")}
             >
               <Suspense fallback={<Loader />}>
                 <Content
