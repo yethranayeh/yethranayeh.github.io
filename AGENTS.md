@@ -17,6 +17,7 @@ npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal (tests/terminal-*.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
+npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
 ```
 
@@ -26,9 +27,19 @@ scripts maintain that pinned release (see Terminal).
 
 ## Checks and deployment
 
-`.github/workflows/pages.yml` runs `npm run lint`, `npm run build` and `npm run check:window-budget` on every
-push to `main`, then deploys `dist/` to GitHub Pages. `dist/` is not committed. Run the same three before
-handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
+`npm run deploy` is the only way to publish. It refreshes the project previews, runs `npm run lint`,
+`npm run build` and `npm run check:window-budget`, then uploads `dist/` to the Cloudflare Worker `portfolio`
+(`wrangler.jsonc`), which serves https://www.aktasalper.com. It publishes the working tree, uncommitted changes
+included, so deploy only when the owner asks. `dist/` is not committed.
+
+- `worker/index.ts` runs only for `/video/*` and `/audio/*`, to answer the byte-range requests Safari needs.
+- `public/_headers` and `public/_redirects` hold the response headers and the redirects for projects that used
+  to live under this domain.
+- `.github/workflows/check.yml` runs the same three checks on every push to `main` and publishes nothing.
+- `.github/workflows/pages.yml`, run by hand, publishes `github-pages/`: one page that forwards
+  `yethranayeh.github.io` to the real site.
+
+Run the three checks before handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
 `src/features/VisitorWorkspace` or `src/vendor`.
 
 There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
@@ -65,7 +76,7 @@ Window ids are matched in other places (Clippy tips, the terminal's `open` comma
 
 ### Routing
 
-`createHashRouter` (`src/app/router.tsx`), because the site is static on GitHub Pages. The only routes are `/`
+`createHashRouter` (`src/app/router.tsx`), because the site is served as static files. The only routes are `/`
 (empty) and `*`, which shows the 404 window (`src/app/routes/path-definitions.tsx`). Windows are not routes.
 
 ### Terminal

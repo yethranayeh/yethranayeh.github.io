@@ -8,7 +8,7 @@
     "build": "npm run zinn:prepare && tsc && vite build",
     "build:dev": "npm run zinn:prepare && tsc && vite build --mode development",
     "preview": "vite preview",
-    "deploy": "npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
+    "deploy": "(npm run previews:sync || true) && npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
     "test:terminal": "npm run zinn:prepare && node --test tests/terminal-*.test.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

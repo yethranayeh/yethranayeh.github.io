@@ -19,8 +19,8 @@
 /memory-game/* https://yethranayeh.github.io/memory-game/:splat 302
 /restaurant-page https://yethranayeh.github.io/restaurant-page/ 302
 /restaurant-page/* https://yethranayeh.github.io/restaurant-page/:splat 302
-/resume https://resume.aktasalper.com/ 302
-/resume/* https://resume.aktasalper.com/:splat 302
+/resume https://resume.aktasalper.com/ 301
+/resume/* https://resume.aktasalper.com/:splat 301
 /shopping-page https://yethranayeh.github.io/shopping-page/ 302
 /shopping-page/* https://yethranayeh.github.io/shopping-page/:splat 302
 /tic-tac-toe https://yethranayeh.github.io/tic-tac-toe/ 302

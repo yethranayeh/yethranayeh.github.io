@@ -1,8 +1,8 @@
-name: Publish portfolio
+# yethranayeh.github.io only forwards to www.aktasalper.com, which runs on Cloudflare.
+# Run this by hand after changing github-pages/.
+name: Publish GitHub Pages redirect
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -10,36 +10,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run previews:sync
-        continue-on-error: true
-      - run: npm run lint
-      - run: npm run build
-      - run: npm run check:window-budget
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: github-pages
       - id: deployment
         uses: actions/deploy-pages@v5
