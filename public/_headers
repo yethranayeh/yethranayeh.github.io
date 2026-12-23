@@ -1,0 +1,8 @@
+# Files with a hash in their name never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The published page loads its script and styles from this old address, and browsers only follow the
+# redirect for those when it allows other origins
+/asteroid-escape/*
+  Access-Control-Allow-Origin: *

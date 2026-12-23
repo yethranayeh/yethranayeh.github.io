@@ -8,6 +8,7 @@
     "build": "npm run zinn:prepare && tsc && vite build",
     "build:dev": "npm run zinn:prepare && tsc && vite build --mode development",
     "preview": "vite preview",
+    "deploy": "npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
     "test:terminal": "npm run zinn:prepare && node --test tests/terminal-*.test.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -72,7 +73,8 @@
     "sass": "^1.56.1",
     "typescript": "^5.3.2",
     "vite": "^7.1.5",
-    "vite-plugin-svgr": "^4.5.0"
+    "vite-plugin-svgr": "^4.5.0",
+    "wrangler": "4.147.0"
   },
   "packageManager": "npm@11.15.0"
 }
