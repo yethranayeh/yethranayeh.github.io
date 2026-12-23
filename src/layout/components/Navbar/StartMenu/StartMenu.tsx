@@ -10,10 +10,9 @@ import { setBodyLoadingState } from "@/utils/setBodyLoadingState";
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
 import { soundAtom } from "@/stores/soundAtom";
-import { helpWindow, shutdownWindow } from "@/config/windowRegistry";
 import { addWindowAtom } from "@/stores/window.atom";
 import { startMenuIcons } from "@/config/startMenu";
-import { terminalWindow, winampWindow } from "@/config/desktop";
+import { windows } from "@/config/windows";
 
 import { ListItem } from "./ListItem/ListItem";
 
@@ -30,7 +29,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
 
   const [_, addWindow] = useAtom(addWindowAtom);
 
-  const onClickHelp = useCallback(() => addWindow(helpWindow), [addWindow]);
+  const onClickHelp = useCallback(() => addWindow("help"), [addWindow]);
 
   const onClickLogout = useCallback(() => {
     playLogoff();
@@ -40,7 +39,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     localStorage.setItem(isLoggedOutKey, "true");
   }, [playLogoff, navigate, setIsLoggedIn]);
 
-  const onClickShutdown = useCallback(() => addWindow(shutdownWindow), [addWindow]);
+  const onClickShutdown = useCallback(() => addWindow("shutdown"), [addWindow]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -81,13 +80,13 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     <ClickAwayListener onClickAway={onClose}>
       <MenuList className={styles.list} onClick={onClose}>
         <ListItem
-          onClick={() => addWindow(terminalWindow)}
-          iconSrc={terminalWindow.icon}
+          onClick={() => addWindow("terminal")}
+          iconSrc={windows.terminal.icon}
           iconSize={24}
         >
           {t("window.terminal")}
         </ListItem>
-        <ListItem onClick={() => addWindow(winampWindow)} iconSrc={winampWindow.icon} iconSize={24}>
+        <ListItem onClick={() => addWindow("winamp")} iconSrc={windows.winamp.icon} iconSize={24}>
           {t("window.winamp")}
         </ListItem>
         <ListItem

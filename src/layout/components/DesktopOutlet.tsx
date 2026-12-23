@@ -1,8 +1,8 @@
 import { useAtom, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { terminalWindow } from "@/config/desktop";
-import { atomBatIcon, desktopApps, malwareIcon } from "@/config/windowRegistry";
+import { atomBatIcon, desktopWindows, malwareIcon } from "@/config/desktop";
+import { windows } from "@/config/windows";
 import { addWindowAtom } from "@/stores/window.atom";
 import { startMalwareAtom } from "@/features/Malware/state";
 
@@ -17,13 +17,13 @@ export default function DesktopOutlet() {
 
   return (
     <div className={styles.iconGrid} data-desktop-icons="">
-      {desktopApps.map((app) => (
+      {desktopWindows.map((key) => (
         <DesktopIcon
-          key={app.id}
-          id={app.id}
-          title={t(app.title)}
-          iconSrc={app.icon}
-          onOpen={() => addWindow(app)}
+          key={key}
+          id={windows[key].id}
+          title={t(windows[key].title)}
+          iconSrc={windows[key].icon}
+          onOpen={() => addWindow(key)}
         />
       ))}
       <DesktopIcon
@@ -32,8 +32,8 @@ export default function DesktopOutlet() {
         iconSrc={atomBatIcon.icon}
         onOpen={() =>
           addWindow({
-            ...terminalWindow,
-            contentProps: { initialCommand: "splash", launchId: Date.now() },
+            window: "terminal",
+            props: { initialCommand: "splash", launchId: Date.now() },
           })
         }
       />

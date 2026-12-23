@@ -1,29 +1,23 @@
-import type { DraggableWindowProps } from "@/components/windows/DraggableWindow";
-import type { WindowContentKey } from "@/config/windowContent";
 import type { Getter, Setter } from "jotai";
 
 import { atom } from "jotai";
-import { projectsWindow } from "@/config/desktop";
+import { windows as windowDefinitions } from "@/config/windows";
+import type { WindowDefinition, WindowKey } from "@/config/windows";
 
-/** An i18n key with its namespace, so every caller resolves it to the same text. */
-export type TextKey = `${"general" | "menu" | "content"}:${string}`;
-
-export type AppWindow = {
-  id: string;
-  title: TextKey;
+/** A window that is open or minimized. */
+export type AppWindow = WindowDefinition & {
   minimized: boolean;
-  icon: string;
-  openIcon?: string;
-  content: WindowContentKey;
   contentProps?: Record<string, unknown>;
-  /** Text behind the ? button. Defaults to the generic help. */
-  help?: TextKey;
-  chrome?: "shell" | "app";
-  windowProps?: Omit<DraggableWindowProps, "chrome" | "title">;
 };
 
-export const windowsAtom = atom<Array<AppWindow>>([projectsWindow]);
-export const windowStackingOrderAtom = atom<Array<string>>([projectsWindow.id]);
+type OpenWindowRequest =
+  | WindowKey
+  | { window: WindowKey | WindowDefinition; props?: Record<string, unknown> };
+
+const initialWindow: AppWindow = { ...windowDefinitions.projects, minimized: false };
+
+export const windowsAtom = atom<Array<AppWindow>>([initialWindow]);
+export const windowStackingOrderAtom = atom<Array<string>>([initialWindow.id]);
 export const alwaysOnTopWindowIdsAtom = atom<ReadonlySet<string>>(new Set<string>());
 export const visibleWindowStackingOrderAtom = atom((get) => {
   const pinned = get(alwaysOnTopWindowIdsAtom);
@@ -42,7 +36,7 @@ export const setWindowAlwaysOnTopAtom = atom(
     set(alwaysOnTopWindowIdsAtom, ids);
   },
 );
-export const activeWindowIdAtom = atom<string | null>(projectsWindow.id);
+export const activeWindowIdAtom = atom<string | null>(initialWindow.id);
 
 type WindowFocusRequest = {
   windowId: string;
@@ -120,25 +114,25 @@ function minimizeWindow(get: Getter, set: Setter, windowId: string) {
   }
 }
 
-export const addWindowAtom = atom(null, (get, set, newWindow: AppWindow) => {
+/** Opens a window, or restores and raises it when it is already open. */
+export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) => {
+  const { window, props } =
+    typeof request === "string" ? { window: request, props: undefined } : request;
+  const definition = typeof window === "string" ? windowDefinitions[window] : window;
   const windows = get(windowsAtom);
 
-  const existing = windows.find((win) => win.id === newWindow.id);
-  const openedWindow = existing
-    ? {
-        ...existing,
-        minimized: false,
-        contentProps: newWindow.contentProps ?? existing.contentProps,
-      }
-    : newWindow;
+  const existing = windows.find((win) => win.id === definition.id);
+  const openedWindow: AppWindow = existing
+    ? { ...existing, minimized: false, contentProps: props ?? existing.contentProps }
+    : { ...definition, minimized: false, contentProps: props };
 
   set(
     windowsAtom,
     existing
-      ? windows.map((win) => (win.id === newWindow.id ? openedWindow : win))
+      ? windows.map((win) => (win.id === definition.id ? openedWindow : win))
       : [...windows, openedWindow],
   );
-  raiseWindow(get, set, newWindow.id, true);
+  raiseWindow(get, set, definition.id, true);
 });
 
 export const removeWindowAtom = atom(null, (get, set, windowId: string) => {

@@ -11,7 +11,7 @@ import { lazy } from "react";
  * twice never downloads twice.
  *
  * The exports below are dynamic imports on purpose. This module is imported
- * statically by the window registry, so it must not pull any feature module
+ * statically by the entry chunk, so it must not pull any feature module
  * into the entry chunk.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

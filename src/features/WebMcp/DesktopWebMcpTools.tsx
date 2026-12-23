@@ -2,12 +2,8 @@ import { useEffect } from "react";
 import { useStore } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import {
-  desktopApps,
-  getWindowById,
-  helpWindow,
-  winampVisualizerWindow,
-} from "@/config/windowRegistry";
+import { desktopWindows } from "@/config/desktop";
+import { windows, type WindowDefinition } from "@/config/windows";
 import {
   activeWindowIdAtom,
   activateWindowAtom,
@@ -15,12 +11,13 @@ import {
   minimizeWindowAtom,
   removeWindowAtom,
   windowsAtom,
-  type AppWindow,
 } from "@/stores/window.atom";
 
 import { registerWebMcpTools, type WebMcpTool } from "./model-context";
 
-const desktopWindows = [...desktopApps, helpWindow, winampVisualizerWindow];
+const supportedWindows = [...desktopWindows, "help" as const, "winampVisualizer" as const].map(
+  (key) => windows[key],
+);
 const windowIdSchema = {
   type: "object",
   properties: { id: { type: "string", description: "Window ID from list_windows." } },
@@ -32,7 +29,7 @@ function createDesktopTools(
   store: ReturnType<typeof useStore>,
   translate: (key: string) => string,
 ) {
-  function describeWindow(app: AppWindow) {
+  function describeWindow(app: WindowDefinition) {
     const window = store.get(windowsAtom).find(({ id }) => id === app.id);
     const state = window ? (window.minimized ? "minimized" : "open") : "closed";
     return {
@@ -48,7 +45,7 @@ function createDesktopTools(
   function windowTool(
     name: string,
     description: string,
-    apply: (app: AppWindow, window: ReturnType<typeof describeWindow>) => string | void,
+    apply: (app: WindowDefinition, window: ReturnType<typeof describeWindow>) => string | void,
   ): WebMcpTool {
     return {
       name,
@@ -59,8 +56,8 @@ function createDesktopTools(
           input && typeof input === "object" && "id" in input && typeof input.id === "string"
             ? input.id
             : undefined;
-        const app = id ? getWindowById(id) : undefined;
-        if (!app || !desktopWindows.includes(app)) {
+        const app = supportedWindows.find((definition) => definition.id === id);
+        if (!app) {
           return { ok: false, error: "Use list_windows to find a supported window ID." };
         }
 
@@ -79,10 +76,10 @@ function createDesktopTools(
       description: "List launchable desktop windows with their IDs, open state, and active status.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
-      execute: () => ({ windows: desktopWindows.map(describeWindow) }),
+      execute: () => ({ windows: supportedWindows.map(describeWindow) }),
     },
     windowTool("open_window", "Open a desktop window, or restore and focus it.", (app) => {
-      store.set(addWindowAtom, app);
+      store.set(addWindowAtom, { window: app });
     }),
     windowTool(
       "focus_window",

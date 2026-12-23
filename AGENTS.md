@@ -67,9 +67,9 @@ Window state lives in Jotai atoms in `src/stores/window.atom.ts`: the open windo
 focus requests and runtime titles, with actions to add (or restore and raise), remove, activate and minimize a
 window, and to handle taskbar clicks.
 
-Definitions are in `src/config`: the desktop windows in `desktop.ts`, Help, Shut Down and the Apps programs in
-`windowRegistry.ts`. Title and help keys carry their namespace. Content components are lazy imports in
-`windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
+Each window is defined once in `src/config/windows.ts`: id, title and help keys (with their namespace), icons,
+content and frame options. Open one by its key, for example `addWindow("resume")`. `desktop.ts` lists the desktop
+icons. Content components are lazy imports in `windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
 renders each open window in `src/components/windows/DraggableWindow.tsx`.
 
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.

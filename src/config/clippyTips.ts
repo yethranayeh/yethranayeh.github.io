@@ -1,6 +1,4 @@
-import type { AppWindow } from "@/stores/window.atom";
-
-import { desktopApps, createAppWindow, helpWindow } from "@/config/windowRegistry";
+import type { WindowKey } from "@/config/windows";
 
 const COOLDOWN = {
   firstVisit: 120_000,
@@ -14,7 +12,7 @@ export type Tip = {
   context: (openWindowIds: string[]) => boolean;
   i18nKey: string;
   cooldownMs: number;
-  actionWindow?: AppWindow;
+  actionWindow?: WindowKey;
   actionLabelI18nKey?: string;
 };
 
@@ -30,7 +28,7 @@ export const tips: Tip[] = [
     context: (ids) => ids.length === 0,
     i18nKey: "clippy.tips.noWindows",
     cooldownMs: COOLDOWN.windowSpecific,
-    actionWindow: desktopApps.find((a) => a.id === "resume"),
+    actionWindow: "resume",
     actionLabelI18nKey: "clippy.actions.openResume",
   },
   {
@@ -50,7 +48,7 @@ export const tips: Tip[] = [
     context: (ids) => ids.includes("apps"),
     i18nKey: "clippy.tips.appsOpen",
     cooldownMs: COOLDOWN.windowSpecific,
-    actionWindow: createAppWindow("VigenereCipher"),
+    actionWindow: "vigenereCipher",
     actionLabelI18nKey: "clippy.actions.openCipher",
   },
   {
@@ -58,7 +56,7 @@ export const tips: Tip[] = [
     context: () => true,
     i18nKey: "clippy.tips.idle",
     cooldownMs: COOLDOWN.idle,
-    actionWindow: helpWindow,
+    actionWindow: "help",
     actionLabelI18nKey: "clippy.actions.showHelp",
   },
   {

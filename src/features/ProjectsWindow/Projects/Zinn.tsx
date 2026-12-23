@@ -3,7 +3,6 @@ import { useSetAtom } from "jotai";
 import { Button } from "react95";
 
 import { Text } from "@/components/Styled";
-import { terminalWindow } from "@/config/desktop";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { ProjectLayout } from "./ProjectLayout";
@@ -23,8 +22,8 @@ export function Zinn() {
       <Button
         onClick={() =>
           addWindow({
-            ...terminalWindow,
-            contentProps: { initialCommand: "zinn", launchId: Date.now() },
+            window: "terminal",
+            props: { initialCommand: "zinn", launchId: Date.now() },
           })
         }
       >

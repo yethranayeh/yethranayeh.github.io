@@ -3,7 +3,7 @@ import { Frame } from "react95";
 import { useAtom } from "jotai";
 
 import { addWindowAtom } from "@/stores/window.atom";
-import { appKeys, createAppWindow } from "@/config/windowRegistry";
+import { programWindows, windows } from "@/config/windows";
 
 import { App } from "./App";
 import { WindowURL } from "@/components/windows/WindowURL";
@@ -19,21 +19,14 @@ export function AppsWindow() {
     <>
       <WindowURL />
       <Frame as="section" variant="field" className={styles.frame}>
-        {appKeys.map((appKey) => {
-          const appWindow = createAppWindow(appKey);
-          if (!appWindow) {
-            return null;
-          }
-
-          return (
-            <App
-              key={appWindow.id}
-              name={t(appWindow.title)}
-              iconSrc={appWindow.icon}
-              onDoubleClick={() => addWindow(appWindow)}
-            />
-          );
-        })}
+        {programWindows.map((key) => (
+          <App
+            key={key}
+            name={t(windows[key].title)}
+            iconSrc={windows[key].icon}
+            onDoubleClick={() => addWindow(key)}
+          />
+        ))}
       </Frame>
     </>
   );

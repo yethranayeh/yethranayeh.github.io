@@ -10,7 +10,6 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { useWindowContext } from "@/components/windows/WindowContext";
-import { winampVisualizerWindow } from "@/config/windowRegistry";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { soundAtom } from "@/stores/soundAtom";
 import { winampPreventsScreensaverAtom } from "@/stores/winamp.atom";
@@ -155,7 +154,7 @@ export function WinampWindow({ openTrack }: { openTrack?: WinampAssetRequest }) 
     );
   }, []);
   const toggleShade = () => setShaded((value) => !value);
-  const openVisualizerWindow = () => addWindow(winampVisualizerWindow);
+  const openVisualizerWindow = () => addWindow("winampVisualizer");
   const openFiles = () => fileInput.current?.click();
 
   function openLinkEntry() {

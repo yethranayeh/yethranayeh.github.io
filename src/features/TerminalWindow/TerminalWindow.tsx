@@ -5,7 +5,8 @@ import { Button } from "react95";
 import { FitAddon, Ghostty, Terminal } from "ghostty-web";
 import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
-import { desktopApps } from "@/config/desktop";
+import { desktopWindows } from "@/config/desktop";
+import { windows } from "@/config/windows";
 import { addWindowAtom, removeWindowAtom } from "@/stores/window.atom";
 import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
 import { prompt, plainTerminalText, styledTerminalText, welcome } from "./shell";
@@ -209,14 +210,13 @@ export function TerminalWindow({
           history: session.history,
           columns: () => terminalRef.current?.cols ?? 80,
           openFile: (path) => {
-            const app = desktopApps.find((item) => item.id === "computer")!;
-            addWindow({ ...app, contentProps: { initialPath: path, launchId: Date.now() } });
+            addWindow({ window: "computer", props: { initialPath: path, launchId: Date.now() } });
           },
           open: (name) => {
             const id = name === "my computer" ? "computer" : name;
-            const app = desktopApps.find((item) => item.id === id);
-            if (!app) return false;
-            addWindow(app);
+            const key = desktopWindows.find((item) => windows[item].id === id);
+            if (!key) return false;
+            addWindow(key);
             return true;
           },
           zinn: zinnRequest,

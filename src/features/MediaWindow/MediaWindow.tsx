@@ -8,10 +8,9 @@ import { tree } from "virtual:public-files";
 import { addWindowAtom } from "@/stores/window.atom";
 import { Flex } from "@/components/Styled";
 import { browserBookmarks, pageKey, pageUrl } from "@/features/ExperiencesWindow/pages";
-import { experiencesWindow, winampWindow } from "@/config/desktop";
+import { mediaViewerWindow } from "@/config/windows";
 import { MediaItem } from "./MediaItem";
 import { WindowURL } from "@/components/windows/WindowURL";
-import windowStyles from "@/components/windows/Window.module.scss";
 
 import styles from "./MediaWindow.module.scss";
 
@@ -97,8 +96,8 @@ export function MediaWindow() {
                   iconSrc="/icon/internet_document.ico"
                   onOpen={() => {
                     addWindow({
-                      ...experiencesWindow,
-                      contentProps: {
+                      window: "experiences",
+                      props: {
                         initialUrl: pageUrl(bookmark.page),
                         requestKey: (shortcutRequest += 1),
                       },
@@ -119,8 +118,8 @@ export function MediaWindow() {
 
                     if (entry.mediaType === "audio") {
                       addWindow({
-                        ...winampWindow,
-                        contentProps: {
+                        window: "winamp",
+                        props: {
                           openTrack: {
                             requestId: crypto.randomUUID(),
                             url: entry.path,
@@ -134,35 +133,11 @@ export function MediaWindow() {
                     const isSpiderGif = entry.name === "spider.gif";
 
                     addWindow({
-                      id: `media:${entry.path}`,
-                      title:
-                        entry.mediaType === "image"
-                          ? "menu:window.imageViewer"
-                          : "menu:window.videoPlayer",
-                      help:
-                        entry.mediaType === "image"
-                          ? "content:windowHelp.imageViewer"
-                          : "content:windowHelp.videoPlayer",
-                      minimized: false,
-                      icon: "/icon/media-player.svg",
-                      content: entry.mediaType === "image" ? "imageViewer" : "videoPlayer",
-                      contentProps: {
+                      window: mediaViewerWindow(entry, { fullscreen: isSpiderGif }),
+                      props: {
                         src: entry.path,
                         ...(isSpiderGif && { lunge: true, fullscreen: true }),
                       },
-                      ...(isSpiderGif && {
-                        windowProps: {
-                          slotProps: {
-                            window: {
-                              className: `${windowStyles.window} ${windowStyles.fullscreen}`,
-                            },
-                            draggable: {
-                              disabled: true,
-                              defaultPosition: { x: 0, y: 0 },
-                            },
-                          },
-                        },
-                      }),
                     });
                   }}
                 />
