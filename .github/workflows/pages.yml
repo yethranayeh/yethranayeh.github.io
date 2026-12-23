@@ -21,6 +21,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run previews:sync
+        continue-on-error: true
       - run: npm run lint
       - run: npm run build
       - run: npm run check:window-budget

@@ -21,6 +21,7 @@
     "zinn:release-audit": "node tools/zinn-release/audit.mjs",
     "test:zinn-clean": "node tools/zinn-release/verify-clean.mjs",
     "experiences:sync": "node tools/sync-experiences.mjs",
+    "previews:sync": "node tools/sync-project-previews.mjs",
     "white-room:check": "node tools/check-white-room.mjs",
     "check:window-budget": "node tools/check-window-budget.mjs"
   },

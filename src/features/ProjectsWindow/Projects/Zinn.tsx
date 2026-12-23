@@ -7,6 +7,7 @@ import { terminalWindow } from "@/config/desktop";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { ProjectLayout } from "./ProjectLayout";
+import preview from "./zinn-preview.json";
 
 export function Zinn() {
   const { t } = useTranslation("content");
@@ -16,12 +17,7 @@ export function Zinn() {
     <ProjectLayout
       website="https://zinn.sh/"
       repo="https://github.com/yethranayeh/zinn"
-      preview={{
-        src: "https://zinn.sh/social/zinn.png",
-        alt: "Zinn terminal workflow preview",
-        width: 1200,
-        height: 630,
-      }}
+      preview={preview}
     >
       <Text>{t("project-teasers.zinn")}</Text>
       <Button
