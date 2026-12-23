@@ -8,7 +8,7 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
 import { windows } from "@/config/windows";
-import { useWindowContext } from "@/components/windows/WindowContext";
+import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
 import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
 import { prompt, plainTerminalText, styledTerminalText, welcome } from "./shell";
@@ -27,7 +27,6 @@ const session = {
   transcript: welcome,
   display: welcome,
   history: [] as string[],
-  lastLaunchId: undefined as number | undefined,
 };
 
 function prefersSavingData() {
@@ -73,7 +72,7 @@ function positionInput(terminal: Terminal) {
   textarea.style.height = `${metrics.height}px`;
 }
 
-export function TerminalWindow({ initialCommand, launchId }: WindowContentProps["terminal"]) {
+export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["terminal"]>) {
   const { t } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
   const { isActive, isMinimized, close } = useWindowContext();
@@ -203,7 +202,7 @@ export function TerminalWindow({ initialCommand, launchId }: WindowContentProps[
           history: session.history,
           columns: () => terminalRef.current?.cols ?? 80,
           openFile: (path) => {
-            addWindow({ window: "computer", props: { initialPath: path, launchId: Date.now() } });
+            addWindow({ window: "computer", props: { initialPath: path } });
           },
           open: (name) => {
             const id = name === "my computer" ? "computer" : name;
@@ -511,11 +510,9 @@ export function TerminalWindow({ initialCommand, launchId }: WindowContentProps[
     };
   }, []);
 
-  useEffect(() => {
-    if (!initialCommand || (launchId !== undefined && launchId === session.lastLaunchId)) return;
-    session.lastLaunchId = launchId;
-    void run(initialCommand);
-  }, [initialCommand, launchId, run]);
+  useLaunchRequest(() => {
+    if (initialCommand) void run(initialCommand);
+  });
 
   useEffect(() => {
     if (!focusLifecycleStartedRef.current) {

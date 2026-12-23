@@ -23,7 +23,7 @@ export function Zinn() {
         onClick={() =>
           addWindow({
             window: "terminal",
-            props: { initialCommand: "zinn", launchId: Date.now() },
+            props: { initialCommand: "zinn" },
           })
         }
       >

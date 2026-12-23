@@ -1,8 +1,9 @@
 import type { SrcFolder, SrcEntry } from "virtual:public-files";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, ScrollView } from "react95";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:public-files";
+import { useLaunchRequest } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
@@ -25,7 +26,7 @@ function findFolder(root: SrcFolder, path: string): SrcFolder {
 type FileItem = { path: string; name: string; folder: boolean; source?: SrcEntry };
 type Document = { path: string; text: string; bytes: Uint8Array; readOnly: boolean };
 
-export function ComputerWindow({ initialPath, launchId }: WindowContentProps["computer"]) {
+export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t } = useTranslation("content");
   const workspace = useWorkspace();
   const [drive, setDrive] = useState<"visitor" | "source">("visitor");
@@ -37,21 +38,16 @@ export function ComputerWindow({ initialPath, launchId }: WindowContentProps["co
   const [busy, setBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const resetRef = useRef<HTMLDialogElement>(null);
-  const lastLaunch = useRef<number>();
 
-  const requestDocument = useCallback(
-    (next: Document) => {
-      if (editorDirty) {
-        if (next.path !== document?.path || next.readOnly !== document?.readOnly)
-          setPendingDocument(next);
-      } else setDocument(next);
-    },
-    [editorDirty, document],
-  );
+  function requestDocument(next: Document) {
+    if (editorDirty) {
+      if (next.path !== document?.path || next.readOnly !== document?.readOnly)
+        setPendingDocument(next);
+    } else setDocument(next);
+  }
 
-  useEffect(() => {
-    if (!workspace || !initialPath || lastLaunch.current === launchId) return;
-    lastLaunch.current = launchId;
+  useLaunchRequest(() => {
+    if (!workspace || !initialPath) return;
     try {
       setDrive("visitor");
       if (workspace.stat(initialPath).type === "dir") setCurrentPath(initialPath);
@@ -64,7 +60,7 @@ export function ComputerWindow({ initialPath, launchId }: WindowContentProps["co
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't open file.");
     }
-  }, [workspace, initialPath, launchId, requestDocument]);
+  }, Boolean(workspace));
 
   useEffect(() => {
     if (resetOpen) resetRef.current?.showModal();

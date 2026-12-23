@@ -1,5 +1,4 @@
 import type { ComponentType, LazyExoticComponent } from "react";
-import type { WinampAssetRequest } from "@/features/Winamp/useWinampPlayer";
 
 import { lazy } from "react";
 
@@ -81,10 +80,10 @@ export type WindowContentKey = keyof typeof windowContent;
 
 /** Props a caller may pass when it opens a window. Content that is not listed takes none. */
 export interface WindowContentProps {
-  terminal: { initialCommand?: string; launchId?: number };
-  computer: { initialPath?: string; launchId?: number };
-  experiences: { initialUrl?: string; requestKey?: number };
-  winamp: { openTrack?: WinampAssetRequest };
+  terminal: { initialCommand: string };
+  computer: { initialPath: string };
+  experiences: { initialUrl: string };
+  winamp: { openTrack: { url: string; title: string } };
   imageViewer: { src: string; lunge?: boolean; fullscreen?: boolean };
   videoPlayer: { src: string };
 }

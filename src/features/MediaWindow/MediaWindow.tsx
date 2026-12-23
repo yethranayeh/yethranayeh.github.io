@@ -14,10 +14,6 @@ import { WindowURL } from "@/components/windows/WindowURL";
 
 import styles from "./MediaWindow.module.scss";
 
-// Every shortcut activation gets a new key, so the browser can tell a repeat
-// click apart from a prop left over from the previous one.
-let shortcutRequest = 0;
-
 function findFolder(root: PublicFolder, targetPath: string): PublicFolder {
   if (!targetPath || targetPath === "/") {
     return root;
@@ -99,7 +95,6 @@ export function MediaWindow() {
                       window: "experiences",
                       props: {
                         initialUrl: pageUrl(bookmark.page),
-                        requestKey: (shortcutRequest += 1),
                       },
                     });
                   }}
@@ -121,7 +116,6 @@ export function MediaWindow() {
                         window: "winamp",
                         props: {
                           openTrack: {
-                            requestId: crypto.randomUUID(),
                             url: entry.path,
                             title: entry.name,
                           },

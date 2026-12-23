@@ -42,11 +42,11 @@ const transport = [
   ["next", "next", "B"],
 ] as const satisfies readonly [string, WinampIconName, string][];
 
-export function WinampWindow({ openTrack }: WindowContentProps["winamp"]) {
+export function WinampWindow({ openTrack }: Partial<WindowContentProps["winamp"]>) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
   const window = useWindowContext();
   const fullscreenShell = useIsMobile();
-  const { isPinned, setPinned } = window;
+  const { isPinned, launch, setPinned } = window;
   const fileInput = useRef<HTMLInputElement>(null);
   const desktopSound = useAtomValue(soundAtom);
   const addWindow = useSetAtom(addWindowAtom);
@@ -140,12 +140,14 @@ export function WinampWindow({ openTrack }: WindowContentProps["winamp"]) {
         : null,
   );
 
+  // Not `useLaunchRequest`: the player drops repeats itself, because each new player session has to
+  // open the track again.
   useEffect(() => {
-    if (openTrack) {
+    if (openTrack && launch !== undefined) {
       setPendingTrackId(null);
-      openAssetTrack(openTrack);
+      openAssetTrack({ ...openTrack, launch });
     }
-  }, [openTrack, openAssetTrack]);
+  }, [openTrack, launch, openAssetTrack]);
 
   const toggleTime = useCallback(() => setRemaining((value) => !value), []);
   const cycleAnalyzer = useCallback(() => {

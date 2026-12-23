@@ -8,6 +8,8 @@ import type { OpenWindowRequest, WindowDefinition } from "@/config/windows";
 export type AppWindow = WindowDefinition & {
   minimized: boolean;
   contentProps?: Record<string, unknown>;
+  /** Counts up each time a window is opened with props. */
+  launch?: number;
 };
 
 const initialWindow: AppWindow = { ...windowDefinitions.projects, minimized: false };
@@ -110,6 +112,8 @@ function minimizeWindow(get: Getter, set: Setter, windowId: string) {
   }
 }
 
+let launches = 0;
+
 /** Opens a window, or restores and raises it when it is already open. */
 export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) => {
   const { window, props } =
@@ -118,9 +122,10 @@ export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) =
   const windows = get(windowsAtom);
 
   const existing = windows.find((win) => win.id === definition.id);
+  const launch = props && { contentProps: props, launch: ++launches };
   const openedWindow: AppWindow = existing
-    ? { ...existing, minimized: false, contentProps: props ?? existing.contentProps }
-    : { ...definition, minimized: false, contentProps: props };
+    ? { ...existing, minimized: false, ...launch }
+    : { ...definition, minimized: false, ...launch };
 
   set(
     windowsAtom,

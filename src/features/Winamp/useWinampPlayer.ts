@@ -35,7 +35,7 @@ import { useWinampMediaSession } from "./winampMediaSession";
 import { loadWinampResume, saveWinampResume } from "./winampResume";
 import { mountYoutubePlayer, type YoutubePlayer, type YoutubePlayerError } from "./youtubePlayer";
 
-export type WinampAssetRequest = { requestId: string; url: string; title: string };
+export type WinampAssetRequest = { launch: number; url: string; title: string };
 type PlaybackError = "playback" | "activation" | YoutubePlayerError | false;
 
 const removedStartupTrackId = "asset:/audio/abay-i-have-a-dream.mp3";
@@ -65,7 +65,7 @@ type Session = {
   resumeTrackId?: string;
   resumePosition?: number;
   resumeWrittenAt: number;
-  requestId?: string;
+  launch?: number;
   youtube?: YoutubePlayback;
 };
 
@@ -578,12 +578,12 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
   }, [setStatus, store, trackId, updatePlaylist, youtubeHost]);
 
   const openAssetTrack = useCallback(
-    ({ requestId, url, title }: WinampAssetRequest) => {
+    ({ launch, url, title }: WinampAssetRequest) => {
       const session = sessionRef.current;
-      if (!session || session.requestId === requestId) {
+      if (!session || session.launch === launch) {
         return;
       }
-      session.requestId = requestId;
+      session.launch = launch;
 
       const assetUrl = url.split("/").map(encodeURIComponent).join("/");
       const assetTrack: WinampTrack =
@@ -591,7 +591,7 @@ export function useWinampPlayer({ revealVisualizer }: { revealVisualizer: () => 
           ? demoWinampTrack
           : { id: `asset:${assetUrl}`, title, assetUrl, addedAt: Date.now() };
       void session.ready.then(() => {
-        if (sessionRef.current !== session || session.requestId !== requestId) {
+        if (sessionRef.current !== session || session.launch !== launch) {
           return;
         }
         const playlist = store.get(winampTracksAtom);

@@ -72,6 +72,10 @@ content and frame options. Open one by its key, for example `addWindow("resume")
 icons. Content components are lazy imports in `windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
 renders each open window in `src/components/windows/DraggableWindow.tsx`.
 
+Window content reads its window from `useWindowContext` (`src/components/windows/WindowContext.ts`): state, `close`,
+`minimize`. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening a window with
+props again, for example the same file twice, reaches the content through `useLaunchRequest`.
+
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
 
 ### Routing

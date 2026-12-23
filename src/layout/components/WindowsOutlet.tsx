@@ -22,11 +22,13 @@ import { WindowContext, type WindowContextValue } from "@/components/windows/Win
 
 function WindowContextProvider({
   windowId,
+  launch,
   isActive,
   isMinimized,
   children,
 }: {
   windowId: string;
+  launch: number | undefined;
   isActive: boolean;
   isMinimized: boolean;
   children: ReactNode;
@@ -47,8 +49,8 @@ function WindowContextProvider({
     [windowId, minimizeWindow, closeWindow, activateWindow, setPinned],
   );
   const value = useMemo<WindowContextValue>(
-    () => ({ id: windowId, isActive, isMinimized, isPinned, ...actions }),
-    [windowId, isActive, isMinimized, isPinned, actions],
+    () => ({ id: windowId, launch, isActive, isMinimized, isPinned, ...actions }),
+    [windowId, launch, isActive, isMinimized, isPinned, actions],
   );
   return <WindowContext.Provider value={value}>{children}</WindowContext.Provider>;
 }
@@ -76,6 +78,7 @@ export function WindowsOutlet() {
           <WindowContextProvider
             key={w.id}
             windowId={w.id}
+            launch={w.launch}
             isActive={isActive}
             isMinimized={w.minimized}
           >

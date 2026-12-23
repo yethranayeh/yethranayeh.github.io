@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useWindowContext } from "@/components/windows/WindowContext";
+import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
 
@@ -19,23 +19,20 @@ import styles from "./Navigator.module.scss";
  * The browser window's content. The frame, title bar, taskbar entry and
  * close/minimize controls come from the window manager (`WindowsOutlet`).
  */
-export function ExperiencesWindow({ initialUrl, requestKey }: WindowContentProps["experiences"]) {
+export function ExperiencesWindow({ initialUrl }: Partial<WindowContentProps["experiences"]>) {
   const { t } = useTranslation("content");
   const requested = initialUrl ? resolveUrl(initialUrl) : null;
   const nav = useNavigator(requested ?? homePage);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { close } = useWindowContext();
+  const { close, launch } = useWindowContext();
 
-  // A shortcut can fire while the window is already open. The key is new on
-  // every activation, so clicking the same shortcut again reloads it instead
-  // of being swallowed as "already handled".
-  const handledRequest = useRef(requestKey);
-  useLayoutEffect(() => {
-    if (!requested || requestKey === undefined || requestKey === handledRequest.current) return;
-    handledRequest.current = requestKey;
-    nav.navigate(requested);
-  }, [nav, requestKey, requested]);
+  // The navigator already starts on the page this window was opened with. Every later shortcut
+  // navigates, including a repeat of the same one.
+  const [firstLaunch] = useState(launch);
+  useLaunchRequest((current) => {
+    if (requested && current !== firstLaunch) nav.navigate(requested);
+  });
 
   const title = nav.page.kind === "home" ? t("explorer.home.title") : pageTitle(nav.page);
   useWindowTitle(`${title} - ${t("explorer.brand")}`);

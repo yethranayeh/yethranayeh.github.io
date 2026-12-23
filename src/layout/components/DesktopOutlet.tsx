@@ -33,7 +33,7 @@ export default function DesktopOutlet() {
         onOpen={() =>
           addWindow({
             window: "terminal",
-            props: { initialCommand: "splash", launchId: Date.now() },
+            props: { initialCommand: "splash" },
           })
         }
       />
