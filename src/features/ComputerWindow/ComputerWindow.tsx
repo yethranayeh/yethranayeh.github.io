@@ -192,12 +192,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
               }}
               aria-label={`${item.folder ? t("computer.folder") : t("computer.file")} ${item.name}`}
             >
-              <img
-                src={item.folder ? "/icon/folder.ico" : "/icon/book.ico"}
-                alt=""
-                width={32}
-                height={32}
-              />
+              <img src={item.folder ? "/icon/folder.ico" : "/icon/book.ico"} alt="" />
               <span>{item.name}</span>
             </button>
           ))}

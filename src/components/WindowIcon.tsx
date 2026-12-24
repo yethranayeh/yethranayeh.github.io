@@ -13,6 +13,8 @@ import MaximizeIcon from "@/assets/icons/window-maximize.svg?react";
 import RestoreIcon from "@/assets/icons/window-restore.svg?react";
 import HelpIcon from "@/assets/icons/window-help.svg?react";
 
+import styles from "./SVGIcon.module.scss";
+
 type WindowIconType = "close" | "minimize" | "maximize" | "restore" | "help";
 
 type WindowIconProps = {
@@ -30,5 +32,5 @@ const ICON_MAP: Record<WindowIconType, FunctionComponent<SVGProps<SVGSVGElement>
 
 export const WindowIcon = ({ type, size = 10 }: WindowIconProps) => {
   const Icon = ICON_MAP[type];
-  return <Icon width={size} height={size} aria-hidden="true" />;
+  return <Icon className={styles.image} style={{ width: size, height: size }} aria-hidden="true" />;
 };

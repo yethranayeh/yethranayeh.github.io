@@ -1,4 +1,5 @@
 @use "../../styles/variables.module.scss";
+@use "../../styles/mixins.scss";
 
 .wrapper {
   display: flex;
@@ -29,6 +30,11 @@
   cursor: default;
   min-width: 0;
   overflow-wrap: anywhere;
+  img {
+    @include mixins.inline-image;
+    width: 32px;
+    height: 32px;
+  }
   &:focus {
     outline: 1px dotted black;
     background: navy;

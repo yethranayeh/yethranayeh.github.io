@@ -1,3 +1,5 @@
+@use "../../styles/mixins.scss";
+
 // https://codepen.io/jkantner/pen/oNPRMQY
 .button {
   display: flex;
@@ -50,6 +52,7 @@
 }
 
 .icon {
+  @include mixins.inline-image;
   margin: auto;
   pointer-events: none;
   width: 2.4em;

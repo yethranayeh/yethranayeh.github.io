@@ -29,8 +29,7 @@ const asIcon = (icon: unknown) => icon as IconComponent;
 function OpenLock({ label }: { label: string }) {
   return (
     <svg
-      width="12"
-      height="12"
+      className={styles.smallIcon}
       viewBox="0 0 12 12"
       role="img"
       aria-label={label}
@@ -46,7 +45,7 @@ function OpenLock({ label }: { label: string }) {
 function Throbber({ loading }: { loading: boolean }) {
   return (
     <span className={styles.throbber} data-loading={loading ? "" : undefined} aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" style={{ shapeRendering: "crispEdges" }}>
+      <svg className={styles.globe} viewBox="0 0 24 24" style={{ shapeRendering: "crispEdges" }}>
         <circle cx="12" cy="12" r="11" fill="#2f8cff" />
         <path d="M2 7h6v3H5v2H2z" fill="#2fbf4a" />
         <path d="M13 3h5v2h2v3h-4V6h-3z" fill="#2fbf4a" />

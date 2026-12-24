@@ -54,6 +54,14 @@
   padding: 4px 12px !important;
 }
 
+// For an img or svg that sits in the text like any other inline image. Sets what CSS resets such as
+// Tailwind's preflight change, so that they cannot move it. The size goes next to it.
+@mixin inline-image {
+  display: inline;
+  max-width: none;
+  vertical-align: baseline;
+}
+
 @mixin no-select {
   -webkit-user-select: none;
   -moz-user-select: none;

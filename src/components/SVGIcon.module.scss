@@ -1,7 +1,13 @@
 @use "../styles/variables.module.scss";
 @use "../styles/mixins.scss";
 
+.image {
+  @include mixins.inline-image;
+  width: auto;
+}
+
 .icon {
+  @include mixins.inline-image;
   height: 24px;
   width: auto;
   margin: 0;

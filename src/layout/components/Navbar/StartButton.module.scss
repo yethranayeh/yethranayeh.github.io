@@ -6,6 +6,7 @@
 }
 
 .reactIcon {
+  @include mixins.inline-image;
   height: 24px;
   width: auto;
   color: black;

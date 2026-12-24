@@ -95,7 +95,7 @@ export function LinksBar({ nav }: { nav: Navigator }) {
               data-active={pageKey(nav.page) === pageKey(bookmark.page) ? "" : undefined}
               onClick={() => nav.navigate(bookmark.page)}
             >
-              <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
+              <img src="/icon/internet_document.ico" className={styles.smallIcon} alt="" />
               {bookmark.label}
             </button>
           );
@@ -128,7 +128,7 @@ export function LinksBar({ nav }: { nav: Navigator }) {
                 nav.navigate(bookmark.page);
               }}
             >
-              <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
+              <img src="/icon/internet_document.ico" className={styles.smallIcon} alt="" />
               {bookmark.label}
             </button>
           ))}
@@ -143,7 +143,7 @@ export function LinksBar({ nav }: { nav: Navigator }) {
             className={styles.linksItem}
             tabIndex={-1}
           >
-            <img src="/icon/internet_document.ico" width={12} height={12} alt="" />
+            <img src="/icon/internet_document.ico" className={styles.smallIcon} alt="" />
             {bookmark.label}
           </button>
         ))}

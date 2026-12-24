@@ -22,13 +22,7 @@ export function ButtonTurnOff() {
       aria-label={t("login-screen.turn-off")}
       onClick={() => computer.shutdown()}
     >
-      <svg
-        className={styles.icon}
-        viewBox="0 0 24 24"
-        width="24px"
-        height="24px"
-        aria-hidden="true"
-      >
+      <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
         <g fill="none" stroke="#fff">
           <polyline className={styles.part1} strokeWidth="3" points="12,7 12,17" />
           <circle

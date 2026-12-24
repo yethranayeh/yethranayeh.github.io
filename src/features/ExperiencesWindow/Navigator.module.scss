@@ -1,4 +1,26 @@
 @use "@/styles/variables.module.scss" as vars;
+@use "@/styles/mixins.scss";
+
+/* ── Icons ────────────────────────────────────────────────────────────────── */
+
+// Bookmarks in the links bar, and the padlock in the status bar.
+.smallIcon {
+  @include mixins.inline-image;
+  width: 12px;
+  height: 12px;
+}
+
+.pageIcon {
+  @include mixins.inline-image;
+  width: 16px;
+  height: 16px;
+}
+
+.globe {
+  @include mixins.inline-image;
+  width: 24px;
+  height: 24px;
+}
 
 /* ── Chrome shell ─────────────────────────────────────────────────────────── */
 

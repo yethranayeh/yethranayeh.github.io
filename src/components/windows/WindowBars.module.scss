@@ -1,3 +1,5 @@
+@use "../../styles/mixins.scss";
+
 /* ── Toolbar ──────────────────────────────────────────────────────────────── */
 
 .toolbar {
@@ -27,6 +29,7 @@
   cursor: default;
 
   svg {
+    @include mixins.inline-image;
     width: 20px;
     height: 20px;
     shape-rendering: crispEdges;

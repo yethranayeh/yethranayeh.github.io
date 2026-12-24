@@ -7,11 +7,7 @@ interface ImgIconProps {
   marginRight?: boolean;
   marginLeft?: boolean;
   alt?: string;
-  /**
-   * When enabled, both width and height attributes are set to `size`
-   * Also, CSS styles are also included to prevent shrinking due to
-   * 	external factors like flex sizing
-   */
+  /** Sets the width to `size` too. Otherwise it follows from the image's proportions. */
   strictSizing?: boolean;
 }
 
@@ -25,10 +21,8 @@ export const ImgIcon = ({
 }: ImgIconProps) => (
   <img
     src={src}
-    height={size}
-    width={strictSizing ? size : "auto"}
     alt={alt}
-    className={clsx(marginLeft && styles.ml, marginRight && styles.mr)}
-    style={strictSizing ? { width: size, height: size } : undefined}
+    className={clsx(styles.image, marginLeft && styles.ml, marginRight && styles.mr)}
+    style={strictSizing ? { width: size, height: size } : { height: size }}
   />
 );

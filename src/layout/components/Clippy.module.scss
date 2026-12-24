@@ -13,6 +13,9 @@
 }
 
 .clippy {
+  @include mixins.inline-image;
+  width: auto;
+  height: auto;
   cursor: pointer;
 }
 

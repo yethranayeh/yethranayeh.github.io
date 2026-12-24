@@ -34,7 +34,7 @@ export function Sidebar({ nav }: SidebarProps) {
             data-active={pageKey(nav.page) === pageKey(row.page) ? "" : undefined}
             onClick={() => nav.navigate(row.page)}
           >
-            <img src={row.icon} width={16} height={16} alt="" />
+            <img src={row.icon} className={styles.pageIcon} alt="" />
             <span>{row.label}</span>
           </button>
         ))}
