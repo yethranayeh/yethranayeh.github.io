@@ -1,6 +1,7 @@
 import type { Plugin } from "vite";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import ignore from "ignore";
 
 // Two listings, so that a window only pulls in the one it shows. The text of the source files is
@@ -102,6 +103,55 @@ type SrcFolder = {
   children: (SrcFile | SrcFolder)[];
 };
 
+/** License and notice files stay readable and visible even in src/vendor. */
+function isNoticeFile(name: string) {
+  return name.startsWith("LICENSE") || name.startsWith("NOTICE");
+}
+
+function toPosix(relPath: string) {
+  return relPath.split(path.sep).join("/");
+}
+
+function isDotfilePath(relPath: string) {
+  return relPath.split("/").some((part) => part.startsWith("."));
+}
+
+type GitListing = { ok: true; paths: string[] } | { ok: false; reason: string };
+
+/** Tracked files under srcDir, relative to srcDir. Fails when git cannot be used. */
+function listGitTracked(rootDir: string, srcDir: string): GitListing {
+  try {
+    const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      cwd: rootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
+    if (fs.realpathSync(topLevel) !== fs.realpathSync(rootDir)) {
+      return { ok: false, reason: "the directory is inside another git repository" };
+    }
+
+    const srcRel = toPosix(path.relative(rootDir, srcDir));
+    const args = ["ls-files", "-z", "--", srcRel === "" ? "." : srcRel];
+    const output = execFileSync("git", args, {
+      cwd: rootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const prefix = srcRel === "" || srcRel === "." ? "" : `${srcRel}/`;
+    const paths: string[] = [];
+    for (const entry of output.split("\0")) {
+      if (!entry) continue;
+      if (prefix && !entry.startsWith(prefix)) continue;
+      paths.push(entry.slice(prefix.length));
+    }
+    return { ok: true, paths };
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message.split("\n")[0] : String(error);
+    return { ok: false, reason: message };
+  }
+}
+
 function loadIgnore(rootDir: string) {
   const ignoreManager = ignore();
   const gitignorePath = path.join(rootDir, ".gitignore");
@@ -112,48 +162,101 @@ function loadIgnore(rootDir: string) {
   return ignoreManager;
 }
 
-function scanSrcDir(
-  dirPath: string,
-  urlPath: string,
-  rootDir: string,
-  ignoreManager: ReturnType<typeof ignore>,
-  text: Record<string, string>,
-): SrcFolder {
-  const folder: SrcFolder = {
-    kind: "folder",
-    name: path.basename(dirPath),
-    path: urlPath || "/",
-    children: [],
-  };
+/** Recursive scan used when git is unavailable. Paths are relative to srcDir. */
+function scanSrcFallback(srcDir: string, rootDir: string): string[] {
+  const ignoreManager = loadIgnore(rootDir);
+  const paths: string[] = [];
 
-  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name.startsWith(".")) {
-      continue;
+  function walk(dirPath: string) {
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    } catch {
+      return;
     }
+    for (const entry of entries) {
+      if (entry.name.startsWith(".")) continue;
+      if (entry.isSymbolicLink()) continue;
 
-    if (entry.isSymbolicLink()) continue;
-    const absPath = path.join(dirPath, entry.name);
-    const relPath = path.relative(rootDir, absPath).replace(/\\/g, "/");
+      const absPath = path.join(dirPath, entry.name);
+      const rootRel = toPosix(path.relative(rootDir, absPath));
+      if (ignoreManager.ignores(rootRel)) continue;
 
-    if (ignoreManager.ignores(relPath)) {
-      continue;
-    }
-
-    const entryUrlPath = `${urlPath}/${entry.name}`;
-
-    if (entry.isDirectory()) {
-      folder.children.push(scanSrcDir(absPath, entryUrlPath, rootDir, ignoreManager, text));
-    } else {
-      const ext = path.extname(entry.name).slice(1).toLowerCase();
-      const hasText = TEXT_EXTS.has(ext) && fs.statSync(absPath).size <= MAX_TEXT_BYTES;
-      if (hasText) text[entryUrlPath] = fs.readFileSync(absPath, "utf-8");
-      folder.children.push({ kind: "file", name: entry.name, path: entryUrlPath, ext, hasText });
+      if (entry.isDirectory()) {
+        walk(absPath);
+      } else if (entry.isFile()) {
+        paths.push(toPosix(path.relative(srcDir, absPath)));
+      }
     }
   }
 
-  return folder;
+  walk(srcDir);
+  return paths;
 }
+
+type SelectedFile = { relPath: string; absPath: string };
+
+/**
+ * The one file set for both the listing and the text JSON: regular files inside the size limit,
+ * with src/vendor limited to notice and license files.
+ */
+function selectFile(srcDir: string, relPath: string): SelectedFile | undefined {
+  const name = path.posix.basename(relPath);
+  if (relPath.startsWith("vendor/") && !isNoticeFile(name)) return undefined;
+
+  const absPath = path.join(srcDir, ...relPath.split("/"));
+  const stats = fs.lstatSync(absPath, { throwIfNoEntry: false });
+  if (!stats || !stats.isFile() || stats.size > MAX_TEXT_BYTES) return undefined;
+
+  return { relPath, absPath };
+}
+
+function sortChildren(folder: SrcFolder) {
+  folder.children.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const child of folder.children) {
+    if (child.kind === "folder") sortChildren(child);
+  }
+}
+
+function buildSource(srcDir: string, files: SelectedFile[]) {
+  const root: SrcFolder = {
+    kind: "folder",
+    name: path.basename(srcDir),
+    path: "/",
+    children: [],
+  };
+  const text: Record<string, string> = {};
+
+  const sorted = [...files].sort((a, b) => (a.relPath < b.relPath ? -1 : a.relPath > b.relPath ? 1 : 0));
+  for (const { relPath, absPath } of sorted) {
+    const parts = relPath.split("/");
+    const name = parts.pop()!;
+    let folder = root;
+    let folderPath = "";
+    for (const part of parts) {
+      folderPath += `/${part}`;
+      let next = folder.children.find(
+        (entry): entry is SrcFolder => entry.kind === "folder" && entry.name === part,
+      );
+      if (!next) {
+        next = { kind: "folder", name: part, path: folderPath, children: [] };
+        folder.children.push(next);
+      }
+      folder = next;
+    }
+
+    const urlPath = `/${relPath}`;
+    const ext = path.posix.extname(name).slice(1).toLowerCase();
+    const hasText = TEXT_EXTS.has(ext) || isNoticeFile(name);
+    if (hasText) text[urlPath] = fs.readFileSync(absPath, "utf-8");
+    folder.children.push({ kind: "file", name, path: urlPath, ext, hasText });
+  }
+
+  sortChildren(root);
+  return { tree: root, text: JSON.stringify(text) };
+}
+
+let fallbackWarned = false;
 
 // ─── Plugin ──────────────────────────────────────────────────────────────────
 
@@ -167,9 +270,27 @@ export function publicFilesPlugin({ publicDir, srcDir, rootDir }: PluginOptions)
   let building = false;
 
   function scanSource() {
-    const text: Record<string, string> = {};
-    const tree = scanSrcDir(srcDir, "", rootDir, loadIgnore(rootDir), text);
-    return { tree, text: JSON.stringify(text) };
+    const listing = listGitTracked(rootDir, srcDir);
+    let relPaths: string[];
+    if (listing.ok) {
+      relPaths = listing.paths;
+    } else {
+      if (!fallbackWarned) {
+        fallbackWarned = true;
+        console.warn(
+          `[public-files] git is unusable (${listing.reason}); falling back to scanning ${srcDir}`,
+        );
+      }
+      relPaths = scanSrcFallback(srcDir, rootDir);
+    }
+
+    const selected: SelectedFile[] = [];
+    for (const relPath of relPaths) {
+      if (isDotfilePath(relPath)) continue;
+      const file = selectFile(srcDir, relPath);
+      if (file) selected.push(file);
+    }
+    return buildSource(srcDir, selected);
   }
 
   return {

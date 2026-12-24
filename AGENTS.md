@@ -84,7 +84,10 @@ a window with props again, for example the Terminal with a second command, reach
 `useLaunchRequest`.
 
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
-`{ readOnly: true }` for a file of the portfolio source.
+`{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows
+its working-tree text, and without git (such as a `git archive` copy) the build warns and scans `src` instead.
+`src/vendor` is left out except `NOTICE*`/`LICENSE*` files, and any `LICENSE*`/`NOTICE*` file opens as text whatever
+its extension. The listing and `source-text.json` share one file set; symlinks and files over 1 MB stay out.
 
 The projects are data: `src/config/projects.ts` lists them for the Projects window, the terminal's `projects`
 command, the browser's project pages and its menus (Links bar, Bookmarks, sidebar and dev tools). Each page's
