@@ -3,7 +3,8 @@ import type { DOMAttributes } from "react";
 import { playButtonSound } from "@/utils/interactionSounds";
 
 const trackRow = ".wa-pl-row, .wa-ml-track-row";
-const clickSurface = `button, a[href], ${trackRow}`;
+const textField = ".wa-search-input, .wa-youtube-field input";
+const clickSurface = `button, a[href], ${trackRow}, ${textField}`;
 
 type ClickSoundHandlers = Pick<
   DOMAttributes<HTMLDivElement>,

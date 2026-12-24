@@ -15,6 +15,7 @@ import { resolveMode } from "./visualizer/modes";
 import { YoutubeLinkForm } from "./YoutubeLinkForm";
 import { youtubeWatchUrl } from "./youtubePlayer";
 import type { useWinampPlayer } from "./useWinampPlayer";
+import { useWinampTypingSounds } from "./winampTypingSounds";
 
 type Player = ReturnType<typeof useWinampPlayer>;
 type Workspace = "playlist" | "mediaLibrary" | "visualizer";
@@ -75,6 +76,7 @@ export function ModernFullView({
   onPlayTrack(id: string): void;
 }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp" });
+  const searchTypingSounds = useWinampTypingSounds();
   const youtube = player.track?.youtube;
   const [preferredMode, setMode] = useAtom(winampVisualizerModeAtom);
   const visualizerMode = resolveMode(preferredMode, Boolean(youtube));
@@ -291,9 +293,12 @@ export function ModernFullView({
               className="wa-search-input"
               type="search"
               value={isLibrary ? librarySearch : playlistSearch}
-              onChange={(event) =>
-                (isLibrary ? setLibrarySearch : setPlaylistSearch)(event.currentTarget.value)
-              }
+              onChange={(event) => {
+                searchTypingSounds.onChange(event);
+                (isLibrary ? setLibrarySearch : setPlaylistSearch)(event.currentTarget.value);
+              }}
+              onKeyDown={searchTypingSounds.onKeyDown}
+              onPointerDown={searchTypingSounds.onPointerDown}
               placeholder={t("searchTracks", { defaultValue: "Search tracks, artists…" })}
               aria-label={t("searchMediaLibrary", { defaultValue: "Search Media Library" })}
             />

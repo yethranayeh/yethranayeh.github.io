@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { WinampTrack } from "@/stores/winamp.atom";
 import { parseYoutubeTrack } from "./youtubeTrack";
+import { useWinampTypingSounds } from "./winampTypingSounds";
 
 interface YoutubeLinkFormProps {
   onAdd(track: WinampTrack): void;
@@ -11,6 +12,7 @@ interface YoutubeLinkFormProps {
 
 export function YoutubeLinkForm({ onAdd, onClose }: YoutubeLinkFormProps) {
   const { t } = useTranslation();
+  const linkTypingSounds = useWinampTypingSounds();
   const [link, setLink] = useState("");
   const [invalid, setInvalid] = useState(false);
   const errorId = useId();
@@ -48,9 +50,12 @@ export function YoutubeLinkForm({ onAdd, onClose }: YoutubeLinkFormProps) {
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? errorId : undefined}
           onChange={(event) => {
+            linkTypingSounds.onChange(event);
             setLink(event.currentTarget.value);
             setInvalid(false);
           }}
+          onKeyDown={linkTypingSounds.onKeyDown}
+          onPointerDown={linkTypingSounds.onPointerDown}
         />
       </label>
       {invalid && (
