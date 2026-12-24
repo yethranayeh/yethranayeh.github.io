@@ -23,5 +23,25 @@
 }
 
 .button {
+  // The bar scrolls below `sm`. A button is never wider than the visible part of it.
+  flex: none;
   gap: variables.$spacing-2;
+  min-width: 0;
+  max-width: 100%;
+
+  @include mixins.media-min-sm {
+    flex: 0 1 auto;
+    max-width: 200px;
+  }
+
+  img {
+    flex: none;
+  }
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

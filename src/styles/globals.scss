@@ -40,7 +40,12 @@ a {
 
 .window-title {
   @include mixins.no-select;
+  flex: 1;
+  min-width: 0;
   margin-left: variables.$spacing;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .no-select {

@@ -1,5 +1,5 @@
-import type { PropsWithChildren } from "react";
-
-export const WindowTitleText = ({ children }: PropsWithChildren<any>) => (
-  <span className="window-title">{children}</span>
+export const WindowTitleText = ({ children }: { children: string }) => (
+  <span className="window-title" title={children}>
+    {children}
+  </span>
 );

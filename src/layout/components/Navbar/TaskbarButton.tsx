@@ -18,9 +18,10 @@ export function TaskbarButton({ windowId, onClick, isActive, iconSrc, text }: Ta
       data-window-taskbar-id={windowId}
       onClick={onClick}
       className={styles.button}
+      title={text}
     >
       {iconSrc && <ImgIcon src={iconSrc} />}
-      {text}
+      <span className={styles.text}>{text}</span>
     </AudioButton>
   );
 }

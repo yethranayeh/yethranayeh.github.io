@@ -252,7 +252,7 @@ export const DraggableWindow = ({
         >
           <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
             <WindowTitleText>{title}</WindowTitleText>
-            <Flex gap={4}>
+            <Flex gap={4} className={styles.headerButtons}>
               {helpText && (
                 <div className={styles.helpContainer}>
                   <HelpButton
