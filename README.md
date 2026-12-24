@@ -2,6 +2,17 @@
 
 My portfolio
 
+## Artwork
+
+© 2026 Alper Halil. All rights reserved. Please don't reuse or change these files without asking me:
+
+- the logo: `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`
+- the Start icon: `src/assets/icons/start.png`
+- my photos: `public/misc/portrait.png`, `public/misc/blinking.webp`
+- the white room: `public/white-room/`
+
+Artwork, music and code made by others belong to their owners and keep their own licenses.
+
 ## Credits
 
 - [React logo](https://skfb.ly/oERzY) by [xenadus](https://sketchfab.com/xenadus) is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
