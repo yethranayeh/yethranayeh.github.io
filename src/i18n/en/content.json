@@ -337,6 +337,7 @@
     "homePage": "Home Page",
     "moreBookmarks": "More bookmarks ({{count}})",
     "credit": "after {{name}}",
+    "menuLabel": "Browser menu",
     "menu": {
       "file": "File",
       "view": "View",

@@ -337,6 +337,7 @@
     "homePage": "Ana Sayfa",
     "moreBookmarks": "Daha fazla yer imi ({{count}})",
     "credit": "{{name}} sonrası",
+    "menuLabel": "Tarayıcı menüsü",
     "menu": {
       "file": "Dosya",
       "view": "Görünüm",

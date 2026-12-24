@@ -8,6 +8,7 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
 import { windows } from "@/config/windows";
+import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
 import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
@@ -19,7 +20,6 @@ import { getShell, isShellReady, watchShellProgress } from "./browser-shell";
 import { prepareZinn } from "./zinn-client";
 import { alignViewportRows } from "./ghostty-compat";
 import { zinnRequest } from "./zinn-client";
-import { TerminalMenu } from "./TerminalMenu";
 import { downloadFile } from "../VisitorWorkspace/export";
 import styles from "./TerminalWindow.module.scss";
 
@@ -573,6 +573,68 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
     }
   }
 
+  const hasTranscript = Boolean(transcript);
+  const menus: Menu[] = [
+    {
+      label: t("terminal.file"),
+      items: [
+        {
+          label: t("terminal.uploadFile"),
+          onSelect: () => fileRef.current?.click(),
+          disabled: busy,
+        },
+        {
+          label: t("terminal.viewTranscript"),
+          onSelect: () => setTranscriptOpen(true),
+          disabled: !hasTranscript,
+        },
+        {
+          label: t("terminal.saveTranscript"),
+          onSelect: () =>
+            downloadFile(
+              "terminal-session.txt",
+              new TextEncoder().encode(session.transcript),
+              "text/plain;charset=utf-8",
+            ),
+          disabled: !hasTranscript,
+        },
+        { label: t("terminal.close"), onSelect: close },
+      ],
+    },
+    {
+      label: t("terminal.edit"),
+      items: [
+        {
+          label: t("terminal.copyTranscript"),
+          onSelect: () => void copyTranscript(),
+          disabled: !hasTranscript,
+        },
+        {
+          label: t("terminal.clearScreen"),
+          hint: "Ctrl+L",
+          onSelect: () => {
+            clear();
+            focusEditor();
+          },
+          disabled: busy,
+        },
+      ],
+    },
+    {
+      label: t("terminal.help"),
+      items: [
+        {
+          label: t("terminal.commandReference"),
+          onSelect: () => {
+            focusEditor();
+            void run("help");
+          },
+          disabled: busy,
+        },
+      ],
+    },
+  ];
+
   return (
     <section
       ref={sectionRef}
@@ -580,29 +642,7 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
       aria-label={t("terminal.label")}
       aria-busy={busy}
     >
-      <TerminalMenu
-        busy={busy}
-        hasTranscript={Boolean(transcript)}
-        onUpload={() => fileRef.current?.click()}
-        onSave={() =>
-          downloadFile(
-            "terminal-session.txt",
-            new TextEncoder().encode(session.transcript),
-            "text/plain;charset=utf-8",
-          )
-        }
-        onView={() => setTranscriptOpen(true)}
-        onCopy={() => void copyTranscript()}
-        onClear={() => {
-          clear();
-          focusEditor();
-        }}
-        onClose={close}
-        onHelp={() => {
-          focusEditor();
-          void run("help");
-        }}
-      />
+      <MenuBar menus={menus} aria-label={t("terminal.menu")} />
       <input
         ref={fileRef}
         className={styles.fileInput}

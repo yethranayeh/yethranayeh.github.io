@@ -3,6 +3,8 @@ import type { ComponentType, ReactNode, RefObject, SVGProps } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+
 import ArrowLeft from "pixelarticons/svg/arrow-left.svg?react";
 import ArrowRight from "pixelarticons/svg/arrow-right.svg?react";
 import Folder from "pixelarticons/svg/folder.svg?react";
@@ -12,9 +14,7 @@ import Reload from "pixelarticons/svg/reload.svg?react";
 
 import { experiences } from "./experiences";
 import { browserBookmarks, pageSource } from "./pages";
-import { MenuBar } from "./MenuBar";
 
-import type { MenuDef } from "./MenuBar";
 import type { Navigator } from "./useNavigator";
 
 import styles from "./Navigator.module.scss";
@@ -121,7 +121,7 @@ export function NavigatorChrome({
     onSelect: () => nav.navigate(bookmark.page),
   }));
 
-  const menus: Array<MenuDef> = [
+  const menus: Menu[] = [
     {
       label: t("explorer.menu.file"),
       items: [
@@ -143,7 +143,7 @@ export function NavigatorChrome({
       items: [
         {
           label: t("explorer.menuItem.sidebar"),
-          checked: sidebarOpen,
+          checked: Boolean(sidebarOpen),
           onSelect: onToggleSidebar,
           disabled: !onToggleSidebar,
         },
@@ -182,7 +182,7 @@ export function NavigatorChrome({
 
   return (
     <div className={styles.chrome}>
-      <MenuBar menus={menus} />
+      <MenuBar menus={menus} aria-label={t("explorer.menuLabel")} />
 
       <div className={styles.toolbar}>
         <ToolButton

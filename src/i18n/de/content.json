@@ -337,6 +337,7 @@
     "homePage": "Startseite",
     "moreBookmarks": "Weitere Lesezeichen ({{count}})",
     "credit": "nach {{name}}",
+    "menuLabel": "Browsermenü",
     "menu": {
       "file": "Datei",
       "view": "Ansicht",
