@@ -2,6 +2,7 @@ import ClickAwayListener from "react-click-away-listener";
 import clsx from "clsx";
 
 import { useSelectableItem } from "@/hooks/useSelectableItem";
+import { playButtonSound } from "@/utils/interactionSounds";
 import { Flex } from "./Styled";
 import { ImgIcon } from "./ImgIcon";
 
@@ -23,6 +24,11 @@ export default function DesktopIcon({ id, title, iconSrc, onOpen, className }: D
   "use memo";
   const { isSelected, onSelect, onDeselect } = useSelectableItem();
 
+  const open = () => {
+    playButtonSound();
+    onOpen();
+  };
+
   return (
     <ClickAwayListener onClickAway={onDeselect}>
       <Flex
@@ -35,11 +41,11 @@ export default function DesktopIcon({ id, title, iconSrc, onOpen, className }: D
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            onOpen();
+            open();
           }
         }}
-        onDoubleClick={!isTouchDevice ? onOpen : undefined}
-        onClick={isTouchDevice ? onOpen : onSelect}
+        onDoubleClick={!isTouchDevice ? open : undefined}
+        onClick={isTouchDevice ? open : onSelect}
         align="center"
         gap={4}
         className={clsx("no-select", styles.icon, isSelected && styles.selected, className)}

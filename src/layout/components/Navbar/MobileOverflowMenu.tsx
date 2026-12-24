@@ -16,6 +16,7 @@ import { Flex, Text } from "@/components/Styled";
 import { ImgIcon } from "@/components/ImgIcon";
 import { SVGIcon } from "@/components/SVGIcon";
 import { soundAtom } from "@/stores/soundAtom";
+import { playButtonSound } from "@/utils/interactionSounds";
 
 import styles from "./MobileOverflowMenu.module.scss";
 
@@ -74,7 +75,10 @@ export function MobileOverflowMenu() {
       <button
         ref={refs.setReference}
         className={styles.button}
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        onClick={() => {
+          playButtonSound();
+          setIsMenuOpen(!isMenuOpen);
+        }}
       >
         <SVGIcon Icon={MoreHorizontal} />
       </button>
@@ -83,6 +87,7 @@ export function MobileOverflowMenu() {
           <MenuList ref={refs.setFloating} style={floatingStyles}>
             <MenuListItem
               onClick={() => {
+                playButtonSound();
                 setSound((prev) => ({ enabled: !prev.enabled }));
                 setIsMenuOpen(false);
               }}
@@ -99,6 +104,7 @@ export function MobileOverflowMenu() {
               <MenuListItem
                 key={lang}
                 onClick={() => {
+                  playButtonSound();
                   i18n.changeLanguage(lang);
                   setIsMenuOpen(false);
                 }}

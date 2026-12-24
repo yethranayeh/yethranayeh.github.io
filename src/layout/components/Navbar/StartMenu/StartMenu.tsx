@@ -11,6 +11,7 @@ import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
 import { soundAtom } from "@/stores/soundAtom";
 import { addWindowAtom } from "@/stores/window.atom";
+import { playButtonSound } from "@/utils/interactionSounds";
 import { startMenuIcons } from "@/config/startMenu";
 import { windows } from "@/config/windows";
 
@@ -29,7 +30,10 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
 
   const [_, addWindow] = useAtom(addWindowAtom);
 
-  const onClickHelp = useCallback(() => addWindow("help"), [addWindow]);
+  const onClickHelp = useCallback(() => {
+    playButtonSound();
+    addWindow("help");
+  }, [addWindow]);
 
   const onClickLogout = useCallback(() => {
     playLogoff();
@@ -39,7 +43,10 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     localStorage.setItem(isLoggedOutKey, "true");
   }, [playLogoff, navigate, setIsLoggedIn]);
 
-  const onClickShutdown = useCallback(() => addWindow("shutdown"), [addWindow]);
+  const onClickShutdown = useCallback(() => {
+    playButtonSound();
+    addWindow("shutdown");
+  }, [addWindow]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -80,13 +87,23 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     <ClickAwayListener onClickAway={onClose}>
       <MenuList className={styles.list} onClick={onClose}>
         <ListItem
-          onClick={() => addWindow("terminal")}
+          onClick={() => {
+            playButtonSound();
+            addWindow("terminal");
+          }}
           iconSrc={windows.terminal.icon}
           iconSize={24}
         >
           {t("window.terminal")}
         </ListItem>
-        <ListItem onClick={() => addWindow("winamp")} iconSrc={windows.winamp.icon} iconSize={24}>
+        <ListItem
+          onClick={() => {
+            playButtonSound();
+            addWindow("winamp");
+          }}
+          iconSrc={windows.winamp.icon}
+          iconSize={24}
+        >
           {t("window.winamp")}
         </ListItem>
         <ListItem

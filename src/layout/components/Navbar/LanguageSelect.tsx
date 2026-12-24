@@ -7,6 +7,7 @@ import ClickAwayListener from "react-click-away-listener";
 import PlayIcon from "pixelarticons/svg/play.svg?react";
 import { Flex, Text } from "@/components/Styled";
 import { SVGIcon } from "@/components/SVGIcon";
+import { playButtonSound } from "@/utils/interactionSounds";
 
 import styles from "./LanguageSelect.module.scss";
 
@@ -30,7 +31,10 @@ export function LanguageSelect() {
       <button
         ref={refs.setReference}
         className={styles.button}
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        onClick={() => {
+          playButtonSound();
+          setIsMenuOpen(!isMenuOpen);
+        }}
       >
         {i18n.language}
       </button>
@@ -41,6 +45,7 @@ export function LanguageSelect() {
               <MenuListItem
                 key={lang}
                 onClick={() => {
+                  playButtonSound();
                   i18n.changeLanguage(lang);
                   setIsMenuOpen(false);
                 }}
