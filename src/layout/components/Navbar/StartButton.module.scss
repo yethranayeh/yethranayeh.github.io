@@ -5,17 +5,14 @@
   display: inline-block;
 }
 
-.reactIcon {
+.icon {
   @include mixins.inline-image;
-  height: 24px;
-  width: auto;
-  color: black;
+  // The drawing's own size, so that every pixel stays sharp.
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
 
   @include mixins.media-min-sm {
     margin-right: variables.$spacing;
   }
-}
-
-.container:hover .reactIcon {
-  color: #00d8ff;
 }

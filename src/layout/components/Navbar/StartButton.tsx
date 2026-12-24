@@ -7,7 +7,7 @@ import { Text } from "@/components/Styled";
 import { AudioButton } from "@/components/AudioButton";
 import { StartMenu } from "./StartMenu/StartMenu";
 
-import ReactLogo from "@/assets/icons/react.svg?react";
+import startIcon from "@/assets/icons/start.png";
 
 import styles from "./StartButton.module.scss";
 
@@ -19,7 +19,7 @@ export function StartButton() {
   return (
     <div className={styles.container}>
       <AudioButton onClick={() => setOpen(!open)} active={open} style={{ padding: "0 10px" }}>
-        <ReactLogo className={styles.reactIcon} />
+        <img src={startIcon} className={styles.icon} alt="" />
         {biggerThanSm && <Text>{t("nav.start")}</Text>}
       </AudioButton>
 
