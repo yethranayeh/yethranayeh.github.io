@@ -204,7 +204,6 @@
     "fallback-element": "Aman! Sanırım web sayfamı bozdun! Hatayı gidermem için yardımcı olmak istersen, tarayıcı konsolundaki hata  mesajını kontrol edip göndermeni önemle rica ediyorum :)"
   },
   "sarmal": "Sarmal, hero bölümleri, yükleme göstergeleri, düşünme durumları ve arka plan animasyonları için animasyonlu bir eğri kütüphanesidir. Canvas, SVG ve nokta matris (dot-matrix) renderer'ları, gül ve Lissajous figürleri gibi yerleşik eğriler, eğri dönüşümüyle programatik zaman kontrolü, sıfır bağımlılık ve React ile Svelte bileşen sarmalayıcıları sunar. npm, CDN veya `npx @sarmal/core` ile CLI üzerinden kullanılabilir.",
-  "deckplate": "Deckplate, sistem izleme terminalleri ve fabrika tabelalarından ilham alan yüksek kontrastlı, endüstriyel bir tasarım sistemidir. Tailwind v4 ve Radix UI ile oluşturulmuş, tek bir CLI komutuyla kurulabilen Shadcn uyumlu bir bileşen kaydı olarak sunulmaktadır.",
   "project-teasers": {
     "zinn": "Terminalde çalışan deneysel bir Kanban iş akışı. Kendi gelişimini, diğer projelerimi ve işlerimi takip etmek için onu her gün kullanıyorum.",
     "player-type": "Nasıl oynadığımızı keşfeden etkileşimli bir oyun haritası ve oyuncu tipi testi.",

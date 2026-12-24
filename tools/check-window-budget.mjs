@@ -25,10 +25,6 @@ const prefixes = [
   "ComputerWindow-",
   "Notepad-",
   "ExperiencesWindow-",
-  "Zinn-",
-  "PlayerType-",
-  "Sarmal-",
-  "DailySpacePalette-",
   "VideoPlayer-",
   "ImageViewer-",
 ];

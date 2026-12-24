@@ -1,17 +1,12 @@
 import { atom, useAtom } from "jotai";
 
 import { AppTabs } from "@/components/AppTabs";
-import {
-  PlayerTypeContent,
-  preloadWindowContent,
-  SarmalContent,
-  ShadesOfSpaceContent,
-  ZinnContent,
-} from "@/config/windowContent";
+import { projects } from "@/config/projects";
 
+import { Project } from "./Project";
 import styles from "./ProjectsWindow.module.scss";
 
-const activeProjectAtom = atom("Zinn");
+const activeProjectAtom = atom(projects[0].name);
 
 export function ProjectsWindow() {
   const [activeTab, setActiveTab] = useAtom(activeProjectAtom);
@@ -23,21 +18,11 @@ export function ProjectsWindow() {
       tabListClassName={styles.tabList}
       tabBodyProps={{ as: "article", className: styles.tabBody }}
     >
-      <AppTabs.Tab title="Zinn" onTabHover={() => preloadWindowContent("projectZinn")}>
-        <ZinnContent />
-      </AppTabs.Tab>
-      <AppTabs.Tab title="PlayerType" onTabHover={() => preloadWindowContent("projectPlayerType")}>
-        <PlayerTypeContent />
-      </AppTabs.Tab>
-      <AppTabs.Tab title="Sarmal" onTabHover={() => preloadWindowContent("projectSarmal")}>
-        <SarmalContent />
-      </AppTabs.Tab>
-      <AppTabs.Tab
-        title="Shades of Space"
-        onTabHover={() => preloadWindowContent("projectShadesOfSpace")}
-      >
-        <ShadesOfSpaceContent />
-      </AppTabs.Tab>
+      {projects.map((project) => (
+        <AppTabs.Tab key={project.id} title={project.name}>
+          <Project key={project.id} project={project} />
+        </AppTabs.Tab>
+      ))}
     </AppTabs>
   );
 }

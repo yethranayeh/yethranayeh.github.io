@@ -5,8 +5,8 @@
  * A project's own site can move or regenerate its preview assets whenever it is
  * redesigned. Instead of hardcoding that URL in a component, read `og:image` (or
  * the Twitter fallback) from the page, download the image into `public/projects/`,
- * and write the image metadata beside the component so the browser never depends
- * on the remote site at runtime.
+ * and write the image metadata beside the project list (src/config/projects.ts) so
+ * the browser never depends on the remote site at runtime.
  *
  * Usage:
  *   node tools/sync-project-previews.mjs
@@ -22,7 +22,7 @@ const previews = [
     page: "https://zinn.sh/",
     image: "public/projects/zinn.png",
     url: "/projects/zinn.png",
-    metadata: "src/features/ProjectsWindow/Projects/zinn-preview.json",
+    metadata: "src/config/zinn-preview.json",
   },
 ];
 

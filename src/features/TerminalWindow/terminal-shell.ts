@@ -5,6 +5,8 @@ import { zinnCommand } from "../../../proofs/zinn-shell-bridge/commands-adapter.
 import type { InvocationContext } from "./zinn-client";
 import { VisitorWorkspace, workspacePath, textContent } from "../VisitorWorkspace/workspace";
 import { splash } from "./splash";
+import { projects } from "../../config/projects";
+import content from "../../i18n/en/content.json";
 
 const home = "/home/guest";
 
@@ -78,8 +80,20 @@ export class TerminalShell {
       help: () => commandHelp,
       about: () =>
         "Alper Halil\nSoftware developer working with TypeScript, React, and a little nostalgia.\nTry projects or open resume.\n",
-      projects: () =>
-        "Zinn             A kanban workflow in the terminal\nPlayerType       An interactive game map and player-type quiz\nSarmal           An animated curve library\nShades of Space  Color palettes drawn from NASA's picture of the day\n\nUse open projects to browse, or zinn to run Zinn.\n",
+      projects: () => {
+        const { columns } = this.requireContext();
+        const width = Math.max(
+          20,
+          ((typeof columns === "function" ? columns() : columns) ?? 80) - 3,
+        );
+        // Breaks between words, where the screen would break within them.
+        const lines = new RegExp(`(.{1,${width}})(?: +|$)`, "g");
+        const list = projects.map(
+          ({ name, teaser }) =>
+            `${name}\n${content["project-teasers"][teaser].replace(lines, "  $1\n")}`,
+        );
+        return `${list.join("")}\nUse open projects to browse, or zinn to run Zinn.\n`;
+      },
       splash: () => splash,
       open: ({ argv, cwd }) => {
         if (argv.length !== 1) throw new Error("Usage: open <app|file>");

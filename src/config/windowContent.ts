@@ -58,19 +58,6 @@ export const windowContent = {
       default: m.VigenereCipher,
     })),
 
-  projectZinn: () =>
-    import("@/features/ProjectsWindow/Projects/Zinn").then((m) => ({ default: m.Zinn })),
-  projectPlayerType: () =>
-    import("@/features/ProjectsWindow/Projects/PlayerType").then((m) => ({
-      default: m.PlayerType,
-    })),
-  projectSarmal: () =>
-    import("@/features/ProjectsWindow/Projects/Sarmal").then((m) => ({ default: m.Sarmal })),
-  projectShadesOfSpace: () =>
-    import("@/features/ProjectsWindow/Projects/DailySpacePalette").then((m) => ({
-      default: m.DailySpacePalette,
-    })),
-
   videoPlayer: () =>
     import("@/features/VideoPlayer/VideoPlayer").then((m) => ({ default: m.VideoPlayer })),
   imageViewer: () =>
@@ -104,21 +91,9 @@ export const lightWindowContent = [
   "computer",
   "notepad",
   "experiences",
-  "projectZinn",
-  "projectPlayerType",
-  "projectSarmal",
-  "projectShadesOfSpace",
   "videoPlayer",
   "imageViewer",
 ] as const satisfies ReadonlyArray<WindowContentKey>;
-
-/**
- * Starts the fetch for one window without mounting it. Safe to call during
- * render, on hover, on idle or repeatedly; repeat calls hit the module cache.
- */
-export function preloadWindowContent(key: WindowContentKey) {
-  return windowContent[key]();
-}
 
 /**
  * Warms the whole light set. Individual failures are ignored so one bad chunk
@@ -132,8 +107,3 @@ export function preloadLightWindowContent() {
 export const windowComponents = Object.fromEntries(
   Object.entries(windowContent).map(([key, load]) => [key, lazy<AnyComponent>(load)]),
 ) as Record<WindowContentKey, LazyExoticComponent<AnyComponent>>;
-
-export const ZinnContent = windowComponents.projectZinn;
-export const PlayerTypeContent = windowComponents.projectPlayerType;
-export const SarmalContent = windowComponents.projectSarmal;
-export const ShadesOfSpaceContent = windowComponents.projectShadesOfSpace;

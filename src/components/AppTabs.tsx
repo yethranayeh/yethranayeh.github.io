@@ -7,7 +7,6 @@ import { Loader } from "@/components/Loader";
 interface AppTabsTabProps {
   title: string;
   disabled?: boolean;
-  onTabHover?: () => void;
   children: ReactNode;
 }
 
@@ -38,12 +37,7 @@ const AppTabsRenderer = ({
     <>
       <Tabs value={value} onChange={onChange} rows={rows} className={tabListClassName}>
         {tabs.map((tab) => (
-          <Tab
-            key={tab.props.title}
-            value={tab.props.title}
-            disabled={tab.props.disabled}
-            onMouseEnter={tab.props.onTabHover}
-          >
+          <Tab key={tab.props.title} value={tab.props.title} disabled={tab.props.disabled}>
             {tab.props.title}
           </Tab>
         ))}
