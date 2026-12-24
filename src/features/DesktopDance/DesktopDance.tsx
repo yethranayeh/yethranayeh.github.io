@@ -22,7 +22,7 @@ export function DesktopDance({
   desktopRef,
   screensaverActive,
 }: {
-  desktopRef: RefObject<HTMLElement>;
+  desktopRef: RefObject<HTMLElement | null>;
   screensaverActive: boolean;
 }) {
   const { mode, intensity, mix } = useDesktopDanceSettings();

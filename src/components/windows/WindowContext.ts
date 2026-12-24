@@ -31,7 +31,7 @@ export function useWindowContext() {
  */
 export function useLaunchRequest(onLaunch: (launch: number) => void, ready = true) {
   const { launch } = useWindowContext();
-  const handled = useRef<number>();
+  const handled = useRef<number | undefined>(undefined);
 
   // No dependency list: each render brings a new `onLaunch`, and `handled` stops repeats.
   useLayoutEffect(() => {

@@ -66,7 +66,7 @@ function openingPosition(root: HTMLElement, placement: WindowPlacement, cascadeI
  * - "app" windows always, because they set their own size, also when the viewport shrinks.
  */
 export function useWindowPlacement(
-  windowRef: RefObject<HTMLElement>,
+  windowRef: RefObject<HTMLElement | null>,
   {
     placement,
     cascadeIndex,
@@ -85,7 +85,7 @@ export function useWindowPlacement(
   const [position, setPosition] = useState<Point>();
   const [moved, setMoved] = useState(false);
   const draggingRef = useRef(false);
-  const draggedToRef = useRef<Point>();
+  const draggedToRef = useRef<Point | undefined>(undefined);
   const placed = position !== undefined;
 
   useLayoutEffect(() => {

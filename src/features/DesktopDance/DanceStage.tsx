@@ -79,7 +79,7 @@ export default function DanceStage({
   mix,
   signal,
 }: {
-  desktopRef: RefObject<HTMLElement>;
+  desktopRef: RefObject<HTMLElement | null>;
   mode: DanceMode;
   intensity: number;
   mix: DanceMix;

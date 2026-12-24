@@ -48,6 +48,8 @@ export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
       setCurrentTime(0);
     };
 
+    // A cached video can have its metadata before this effect runs.
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) onLoadedMetadata();
     video.addEventListener("loadedmetadata", onLoadedMetadata);
     video.addEventListener("play", onPlay);
     video.addEventListener("pause", onPause);

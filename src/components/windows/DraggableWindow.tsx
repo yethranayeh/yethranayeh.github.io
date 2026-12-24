@@ -5,6 +5,7 @@ import type {
   FocusEvent as ReactFocusEvent,
   PointerEvent as ReactPointerEvent,
   PropsWithChildren,
+  RefObject,
 } from "react";
 
 import clsx from "clsx";
@@ -210,7 +211,8 @@ export const DraggableWindow = ({
           ? "button,input,textarea,select,option,a,[contenteditable='true'],[data-window-drag-cancel]"
           : undefined
       }
-      nodeRef={windowRef}
+      // The types of react-draggable 4.4 do not know React 19's nullable refs yet.
+      nodeRef={windowRef as RefObject<HTMLElement>}
     >
       {isAppChrome ? (
         <div

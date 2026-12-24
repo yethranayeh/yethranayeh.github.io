@@ -15,7 +15,7 @@ export default function GravityVisualizer({ visible }: { visible: boolean }) {
   const { t } = useTranslation("content", { keyPrefix: "winamp.visualizer" });
   const store = useStore();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const setVisibility = useRef<(visible: boolean) => void>();
+  const setVisibility = useRef<((visible: boolean) => void) | undefined>(undefined);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {

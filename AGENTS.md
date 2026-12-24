@@ -47,7 +47,7 @@ window is full width under the navbar and as tall as its content, or full height
 
 ## Architecture
 
-A Windows 95-themed portfolio: React 18, Vite, [react95](https://github.com/react95-io/React95) with
+A Windows 95-themed portfolio: React 19, Vite, [react95](https://github.com/react95-io/React95) with
 styled-components, Jotai for state, i18next for text.
 
 ### Layout
@@ -152,7 +152,7 @@ recipe commit. `npm run white-room:check` verifies the copied files against it.
   `component-hook-factories` warn. `refs` is off for `LanguageSelect.tsx` and `MobileOverflowMenu.tsx`
   (floating-ui callback refs).
 - oxfmt (`.oxfmtrc.json`) skips `public/` and `src/vendor/`.
-- React Compiler (`babel-plugin-react-compiler` in `vite.config.ts`, target `"18"` with
-  `react-compiler-runtime`) runs in annotation mode: only functions with a `"use memo"` directive are compiled.
+- React Compiler (`babel-plugin-react-compiler` in `vite.config.ts`, target `"19"`) runs in
+  annotation mode: only functions with a `"use memo"` directive are compiled.
   `rg -l '"use memo"' src` lists them. When you move or replace one of those components, keep the directive.
   Infer mode, with `"use no memo"` as the opt-out, is planned but not enabled.

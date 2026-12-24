@@ -1,5 +1,7 @@
 /** @format */
 
+import "./utils/findDOMNodeForReact95";
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 

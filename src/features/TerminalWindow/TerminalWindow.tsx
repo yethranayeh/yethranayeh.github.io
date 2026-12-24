@@ -83,11 +83,11 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
   const fallbackRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const terminalRef = useRef<Terminal>();
+  const terminalRef = useRef<Terminal | undefined>(undefined);
   const busyRef = useRef(false);
-  const downloadRef = useRef<AbortController>();
+  const downloadRef = useRef<AbortController | undefined>(undefined);
   const [editor] = useState(() => new LineEditor(session.history));
-  const displayRef = useRef<PromptDisplay>();
+  const displayRef = useRef<PromptDisplay | undefined>(undefined);
   const composingRef = useRef(false);
   const focusedRef = useRef(true);
   const focusLifecycleStartedRef = useRef(false);

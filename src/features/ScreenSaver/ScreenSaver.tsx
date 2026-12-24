@@ -14,7 +14,7 @@ export function ScreenSaver() {
   const { t } = useTranslation("content");
   const [, setActive] = useAtom(isScreensaverActiveAtom);
   const [hintVisible, setHintVisible] = useState(true);
-  const hintTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const hintTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const dismiss = useCallback(() => {
     setActive(false);

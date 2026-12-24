@@ -64,7 +64,7 @@ interface NavigatorChromeProps {
   nav: Navigator;
   children: ReactNode;
   beforeViewport?: ReactNode;
-  iframeRef?: RefObject<HTMLIFrameElement>;
+  iframeRef?: RefObject<HTMLIFrameElement | null>;
   onClose?: () => void;
   sidebarOpen?: boolean;
   onToggleSidebar?: () => void;

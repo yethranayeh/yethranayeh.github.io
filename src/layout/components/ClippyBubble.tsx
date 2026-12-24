@@ -21,7 +21,7 @@ export function ClippyBubble({
   autoDismissMs = 8000,
 }: ClippyBubbleProps) {
   const { t } = useTranslation("content");
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     timerRef.current = setTimeout(onDismiss, autoDismissMs);

@@ -13,7 +13,7 @@ import styles from "./Navigator.module.scss";
 
 interface ExperienceFrameProps {
   nav: Navigator;
-  iframeRef?: RefObject<HTMLIFrameElement>;
+  iframeRef?: RefObject<HTMLIFrameElement | null>;
   /** Overrides what a click on the start page does. */
   onOpen?: (page: Page) => void;
 }

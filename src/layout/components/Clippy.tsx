@@ -61,7 +61,7 @@ export function Clippy() {
   const [lastShownTimes, setLastShownTimes] = useState<Map<string, number>>(new Map());
   const [activeTipId, setActiveTipId] = useState<string | null>(null);
   const [isIdle, setIsIdle] = useState(false);
-  const idleTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const clickCountRef = useRef(0);
   const shownFactsRef = useRef<Set<number>>(new Set());

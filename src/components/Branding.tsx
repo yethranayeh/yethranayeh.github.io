@@ -1,3 +1,4 @@
+import { version } from "react";
 import { Flex } from "@/components/Styled";
 
 import styles from "./Branding.module.scss";
@@ -12,6 +13,6 @@ export const Branding = () => (
     <p className={styles.product}>
       React<span className={styles.language}>JS</span>
     </p>
-    <p className={styles.version}>18.2.0</p>
+    <p className={styles.version}>{version}</p>
   </div>
 );
