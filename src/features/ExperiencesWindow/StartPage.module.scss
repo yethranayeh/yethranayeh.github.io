@@ -1,4 +1,4 @@
-@use "@/styles/variables.module.scss" as vars;
+@use "@/styles/mixins.scss";
 
 .page {
   width: 100%;
@@ -9,7 +9,7 @@
   font-family: "Times New Roman", Times, serif;
   font-size: 16px;
   line-height: 1.4;
-  padding: 22px 26px 40px;
+  padding: 20px 26px 36px;
 }
 
 .inner {
@@ -18,7 +18,7 @@
 }
 
 .page h1 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 32px;
   line-height: 1.1;
   font-weight: 700;
@@ -26,31 +26,34 @@
 }
 
 .tagline {
-  margin: 0 0 4px;
-  font-size: 16px;
+  margin: 0;
   font-style: italic;
   color: #333;
 }
 
 .page hr {
   height: 0;
-  margin: 16px 0;
+  margin: 12px 0;
   border: 0;
   border-top: 1px solid #999;
-  border-bottom: 1px solid #fff;
 }
 
 .page h2 {
-  margin: 22px 0 8px;
+  margin: 20px 0 8px;
   padding-bottom: 3px;
   font-size: 19px;
   line-height: 1.2;
+  font-weight: 400;
   color: #000080;
   border-bottom: 1px solid #c0c0c0;
 }
 
+.page .projectsHeading {
+  margin-top: 14px;
+}
+
 .page a {
-  color: #0000ee;
+  color: #00e;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -65,11 +68,66 @@
 }
 
 .page li {
-  margin: 0 0 11px;
+  margin: 0 0 9px;
+  color: #444;
 }
 
 .page li::marker {
   color: #666;
+}
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #c0c0c0;
+}
+
+.list th {
+  padding: 3px 10px;
+  background: #dcdcdc;
+  color: #000080;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid #999;
+}
+
+.list td {
+  padding: 9px 10px;
+  color: #333;
+  text-align: left;
+  vertical-align: top;
+}
+
+.list tr:nth-child(even) td {
+  background: #f1f1f1;
+}
+
+.list td:first-child {
+  width: 142px;
+}
+
+.pictureLink {
+  display: inline-block;
+}
+
+.picture {
+  display: block;
+  width: 120px;
+  height: 63px;
+  object-fit: cover;
+  border: 1px solid #666;
+}
+
+.list b {
+  font-size: 18px;
+}
+
+.copy {
+  margin: 0 0 12px;
+}
+
+.links {
+  margin: 0 0 12px;
 }
 
 .blurb {
@@ -95,13 +153,8 @@
   vertical-align: 2px;
 }
 
-.newLine {
-  margin: 0;
-  font-size: 15px;
-}
-
 .small {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   font-size: 14px;
   color: #555;
 }
@@ -125,4 +178,31 @@
   font-family: "Courier New", Courier, monospace;
   font-size: 13px;
   color: #555;
+}
+
+@include mixins.media-max-md {
+  .page {
+    padding: 18px 16px 30px;
+  }
+
+  .list td {
+    padding: 9px 8px;
+  }
+
+  .list td:first-child {
+    width: 104px;
+  }
+
+  .picture {
+    width: 88px;
+    height: 46px;
+  }
+
+  .nameLink,
+  .page li a,
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

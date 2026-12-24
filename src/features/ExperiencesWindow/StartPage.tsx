@@ -1,74 +1,134 @@
 import type { MouseEvent } from "react";
 
+import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
+import { projects } from "@/config/projects";
+import { addWindowAtom } from "@/stores/window.atom";
+
 import { experiences, experienceHref } from "./experiences";
+import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
+import type { Page } from "./pages";
 
 import styles from "./StartPage.module.scss";
 
 interface StartPageProps {
-  onOpen: (slug: string) => void;
+  onNavigate: (page: Page) => void;
 }
 
-export function StartPage({ onOpen }: StartPageProps) {
+export function StartPage({ onNavigate }: StartPageProps) {
   const { t } = useTranslation("content");
+  const addWindow = useSetAtom(addWindowAtom);
 
-  const follow = (slug: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+  const follow = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    onOpen(slug);
+    onNavigate(page);
   };
 
-  const featured = experiences[0];
   const blurb = (slug: string) => t(`explorer.blurbs.${slug}`);
+  const featured = experiences[0];
+
+  const blogHref = pageUrl(blogPage);
+  const resumeLink = (
+    <a
+      href="#"
+      onClick={(event) => {
+        event.preventDefault();
+        addWindow("resume");
+      }}
+    >
+      {t("introduction.menu.resume")}
+    </a>
+  );
+  const blogLink = (
+    <a href={blogHref} data-href={blogHref} onClick={follow(blogPage)}>
+      Blog
+    </a>
+  );
 
   return (
     <article className={styles.page}>
       <div className={styles.inner}>
         <h1>{t("explorer.home.title")}</h1>
         <p className={styles.tagline}>{t("explorer.home.tagline")}</p>
-        <p className={styles.small}>{t("explorer.home.updated")}</p>
 
         <hr />
 
-        {featured && (
-          <p className={styles.newLine}>
-            <span className={styles.badge}>{t("explorer.home.new")}</span>
-            <a
-              href={experienceHref(featured.slug)}
-              data-href={experienceHref(featured.slug)}
-              onClick={follow(featured.slug)}
-            >
-              {featured.title}
-            </a>{" "}
-            — {blurb(featured.slug)}
-          </p>
-        )}
+        <h2 className={styles.projectsHeading}>{t("explorer.home.projects")}</h2>
+        <table className={styles.list}>
+          <thead>
+            <tr>
+              <th scope="col">{t("explorer.home.picture")}</th>
+              <th scope="col">{t("explorer.home.project")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((project) => {
+              const href = projectUrl(project.id);
+              const onClick = follow(projectPage(project.id));
+              return (
+                <tr key={project.id}>
+                  <td>
+                    <a className={styles.pictureLink} href={href} data-href={href} onClick={onClick}>
+                      <img
+                        className={styles.picture}
+                        src={project.picture.src}
+                        alt={project.picture.alt}
+                        width={project.picture.width}
+                        height={project.picture.height}
+                      />
+                    </a>
+                  </td>
+                  <td>
+                    <b>
+                      <a className={styles.nameLink} href={href} data-href={href} onClick={onClick}>
+                        {project.name}
+                      </a>
+                    </b>
+                    <br />
+                    {t(`project-teasers.${project.teaser}`)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
 
         <h2>{t("explorer.home.experiences")}</h2>
+        <p className={styles.small}>{t("explorer.home.experiencesTagline")}</p>
         <p className={styles.small}>{t("explorer.home.intro")}</p>
+        <p className={styles.small}>{t("explorer.home.aboutBody")}</p>
 
         <ul>
-          {experiences.map((item) => (
-            <li key={item.slug}>
-              <a
-                href={experienceHref(item.slug)}
-                data-href={experienceHref(item.slug)}
-                onClick={follow(item.slug)}
-              >
-                {item.title}
-              </a>{" "}
-              <span className={styles.blurb}>— {blurb(item.slug)}</span>{" "}
-              {item.credit && (
-                <span className={styles.credit}>
-                  ({t("explorer.credit", { name: item.credit })})
-                </span>
-              )}
-            </li>
-          ))}
+          {experiences.map((item) => {
+            const page: Page = { kind: "experience", slug: item.slug };
+            const href = experienceHref(item.slug);
+            return (
+              <li key={item.slug}>
+                {item.slug === featured?.slug && (
+                  <span className={styles.badge}>{t("explorer.home.new")}</span>
+                )}
+                <a href={href} data-href={href} onClick={follow(page)}>
+                  {item.title}
+                </a>{" "}
+                <span className={styles.blurb}>— {blurb(item.slug)}</span>{" "}
+                {item.credit && (
+                  <span className={styles.credit}>
+                    ({t("explorer.credit", { name: item.credit })})
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <h2>{t("explorer.home.about")}</h2>
-        <p style={{ margin: 0 }}>{t("explorer.home.aboutBody")}</p>
+        <p className={styles.copy}>{t("help-dialog.information-body")}</p>
+        <p className={styles.links}>
+          {resumeLink}
+          {" | "}
+          {blogLink}
+        </p>
 
         <div className={styles.footer}>
           <p className={styles.small}>

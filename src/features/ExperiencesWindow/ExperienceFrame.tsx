@@ -38,8 +38,7 @@ export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps
   if (content.type === "home") {
     return (
       <StartPage
-        onOpen={(slug) => {
-          const page: Page = { kind: "experience", slug };
+        onNavigate={(page) => {
           if (onOpen) {
             onOpen(page);
             return;
