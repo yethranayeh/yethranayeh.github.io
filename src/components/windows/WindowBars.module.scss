@@ -1,0 +1,198 @@
+/* ── Toolbar ──────────────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1px;
+  padding: 2px 3px;
+  border-bottom: 1px solid var(--color-border-dark);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.toolbarButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 40px;
+  padding: 3px 5px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-material-text);
+  font: inherit;
+  cursor: default;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    shape-rendering: crispEdges;
+  }
+
+  span {
+    font-size: 10px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  &:hover:not(:disabled) {
+    background: rgb(0 0 0 / 6%);
+  }
+
+  &:active:not(:disabled) {
+    padding: 4px 4px 1px 6px;
+    box-shadow: var(--shadow-in);
+  }
+
+  &:disabled {
+    color: var(--color-material-text-disabled);
+    text-shadow: 1px 1px 0 var(--color-material-text-disabled-shadow);
+
+    svg {
+      opacity: 0.35;
+    }
+  }
+}
+
+.toolbarDivider {
+  width: 2px;
+  margin: 2px 3px;
+  border-left: 1px solid var(--color-border-dark);
+  border-right: 1px solid var(--color-border-lightest);
+}
+
+/* ── Address bar ──────────────────────────────────────────────────────────── */
+
+.addressBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 3px 3px;
+  border-bottom: 1px solid var(--color-border-dark);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+// Part of the toolbar's row instead of a row of its own.
+.toolbar > .addressBar {
+  flex: 1;
+  padding: 0;
+  border: 0;
+}
+
+.addressLabel {
+  flex: none;
+  padding-left: 2px;
+}
+
+.addressField {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 21px;
+  padding: 0 4px;
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-in);
+  color: var(--color-canvas-text);
+
+  &:focus-within {
+    outline: 1px dotted var(--color-material-text);
+    outline-offset: -3px;
+  }
+}
+
+.addressInput {
+  flex: 1;
+  min-width: 0;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.addressText {
+  min-width: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* ── Status bar ───────────────────────────────────────────────────────────── */
+
+.statusBar {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 21px;
+  padding: 2px 2px 2px 3px;
+  border-top: 1px solid var(--color-border-lightest);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.statusCell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 5px;
+  box-shadow: var(--shadow-in);
+  color: var(--color-material-text);
+
+  // Stays in the page, so that a live region announces its next text.
+  &:has(> .statusText:empty) {
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+.statusText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grow {
+  flex: 1;
+}
+
+.fixed {
+  flex: none;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+// Cells stand side by side while each has room for a readable line, and stack on a phone.
+.multiline {
+  flex-wrap: wrap;
+
+  .grow {
+    flex-basis: 200px;
+  }
+
+  .statusCell {
+    padding: 3px 5px;
+  }
+
+  .statusText {
+    white-space: normal;
+  }
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.footer {
+  width: 100%;
+  padding: var(--space-8) var(--space-12) 0;
+}

@@ -2,6 +2,7 @@ import type { PublicFolder, PublicEntry } from "virtual:public-files";
 
 import { useState } from "react";
 import { useAtom } from "jotai";
+import { useTranslation } from "react-i18next";
 import { Button, ScrollView } from "react95";
 import { tree } from "virtual:public-files";
 
@@ -10,7 +11,9 @@ import { Flex } from "@/components/Styled";
 import { browserBookmarks, pageKey, pageUrl } from "@/features/ExperiencesWindow/pages";
 import { mediaViewerWindow } from "@/config/windows";
 import { MediaItem } from "./MediaItem";
-import { WindowURL } from "@/components/windows/WindowURL";
+import { AddressBar } from "@/components/windows/AddressBar";
+import { Toolbar } from "@/components/windows/Toolbar";
+import { useUserPath } from "@/hooks/useUserPath";
 
 import styles from "./MediaWindow.module.scss";
 
@@ -38,6 +41,7 @@ function findFolder(root: PublicFolder, targetPath: string): PublicFolder {
 // public/experiences holds the raw HTML that the browser shows. Its folder appears
 // as Favorites and lists the browser's bookmarks instead of the files on disk.
 const favoritesPath = "/experiences";
+const favoritesName = "favorites";
 
 function getIconSrc(entry: PublicEntry) {
   if (entry.path === favoritesPath) {
@@ -63,10 +67,14 @@ function isVisible(entry: PublicEntry) {
 }
 
 export function MediaWindow() {
+  const { t } = useTranslation("content");
   const [, addWindow] = useAtom(addWindowAtom);
   const [currentPath, setCurrentPath] = useState("/");
   const currentFolder = findFolder(tree, currentPath);
   const isFavoritesFolder = currentFolder.path === favoritesPath;
+  const address = useUserPath(
+    isFavoritesFolder ? [favoritesName] : currentFolder.path.split("/").filter(Boolean),
+  );
 
   const navigateUp = () => {
     const parts = currentPath.split("/").filter(Boolean);
@@ -75,13 +83,22 @@ export function MediaWindow() {
   };
 
   return (
-    <Flex direction="column" className={styles.wrapper}>
-      <Flex as="header" align="center" gap={4} className={styles.toolbar}>
-        <Button size="sm" disabled={currentPath === "/"} onClick={navigateUp}>
+    <Flex direction="column" align="stretch" className={styles.wrapper}>
+      <Toolbar>
+        <Button
+          size="sm"
+          aria-label={t("computer.up")}
+          disabled={currentPath === "/"}
+          onClick={navigateUp}
+        >
           ↑
         </Button>
-        <WindowURL className={styles.urlBar} />
-      </Flex>
+        <AddressBar
+          value={address}
+          icon="/icon/folder_open.ico"
+          aria-label={t("computer.location")}
+        />
+      </Toolbar>
       <ScrollView className={styles.scroll}>
         <div className={styles.grid}>
           {isFavoritesFolder
@@ -103,7 +120,7 @@ export function MediaWindow() {
             : currentFolder.children.filter(isVisible).map((entry) => (
                 <MediaItem
                   key={entry.path}
-                  name={entry.path === favoritesPath ? "favorites" : entry.name}
+                  name={entry.path === favoritesPath ? favoritesName : entry.name}
                   iconSrc={getIconSrc(entry)}
                   onOpen={() => {
                     if (entry.kind === "folder") {

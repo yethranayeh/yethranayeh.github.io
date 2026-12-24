@@ -1,8 +1,0 @@
-@use "../../styles/variables.module.scss";
-@use "../../styles/mixins.scss";
-
-.frame {
-  min-width: 270px;
-  width: 100%;
-  padding: variables.$spacing variables.$spacing-3;
-}

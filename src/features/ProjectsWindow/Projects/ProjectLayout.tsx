@@ -6,11 +6,11 @@ import { useTranslation } from "react-i18next";
 import { Flex } from "@/components/Styled";
 import { SocialLink } from "@/components/SocialLink";
 import { SVGIcon } from "@/components/SVGIcon";
+import { WindowFooter } from "@/components/windows/WindowFooter";
 
 import Github from "@/assets/icons/github.svg?react";
 import OpenIcon from "pixelarticons/svg/open.svg?react";
 
-import windowStyles from "@/components/windows/Window.module.scss";
 import styles from "./ProjectLayout.module.scss";
 
 interface ProjectLayoutProps {
@@ -46,20 +46,13 @@ export function ProjectLayout({ children, website, repo, preview }: ProjectLayou
         )}
       </article>
 
-      <Frame variant="well" className={windowStyles.frame}>
-        <Flex gap={12} justify="space-between">
-          <Anchor
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.webLink}
-          >
-            <SVGIcon marginRight Icon={OpenIcon} />
-            {t("btn.go-to-page")}
-          </Anchor>
-          {repo && <SocialLink Icon={Github} name="Github" link={repo} />}
-        </Flex>
-      </Frame>
+      <WindowFooter>
+        <Anchor href={website} target="_blank" rel="noopener noreferrer" className={styles.webLink}>
+          <SVGIcon marginRight Icon={OpenIcon} />
+          {t("btn.go-to-page")}
+        </Anchor>
+        {repo && <SocialLink Icon={Github} name="Github" link={repo} />}
+      </WindowFooter>
     </Flex>
   );
 }

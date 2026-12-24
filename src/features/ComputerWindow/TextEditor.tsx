@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "react95";
 import { useTranslation } from "react-i18next";
+import { StatusBar } from "@/components/windows/StatusBar";
 import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
 import { sameBytes, textContent, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
@@ -160,13 +161,15 @@ export function TextEditor({
           {error || t("computer.changed")}
         </p>
       )}
-      <footer className={styles.status} role="status">
-        {document.readOnly
-          ? t("computer.readOnly")
-          : dirty
-            ? t("computer.unsaved")
-            : t("computer.saved")}
-      </footer>
+      <StatusBar>
+        <StatusBar.Cell grow role="status">
+          {document.readOnly
+            ? t("computer.readOnly")
+            : dirty
+              ? t("computer.unsaved")
+              : t("computer.saved")}
+        </StatusBar.Cell>
+      </StatusBar>
       {(discard || pendingOpen) && (
         <div role="alertdialog" aria-label={t("computer.unsaved")} className={styles.discard}>
           <p>{t("computer.discardDescription")}</p>

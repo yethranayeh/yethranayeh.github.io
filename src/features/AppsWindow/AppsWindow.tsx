@@ -6,18 +6,25 @@ import { addWindowAtom } from "@/stores/window.atom";
 import { programWindows, windows } from "@/config/windows";
 
 import { App } from "./App";
-import { WindowURL } from "@/components/windows/WindowURL";
+import { AddressBar } from "@/components/windows/AddressBar";
+import { useUserPath } from "@/hooks/useUserPath";
 
 import styles from "./AppsWindow.module.scss";
 
 export function AppsWindow() {
   const { t } = useTranslation("content");
 
+  const address = useUserPath();
+
   const [_, addWindow] = useAtom(addWindowAtom);
 
   return (
     <>
-      <WindowURL />
+      <AddressBar
+        value={address}
+        icon="/icon/folder_open.ico"
+        aria-label={t("computer.location")}
+      />
       <Frame as="section" variant="field" className={styles.frame}>
         {programWindows.map((key) => (
           <App

@@ -9,6 +9,7 @@ import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
 import { windows } from "@/config/windows";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+import { StatusBar } from "@/components/windows/StatusBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
 import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
@@ -713,12 +714,14 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
         </header>
         <pre tabIndex={0}>{transcript}</pre>
       </dialog>
-      <div role="status" aria-live="polite">
-        {notice}
-      </div>
-      <span id="terminal-instructions" className={styles.hint}>
-        {t("terminal.hint")}
-      </span>
+      <StatusBar>
+        <StatusBar.Cell role="status" aria-live="polite">
+          {notice}
+        </StatusBar.Cell>
+        <StatusBar.Cell grow id="terminal-instructions">
+          {t("terminal.hint")}
+        </StatusBar.Cell>
+      </StatusBar>
       <div className={styles.announcement} role="log" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>

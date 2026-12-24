@@ -8,11 +8,10 @@ import { Flex } from "@/components/Styled";
 import { SocialLink } from "@/components/SocialLink";
 import { MailLink } from "@/components/MailLink";
 import { WindowBody } from "@/components/windows/WindowBody";
+import { WindowFooter } from "@/components/windows/WindowFooter";
 
 import Github from "@/assets/icons/github.svg?react";
 import LinkedIn from "@/assets/icons/linkedin.svg?react";
-
-import styles from "@/components/windows/Window.module.scss";
 
 // Physical dimensions of the resume document
 const RESUME_WIDTH_CM = 21.5;
@@ -91,19 +90,17 @@ export function ResumeWindow() {
           />
         </Frame>
       </WindowBody>
-      <Frame variant="well" className={styles.frame}>
-        <Flex gap={12} justify="space-between">
-          <MailLink />
-          <Flex gap={12}>
-            <SocialLink Icon={Github} name="Github" link="https://github.com/yethranayeh" />
-            <SocialLink
-              Icon={LinkedIn}
-              name="LinkedIn"
-              link="https://www.linkedin.com/in/aktasalper/"
-            />
-          </Flex>
+      <WindowFooter>
+        <MailLink />
+        <Flex gap={12}>
+          <SocialLink Icon={Github} name="Github" link="https://github.com/yethranayeh" />
+          <SocialLink
+            Icon={LinkedIn}
+            name="LinkedIn"
+            link="https://www.linkedin.com/in/aktasalper/"
+          />
         </Flex>
-      </Frame>
+      </WindowFooter>
     </>
   );
 }

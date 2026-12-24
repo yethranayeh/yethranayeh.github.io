@@ -1,9 +1,12 @@
 import type { ComponentType, ReactNode, RefObject, SVGProps } from "react";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+import { StatusBar } from "@/components/windows/StatusBar";
+import { Toolbar, ToolbarButton, ToolbarDivider } from "@/components/windows/Toolbar";
 
 import ArrowLeft from "pixelarticons/svg/arrow-left.svg?react";
 import ArrowRight from "pixelarticons/svg/arrow-right.svg?react";
@@ -22,25 +25,6 @@ import styles from "./Navigator.module.scss";
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 const asIcon = (icon: unknown) => icon as IconComponent;
-
-function ToolButton({
-  icon: Icon,
-  label,
-  disabled,
-  onClick,
-}: {
-  icon: IconComponent;
-  label: string;
-  disabled?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button type="button" className={styles.tool} disabled={disabled} onClick={onClick}>
-      <Icon aria-hidden="true" />
-      <span>{label}</span>
-    </button>
-  );
-}
 
 function OpenLock({ label }: { label: string }) {
   return (
@@ -97,10 +81,8 @@ export function NavigatorChrome({
 }: NavigatorChromeProps) {
   const { t } = useTranslation("content");
   const [hovered, setHovered] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (inputRef.current) inputRef.current.value = nav.url;
     setHovered(null);
   }, [nav.url]);
 
@@ -184,23 +166,27 @@ export function NavigatorChrome({
     <div className={styles.chrome}>
       <MenuBar menus={menus} aria-label={t("explorer.menuLabel")} />
 
-      <div className={styles.toolbar}>
-        <ToolButton
+      <Toolbar>
+        <ToolbarButton
           icon={asIcon(ArrowLeft)}
           label={t("explorer.tool.back")}
           disabled={!nav.canBack}
           onClick={nav.back}
         />
-        <ToolButton
+        <ToolbarButton
           icon={asIcon(ArrowRight)}
           label={t("explorer.tool.forward")}
           disabled={!nav.canForward}
           onClick={nav.forward}
         />
-        <ToolButton icon={asIcon(Home)} label={t("explorer.tool.home")} onClick={onHome} />
-        <ToolButton icon={asIcon(Reload)} label={t("explorer.tool.reload")} onClick={nav.reload} />
-        <span className={styles.toolDivider} />
-        <ToolButton
+        <ToolbarButton icon={asIcon(Home)} label={t("explorer.tool.home")} onClick={onHome} />
+        <ToolbarButton
+          icon={asIcon(Reload)}
+          label={t("explorer.tool.reload")}
+          onClick={nav.reload}
+        />
+        <ToolbarDivider />
+        <ToolbarButton
           icon={asIcon(Folder)}
           label={t("explorer.tool.open")}
           disabled={!source}
@@ -210,31 +196,22 @@ export function NavigatorChrome({
             }
           }}
         />
-        <ToolButton
+        <ToolbarButton
           icon={asIcon(Print)}
           label={t("explorer.tool.print")}
           // The blog is on another origin, so the browser does not let us print its frame.
           disabled={!iframeRef || nav.page.kind === "home" || nav.page.kind === "blog"}
           onClick={() => iframeRef?.current?.contentWindow?.print()}
         />
-      </div>
+      </Toolbar>
 
-      <div className={styles.locationRow}>
-        <span className={styles.locationLabel}>{t("explorer.location")}:</span>
-        <input
-          ref={inputRef}
-          className={styles.locationField}
-          defaultValue={nav.url}
-          aria-label={t("explorer.location")}
-          spellCheck={false}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter") return;
-            const handled = nav.goToUrl(event.currentTarget.value);
-            if (!handled) event.currentTarget.value = nav.url;
-          }}
-        />
-        <Throbber loading={nav.status === "loading"} />
-      </div>
+      <AddressBar
+        value={nav.url}
+        label={`${t("explorer.location")}:`}
+        aria-label={t("explorer.location")}
+        onSubmit={nav.goToUrl}
+        trailing={<Throbber loading={nav.status === "loading"} />}
+      />
 
       {beforeViewport}
 
@@ -251,17 +228,17 @@ export function NavigatorChrome({
         {children}
       </div>
 
-      <div className={styles.status}>
-        <span className={`${styles.statusCell} ${styles.statusMessage}`} role="status">
+      <StatusBar>
+        <StatusBar.Cell grow role="status">
           {hovered ?? t(nav.message.key, nav.message.params)}
-        </span>
-        <span className={`${styles.statusCell} ${styles.statusCredit}`}>
+        </StatusBar.Cell>
+        <StatusBar.Cell maxWidth={220}>
           {currentCredit ? t("explorer.credit", { name: currentCredit }) : " "}
-        </span>
-        <span className={`${styles.statusCell} ${styles.statusSecurity}`}>
+        </StatusBar.Cell>
+        <StatusBar.Cell width={36}>
           <OpenLock label={t("explorer.status.insecure")} />
-        </span>
-      </div>
+        </StatusBar.Cell>
+      </StatusBar>
     </div>
   );
 }

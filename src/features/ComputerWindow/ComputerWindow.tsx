@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { Button, ScrollView } from "react95";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:public-files";
+import { AddressBar } from "@/components/windows/AddressBar";
+import { StatusBar } from "@/components/windows/StatusBar";
+import { Toolbar } from "@/components/windows/Toolbar";
 import { useLaunchRequest } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
@@ -127,7 +130,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
 
   return (
     <section className={styles.wrapper} aria-label={t("computer.label")}>
-      <nav className={styles.drives} aria-label={t("computer.drives")}>
+      <Toolbar as="nav" aria-label={t("computer.drives")}>
         <Button
           size="sm"
           active={drive === "visitor"}
@@ -150,8 +153,8 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         >
           {t("computer.source")}
         </Button>
-      </nav>
-      <header className={styles.toolbar}>
+      </Toolbar>
+      <Toolbar>
         <Button
           size="sm"
           aria-label={t("computer.up")}
@@ -160,19 +163,21 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         >
           ↑
         </Button>
-        <output className={styles.address} aria-label={t("computer.location")}>
-          {drive === "source" ? `Portfolio source${path}` : path}
-        </output>
-      </header>
+        <AddressBar
+          value={drive === "source" ? `Portfolio source${path}` : path}
+          icon="/icon/folder_open.ico"
+          aria-label={t("computer.location")}
+        />
+      </Toolbar>
       {drive === "visitor" && (
-        <div className={styles.actions}>
+        <Toolbar>
           <Button size="sm" disabled={!workspace || busy} onClick={() => void exportFiles()}>
             {t("computer.export")}
           </Button>
           <Button size="sm" disabled={!workspace || busy} onClick={() => setResetOpen(true)}>
             {t("computer.reset")}
           </Button>
-        </div>
+        </Toolbar>
       )}
       <ScrollView className={styles.scroll}>
         <div className={styles.grid}>
@@ -214,16 +219,18 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           {error}
         </p>
       )}
-      <footer className={styles.status}>
+      <StatusBar multiline>
         {drive === "source" ? (
-          t("computer.readOnly")
+          <StatusBar.Cell grow>{t("computer.readOnly")}</StatusBar.Cell>
         ) : (
           <>
-            <span>{t("computer.hint")}</span>
-            <span role="status">{workspace?.notice ?? t("computer.loading")}</span>
+            <StatusBar.Cell grow>{t("computer.hint")}</StatusBar.Cell>
+            <StatusBar.Cell grow role="status">
+              {workspace?.notice ?? t("computer.loading")}
+            </StatusBar.Cell>
           </>
         )}
-      </footer>
+      </StatusBar>
       {document && workspace && (
         <TextEditor
           key={`${document.readOnly}:${document.path}`}
