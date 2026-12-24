@@ -7,12 +7,18 @@ import type { OpenWindowRequest, WindowDefinition } from "@/config/windows";
 /** A window that is open or minimized. */
 export type AppWindow = WindowDefinition & {
   minimized: boolean;
+  /** How many windows were open before it, minimized ones included. */
+  cascadeIndex: number;
   contentProps?: Record<string, unknown>;
   /** Counts up each time a window is opened with props. */
   launch?: number;
 };
 
-const initialWindow: AppWindow = { ...windowDefinitions.projects, minimized: false };
+const initialWindow: AppWindow = {
+  ...windowDefinitions.projects,
+  minimized: false,
+  cascadeIndex: 0,
+};
 
 export const windowsAtom = atom<Array<AppWindow>>([initialWindow]);
 export const windowStackingOrderAtom = atom<Array<string>>([initialWindow.id]);
@@ -125,7 +131,7 @@ export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) =
   const launch = props && { contentProps: props, launch: ++launches };
   const openedWindow: AppWindow = existing
     ? { ...existing, minimized: false, ...launch }
-    : { ...definition, minimized: false, ...launch };
+    : { ...definition, minimized: false, cascadeIndex: windows.length, ...launch };
 
   set(
     windowsAtom,

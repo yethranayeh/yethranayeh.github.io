@@ -19,6 +19,9 @@ export type WindowLayout =
     }
   | { kind: "fullscreen" };
 
+/** "cascade" opens each window a little further right and down, starting beside the desktop icons. */
+export type WindowPlacement = "cascade" | "center";
+
 export interface WindowDefinition {
   /** Matched by Clippy tips, the terminal's `open` command and WebMCP. Do not rename. */
   id: string;
@@ -37,7 +40,8 @@ export interface WindowDefinition {
   layout?: WindowLayout;
   /** For content without a height of its own. On phones other windows are as tall as their content. */
   fillHeightOnMobile?: boolean;
-  defaultPosition?: { x: number; y: number };
+  /** Defaults to "cascade". */
+  placement?: WindowPlacement;
 }
 
 const definitions = {
@@ -88,7 +92,6 @@ const definitions = {
     help: "content:windowHelp.terminal",
     layout: { kind: "sized", width: "760px", height: "550px", minHeight: 300, resizable: true },
     fillHeightOnMobile: true,
-    defaultPosition: { x: 24, y: 70 },
   },
   experiences: {
     id: "experiences",
@@ -98,7 +101,6 @@ const definitions = {
     help: "content:windowHelp.experiences",
     layout: { kind: "sized", width: "1000px", height: "720px", minWidth: 520, resizable: true },
     fillHeightOnMobile: true,
-    defaultPosition: { x: 112, y: 78 },
   },
   winamp: {
     id: "winamp",
@@ -107,7 +109,6 @@ const definitions = {
     content: "winamp",
     help: "content:windowHelp.winamp",
     chrome: "app",
-    defaultPosition: { x: 16, y: 58 },
   },
   winampVisualizer: {
     id: "winamp-visualizer",
@@ -116,7 +117,6 @@ const definitions = {
     content: "winampVisualizer",
     layout: { kind: "sized", width: "960px", height: "520px", minHeight: 180, resizable: true },
     fillHeightOnMobile: true,
-    defaultPosition: { x: 104, y: 82 },
   },
   help: {
     id: "help",
@@ -125,6 +125,7 @@ const definitions = {
     content: "helpDialog",
     help: false,
     layout: { kind: "sized", width: "450px", height: "480px" },
+    placement: "center",
   },
   shutdown: {
     id: "shutdown-dialog",
@@ -133,10 +134,7 @@ const definitions = {
     content: "shutdownDialog",
     help: false,
     minimizable: false,
-    defaultPosition: {
-      x: (document.body.clientWidth - 340) / 2,
-      y: (document.body.clientHeight - 230) / 2,
-    },
+    placement: "center",
   },
   vigenereCipher: {
     id: "app:vigenère cipher",

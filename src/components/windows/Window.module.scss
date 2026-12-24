@@ -90,6 +90,12 @@
   z-index: 9999 !important;
 }
 
+// Until its position is known. Not `visibility`, which would stop the content from taking focus.
+.placing {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .window.minimized {
   display: none !important;
 }

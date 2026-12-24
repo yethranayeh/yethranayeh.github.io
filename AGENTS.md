@@ -68,9 +68,12 @@ focus requests and runtime titles, with actions to add (or restore and raise), r
 window, and to handle taskbar clicks.
 
 Each window is defined once in `src/config/windows.ts`: id, title and help keys (with their namespace), icons,
-content and frame options. Open one by its key, for example `addWindow("resume")`. `desktop.ts` lists the desktop
-icons. Content components are lazy imports in `windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx`
-renders each open window in `src/components/windows/DraggableWindow.tsx`.
+content, size (`layout`) and opening position (`placement`). Open one by its key, for example
+`addWindow("resume")`. `desktop.ts` lists the desktop icons. Content components are lazy imports in
+`windowContent.ts`, which also lists the chunks warmed on load. `src/layout/components/WindowsOutlet.tsx` renders
+each open window in `src/components/windows/DraggableWindow.tsx`. The layout presets are classes in
+`Window.module.scss`, `useWindowPlacement.ts` computes where a window opens, and `WindowBody` is the padded,
+scrolling region for content that is a plain column of controls.
 
 Window content reads its window from `useWindowContext` (`src/components/windows/WindowContext.ts`): state, `close`,
 `minimize`. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening a window with

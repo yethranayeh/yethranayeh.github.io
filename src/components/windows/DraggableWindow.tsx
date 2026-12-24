@@ -8,13 +8,14 @@ import type {
 } from "react";
 
 import clsx from "clsx";
-import { useContext, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useContext, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Draggable from "react-draggable";
 import { Window, WindowHeader } from "react95";
 
-import type { WindowLayout } from "@/config/windows";
+import type { WindowLayout, WindowPlacement } from "@/config/windows";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { Loader } from "@/components/Loader";
 import { Flex } from "../Styled";
 import { WindowTitleText } from "./WindowTitleText";
 import { MinimizeButton } from "./MinimizeButton";
@@ -23,6 +24,7 @@ import { HelpButton } from "./HelpButton";
 import { HelpBubble } from "./HelpBubble";
 
 import styles from "./Window.module.scss";
+import { useWindowPlacement } from "./useWindowPlacement";
 import { WindowContext } from "./WindowContext";
 
 export type DraggableWindowProps = PropsWithChildren<{
@@ -38,7 +40,9 @@ export type DraggableWindowProps = PropsWithChildren<{
   minimizable?: boolean;
   layout?: WindowLayout;
   fillHeightOnMobile?: boolean;
-  defaultPosition?: { x: number; y: number };
+  placement?: WindowPlacement;
+  /** How many windows were open before this one. */
+  cascadeIndex?: number;
   slotProps?: {
     header?: ComponentProps<typeof WindowHeader>;
     minimizeButton?: ButtonProps;
@@ -51,6 +55,12 @@ function focusTaskbarButton(windowId: string) {
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-window-taskbar-id]");
   const button = [...buttons].find((candidate) => candidate.dataset.windowTaskbarId === windowId);
   button?.focus();
+}
+
+/** Reports, before the browser paints, that the lazy content beside it is on the page. */
+function ContentMounted({ onMount }: { onMount: (mounted: true) => void }) {
+  useLayoutEffect(() => onMount(true), [onMount]);
+  return null;
 }
 
 function layoutVariables(layout: WindowLayout) {
@@ -79,7 +89,8 @@ export const DraggableWindow = ({
   minimizable = true,
   layout = { kind: "auto" },
   fillHeightOnMobile = false,
-  defaultPosition = { x: 50, y: 100 },
+  placement = "cascade",
+  cascadeIndex = 0,
   slotProps,
   children,
 }: DraggableWindowProps) => {
@@ -93,35 +104,18 @@ export const DraggableWindow = ({
   const isMobile = useIsMobile();
   const isAppChrome = chrome === "app";
   const [showHelp, setShowHelp] = useState(false);
-  const [appPosition, setAppPosition] = useState(defaultPosition);
-  const trackAppPosition = isAppChrome && !isMobile;
+  const [contentMounted, setContentMounted] = useState(false);
+  const isSized = layout.kind === "sized";
   const isFixed = isMobile || layout.kind === "fullscreen";
+  const { position, startDrag, drag, endDrag } = useWindowPlacement(windowRef, {
+    placement,
+    cascadeIndex,
+    ready: contentMounted || isSized,
+    enabled: !isFixed && !isMinimized,
+    keepInside: isAppChrome ? "always" : isSized ? "never" : "until-moved",
+  });
+  const isPlacing = !isFixed && !position;
   const headerIsActive = isActive ?? slotProps?.header?.active ?? true;
-
-  useLayoutEffect(() => {
-    const root = windowRef.current;
-    const boundary = root?.closest("main");
-    if (!trackAppPosition || isMinimized || !root || !boundary) {
-      return;
-    }
-
-    // A client-drawn frame can change its outer dimensions without a drag.
-    const observer = new ResizeObserver(() => {
-      if (dragStartedRef.current) {
-        return;
-      }
-      const maxX = Math.max(0, boundary.clientWidth - root.offsetWidth);
-      const maxY = Math.max(0, boundary.clientHeight - root.offsetHeight);
-      setAppPosition((position) => {
-        const x = Math.min(position.x, maxX);
-        const y = Math.min(position.y, maxY);
-        return x === position.x && y === position.y ? position : { x, y };
-      });
-    });
-    observer.observe(root);
-    observer.observe(boundary);
-    return () => observer.disconnect();
-  }, [trackAppPosition, isMinimized]);
 
   useLayoutEffect(() => {
     if (!focusRequestVersion || focusRequestVersion === handledFocusRequestRef.current) {
@@ -182,29 +176,32 @@ export const DraggableWindow = ({
 
   const handleDragStart = () => {
     dragStartedRef.current = true;
+    startDrag();
     onActivate?.(true);
   };
 
-  const handleDragStop: NonNullable<ComponentProps<typeof Draggable>["onStop"]> = (
-    _event,
-    data,
-  ) => {
+  const handleDragStop = () => {
     dragStartedRef.current = false;
     headerPointerDownRef.current = false;
-    if (trackAppPosition) {
-      setAppPosition({ x: data.x, y: data.y });
-    }
+    endDrag();
   };
 
   const onMinimize = slotProps?.minimizeButton?.onClick ?? windowContext?.minimize;
   const onClose = slotProps?.closeButton?.onClick ?? windowContext?.close;
 
+  const content = (
+    <Suspense fallback={<Loader />}>
+      {children}
+      <ContentMounted onMount={setContentMounted} />
+    </Suspense>
+  );
+
   return (
     <Draggable
-      defaultPosition={isFixed ? { x: 0, y: 0 } : defaultPosition}
+      position={isFixed || !position ? { x: 0, y: 0 } : position}
       disabled={isFixed}
-      {...(trackAppPosition && { position: appPosition })}
       onStart={handleDragStart}
+      onDrag={(_event, data) => drag(data)}
       onStop={handleDragStop}
       bounds="main"
       handle={isAppChrome ? "[data-window-drag-handle]" : "." + styles.header}
@@ -222,12 +219,17 @@ export const DraggableWindow = ({
           data-desktop-window={windowId ?? ""}
           role="dialog"
           aria-label={title}
-          className={clsx(styles.window, styles.appWindow, isMinimized && styles.minimized)}
+          className={clsx(
+            styles.window,
+            styles.appWindow,
+            isPlacing && styles.placing,
+            isMinimized && styles.minimized,
+          )}
           onPointerDownCapture={handlePointerDownCapture}
           onPointerUpCapture={handlePointerUpCapture}
           onFocusCapture={handleFocusCapture}
         >
-          {children}
+          {content}
         </div>
       ) : (
         <Window
@@ -240,6 +242,7 @@ export const DraggableWindow = ({
             layout.kind === "auto" && layout.width && styles.hasWidth,
             layout.kind === "sized" && layout.resizable && styles.resizable,
             fillHeightOnMobile && styles.fillHeight,
+            isPlacing && styles.placing,
             isMinimized && styles.minimized,
           )}
           onPointerDownCapture={handlePointerDownCapture}
@@ -277,7 +280,7 @@ export const DraggableWindow = ({
             </Flex>
           </WindowHeader>
 
-          <div className={styles.body}>{children}</div>
+          <div className={styles.body}>{content}</div>
         </Window>
       )}
     </Draggable>

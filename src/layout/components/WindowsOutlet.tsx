@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { Suspense, useMemo, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -16,7 +16,6 @@ import {
 } from "@/stores/window.atom";
 
 import { DraggableWindow } from "@/components/windows/DraggableWindow";
-import { Loader } from "@/components/Loader";
 import { windowComponents } from "@/config/windowContent";
 import { WindowContext, type WindowContextValue } from "@/components/windows/WindowContext";
 
@@ -86,7 +85,8 @@ export function WindowsOutlet() {
               chrome={w.chrome}
               layout={w.layout}
               fillHeightOnMobile={w.fillHeightOnMobile}
-              defaultPosition={w.defaultPosition}
+              placement={w.placement}
+              cascadeIndex={w.cascadeIndex}
               windowId={w.id}
               isActive={isActive}
               isMinimized={w.minimized}
@@ -96,9 +96,7 @@ export function WindowsOutlet() {
               helpText={w.help === false ? undefined : t(w.help ?? "content:windowHelp.generic")}
               minimizable={w.minimizable}
             >
-              <Suspense fallback={<Loader />}>
-                <Content {...w.contentProps} />
-              </Suspense>
+              <Content {...w.contentProps} />
             </DraggableWindow>
           </WindowContextProvider>
         );
