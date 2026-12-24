@@ -30,6 +30,7 @@ export const windowContent = {
     import("@/features/ComputerWindow/ComputerWindow").then((m) => ({
       default: m.ComputerWindow,
     })),
+  notepad: () => import("@/features/Notepad/Notepad").then((m) => ({ default: m.Notepad })),
   terminal: () =>
     import("@/features/TerminalWindow/TerminalWindow").then((m) => ({
       default: m.TerminalWindow,
@@ -81,7 +82,9 @@ export type WindowContentKey = keyof typeof windowContent;
 /** Props a caller may pass when it opens a window. Content that is not listed takes none. */
 export interface WindowContentProps {
   terminal: { initialCommand: string };
+  /** A folder of the visitor files. */
   computer: { initialPath: string };
+  notepad: { path: string; readOnly: boolean };
   experiences: { initialUrl: string };
   winamp: { openTrack: { url: string; title: string } };
   imageViewer: { src: string; lunge?: boolean; fullscreen?: boolean };
@@ -99,6 +102,7 @@ export const lightWindowContent = [
   "apps",
   "media",
   "computer",
+  "notepad",
   "experiences",
   "projectZinn",
   "projectPlayerType",

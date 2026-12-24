@@ -79,27 +79,6 @@
     padding: 8px;
   }
 }
-.editor[open] {
-  display: flex;
-  flex-direction: column;
-  height: min(540px, calc(100svh - 70px));
-}
-.editor textarea {
-  flex: 1;
-  min-height: 100px;
-  min-width: 0;
-  resize: none;
-  background: white;
-  color: black;
-  padding: 8px;
-  border: 2px inset silver;
-  font: 14px/1.5 monospace;
-  tab-size: 2;
-}
-.discard {
-  padding: 8px;
-  border: 2px outset white;
-}
 
 .scroll {
   flex: 1;

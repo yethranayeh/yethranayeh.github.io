@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import {
   activateWindowAtom,
   activeWindowIdAtom,
+  closeWindowAtom,
   minimizeWindowAtom,
-  removeWindowAtom,
   windowsAtom,
   visibleWindowStackingOrderAtom,
   windowFocusRequestAtom,
@@ -33,7 +33,7 @@ function WindowContextProvider({
   children: ReactNode;
 }) {
   const minimizeWindow = useSetAtom(minimizeWindowAtom);
-  const closeWindow = useSetAtom(removeWindowAtom);
+  const closeWindow = useSetAtom(closeWindowAtom);
   const activateWindow = useSetAtom(activateWindowAtom);
   const setPinned = useSetAtom(setWindowAlwaysOnTopAtom);
   const isPinned = useAtomValue(alwaysOnTopWindowIdsAtom).has(windowId);

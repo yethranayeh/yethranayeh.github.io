@@ -77,8 +77,14 @@ scrolling region for content that is a plain column of controls. Build menus, to
 and link footers from `MenuBar`, `Toolbar`, `AddressBar`, `StatusBar` and `WindowFooter` in the same folder.
 
 Window content reads its window from `useWindowContext` (`src/components/windows/WindowContext.ts`): state, `close`,
-`minimize`. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening a window with
-props again, for example the same file twice, reaches the content through `useLaunchRequest`.
+`minimize`. Content that can hold unsaved work decides with `useCloseCheck` (same file) whether its window may close,
+and asks its question in a `MessageBox`. Close a window from outside with `closeWindowAtom`, which runs that check;
+`removeWindowAtom` skips it. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening
+a window with props again, for example the Terminal with a second command, reaches the content through
+`useLaunchRequest`.
+
+Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
+`{ readOnly: true }` for a file of the portfolio source.
 
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
 

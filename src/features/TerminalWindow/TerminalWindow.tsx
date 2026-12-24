@@ -7,7 +7,7 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
 import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
-import { windows } from "@/config/windows";
+import { openInNotepad, windows } from "@/config/windows";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
@@ -203,6 +203,9 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
           history: session.history,
           columns: () => terminalRef.current?.cols ?? 80,
           openFile: (path) => {
+            addWindow(openInNotepad(path));
+          },
+          openFolder: (path) => {
             addWindow({ window: "computer", props: { initialPath: path } });
           },
           open: (name) => {

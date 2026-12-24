@@ -8,8 +8,8 @@ import {
   activeWindowIdAtom,
   activateWindowAtom,
   addWindowAtom,
+  closeWindowAtom,
   minimizeWindowAtom,
-  removeWindowAtom,
   windowsAtom,
 } from "@/stores/window.atom";
 
@@ -36,8 +36,8 @@ function createDesktopTools(
       title: translate(app.title),
       state,
       active: store.get(activeWindowIdAtom) === app.id,
-      // These windows can have unsaved drafts in their mounted editors.
-      canClose: app.id !== "computer" && app.id !== "terminal",
+      // The Terminal can hold an unsent command or a running one.
+      canClose: app.id !== "terminal",
     };
   }
 
@@ -96,8 +96,8 @@ function createDesktopTools(
       if (!window.canClose) {
         return "This window can hold unsaved work. Check for drafts before closing it yourself.";
       }
-      if (window.state !== "closed") {
-        store.set(removeWindowAtom, window.id);
+      if (window.state !== "closed" && !store.set(closeWindowAtom, window.id)) {
+        return "The window asks the visitor a question before it closes.";
       }
     }),
   ] satisfies WebMcpTool[];

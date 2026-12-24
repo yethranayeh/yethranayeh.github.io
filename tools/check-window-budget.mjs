@@ -23,6 +23,7 @@ const prefixes = [
   "AppsWindow-",
   "MediaWindow-",
   "ComputerWindow-",
+  "Notepad-",
   "ExperiencesWindow-",
   "Zinn-",
   "PlayerType-",

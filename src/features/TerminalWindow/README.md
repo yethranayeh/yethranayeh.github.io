@@ -46,7 +46,7 @@ Output defaults to plain for direct, piped and redirected calls. Explicit FORCE_
 
 Ctrl+C stops subsequent shell commands. An already-started Zinn invocation remains serialized through its completion and persistence result. The prompt waits for it, and cancellation status states the completed result without claiming rollback. Worker errors, unreadable RPC messages and a 30-second timeout reject pending requests and terminate that worker. Retry creates a new worker and reloads the last committed image. A timeout may occur after commit, so inspect the board before repeating a mutation.
 
-The existing editor remains in place: output-following prompt, one Ghostty caret, command/path Tab completion, history draft and caret restoration, mid-line editing, composition, bounded multiline paste, Ctrl+L, scrolling, resize, minimize/reopen, Escape/Shift+Tab focus exit, and File > View/Save transcript. Completion suggests shell commands and literal paths, not a second Zinn schema. My Computer shares the drive and edits the same files. Upload refuses overwrites.
+The existing editor remains in place: output-following prompt, one Ghostty caret, command/path Tab completion, history draft and caret restoration, mid-line editing, composition, bounded multiline paste, Ctrl+L, scrolling, resize, minimize/reopen, Escape/Shift+Tab focus exit, and File > View/Save transcript. Completion suggests shell commands and literal paths, not a second Zinn schema. My Computer shares the drive, and Notepad edits the same files. `open <file>` opens a text file in Notepad, `open <folder>` opens My Computer at that folder. Upload refuses overwrites.
 
 ## Build and verification
 

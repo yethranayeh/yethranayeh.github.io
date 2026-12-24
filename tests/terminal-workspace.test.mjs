@@ -38,12 +38,15 @@ function useFreshStorage() {
 function context(overrides = {}) {
   const downloads = [];
   const openedFiles = [];
+  const openedFolders = [];
   return {
     downloads,
     openedFiles,
+    openedFolders,
     value: {
       open: () => true,
       openFile: (filePath) => openedFiles.push(filePath),
+      openFolder: (folderPath) => openedFolders.push(folderPath),
       async zinn() {
         return { text: "ok", persistence: "saved" };
       },
@@ -176,6 +179,23 @@ test("open <file> sends a normalized visitor path to the file opener", async () 
   const result = await shell.execute("open README.txt", ctx.value);
   assert.equal(result.exitCode, 0, result.stderr);
   assert.deepEqual(ctx.openedFiles, [`${visitorHome}/README.txt`]);
+});
+
+test("open <folder> goes to the folder opener, and a binary file is refused", async () => {
+  useFreshStorage();
+  const workspace = await VisitorWorkspace.open();
+  const shell = new TerminalShell(Bash, workspace);
+  const ctx = context();
+  await workspace.run(() => workspace.write(`${visitorHome}/data.bin`, new Uint8Array([0, 1])));
+
+  const folder = await shell.execute("mkdir notes && open notes", ctx.value);
+  assert.equal(folder.exitCode, 0, folder.stderr);
+  assert.deepEqual(ctx.openedFolders, [`${visitorHome}/notes`]);
+
+  const binary = await shell.execute("open data.bin", ctx.value);
+  assert.notEqual(binary.exitCode, 0);
+  assert.match(binary.stderr, /binary file/);
+  assert.deepEqual(ctx.openedFiles, []);
 });
 
 test("binary upload reaches TerminalShell intact and duplicate uploads reject without replacing it", async () => {

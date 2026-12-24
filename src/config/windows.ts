@@ -151,6 +151,7 @@ export const windows: Record<WindowKey, WindowDefinition> = definitions;
 
 type MediaViewerContent = "imageViewer" | "videoPlayer";
 type MediaViewerWindow = WindowDefinition & { content: MediaViewerContent };
+type NotepadWindow = WindowDefinition & { content: "notepad" };
 
 type PropsOf<Content extends WindowContentKey> = Content extends keyof WindowContentProps
   ? WindowContentProps[Content]
@@ -162,7 +163,8 @@ export type OpenWindowRequest =
   | {
       [Key in WindowKey]: { window: Key; props: PropsOf<(typeof definitions)[Key]["content"]> };
     }[WindowKey]
-  | { window: MediaViewerWindow; props: PropsOf<MediaViewerContent> };
+  | { window: MediaViewerWindow; props: PropsOf<MediaViewerContent> }
+  | { window: NotepadWindow; props: PropsOf<"notepad"> };
 
 /** Programs listed in the Apps window. */
 export const programWindows: WindowKey[] = ["vigenereCipher"];
@@ -180,5 +182,24 @@ export function mediaViewerWindow(
     content: isImage ? "imageViewer" : "videoPlayer",
     help: isImage ? "content:windowHelp.imageViewer" : "content:windowHelp.videoPlayer",
     layout: { kind: fullscreen ? "fullscreen" : "auto" },
+  };
+}
+
+/** Opens a text file in Notepad, one window per file: a visitor file, or a read-only source file. */
+export function openInNotepad(
+  path: string,
+  { readOnly = false }: { readOnly?: boolean } = {},
+): OpenWindowRequest {
+  return {
+    window: {
+      id: `notepad:${path}`,
+      title: "content:notepad.title",
+      icon: "/icon/notepad.ico",
+      content: "notepad",
+      help: "content:windowHelp.notepad",
+      layout: { kind: "sized", width: "640px", height: "480px", minHeight: 260, resizable: true },
+      fillHeightOnMobile: true,
+    },
+    props: { path, readOnly },
   };
 }

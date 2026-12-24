@@ -25,7 +25,7 @@ const commandHelp =
     "  zinn import <file>    Import a backup (browser extension)",
     "  about / projects      About this portfolio",
     "  splash                Show the startup screen",
-    "  open <app|file>       Open a desktop app or a visitor text file",
+    "  open <app|file>       Open a desktop app, a text file in Notepad or a folder",
     "  download <file>       Save a virtual file to your computer",
     "  history               Show this session's command history",
     "  clear / exit          Clear the screen or close Terminal",
@@ -36,7 +36,7 @@ const commandHelp =
     "Escape: leave editing for the menu  |  Shift+PageUp/PageDown: scrollback",
     "",
     "This shell runs in your browser with its own virtual files.",
-    "My Computer shares /home/guest. Use it to edit, export or reset visitor files.",
+    "My Computer shares /home/guest. Use it to browse, export or reset visitor files.",
   ].join("\n") + "\n";
 
 export class TerminalShell {
@@ -85,8 +85,15 @@ export class TerminalShell {
         if (argv.length !== 1) throw new Error("Usage: open <app|file>");
         const path = workspacePath(argv[0], cwd);
         if (this.workspace.exists(path)) {
-          if (!this.requireContext().openFile) throw new Error("File opening is unavailable.");
-          this.requireContext().openFile!(path);
+          const isFolder = this.workspace.stat(path).type === "dir";
+          const { openFile, openFolder } = this.requireContext();
+          const openPath = isFolder ? openFolder : openFile;
+          if (!openPath) throw new Error("File opening is unavailable.");
+          if (!isFolder) {
+            // Throws for a file that is not text, so the reason shows here instead of an empty Notepad.
+            textContent(this.workspace.read(path));
+          }
+          openPath(path);
         } else if (!this.requireContext().open(argv[0].toLowerCase()))
           throw new Error(
             "Usage: open <file> or open projects|resume|apps|media|computer|terminal",

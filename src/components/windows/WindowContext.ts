@@ -1,4 +1,7 @@
-import { createContext, useContext, useLayoutEffect, useRef } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef } from "react";
+import { useSetAtom } from "jotai";
+
+import { registerCloseCheck, removeWindowAtom } from "@/stores/window.atom";
 
 export type WindowContextValue = {
   id: string;
@@ -8,6 +11,7 @@ export type WindowContextValue = {
   isMinimized: boolean;
   isPinned: boolean;
   minimize: () => void;
+  /** Closes the window, unless its content asks first (`useCloseCheck`). */
   close: () => void;
   activate: () => void;
   setPinned: (pinned: boolean) => void;
@@ -41,4 +45,22 @@ export function useLaunchRequest(onLaunch: (launch: number) => void, ready = tru
     handled.current = launch;
     onLaunch(launch);
   });
+}
+
+/**
+ * Asks the content each time something wants to close its window: the title bar, a menu item or any
+ * other caller. Return false to keep the window open, for example to show a question. The returned
+ * function closes the window without asking.
+ */
+export function useCloseCheck(mayClose: () => boolean) {
+  const { id } = useWindowContext();
+  const removeWindow = useSetAtom(removeWindowAtom);
+  const latest = useRef(mayClose);
+
+  useLayoutEffect(() => {
+    latest.current = mayClose;
+  });
+  useLayoutEffect(() => registerCloseCheck(id, () => latest.current()), [id]);
+
+  return useCallback(() => removeWindow(id), [removeWindow, id]);
 }

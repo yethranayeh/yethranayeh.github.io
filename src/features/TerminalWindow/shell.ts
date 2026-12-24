@@ -3,6 +3,7 @@ import type { PlaygroundResult, InvocationContext } from "./zinn-client";
 export interface ShellContext {
   open: (name: string) => boolean;
   openFile?: (path: string) => void;
+  openFolder?: (path: string) => void;
   columns?: number | (() => number);
   zinn: (
     args: string[],

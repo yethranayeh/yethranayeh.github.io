@@ -1,5 +1,6 @@
 import type { SrcFolder, SrcEntry } from "virtual:source-files";
 import { useEffect, useRef, useState } from "react";
+import { useSetAtom } from "jotai";
 import { Button, ScrollView } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:source-files";
@@ -8,10 +9,11 @@ import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar } from "@/components/windows/Toolbar";
 import { useLaunchRequest } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
+import { openInNotepad } from "@/config/windows";
+import { addWindowAtom } from "@/stores/window.atom";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
-import { TextEditor, type EditorDocument } from "./TextEditor";
 import styles from "./ComputerWindow.module.scss";
 
 function findFolder(root: SrcFolder, path: string): SrcFolder {
@@ -30,39 +32,21 @@ type FileItem = { path: string; name: string; folder: boolean; source?: SrcEntry
 
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t } = useTranslation("content");
+  const addWindow = useSetAtom(addWindowAtom);
   const workspace = useWorkspace();
   const [drive, setDrive] = useState<"visitor" | "source">("visitor");
   const [currentPath, setCurrentPath] = useState(visitorHome);
-  const [document, setDocument] = useState<EditorDocument>();
-  const [editorDirty, setEditorDirty] = useState(false);
-  const [pendingDocument, setPendingDocument] = useState<EditorDocument>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const resetRef = useRef<HTMLDialogElement>(null);
 
-  function requestDocument(next: EditorDocument) {
-    if (editorDirty) {
-      if (next.path !== document?.path || next.readOnly !== document?.readOnly)
-        setPendingDocument(next);
-    } else setDocument(next);
-  }
-
   useLaunchRequest(() => {
-    if (!workspace || !initialPath) return;
-    try {
-      setDrive("visitor");
-      if (workspace.stat(initialPath).type === "dir") setCurrentPath(initialPath);
-      else {
-        setCurrentPath(initialPath.slice(0, initialPath.lastIndexOf("/")));
-        const bytes = workspace.read(initialPath);
-        requestDocument({ path: initialPath, bytes, text: textContent(bytes), readOnly: false });
-      }
-      setError("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't open file.");
-    }
-  }, Boolean(workspace));
+    if (!initialPath) return;
+    setDrive("visitor");
+    setCurrentPath(initialPath);
+    setError("");
+  });
 
   useEffect(() => {
     if (resetOpen) resetRef.current?.showModal();
@@ -97,12 +81,14 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     try {
       if (item.source?.kind === "file") {
         if (!item.source.hasText) throw new Error(t("computer.previewUnavailable"));
-        requestDocument({ path: item.path, readOnly: true });
+        addWindow(openInNotepad(item.path, { readOnly: true }));
         return;
       }
       const bytes = workspace?.read(item.path);
       if (!bytes) throw new Error(t("computer.previewUnavailable"));
-      requestDocument({ path: item.path, bytes, text: textContent(bytes), readOnly: false });
+      // Throws for a file that is not text, so the reason shows here instead of an empty Notepad.
+      textContent(bytes);
+      addWindow(openInNotepad(item.path));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't open file.");
     }
@@ -220,25 +206,6 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           </>
         )}
       </StatusBar>
-      {document && workspace && (
-        <TextEditor
-          key={`${document.readOnly}:${document.path}`}
-          document={document}
-          workspace={workspace}
-          onDirtyChange={setEditorDirty}
-          pendingOpen={Boolean(pendingDocument)}
-          onCancelOpen={() => setPendingDocument(undefined)}
-          onConfirmOpen={() => {
-            setDocument(pendingDocument);
-            setPendingDocument(undefined);
-            setEditorDirty(false);
-          }}
-          onClose={() => {
-            setDocument(undefined);
-            setEditorDirty(false);
-          }}
-        />
-      )}
       <dialog
         ref={resetRef}
         className={styles.dialog}
@@ -250,7 +217,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         <p>{t("computer.resetDescription")}</p>
         <div className={styles.actions}>
           <Button
-            disabled={busy || editorDirty}
+            disabled={busy}
             onClick={() => {
               setBusy(true);
               void workspace
@@ -258,7 +225,6 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
                 .then(() => {
                   setCurrentPath(visitorHome);
                   setResetOpen(false);
-                  setDocument(undefined);
                 })
                 .catch((err: Error) => {
                   setError(err.message);

@@ -142,6 +142,30 @@ export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) =
   raiseWindow(get, set, definition.id, true);
 });
 
+const closeChecks = new Map<string, () => boolean>();
+
+/** Use `useCloseCheck` in window content. Returns the function that takes the check away again. */
+export function registerCloseCheck(windowId: string, mayClose: () => boolean) {
+  closeChecks.set(windowId, mayClose);
+  return () => {
+    if (closeChecks.get(windowId) === mayClose) closeChecks.delete(windowId);
+  };
+}
+
+/**
+ * Closes a window if its content agrees, and returns whether it did. A window that stays open is
+ * raised, because it now shows why.
+ */
+export const closeWindowAtom = atom(null, (get, set, windowId: string) => {
+  if (closeChecks.get(windowId)?.() === false) {
+    raiseWindow(get, set, windowId, true);
+    return false;
+  }
+  set(removeWindowAtom, windowId);
+  return true;
+});
+
+/** Removes a window without asking its content. To close one, use `closeWindowAtom`. */
 export const removeWindowAtom = atom(null, (get, set, windowId: string) => {
   const windows = get(windowsAtom);
   const nextWindows = windows.filter((win) => win.id !== windowId);
