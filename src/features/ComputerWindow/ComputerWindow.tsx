@@ -1,7 +1,7 @@
 import type { SrcFolder, SrcEntry } from "virtual:source-files";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useSetAtom } from "jotai";
-import { Button, ScrollView } from "react95-tailwind";
+import { Button, MessageBox, ScrollView } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:source-files";
 import { AddressBar } from "@/components/windows/AddressBar";
@@ -39,7 +39,6 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
-  const resetRef = useRef<HTMLDialogElement>(null);
 
   useLaunchRequest(() => {
     if (!initialPath) return;
@@ -47,11 +46,6 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     setCurrentPath(initialPath);
     setError("");
   });
-
-  useEffect(() => {
-    if (resetOpen) resetRef.current?.showModal();
-    else resetRef.current?.close();
-  }, [resetOpen]);
 
   const path =
     drive === "visitor" &&
@@ -110,136 +104,139 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
 
   return (
     <section className={styles.wrapper} aria-label={t("computer.label")}>
-      <Toolbar as="nav" aria-label={t("computer.drives")}>
-        <Button
-          size="sm"
-          active={drive === "visitor"}
-          onClick={() => {
-            setDrive("visitor");
-            setCurrentPath(visitorHome);
-            setError("");
-          }}
-        >
-          {t("computer.visitor")}
-        </Button>
-        <Button
-          size="sm"
-          active={drive === "source"}
-          onClick={() => {
-            setDrive("source");
-            setCurrentPath("/");
-            setError("");
-          }}
-        >
-          {t("computer.source")}
-        </Button>
-      </Toolbar>
-      <Toolbar>
-        <Button
-          size="sm"
-          aria-label={t("computer.up")}
-          disabled={path === (drive === "visitor" ? visitorHome : "/")}
-          onClick={() => setCurrentPath(path.slice(0, path.lastIndexOf("/")) || "/")}
-        >
-          ↑
-        </Button>
-        <AddressBar
-          value={drive === "source" ? `Portfolio source${path}` : path}
-          icon="/icon/folder_open.ico"
-          aria-label={t("computer.location")}
-        />
-      </Toolbar>
-      {drive === "visitor" && (
-        <Toolbar>
-          <Button size="sm" disabled={!workspace || busy} onClick={() => void exportFiles()}>
-            {t("computer.export")}
-          </Button>
-          <Button size="sm" disabled={!workspace || busy} onClick={() => setResetOpen(true)}>
-            {t("computer.reset")}
-          </Button>
-        </Toolbar>
-      )}
-      <ScrollView className={styles.scroll}>
-        <div className={styles.grid}>
-          {items.map((item) => (
-            <button
-              type="button"
-              className={styles.file}
-              key={item.path}
-              onDoubleClick={() => open(item)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  open(item);
-                }
-              }}
-              onClick={(event) => {
-                if (event.detail === 0 || matchMedia("(pointer: coarse)").matches) open(item);
-              }}
-              aria-label={`${item.folder ? t("computer.folder") : t("computer.file")} ${item.name}`}
-            >
-              <img src={item.folder ? "/icon/folder.ico" : "/icon/book.ico"} alt="" />
-              <span>{item.name}</span>
-            </button>
-          ))}
-          {!items.length && (
-            <p className={styles.empty}>
-              {workspace ? t("computer.empty") : t("computer.loading")}
-            </p>
-          )}
-        </div>
-      </ScrollView>
-      {error && (
-        <p role="alert" className={styles.error}>
-          {error}
-        </p>
-      )}
-      <StatusBar multiline>
-        {drive === "source" ? (
-          <StatusBar.Cell grow>{t("computer.readOnly")}</StatusBar.Cell>
-        ) : (
-          <>
-            <StatusBar.Cell grow>{t("computer.hint")}</StatusBar.Cell>
-            <StatusBar.Cell grow role="status">
-              {workspace?.notice ?? t("computer.loading")}
-            </StatusBar.Cell>
-          </>
-        )}
-      </StatusBar>
-      <dialog
-        ref={resetRef}
-        className={styles.dialog}
-        aria-labelledby="reset-files-title"
-        onCancel={() => setResetOpen(false)}
-        onClose={() => setResetOpen(false)}
-      >
-        <header id="reset-files-title">{t("computer.reset")}</header>
-        <p>{t("computer.resetDescription")}</p>
-        <div className={styles.actions}>
+      <div className={styles.content} inert={resetOpen}>
+        <Toolbar as="nav" aria-label={t("computer.drives")}>
           <Button
-            disabled={busy}
+            size="sm"
+            active={drive === "visitor"}
             onClick={() => {
-              setBusy(true);
-              void workspace
-                ?.reset()
-                .then(() => {
-                  setCurrentPath(visitorHome);
-                  setResetOpen(false);
-                })
-                .catch((err: Error) => {
-                  setError(err.message);
-                  setResetOpen(false);
-                })
-                .finally(() => setBusy(false));
+              setDrive("visitor");
+              setCurrentPath(visitorHome);
+              setError("");
             }}
           >
-            {t("computer.confirmReset")}
+            {t("computer.visitor")}
           </Button>
-          <Button disabled={busy} onClick={() => setResetOpen(false)}>
-            {t("computer.cancel")}
+          <Button
+            size="sm"
+            active={drive === "source"}
+            onClick={() => {
+              setDrive("source");
+              setCurrentPath("/");
+              setError("");
+            }}
+          >
+            {t("computer.source")}
           </Button>
-        </div>
-      </dialog>
+        </Toolbar>
+        <Toolbar>
+          <Button
+            size="sm"
+            aria-label={t("computer.up")}
+            disabled={path === (drive === "visitor" ? visitorHome : "/")}
+            onClick={() => setCurrentPath(path.slice(0, path.lastIndexOf("/")) || "/")}
+          >
+            ↑
+          </Button>
+          <AddressBar
+            value={drive === "source" ? `Portfolio source${path}` : path}
+            icon="/icon/folder_open.ico"
+            aria-label={t("computer.location")}
+          />
+        </Toolbar>
+        {drive === "visitor" && (
+          <Toolbar>
+            <Button size="sm" disabled={!workspace || busy} onClick={() => void exportFiles()}>
+              {t("computer.export")}
+            </Button>
+            <Button size="sm" disabled={!workspace || busy} onClick={() => setResetOpen(true)}>
+              {t("computer.reset")}
+            </Button>
+          </Toolbar>
+        )}
+        <ScrollView className={styles.scroll}>
+          <div className={styles.grid}>
+            {items.map((item) => (
+              <button
+                type="button"
+                className={styles.file}
+                key={item.path}
+                onDoubleClick={() => open(item)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    open(item);
+                  }
+                }}
+                onClick={(event) => {
+                  if (event.detail === 0 || matchMedia("(pointer: coarse)").matches) open(item);
+                }}
+                aria-label={`${item.folder ? t("computer.folder") : t("computer.file")} ${item.name}`}
+              >
+                <img src={item.folder ? "/icon/folder.ico" : "/icon/book.ico"} alt="" />
+                <span>{item.name}</span>
+              </button>
+            ))}
+            {!items.length && (
+              <p className={styles.empty}>
+                {workspace ? t("computer.empty") : t("computer.loading")}
+              </p>
+            )}
+          </div>
+        </ScrollView>
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+        <StatusBar multiline>
+          {drive === "source" ? (
+            <StatusBar.Cell grow>{t("computer.readOnly")}</StatusBar.Cell>
+          ) : (
+            <>
+              <StatusBar.Cell grow>{t("computer.hint")}</StatusBar.Cell>
+              <StatusBar.Cell grow role="status">
+                {workspace?.notice ?? t("computer.loading")}
+              </StatusBar.Cell>
+            </>
+          )}
+        </StatusBar>
+      </div>
+      {resetOpen && (
+        <MessageBox
+          placement="window"
+          title={t("computer.reset")}
+          icon={<img src="/icon/dialog_warning.ico" alt="" />}
+          onCancel={() => setResetOpen(false)}
+          buttons={[
+            {
+              label: t("computer.confirmReset"),
+              disabled: busy,
+              onClick: () => {
+                setBusy(true);
+                void workspace
+                  ?.reset()
+                  .then(() => {
+                    setCurrentPath(visitorHome);
+                    setResetOpen(false);
+                  })
+                  .catch((err: Error) => {
+                    setError(err.message);
+                    setResetOpen(false);
+                  })
+                  .finally(() => setBusy(false));
+              },
+            },
+            {
+              label: t("computer.cancel"),
+              disabled: busy,
+              onClick: () => setResetOpen(false),
+            },
+          ]}
+        >
+          {t("computer.resetDescription")}
+        </MessageBox>
+      )}
     </section>
   );
 }

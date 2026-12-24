@@ -78,7 +78,8 @@ and link footers from `MenuBar`, `Toolbar`, `AddressBar`, `StatusBar` and `Windo
 
 Window content reads its window from `useWindowContext` (`src/components/windows/WindowContext.ts`): state, `close`,
 `minimize`. Content that can hold unsaved work decides with `useCloseCheck` (same file) whether its window may close,
-and asks its question in a `MessageBox`. Close a window from outside with `closeWindowAtom`, which runs that check;
+and asks its question in the library's `MessageBox` (`placement="window"`, the rest of that window `inert`). Close a
+window from outside with `closeWindowAtom`, which runs that check;
 `removeWindowAtom` skips it. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening
 a window with props again, for example the Terminal with a second command, reaches the content through
 `useLaunchRequest`.

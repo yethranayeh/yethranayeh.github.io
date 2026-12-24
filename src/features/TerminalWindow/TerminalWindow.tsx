@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Button } from "react95-tailwind";
+import { MessageBox } from "react95-tailwind";
 import { FitAddon, Ghostty, Terminal } from "ghostty-web";
 import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
@@ -82,7 +82,6 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
   const sectionRef = useRef<HTMLElement>(null);
   const fallbackRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const terminalRef = useRef<Terminal | undefined>(undefined);
   const busyRef = useRef(false);
   const downloadRef = useRef<AbortController | undefined>(undefined);
@@ -543,10 +542,9 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
   }, [focusEditor, isActive, isVisible]);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (transcriptOpen) dialog?.showModal();
-    else dialog?.close();
-  }, [transcriptOpen]);
+    if (!transcriptOpen) return;
+    return () => focusEditor();
+  }, [focusEditor, transcriptOpen]);
 
   async function uploadFile(file: File) {
     if (busyRef.current) return;
@@ -646,88 +644,88 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
       aria-label={t("terminal.label")}
       aria-busy={busy}
     >
-      <MenuBar menus={menus} aria-label={t("terminal.menu")} />
-      <input
-        ref={fileRef}
-        className={styles.fileInput}
-        type="file"
-        aria-label={t("terminal.uploadFile")}
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) void uploadFile(file);
-        }}
-      />
-      <div className={styles.screen}>
-        {!engineReady && !rendererFailed && (
-          <p className={styles.engineStatus} aria-hidden="true">
-            Loading the terminal engine…
-          </p>
-        )}
-        <div
-          className={styles.output}
-          ref={hostRef}
-          onClick={() => {
-            focusEditor();
-            void prepareTypingSound();
+      <div className={styles.content} inert={transcriptOpen}>
+        <MenuBar menus={menus} aria-label={t("terminal.menu")} />
+        <input
+          ref={fileRef}
+          className={styles.fileInput}
+          type="file"
+          aria-label={t("terminal.uploadFile")}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void uploadFile(file);
           }}
-          hidden={rendererFailed}
         />
-        {rendererFailed && <pre className={styles.error}>{transcript}</pre>}
-        {rendererFailed && (
-          <form
-            className={styles.command}
-            onSubmit={(event) => {
-              event.preventDefault();
-              void run(editor.text);
+        <div className={styles.screen}>
+          {!engineReady && !rendererFailed && (
+            <p className={styles.engineStatus} aria-hidden="true">
+              Loading the terminal engine…
+            </p>
+          )}
+          <div
+            className={styles.output}
+            ref={hostRef}
+            onClick={() => {
+              focusEditor();
+              void prepareTypingSound();
             }}
-          >
-            <label htmlFor="terminal-command">{prompt.trimEnd()}</label>
-            <input
-              id="terminal-command"
-              ref={fallbackRef}
-              value={input}
-              onClick={() => void prepareTypingSound()}
-              onChange={(event) => {
-                playTypingEdit(event.nativeEvent);
-                editor.set(event.target.value, event.target.selectionStart ?? undefined);
-                redraw();
+            hidden={rendererFailed}
+          />
+          {rendererFailed && <pre className={styles.error}>{transcript}</pre>}
+          {rendererFailed && (
+            <form
+              className={styles.command}
+              onSubmit={(event) => {
+                event.preventDefault();
+                void run(editor.text);
               }}
-              readOnly={busy}
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-label={t("terminal.command")}
-              aria-describedby="terminal-instructions"
-            />
-          </form>
-        )}
+            >
+              <label htmlFor="terminal-command">{prompt.trimEnd()}</label>
+              <input
+                id="terminal-command"
+                ref={fallbackRef}
+                value={input}
+                onClick={() => void prepareTypingSound()}
+                onChange={(event) => {
+                  playTypingEdit(event.nativeEvent);
+                  editor.set(event.target.value, event.target.selectionStart ?? undefined);
+                  redraw();
+                }}
+                readOnly={busy}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-label={t("terminal.command")}
+                aria-describedby="terminal-instructions"
+              />
+            </form>
+          )}
+        </div>
+        <StatusBar>
+          <StatusBar.Cell role="status" aria-live="polite">
+            {notice}
+          </StatusBar.Cell>
+          <StatusBar.Cell grow id="terminal-instructions">
+            {t("terminal.hint")}
+          </StatusBar.Cell>
+        </StatusBar>
+        <div className={styles.announcement} role="log" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
       </div>
-      <dialog
-        ref={dialogRef}
-        className={styles.transcriptDialog}
-        aria-labelledby="terminal-transcript-title"
-        onClose={() => setTranscriptOpen(false)}
-      >
-        <header>
-          <strong id="terminal-transcript-title">{t("terminal.transcript")}</strong>
-          <Button size="sm" onClick={() => setTranscriptOpen(false)}>
-            {t("terminal.close")}
-          </Button>
-        </header>
-        <pre tabIndex={0}>{transcript}</pre>
-      </dialog>
-      <StatusBar>
-        <StatusBar.Cell role="status" aria-live="polite">
-          {notice}
-        </StatusBar.Cell>
-        <StatusBar.Cell grow id="terminal-instructions">
-          {t("terminal.hint")}
-        </StatusBar.Cell>
-      </StatusBar>
-      <div className={styles.announcement} role="log" aria-live="polite" aria-atomic="true">
-        {announcement}
-      </div>
+      {transcriptOpen && (
+        <MessageBox
+          placement="window"
+          title={t("terminal.transcript")}
+          onCancel={() => setTranscriptOpen(false)}
+          buttons={[{ label: t("terminal.close"), onClick: () => setTranscriptOpen(false) }]}
+        >
+          <pre tabIndex={0} className={styles.transcript}>
+            {transcript}
+          </pre>
+        </MessageBox>
+      )}
     </section>
   );
 }

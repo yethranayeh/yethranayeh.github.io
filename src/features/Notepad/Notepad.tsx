@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button } from "react95-tailwind";
+import { Button, MessageBox } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
-import { MessageBox } from "@/components/windows/MessageBox";
 import { useCloseCheck, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
@@ -256,7 +255,9 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
       </div>
       {question === "close" && (
         <MessageBox
+          placement="window"
           title={t("notepad.title")}
+          icon={<img src="/icon/dialog_warning.ico" alt="" />}
           onCancel={() => setQuestion(undefined)}
           buttons={[
             {
@@ -277,7 +278,9 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
       )}
       {question === "reload" && (
         <MessageBox
+          placement="window"
           title={t("notepad.title")}
+          icon={<img src="/icon/dialog_warning.ico" alt="" />}
           onCancel={() => setQuestion(undefined)}
           buttons={[
             {

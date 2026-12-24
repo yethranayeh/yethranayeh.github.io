@@ -2,6 +2,7 @@
 @use "../../styles/mixins.scss";
 
 .wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -9,12 +10,12 @@
   overflow: hidden;
 }
 
-.actions {
+.content {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  flex-shrink: 0;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 .file {
   display: flex;
@@ -53,33 +54,6 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.dialog {
-  // Centres the open dialog, as the browser does by default.
-  margin: auto;
-  color: black;
-  background: silver;
-  font: inherit;
-  padding: 3px;
-  border: 2px outset white;
-  box-shadow: 2px 2px black;
-  width: min(640px, calc(100vw - 20px));
-  box-sizing: border-box;
-  max-height: calc(100svh - 60px);
-  &::backdrop {
-    background: rgba(0, 0, 0, 0.2);
-  }
-  header {
-    background: navy;
-    color: white;
-    padding: 5px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-  }
-  > p {
-    padding: 8px;
-  }
-}
-
 .scroll {
   flex: 1;
   min-height: 0;

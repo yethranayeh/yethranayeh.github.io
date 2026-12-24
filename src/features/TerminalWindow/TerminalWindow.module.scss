@@ -1,6 +1,15 @@
 @use "../../styles/mixins.scss";
 
 .window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.content {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -77,40 +86,18 @@
   white-space: pre-wrap;
 }
 
-.transcriptDialog {
-  // Centres the open dialog, as the browser does by default.
-  margin: auto;
-  box-sizing: border-box;
-  width: min(720px, calc(100vw - 24px));
-  max-height: 80svh;
-  padding: 4px;
-  color: #111;
-  background: #c0c0c0;
-  border: 2px outset #ddd;
-
-  &::backdrop {
-    background: rgb(0 0 0 / 30%);
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px;
-  }
-  pre {
-    max-height: 60svh;
-    overflow: auto;
-    margin: 4px;
-    padding: 12px;
-    background: #fff;
-    border: 2px inset #ddd;
-    font-family: monospace;
-    font-size: 14px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    user-select: text;
-  }
+.transcript {
+  max-height: 55svh;
+  overflow: auto;
+  padding: var(--space-12);
+  background: var(--color-canvas);
+  color: var(--color-canvas-text);
+  box-shadow: var(--shadow-in);
+  font-family: monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
 }
 
 .fileInput {
