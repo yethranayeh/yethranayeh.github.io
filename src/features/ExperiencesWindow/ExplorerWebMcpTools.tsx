@@ -3,12 +3,12 @@ import { flushSync } from "react-dom";
 import type { WebMcpTool } from "@/features/WebMcp/model-context";
 import { useWebMcpTools } from "@/features/WebMcp/useWebMcpTools";
 
-import { browserBookmarks, pageKey, pageUrl } from "./pages";
+import { browserMenuBookmarks, pageKey, pageUrl } from "./pages";
 import type { Navigator } from "./useNavigator";
 
 type Props = { nav: Navigator; title: string };
 
-const bookmarks = browserBookmarks.map(({ label, page }) => ({
+const bookmarks = browserMenuBookmarks.map(({ label, page }) => ({
   id: pageKey(page),
   title: label,
   url: pageUrl(page),

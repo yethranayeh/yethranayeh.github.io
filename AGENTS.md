@@ -86,8 +86,10 @@ a window with props again, for example the Terminal with a second command, reach
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source.
 
-The projects are data: `src/config/projects.ts` lists them for the Projects window and the terminal's `projects`
-command. Their pictures are in `public/projects/`; `npm run previews:sync` refreshes Zinn's.
+The projects are data: `src/config/projects.ts` lists them for the Projects window, the terminal's `projects`
+command, the browser's project pages and its menus (Links bar, Bookmarks, sidebar and dev tools). Each page's
+layout, colours, heading font, picture and Facts live in `ProjectPageData`. Their pictures are in
+`public/projects/`; `npm run previews:sync` refreshes Zinn's.
 
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
 

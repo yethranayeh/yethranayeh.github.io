@@ -7,7 +7,7 @@
   "windowHelp": {
     "dismiss": "Anladım",
     "apps": "Bu işletim sisteminde başlatabileceğiniz uygulamalar. Bir uygulamayı açmak için çift tıklayın veya Enter'a basın.",
-    "experiences": "Etkileşimli deneyimlerim için küçük bir tarayıcı. Ana sayfadaki veya Bağlantılar çubuğundaki bir bağlantıya tıklayın, kalıcı bir dizin için Görünüm → Kenar Çubuğu’nu kullanın; açtıklarınız arasında gezinmek için Geri/İleri.",
+    "experiences": "Etkileşimli deneyimlerim ve proje sayfaları için küçük bir tarayıcı. Ana sayfada, Bağlantılar çubuğunda veya bir proje sayfasında bir bağlantıya tıklayın, kalıcı bir dizin için Görünüm → Kenar Çubuğu’nu kullanın; açtıklarınız arasında gezinmek için Geri/İleri.",
     "generic": "Bu pencereyi simge durumuna küçültmek veya kapatmak için başlık çubuğundaki düğmeleri kullanın.",
     "media": "Bir dosyaya çift tıklayın veya dosyayı seçip Enter tuşuna basın. Sesler Winamp’ta, videolar Video Oynatıcıda, resimler Resim Görüntüleyicide açılır.",
     "imageViewer": "Resimleri tam pencerede görüntüleyin. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullanın.",
@@ -210,6 +210,45 @@
     "sarmal": "Yükleme durumları, düşünme göstergeleri ve arka plan hareketleri için animasyonlu eğri kütüphanesi.",
     "shades-of-space": "NASA'nın Günün Astronomi Fotoğrafı'ndan üretilen renk paletleri."
   },
+  "project-pages": {
+    "more": "Diğer projeler",
+    "moreInline": "Diğer projeler:",
+    "facts": "Bilgiler",
+    "visit": "{{site}} adresini ziyaret et",
+    "github": "GitHub",
+    "factLabels": {
+      "install": "Kurulum",
+      "integrations": "Entegrasyonlar",
+      "your-data": "Verilerin",
+      "license": "Lisans",
+      "sorts-games-by": "Oyun sınıfları",
+      "based-on": "Esas alınan",
+      "steam-account": "Steam hesabı",
+      "built-with": "Geliştirme araçları",
+      "works-with": "Uyumlu olduğu",
+      "draws-with": "Çizim araçları",
+      "dependencies": "Bağımlılıklar",
+      "color-formats": "Renk formatları"
+    },
+    "factValues": {
+      "zinn-install": "npm i -g @zinn-dev/cli",
+      "zinn-integrations": "Claude Code, Codex, OpenCode, Rex, Firefox",
+      "zinn-data": "Bilgisayarında bir SQLite dosyası",
+      "zinn-license": "MIT, açık kaynak",
+      "player-sorts": "Mikro (yürütme), Meso (insanları okuma), Makro (sistemler)",
+      "player-based-on": "Surnex'ten bir video",
+      "player-steam": "İsteğe bağlı",
+      "player-built-with": "Next.js ve React",
+      "sarmal-install": "npm install @sarmal/core",
+      "sarmal-works-with": "Sade HTML, React, Svelte",
+      "sarmal-draws-with": "Canvas, SVG veya nokta matris",
+      "sarmal-dependencies": "Yok",
+      "sarmal-license": "MIT, açık kaynak",
+      "shades-formats": "HEX, RGB, HSL veya OKLCH",
+      "shades-built-with": "React, Vite ve node-vibrant",
+      "shades-license": "MIT, açık kaynak"
+    }
+  },
   "windowControls": {
     "help": "Yardım",
     "minimize": "Simge durumuna küçült",
@@ -345,7 +384,8 @@
     "brand": "Internet Explorer",
     "location": "Adres",
     "homePage": "Ana Sayfa",
-    "moreBookmarks": "Daha fazla yer imi ({{count}})",
+    "links": "Bağlantılar",
+    "moreLinks": "Diğer bağlantılar ({{count}})",
     "credit": "{{name}} sonrası",
     "menuLabel": "Tarayıcı menüsü",
     "menu": {

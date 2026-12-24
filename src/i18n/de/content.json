@@ -7,7 +7,7 @@
   "windowHelp": {
     "dismiss": "Verstanden",
     "apps": "Verfügbare Anwendungen, die Sie in diesem Betriebssystem starten können. Doppelklicken oder Enter drücken, um eine App zu öffnen.",
-    "experiences": "Ein kleiner Browser für meine interaktiven Erlebnisse. Klicken Sie auf einen Link auf der Startseite oder in der Links-Leiste, nutzen Sie Ansicht → Seitenleiste als festes Verzeichnis und Zurück/Vorwärts, um durch das Geöffnete zu navigieren.",
+    "experiences": "Ein kleiner Browser für meine interaktiven Erlebnisse und Projektseiten. Klicke auf einen Link auf der Startseite, in der Links-Leiste oder auf einer Projektseite, nutze Ansicht → Seitenleiste als festes Verzeichnis und Zurück/Vorwärts, um durch das Geöffnete zu navigieren.",
     "generic": "Verwenden Sie die Schaltflächen in der Titelleiste, um dieses Fenster zu minimieren oder zu schließen.",
     "media": "Öffnen Sie Dateien per Doppelklick oder mit der Eingabetaste. Audiodateien öffnen sich in Winamp, Videos im Video-Player und Bilder in der Bildanzeige.",
     "imageViewer": "Bilder im Vollbild anzeigen. Verwenden Sie die Titelleistenschaltflächen zum Minimieren oder Schließen.",
@@ -210,6 +210,45 @@
     "sarmal": "Eine Bibliothek für animierte Kurven, die Ladezustände, Denkprozesse und dezente Bewegung visualisieren.",
     "shades-of-space": "Farbpaletten aus dem Astronomy Picture of the Day der NASA."
   },
+  "project-pages": {
+    "more": "Weitere Projekte",
+    "moreInline": "Weitere Projekte:",
+    "facts": "Fakten",
+    "visit": "{{site}} besuchen",
+    "github": "GitHub",
+    "factLabels": {
+      "install": "Installation",
+      "integrations": "Integrationen",
+      "your-data": "Deine Daten",
+      "license": "Lizenz",
+      "sorts-games-by": "Sortiert Spiele nach",
+      "based-on": "Basiert auf",
+      "steam-account": "Steam-Konto",
+      "built-with": "Gebaut mit",
+      "works-with": "Funktioniert mit",
+      "draws-with": "Zeichnet mit",
+      "dependencies": "Abhängigkeiten",
+      "color-formats": "Farbformate"
+    },
+    "factValues": {
+      "zinn-install": "npm i -g @zinn-dev/cli",
+      "zinn-integrations": "Claude Code, Codex, OpenCode, Rex, Firefox",
+      "zinn-data": "Eine SQLite-Datei auf deinem Computer",
+      "zinn-license": "MIT, Open Source",
+      "player-sorts": "Mikro (Ausführung), Meso (Menschen lesen), Makro (Systeme)",
+      "player-based-on": "Ein Video von Surnex",
+      "player-steam": "Optional",
+      "player-built-with": "Next.js und React",
+      "sarmal-install": "npm install @sarmal/core",
+      "sarmal-works-with": "Reines HTML, React, Svelte",
+      "sarmal-draws-with": "Canvas, SVG oder eine Punktmatrix",
+      "sarmal-dependencies": "Keine",
+      "sarmal-license": "MIT, Open Source",
+      "shades-formats": "HEX, RGB, HSL oder OKLCH",
+      "shades-built-with": "React, Vite und node-vibrant",
+      "shades-license": "MIT, Open Source"
+    }
+  },
   "windowControls": {
     "help": "Hilfe",
     "minimize": "Minimieren",
@@ -345,7 +384,8 @@
     "brand": "Internet Explorer",
     "location": "Adresse",
     "homePage": "Startseite",
-    "moreBookmarks": "Weitere Lesezeichen ({{count}})",
+    "links": "Links",
+    "moreLinks": "Weitere Links ({{count}})",
     "credit": "nach {{name}}",
     "menuLabel": "Browsermenü",
     "menu": {

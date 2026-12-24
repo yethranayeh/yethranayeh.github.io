@@ -7,7 +7,7 @@
   "windowHelp": {
     "dismiss": "Got it",
     "apps": "Available applications you can launch inside this operating system. Double-click or press Enter to open an app.",
-    "experiences": "A small browser for my interactive experiences. Click a link on the home page or in the Links bar, use View → Sidebar for a permanent index, and Back/Forward to move through what you have opened.",
+    "experiences": "A small browser for my interactive experiences and project pages. Click a link on the home page, in the Links bar or on a project page, use View → Sidebar for a permanent index, and Back/Forward to move through what you have opened.",
     "generic": "Use the buttons in the title bar to minimize or close this window.",
     "media": "Double-click a file or select it and press Enter. Audio opens in Winamp, videos in the Video Player, and images in the Image Viewer.",
     "imageViewer": "View images in full window. Use the title bar buttons to minimize or close.",
@@ -210,6 +210,45 @@
     "sarmal": "An animated curve library for loading states, thinking indicators and ambient motion.",
     "shades-of-space": "Color palettes drawn from NASA’s Astronomy Picture of the Day."
   },
+  "project-pages": {
+    "more": "More projects",
+    "moreInline": "More projects:",
+    "facts": "Facts",
+    "visit": "Visit {{site}}",
+    "github": "GitHub",
+    "factLabels": {
+      "install": "Install",
+      "integrations": "Integrations",
+      "your-data": "Your data",
+      "license": "License",
+      "sorts-games-by": "Sorts games by",
+      "based-on": "Based on",
+      "steam-account": "Steam account",
+      "built-with": "Built with",
+      "works-with": "Works with",
+      "draws-with": "Draws with",
+      "dependencies": "Dependencies",
+      "color-formats": "Color formats"
+    },
+    "factValues": {
+      "zinn-install": "npm i -g @zinn-dev/cli",
+      "zinn-integrations": "Claude Code, Codex, OpenCode, Rex, Firefox",
+      "zinn-data": "A SQLite file on your computer",
+      "zinn-license": "MIT, open source",
+      "player-sorts": "Micro (execution), Meso (reading people), Macro (systems)",
+      "player-based-on": "A video by Surnex",
+      "player-steam": "Optional",
+      "player-built-with": "Next.js and React",
+      "sarmal-install": "npm install @sarmal/core",
+      "sarmal-works-with": "Plain HTML, React, Svelte",
+      "sarmal-draws-with": "Canvas, SVG or a dot matrix",
+      "sarmal-dependencies": "None",
+      "sarmal-license": "MIT, open source",
+      "shades-formats": "HEX, RGB, HSL or OKLCH",
+      "shades-built-with": "React, Vite and node-vibrant",
+      "shades-license": "MIT, open source"
+    }
+  },
   "windowControls": {
     "help": "Help",
     "minimize": "Minimize",
@@ -345,7 +384,8 @@
     "brand": "Internet Explorer",
     "location": "Location",
     "homePage": "Home Page",
-    "moreBookmarks": "More bookmarks ({{count}})",
+    "links": "Links",
+    "moreLinks": "More links ({{count}})",
     "credit": "after {{name}}",
     "menuLabel": "Browser menu",
     "menu": {

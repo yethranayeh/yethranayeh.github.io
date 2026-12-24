@@ -230,6 +230,12 @@
   box-shadow: var(--shadow-out);
 }
 
+.linksFolderMenu {
+  right: auto;
+  left: 0;
+  min-width: 190px;
+}
+
 .linksMenuItem {
   display: flex;
   align-items: center;
@@ -248,6 +254,11 @@
 .linksMenuItem:hover {
   background: var(--color-header-background);
   color: var(--color-header-text);
+}
+
+.linksMenuItem[data-active] {
+  box-shadow: var(--shadow-in);
+  background: var(--color-flat-light);
 }
 
 .linksMeasure {

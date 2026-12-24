@@ -75,7 +75,7 @@ export function StartPage({ onOpen }: StartPageProps) {
             {t("explorer.home.visitor")} <span className={styles.counter}>000314</span>
           </p>
           <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
-          <p className={styles.address}>~alper/experiences/</p>
+          <p className={styles.address}>~alper/</p>
         </div>
       </div>
     </article>

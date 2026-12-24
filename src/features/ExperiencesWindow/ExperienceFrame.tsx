@@ -2,8 +2,11 @@ import type { RefObject } from "react";
 
 import { useEffect } from "react";
 
+import { projects } from "@/config/projects";
+
 import { pageContent } from "./pages";
 import { IQTesterPage } from "./IQTesterPage";
+import { ProjectPage } from "./ProjectPage";
 import { StartPage } from "./StartPage";
 import { WebSurferTestPage } from "./WebSurferTestPage";
 import type { Navigator } from "./useNavigator";
@@ -23,7 +26,11 @@ export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps
   const { loadId, markLoaded } = nav;
 
   useEffect(() => {
-    if (content.type === "iq-tester" || content.type === "web-surfer-test") {
+    if (
+      content.type === "iq-tester" ||
+      content.type === "web-surfer-test" ||
+      content.type === "project"
+    ) {
       markLoaded(loadId);
     }
   }, [content.type, loadId, markLoaded]);
@@ -49,6 +56,13 @@ export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps
 
   if (content.type === "web-surfer-test") {
     return <WebSurferTestPage key={loadId} />;
+  }
+
+  if (content.type === "project") {
+    const project = projects.find((item) => item.id === content.id);
+    return project ? (
+      <ProjectPage key={loadId} project={project} onNavigate={nav.navigate} />
+    ) : null;
   }
 
   return (
