@@ -16,6 +16,7 @@ import Print from "pixelarticons/svg/print.svg?react";
 import Reload from "pixelarticons/svg/reload.svg?react";
 
 import { experiences } from "./experiences";
+import { explorerClickSoundHandlers } from "./explorerClickSounds";
 import { browserMenuBookmarks, pageSource } from "./pages";
 
 import type { Navigator } from "./useNavigator";
@@ -162,7 +163,7 @@ export function NavigatorChrome({
   ];
 
   return (
-    <div className={styles.chrome}>
+    <div className={styles.chrome} {...explorerClickSoundHandlers}>
       <MenuBar menus={menus} aria-label={t("explorer.menuLabel")} />
 
       <Toolbar>
