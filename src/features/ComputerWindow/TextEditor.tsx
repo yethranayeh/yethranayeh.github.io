@@ -5,7 +5,19 @@ import { StatusBar } from "@/components/windows/StatusBar";
 import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
 import { sameBytes, textContent, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
+import { loadedSourceText, loadSourceText } from "./sourceText";
 import styles from "./ComputerWindow.module.scss";
+
+/** A visitor file arrives with its content. The text of a source file is downloaded by the editor. */
+export type EditorDocument =
+  | { path: string; readOnly: false; text: string; bytes: Uint8Array }
+  | { path: string; readOnly: true };
+
+function initialContent(document: EditorDocument) {
+  if (!document.readOnly) return { text: document.text, bytes: document.bytes };
+  const text = loadedSourceText(document.path);
+  return text === undefined ? undefined : { text, bytes: new TextEncoder().encode(text) };
+}
 
 export function TextEditor({
   document,
@@ -16,7 +28,7 @@ export function TextEditor({
   onCancelOpen,
   onConfirmOpen,
 }: {
-  document: { path: string; text: string; bytes: Uint8Array; readOnly: boolean };
+  document: EditorDocument;
   workspace: VisitorWorkspace;
   onClose: () => void;
   onDirtyChange: (dirty: boolean) => void;
@@ -26,8 +38,12 @@ export function TextEditor({
 }) {
   const { t } = useTranslation("content");
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [draft, setDraft] = useState(document.text);
-  const [base, setBase] = useState({ text: document.text, bytes: document.bytes });
+  const [initial] = useState(() => initialContent(document));
+  const [draft, setDraft] = useState(initial?.text ?? "");
+  const [base, setBase] = useState(initial ?? { text: "", bytes: new Uint8Array() });
+  const [download, setDownload] = useState<"loading" | "failed" | "done">(
+    initial ? "done" : "loading",
+  );
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [discard, setDiscard] = useState(false);
@@ -41,6 +57,24 @@ export function TextEditor({
   useEffect(() => {
     dialogRef.current?.showModal();
   }, []);
+  useEffect(() => {
+    if (download !== "loading") return;
+    let closed = false;
+    loadSourceText(document.path).then(
+      (text) => {
+        if (closed) return;
+        setBase({ text, bytes: new TextEncoder().encode(text) });
+        setDraft(text);
+        setDownload("done");
+      },
+      () => {
+        if (!closed) setDownload("failed");
+      },
+    );
+    return () => {
+      closed = true;
+    };
+  }, [download, document.path]);
   useEffect(
     () =>
       workspace.subscribe(() => {
@@ -117,9 +151,14 @@ export function TextEditor({
             {t("computer.save")}
           </Button>
         )}
+        {download === "failed" && (
+          <Button size="sm" onClick={() => setDownload("loading")}>
+            {t("computer.retry")}
+          </Button>
+        )}
         <Button
           size="sm"
-          disabled={busy}
+          disabled={busy || download !== "done"}
           onClick={() =>
             downloadFile(
               document.path.split("/").pop()!,
@@ -141,7 +180,7 @@ export function TextEditor({
       </div>
       <textarea
         aria-label={t("computer.text")}
-        value={draft}
+        value={download === "loading" ? t("computer.sourceLoading") : draft}
         readOnly={!canEdit}
         spellCheck={false}
         onClick={canEdit ? () => void prepareTypingSound() : undefined}
@@ -156,9 +195,9 @@ export function TextEditor({
           }
         }}
       />
-      {(error || changed) && (
+      {(error || changed || download === "failed") && (
         <p role="alert" className={styles.error}>
-          {error || t("computer.changed")}
+          {error || t(changed ? "computer.changed" : "computer.sourceFailed")}
         </p>
       )}
       <StatusBar>

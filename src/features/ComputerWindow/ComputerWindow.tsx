@@ -1,8 +1,8 @@
-import type { SrcFolder, SrcEntry } from "virtual:public-files";
+import type { SrcFolder, SrcEntry } from "virtual:source-files";
 import { useEffect, useRef, useState } from "react";
 import { Button, ScrollView } from "react95";
 import { useTranslation } from "react-i18next";
-import { srcTree } from "virtual:public-files";
+import { srcTree } from "virtual:source-files";
 import { AddressBar } from "@/components/windows/AddressBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar } from "@/components/windows/Toolbar";
@@ -11,7 +11,7 @@ import type { WindowContentProps } from "@/config/windowContent";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
-import { TextEditor } from "./TextEditor";
+import { TextEditor, type EditorDocument } from "./TextEditor";
 import styles from "./ComputerWindow.module.scss";
 
 function findFolder(root: SrcFolder, path: string): SrcFolder {
@@ -27,22 +27,21 @@ function findFolder(root: SrcFolder, path: string): SrcFolder {
 }
 
 type FileItem = { path: string; name: string; folder: boolean; source?: SrcEntry };
-type Document = { path: string; text: string; bytes: Uint8Array; readOnly: boolean };
 
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t } = useTranslation("content");
   const workspace = useWorkspace();
   const [drive, setDrive] = useState<"visitor" | "source">("visitor");
   const [currentPath, setCurrentPath] = useState(visitorHome);
-  const [document, setDocument] = useState<Document>();
+  const [document, setDocument] = useState<EditorDocument>();
   const [editorDirty, setEditorDirty] = useState(false);
-  const [pendingDocument, setPendingDocument] = useState<Document>();
+  const [pendingDocument, setPendingDocument] = useState<EditorDocument>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const resetRef = useRef<HTMLDialogElement>(null);
 
-  function requestDocument(next: Document) {
+  function requestDocument(next: EditorDocument) {
     if (editorDirty) {
       if (next.path !== document?.path || next.readOnly !== document?.readOnly)
         setPendingDocument(next);
@@ -96,19 +95,14 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       return;
     }
     try {
-      const bytes =
-        item.source?.kind === "file"
-          ? item.source.text === undefined
-            ? undefined
-            : new TextEncoder().encode(item.source.text)
-          : workspace?.read(item.path);
+      if (item.source?.kind === "file") {
+        if (!item.source.hasText) throw new Error(t("computer.previewUnavailable"));
+        requestDocument({ path: item.path, readOnly: true });
+        return;
+      }
+      const bytes = workspace?.read(item.path);
       if (!bytes) throw new Error(t("computer.previewUnavailable"));
-      requestDocument({
-        path: item.path,
-        bytes,
-        text: textContent(bytes),
-        readOnly: drive === "source",
-      });
+      requestDocument({ path: item.path, bytes, text: textContent(bytes), readOnly: false });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't open file.");
     }

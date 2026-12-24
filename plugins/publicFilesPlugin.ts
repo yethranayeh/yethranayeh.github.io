@@ -3,8 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import ignore from "ignore";
 
-const VIRTUAL_MODULE_ID = "virtual:public-files";
-const RESOLVED_ID = "\0virtual:public-files";
+// Two listings, so that a window only pulls in the one it shows. The text of the source files is
+// far larger than both, so it is a JSON file that the browser fetches when a source file is opened.
+const PUBLIC_ID = "virtual:public-files";
+const SOURCE_ID = "virtual:source-files";
+const SOURCE_TEXT_FILE = "source-text.json";
+const resolved = (id: string) => `\0${id}`;
 
 // ─── public/ scanning ────────────────────────────────────────────────────────
 
@@ -45,17 +49,13 @@ type PublicFolder = {
   children: (PublicFile | PublicFolder)[];
 };
 
-function scanPublicDir(
-  dirPath: string,
-  urlPath: string,
-): { folder: PublicFolder; files: PublicFile[] } {
+function scanPublicDir(dirPath: string, urlPath: string): PublicFolder {
   const folder: PublicFolder = {
     kind: "folder",
     name: path.basename(dirPath),
     path: urlPath || "/",
     children: [],
   };
-  const allFiles: PublicFile[] = [];
 
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   for (const entry of entries) {
@@ -66,37 +66,33 @@ function scanPublicDir(
     const entryUrlPath = `${urlPath}/${entry.name}`;
 
     if (entry.isDirectory()) {
-      const { folder: sub, files: subFiles } = scanPublicDir(
-        path.join(dirPath, entry.name),
-        entryUrlPath,
-      );
-      folder.children.push(sub);
-      allFiles.push(...subFiles);
+      folder.children.push(scanPublicDir(path.join(dirPath, entry.name), entryUrlPath));
     } else {
       const ext = path.extname(entry.name).slice(1).toLowerCase();
-      const file: PublicFile = {
+      folder.children.push({
         kind: "file",
         name: entry.name,
         path: entryUrlPath,
         ext,
         mediaType: getMediaType(ext),
-      };
-      folder.children.push(file);
-      allFiles.push(file);
+      });
     }
   }
 
-  return { folder, files: allFiles };
+  return folder;
 }
 
 // ─── src/ scanning ───────────────────────────────────────────────────────────
+
+const TEXT_EXTS = new Set("ts tsx js jsx json scss css md txt html svg".split(" "));
+const MAX_TEXT_BYTES = 1024 * 1024;
 
 type SrcFile = {
   kind: "file";
   name: string;
   path: string;
   ext: string;
-  text?: string;
+  hasText: boolean;
 };
 
 type SrcFolder = {
@@ -121,14 +117,14 @@ function scanSrcDir(
   urlPath: string,
   rootDir: string,
   ignoreManager: ReturnType<typeof ignore>,
-): { folder: SrcFolder; files: SrcFile[] } {
+  text: Record<string, string>,
+): SrcFolder {
   const folder: SrcFolder = {
     kind: "folder",
     name: path.basename(dirPath),
     path: urlPath || "/",
     children: [],
   };
-  const allFiles: SrcFile[] = [];
 
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   for (const entry of entries) {
@@ -147,33 +143,16 @@ function scanSrcDir(
     const entryUrlPath = `${urlPath}/${entry.name}`;
 
     if (entry.isDirectory()) {
-      const { folder: sub, files: subFiles } = scanSrcDir(
-        absPath,
-        entryUrlPath,
-        rootDir,
-        ignoreManager,
-      );
-      folder.children.push(sub);
-      allFiles.push(...subFiles);
+      folder.children.push(scanSrcDir(absPath, entryUrlPath, rootDir, ignoreManager, text));
     } else {
       const ext = path.extname(entry.name).slice(1).toLowerCase();
-      const file: SrcFile = {
-        kind: "file",
-        name: entry.name,
-        path: entryUrlPath,
-        ext,
-        ...(["ts", "tsx", "js", "jsx", "json", "scss", "css", "md", "txt", "html", "svg"].includes(
-          ext,
-        ) && fs.statSync(absPath).size <= 1024 * 1024
-          ? { text: fs.readFileSync(absPath, "utf-8") }
-          : {}),
-      };
-      folder.children.push(file);
-      allFiles.push(file);
+      const hasText = TEXT_EXTS.has(ext) && fs.statSync(absPath).size <= MAX_TEXT_BYTES;
+      if (hasText) text[entryUrlPath] = fs.readFileSync(absPath, "utf-8");
+      folder.children.push({ kind: "file", name: entry.name, path: entryUrlPath, ext, hasText });
     }
   }
 
-  return { folder, files: allFiles };
+  return folder;
 }
 
 // ─── Plugin ──────────────────────────────────────────────────────────────────
@@ -185,35 +164,51 @@ interface PluginOptions {
 }
 
 export function publicFilesPlugin({ publicDir, srcDir, rootDir }: PluginOptions): Plugin {
+  let building = false;
+
+  function scanSource() {
+    const text: Record<string, string> = {};
+    const tree = scanSrcDir(srcDir, "", rootDir, loadIgnore(rootDir), text);
+    return { tree, text: JSON.stringify(text) };
+  }
+
   return {
     name: "public-files",
+    configResolved(config) {
+      building = config.command === "build";
+    },
     resolveId(id) {
-      if (id === VIRTUAL_MODULE_ID) return RESOLVED_ID;
+      if (id === PUBLIC_ID || id === SOURCE_ID) return resolved(id);
     },
     load(id) {
-      if (id !== RESOLVED_ID) {
-        return;
+      if (id === resolved(PUBLIC_ID)) {
+        return `export const tree = ${JSON.stringify(scanPublicDir(publicDir, ""))};`;
       }
 
-      const { folder: publicTree, files: publicFiles } = scanPublicDir(publicDir, "");
-      const ignoreManager = loadIgnore(rootDir);
-      const { folder: srcTree, files: srcFiles } = scanSrcDir(srcDir, "", rootDir, ignoreManager);
-
-      return [
-        `export const tree = ${JSON.stringify(publicTree)};`,
-        `export const flatFiles = ${JSON.stringify(publicFiles)};`,
-        `export const srcTree = ${JSON.stringify(srcTree)};`,
-        `export const srcFlatFiles = ${JSON.stringify(srcFiles)};`,
-      ].join("\n");
+      if (id === resolved(SOURCE_ID)) {
+        const { tree, text } = scanSource();
+        const url = building
+          ? `import.meta.ROLLUP_FILE_URL_${this.emitFile({ type: "asset", name: SOURCE_TEXT_FILE, source: text })}`
+          : JSON.stringify(`/${SOURCE_TEXT_FILE}`);
+        return [
+          `export const srcTree = ${JSON.stringify(tree)};`,
+          `export const sourceTextUrl = ${url};`,
+        ].join("\n");
+      }
     },
     configureServer(server) {
+      server.middlewares.use(`/${SOURCE_TEXT_FILE}`, (_request, response) => {
+        response.setHeader("Content-Type", "application/json");
+        response.end(scanSource().text);
+      });
+
       server.watcher.add(publicDir);
       server.watcher.add(srcDir);
       server.watcher.on("all", (_event, file) => {
         if (file.startsWith(publicDir) || file.startsWith(srcDir)) {
-          const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
-          if (mod) {
-            server.moduleGraph.invalidateModule(mod);
+          for (const id of [PUBLIC_ID, SOURCE_ID]) {
+            const mod = server.moduleGraph.getModuleById(resolved(id));
+            if (mod) server.moduleGraph.invalidateModule(mod);
           }
         }
       });

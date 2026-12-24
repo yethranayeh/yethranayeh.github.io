@@ -9,6 +9,9 @@ import { gzipSync } from "node:zlib";
  * so growth is paid by everyone and hidden behind a loading screen that already
  * takes seconds. The per-chunk and total budgets are far above today's sizes on
  * purpose: this catches an order-of-magnitude mistake, not a few kilobytes.
+ *
+ * Chunks that the listed ones import are fetched with them, so they count too.
+ * Only what the entry chunk loads anyway is left out.
  */
 
 const LIMIT_SINGLE = 20 * 1024;
@@ -32,6 +35,24 @@ const prefixes = [
 const root = new URL("../", import.meta.url);
 const files = (await readdir(new URL("dist/assets/", root))).filter((name) => name.endsWith(".js"));
 
+/** A chunk and every chunk it imports statically. `import()` has no `from` and is not followed. */
+async function withImports(name, seen = new Set()) {
+  if (seen.has(name)) return seen;
+  seen.add(name);
+  const code = await readFile(new URL(`dist/assets/${name}`, root), "utf8");
+  for (const [, imported] of code.matchAll(/(?:\bfrom|\bimport)\s*["']\.\/([^"']+\.js)["']/g))
+    await withImports(imported, seen);
+  return seen;
+}
+
+const html = await readFile(new URL("dist/index.html", root), "utf8");
+const entry = html.match(/<script[^>]+src="\/assets\/([^"]+\.js)"/)?.[1];
+if (!entry) {
+  console.error("Found no entry script in dist/index.html, so shared chunks cannot be counted.");
+  process.exit(1);
+}
+const loadedAnyway = await withImports(entry);
+
 const found = new Map();
 for (const prefix of prefixes) {
   const match = files.filter((name) => name.startsWith(prefix));
@@ -42,8 +63,11 @@ for (const prefix of prefixes) {
     );
     process.exit(1);
   }
-  const bytes = await readFile(new URL(`dist/assets/${match[0]}`, root));
-  found.set(match[0], gzipSync(bytes).length);
+  for (const name of await withImports(match[0])) {
+    if (loadedAnyway.has(name) || found.has(name)) continue;
+    const bytes = await readFile(new URL(`dist/assets/${name}`, root));
+    found.set(name, gzipSync(bytes).length);
+  }
 }
 
 const rows = [...found.entries()].sort((a, b) => b[1] - a[1]);

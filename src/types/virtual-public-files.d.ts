@@ -1,6 +1,4 @@
 declare module "virtual:public-files" {
-  // ─── public/ ───────────────────────────────────────────────────────────────
-
   export type MediaType = "image" | "video" | "audio" | "other";
 
   export type PublicFile = {
@@ -21,16 +19,15 @@ declare module "virtual:public-files" {
   export type PublicEntry = PublicFile | PublicFolder;
 
   export const tree: PublicFolder;
-  export const flatFiles: PublicFile[];
+}
 
-  // ─── src/ ──────────────────────────────────────────────────────────────────
-
+declare module "virtual:source-files" {
   export type SrcFile = {
     kind: "file";
     name: string;
     path: string;
     ext: string;
-    text?: string;
+    hasText: boolean;
   };
 
   export type SrcFolder = {
@@ -43,5 +40,6 @@ declare module "virtual:public-files" {
   export type SrcEntry = SrcFile | SrcFolder;
 
   export const srcTree: SrcFolder;
-  export const srcFlatFiles: SrcFile[];
+  /** A JSON file with the text of every source file that has one, keyed by `SrcFile.path`. */
+  export const sourceTextUrl: string;
 }
