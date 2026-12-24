@@ -24,7 +24,7 @@ const HotkeyedText = ({ text, hotkeyLetterIndex }: { text: string; hotkeyLetterI
 };
 
 export const ListItemContent = ({ Icon, children, hotkeyLetterIndex }: Props) => (
-  <Flex align="center" gap={10} sx={{ display: "inline-flex" }}>
+  <Flex align="center" gap={10} style={{ display: "inline-flex" }}>
     {Icon}
     <span>
       {hotkeyLetterIndex != null ? (

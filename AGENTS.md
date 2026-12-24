@@ -47,8 +47,8 @@ window is full width under the navbar and as tall as its content, or full height
 
 ## Architecture
 
-A Windows 95-themed portfolio: React 19, Vite, [react95-tailwind](https://github.com/yethranayeh/react95-tailwind)
-with styled-components, Jotai for state, i18next for text.
+A Windows 95-themed portfolio: React 19, Vite, [react95-tailwind](https://github.com/yethranayeh/react95-tailwind),
+Jotai for state, i18next for text.
 
 ### Layout
 
@@ -102,8 +102,9 @@ namespace prefix, for example `menu:window.resume`. Add every new key to all thr
 
 ### Styling
 
-- react95-tailwind components with its `original` theme, styled-components, and co-located CSS modules
-  (`.module.scss`). Do not write Tailwind classes here: the library ships finished CSS.
+- react95-tailwind components with its `original` theme and co-located CSS modules (`.module.scss`).
+  `Flex` and `Text` in `src/components/Styled` cover simple rows, columns and text. Do not write Tailwind
+  classes here: the library ships finished CSS.
 - The library's stylesheet (`react95-tailwind/styles.css`) is imported once in `src/app/index.tsx`, before the
   site's own styles. It resets every element: `box-sizing: border-box`, no margins, `img` and `svg` as blocks,
   and no browser font, border or background on form controls. Set what an element needs in its own module.

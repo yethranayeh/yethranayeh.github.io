@@ -1,0 +1,40 @@
+// Text sets the padding and margin inline for the props it gets. The defaults are set here on every
+// Text, so that one inside another does not inherit the outer one's values.
+.text {
+  --text-padding: 0;
+  --text-margin: 0;
+
+  display: inline-block;
+  margin: var(--text-margin);
+  padding: var(--text-padding);
+  color: #1a1a1a !important;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.title {
+  color: var(--color-material-text) !important;
+  font-size: 24px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+// After the variants, so that these two win over the title's colour.
+.light {
+  color: var(--color-canvas) !important;
+}
+
+.inheritColor {
+  color: inherit !important;
+}

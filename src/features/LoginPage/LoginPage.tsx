@@ -37,7 +37,7 @@ export function LoginPage() {
             as="section"
             align="center"
             justify="space-between"
-            sx={{ width: "100%" }}
+            style={{ width: "100%" }}
             wrap="wrap"
             gap={8}
           >

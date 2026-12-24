@@ -20,18 +20,18 @@ export const Navbar = () => {
   return (
     <AppBar as="nav" className={styles.container}>
       <Toolbar className={styles.toolbar}>
-        <Flex gap={4} sx={{ marginRight: 4, flexShrink: 0 }}>
+        <Flex gap={4} style={{ marginRight: 4, flexShrink: 0 }}>
           <StartButton />
           <Handle size={35} />
         </Flex>
 
         <WindowTabs />
 
-        <Flex gap={4} sx={{ marginLeft: "auto", flexShrink: 0 }}>
+        <Flex gap={4} style={{ marginLeft: "auto", flexShrink: 0 }}>
           <Handle size={35} />
           {biggerThanSm ? (
             <Frame variant="well" style={trayStyle}>
-              <Flex gap={8} align="center" sx={{ padding: "0 8px" }}>
+              <Flex gap={8} align="center" style={{ padding: "0 8px" }}>
                 <AudioToggle />
                 <LanguageSelect />
                 <CurrentTime />
@@ -40,7 +40,7 @@ export const Navbar = () => {
             </Frame>
           ) : (
             <Frame variant="well" style={trayStyle}>
-              <Flex gap={2} align="center" sx={{ padding: "0 8px" }}>
+              <Flex gap={2} align="center" style={{ padding: "0 8px" }}>
                 <CurrentTime />
                 <MobileOverflowMenu />
               </Flex>

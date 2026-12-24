@@ -1,0 +1,17 @@
+// Flex sets these inline for the props it gets. The defaults are set here on every Flex, so that one
+// inside another does not inherit the outer one's values.
+.flex {
+  --flex-direction: row;
+  --flex-wrap: nowrap;
+  --flex-justify: flex-start;
+  --flex-align: flex-start;
+  --flex-align-content: flex-start;
+  --flex-gap: 0px;
+
+  display: flex;
+  flex-flow: var(--flex-direction) var(--flex-wrap);
+  align-content: var(--flex-align-content);
+  align-items: var(--flex-align);
+  justify-content: var(--flex-justify);
+  gap: var(--flex-gap);
+}

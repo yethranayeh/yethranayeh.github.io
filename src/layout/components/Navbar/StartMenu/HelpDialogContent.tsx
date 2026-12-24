@@ -2,8 +2,9 @@ import { BlinkingEyesAvatar } from "@/components/BlinkingEyesAvatar";
 import { Flex, Text } from "@/components/Styled";
 import { WindowBody } from "@/components/windows/WindowBody";
 import { ScrollView } from "react95-tailwind";
-import styled from "styled-components";
 import { useTranslation } from "react-i18next";
+
+import styles from "./HelpDialogContent.module.scss";
 
 const MyCard = () => {
   const { t } = useTranslation("content");
@@ -23,10 +24,6 @@ const MyCard = () => {
     </Flex>
   );
 };
-
-const Li = styled.li`
-  list-style-type: disc;
-`;
 
 const HelpDialogContent = () => {
   const { t } = useTranslation("content");
@@ -61,30 +58,30 @@ const HelpDialogContent = () => {
                     paddingLeft: 20,
                   }}
                 >
-                  <Li>
+                  <li className={styles.tip}>
                     <Text bold underline>
                       {t("help-dialog.tips.navigation-title")}
                     </Text>{" "}
                     {t("help-dialog.tips.navigation-body")}
-                  </Li>
-                  <Li>
+                  </li>
+                  <li className={styles.tip}>
                     <Text bold underline>
                       {t("help-dialog.tips.shortcuts-title")}
                     </Text>{" "}
                     {t("help-dialog.tips.shortcuts-body")}
-                  </Li>
-                  <Li>
+                  </li>
+                  <li className={styles.tip}>
                     <Text bold underline>
                       {t("help-dialog.tips.responsiveness-title")}
                     </Text>{" "}
                     {t("help-dialog.tips.responsiveness-body")}
-                  </Li>
-                  <Li>
+                  </li>
+                  <li className={styles.tip}>
                     <Text bold underline>
                       {t("help-dialog.tips.feedback-title")}
                     </Text>{" "}
                     {t("help-dialog.tips.feedback-body")}
-                  </Li>
+                  </li>
                 </ul>
               </Flex>
             </Flex>
