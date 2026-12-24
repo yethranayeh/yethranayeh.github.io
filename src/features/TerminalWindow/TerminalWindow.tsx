@@ -12,7 +12,12 @@ import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
-import { playTypingEdit, playTypingSound, prepareTypingSound } from "@/utils/interactionSounds";
+import {
+  playMessageBoxButtonSound,
+  playTypingEdit,
+  playTypingSound,
+  prepareTypingSound,
+} from "@/utils/interactionSounds";
 import { prompt, plainTerminalText, styledTerminalText, welcome } from "./shell";
 import { inputText, LineEditor } from "./line-editor";
 import { completeLine } from "./completion";
@@ -719,7 +724,15 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
           placement="window"
           title={t("terminal.transcript")}
           onCancel={() => setTranscriptOpen(false)}
-          buttons={[{ label: t("terminal.close"), onClick: () => setTranscriptOpen(false) }]}
+          buttons={[
+            {
+              label: t("terminal.close"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setTranscriptOpen(false);
+              },
+            },
+          ]}
         >
           <pre tabIndex={0} className={styles.transcript}>
             {transcript}

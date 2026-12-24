@@ -15,6 +15,7 @@ import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar, ToolbarButton, ToolbarDivider } from "@/components/windows/Toolbar";
 import {
+  clickSoundCaptureRoot,
   playTypingEdit,
   playTypingSound,
   prepareTypingSound,
@@ -205,7 +206,7 @@ export function NavigatorChrome({
   ];
 
   return (
-    <div className={styles.chrome} {...explorerClickSoundHandlers}>
+    <div className={styles.chrome} {...clickSoundCaptureRoot} {...explorerClickSoundHandlers}>
       <MenuBar menus={menus} aria-label={t("explorer.menuLabel")} />
 
       <Toolbar>

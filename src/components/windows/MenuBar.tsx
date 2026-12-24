@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
+import { playButtonSoundFor } from "@/utils/interactionSounds";
 import styles from "./MenuBar.module.scss";
 
 export type MenuItem =
@@ -116,7 +117,10 @@ export function MenuBar({ menus, "aria-label": ariaLabel }: MenuBarProps) {
             aria-haspopup="menu"
             aria-expanded={open === index}
             aria-controls={`${id}-${index}`}
-            onClick={() => setOpen(open === index ? null : index)}
+            onClick={(event) => {
+              playButtonSoundFor(event.currentTarget);
+              setOpen(open === index ? null : index);
+            }}
             onPointerEnter={(event) => {
               // A tap also enters the label, and its click would then close the menu again.
               if (event.pointerType === "mouse" && open !== null) setOpen(index);
@@ -146,7 +150,8 @@ export function MenuBar({ menus, "aria-label": ariaLabel }: MenuBarProps) {
                     // The highlight is the focus, so the pointer and the arrow keys share one. A menu that
                     // opens under a resting pointer fires "enter" but no "move".
                     onPointerMove={(event) => event.currentTarget.focus()}
-                    onClick={() => {
+                    onClick={(event) => {
+                      playButtonSoundFor(event.currentTarget);
                       setOpen(null);
                       focusLabel(index);
                       item.onSelect?.();

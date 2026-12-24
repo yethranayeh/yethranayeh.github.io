@@ -6,7 +6,12 @@ import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { useCloseCheck, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
-import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
+import {
+  playButtonSound,
+  playMessageBoxButtonSound,
+  playTypingEdit,
+  prepareTypingSound,
+} from "@/utils/interactionSounds";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
 import { sameBytes, textContent, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
@@ -246,7 +251,13 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
           <div role="alert" className={styles.problem}>
             <p>{problem}</p>
             {downloadFailed && (
-              <Button size="sm" onClick={() => setDownloadFailed(false)}>
+              <Button
+                size="sm"
+                onClick={() => {
+                  playButtonSound();
+                  setDownloadFailed(false);
+                }}
+              >
                 {t("notepad.retry")}
               </Button>
             )}
@@ -263,14 +274,27 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
             {
               label: t("notepad.yes"),
               onClick: () => {
+                playMessageBoxButtonSound();
                 setQuestion(undefined);
                 void save().then((saved) => {
                   if (saved) closeNow();
                 });
               },
             },
-            { label: t("notepad.no"), onClick: closeNow },
-            { label: t("notepad.cancel"), onClick: () => setQuestion(undefined) },
+            {
+              label: t("notepad.no"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                closeNow();
+              },
+            },
+            {
+              label: t("notepad.cancel"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setQuestion(undefined);
+              },
+            },
           ]}
         >
           {t("notepad.saveQuestion", { name, interpolation: { escapeValue: false } })}
@@ -286,11 +310,18 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
             {
               label: t("notepad.yes"),
               onClick: () => {
+                playMessageBoxButtonSound();
                 setQuestion(undefined);
                 reload();
               },
             },
-            { label: t("notepad.no"), onClick: () => setQuestion(undefined) },
+            {
+              label: t("notepad.no"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setQuestion(undefined);
+              },
+            },
           ]}
         >
           {t("notepad.reloadQuestion", { name, interpolation: { escapeValue: false } })}

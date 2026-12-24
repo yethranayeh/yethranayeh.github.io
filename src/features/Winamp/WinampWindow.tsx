@@ -12,6 +12,7 @@ import { useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { soundAtom } from "@/stores/soundAtom";
+import { clickSoundCaptureRoot } from "@/utils/interactionSounds";
 import { winampPreventsScreensaverAtom } from "@/stores/winamp.atom";
 import { addWindowAtom } from "@/stores/window.atom";
 import { useDesktopDanceSettings } from "@/features/DesktopDance/settings";
@@ -453,6 +454,7 @@ export function WinampWindow({ openTrack }: Partial<WindowContentProps["winamp"]
 
   return (
     <div
+      {...clickSoundCaptureRoot}
       {...winampClickSoundHandlers}
       data-winamp-modern=""
       data-mobile={mobile || undefined}

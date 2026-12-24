@@ -88,6 +88,21 @@ export function playButtonSound() {
   void playClip("rival-3");
 }
 
+/** Spread on a root whose click-capture handlers already play the button sound for the controls inside. */
+export const clickSoundCaptureRoot = { "data-click-sound-capture": "" } as const;
+
+/** Plays the button sound unless the element sits inside a click-sound capture root. */
+export function playButtonSoundFor(element: Element | null): void {
+  // The root's capture handler already plays for its controls, so skip a second sound.
+  if (element?.closest("[data-click-sound-capture]")) return;
+  playButtonSound();
+}
+
+/** Library MessageBox button clicks have no event; guard by the open box, which has role="alertdialog". */
+export function playMessageBoxButtonSound(): void {
+  playButtonSoundFor(document.querySelector("[role='alertdialog']"));
+}
+
 export async function prepareTypingSound() {
   if (!store.get(soundAtom).enabled) {
     return;

@@ -11,6 +11,7 @@ import { useLaunchRequest } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad } from "@/config/windows";
 import { addWindowAtom } from "@/stores/window.atom";
+import { playMessageBoxButtonSound } from "@/utils/interactionSounds";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
@@ -213,6 +214,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
               label: t("computer.confirmReset"),
               disabled: busy,
               onClick: () => {
+                playMessageBoxButtonSound();
                 setBusy(true);
                 void workspace
                   ?.reset()
@@ -230,7 +232,10 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             {
               label: t("computer.cancel"),
               disabled: busy,
-              onClick: () => setResetOpen(false),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setResetOpen(false);
+              },
             },
           ]}
         >
