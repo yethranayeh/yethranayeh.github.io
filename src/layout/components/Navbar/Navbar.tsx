@@ -1,4 +1,4 @@
-import { AppBar, Frame, Handle, Toolbar } from "react95";
+import { AppBar, Frame, Handle, Toolbar } from "react95-tailwind";
 
 import Flex from "@/components/Styled/Flex";
 import { useMediaQuery } from "@/hooks/useMediaQuery";

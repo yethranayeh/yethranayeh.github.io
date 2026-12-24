@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Slider } from "react95";
+import { Button, Slider } from "react95-tailwind";
 import PauseIcon from "pixelarticons/svg/pause.svg?react";
 import PlayIcon from "pixelarticons/svg/play.svg?react";
 

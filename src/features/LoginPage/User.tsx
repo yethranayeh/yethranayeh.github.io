@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Button, TextInput } from "react95";
+import { Button, TextInput } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import useSound from "use-sound";
 

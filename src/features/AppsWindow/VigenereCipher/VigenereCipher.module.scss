@@ -10,6 +10,7 @@
 }
 
 .textArea_uKn24U {
+  box-sizing: content-box;
   width: 97.5% !important;
   resize: vertical;
   max-height: 150px;
@@ -17,4 +18,9 @@
   transform: translate(2px, 2px);
 
   border: none;
+  padding: 2px;
+  background-color: var(--color-canvas);
+  color: black;
+  // The browser's own monospace, not the page's font.
+  font: revert;
 }

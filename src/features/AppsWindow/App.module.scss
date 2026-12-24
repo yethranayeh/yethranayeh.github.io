@@ -2,6 +2,7 @@
 @use "../../styles/mixins.scss";
 
 .container {
+  box-sizing: content-box;
   max-width: 60px;
   overflow: hidden;
   padding: variables.$spacing;

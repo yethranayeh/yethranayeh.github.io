@@ -3,7 +3,7 @@ import type { PublicFolder, PublicEntry } from "virtual:public-files";
 import { useState } from "react";
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Button, ScrollView } from "react95";
+import { Button, ScrollView } from "react95-tailwind";
 import { tree } from "virtual:public-files";
 
 import { addWindowAtom } from "@/stores/window.atom";

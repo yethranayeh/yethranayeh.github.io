@@ -17,6 +17,14 @@
     box-sizing: border-box;
   }
 
+  // The skin is drawn over the browser's own controls, so undo the reset of the site's library.
+  :where(button, input) {
+    margin: revert;
+    background-color: revert;
+    color: revert;
+    font: revert;
+  }
+
   .winamp-viewport {
     position: relative;
   }

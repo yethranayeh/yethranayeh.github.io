@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Frame, Anchor } from "react95";
+import { Frame, Anchor } from "react95-tailwind";
 
 import { useIsMobile } from "@/hooks/useIsMobile";
 

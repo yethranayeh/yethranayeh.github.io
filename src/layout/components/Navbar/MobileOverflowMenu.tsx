@@ -2,7 +2,7 @@ import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ClickAwayListener from "react-click-away-listener";
-import { MenuList, MenuListItem, Separator } from "react95";
+import { MenuList, MenuListItem, Separator } from "react95-tailwind";
 import { useFloating } from "@floating-ui/react-dom";
 
 import BatteryCharging from "pixelarticons/svg/battery-charging.svg?react";

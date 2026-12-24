@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useSetAtom } from "jotai";
-import { Button } from "react95";
+import { Button } from "react95-tailwind";
 
 import { Text } from "@/components/Styled";
 import { addWindowAtom } from "@/stores/window.atom";

@@ -2,6 +2,7 @@
 @use "../../styles/mixins.scss";
 
 .bubble {
+  box-sizing: content-box;
   position: absolute;
   bottom: 100%;
   right: 0;

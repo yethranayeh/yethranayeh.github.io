@@ -11,9 +11,8 @@
 }
 
 // ── Layout presets (WindowLayout in config/windows.ts) ───────────────────────
-// Two classes each, to win over react95's own `display` whatever order the styles load in.
-.window.auto,
-.window.sized {
+.auto,
+.sized {
   display: flex;
   flex-direction: column;
   max-height: var(--window-cap-height);

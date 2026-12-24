@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import clsx from "clsx";
-import { WindowContent } from "react95";
+import { WindowContent } from "react95-tailwind";
 
 import styles from "./WindowBody.module.scss";
 

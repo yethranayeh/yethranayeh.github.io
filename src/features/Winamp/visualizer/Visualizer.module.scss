@@ -40,6 +40,10 @@
 .picker {
   min-width: 0;
   max-width: 100%;
+  border: revert;
+  border-radius: revert;
+  background-color: revert;
+  color: revert;
   font: inherit;
 }
 

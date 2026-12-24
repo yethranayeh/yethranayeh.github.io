@@ -2,6 +2,10 @@
 
 // https://codepen.io/jkantner/pen/oNPRMQY
 .button {
+  // The browser's own button font size, bevel and padding. All sizes below follow the font size.
+  border: revert;
+  padding: revert;
+  font: revert;
   display: flex;
   position: relative;
   margin: 0 auto 0.25em auto;

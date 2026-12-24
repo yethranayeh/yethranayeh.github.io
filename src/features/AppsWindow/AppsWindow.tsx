@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Frame } from "react95";
+import { Frame } from "react95-tailwind";
 import { useAtom } from "jotai";
 
 import { addWindowAtom } from "@/stores/window.atom";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Anchor, Frame } from "react95";
+import { Anchor, Frame } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
 import { Flex } from "@/components/Styled";

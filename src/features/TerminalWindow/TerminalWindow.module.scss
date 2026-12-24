@@ -78,6 +78,8 @@
 }
 
 .transcriptDialog {
+  // Centres the open dialog, as the browser does by default.
+  margin: auto;
   box-sizing: border-box;
   width: min(720px, calc(100vw - 24px));
   max-height: 80svh;

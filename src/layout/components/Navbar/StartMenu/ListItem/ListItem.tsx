@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import { MenuListItem } from "react95";
+import { MenuListItem } from "react95-tailwind";
 import { ListItemContent } from "./ListItemContent";
 import { ImgIcon } from "@/components/ImgIcon";
 

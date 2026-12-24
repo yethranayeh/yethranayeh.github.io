@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ProgressBar } from "react95";
+import { ProgressBar } from "react95-tailwind";
 
 import styles from "./Loader.module.scss";
 

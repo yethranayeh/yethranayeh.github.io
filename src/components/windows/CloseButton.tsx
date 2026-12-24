@@ -1,4 +1,4 @@
-import type { ButtonProps } from "react95";
+import type { ButtonProps } from "react95-tailwind";
 import { WindowButton } from "./WindowButton";
 import { WindowIcon } from "@/components/WindowIcon";
 

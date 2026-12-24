@@ -1,4 +1,4 @@
-import { MenuList, Separator } from "react95";
+import { MenuList, Separator } from "react95-tailwind";
 import { useContext, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAtom } from "jotai";

@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Frame, GroupBox, Hourglass, Radio, TextInput } from "react95";
+import { Frame, GroupBox, Hourglass, Radio, TextInput } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
 import { handleVigenere } from "./utils";

@@ -1,4 +1,4 @@
-import { Avatar } from "react95";
+import { Avatar } from "react95-tailwind";
 
 import styles from "./BlinkingEyesAvatar.module.scss";
 

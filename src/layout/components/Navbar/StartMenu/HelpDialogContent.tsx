@@ -1,7 +1,7 @@
 import { BlinkingEyesAvatar } from "@/components/BlinkingEyesAvatar";
 import { Flex, Text } from "@/components/Styled";
 import { WindowBody } from "@/components/windows/WindowBody";
-import { ScrollView } from "react95";
+import { ScrollView } from "react95-tailwind";
 import styled from "styled-components";
 import { useTranslation } from "react-i18next";
 

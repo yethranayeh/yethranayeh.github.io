@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { Children, Suspense } from "react";
-import { Tabs, Tab, TabBody } from "react95";
+import { Tabs, Tab, TabBody } from "react95-tailwind";
 
 import { Loader } from "@/components/Loader";
 

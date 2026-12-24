@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Radio } from "react95";
+import { Button, Radio } from "react95-tailwind";
 import { useEffect, useState } from "react";
 
 import { WindowBody } from "@/components/windows/WindowBody";

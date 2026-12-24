@@ -1,6 +1,6 @@
 import type { SrcFolder, SrcEntry } from "virtual:source-files";
 import { useEffect, useRef, useState } from "react";
-import { Button, ScrollView } from "react95";
+import { Button, ScrollView } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:source-files";
 import { AddressBar } from "@/components/windows/AddressBar";

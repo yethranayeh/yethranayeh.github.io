@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Frame } from "react95";
+import { Frame } from "react95-tailwind";
 
 import { Flex } from "@/components/Styled";
 

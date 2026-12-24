@@ -50,6 +50,7 @@
 
 @mixin tip-button {
   height: auto !important;
+  min-height: 0 !important;
   width: auto !important;
   padding: 4px 12px !important;
 }

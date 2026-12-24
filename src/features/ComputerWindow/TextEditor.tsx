@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "react95";
+import { Button } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";

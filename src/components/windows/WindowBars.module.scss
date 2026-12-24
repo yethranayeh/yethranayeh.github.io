@@ -61,6 +61,7 @@
 }
 
 .toolbarDivider {
+  box-sizing: content-box;
   width: 2px;
   margin: 2px 3px;
   border-left: 1px solid var(--color-border-dark);
@@ -133,6 +134,7 @@
 /* ── Status bar ───────────────────────────────────────────────────────────── */
 
 .statusBar {
+  box-sizing: content-box;
   display: flex;
   flex: none;
   align-items: stretch;

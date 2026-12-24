@@ -1,4 +1,4 @@
-import type { ButtonProps } from "react95";
+import type { ButtonProps } from "react95-tailwind";
 import type {
   CSSProperties,
   ComponentProps,
@@ -12,7 +12,7 @@ import clsx from "clsx";
 import { Suspense, useContext, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Draggable from "react-draggable";
-import { Window, WindowHeader } from "react95";
+import { Window, WindowHeader } from "react95-tailwind";
 
 import type { WindowLayout, WindowPlacement } from "@/config/windows";
 import { useIsMobile } from "@/hooks/useIsMobile";

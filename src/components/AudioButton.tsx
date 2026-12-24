@@ -1,6 +1,6 @@
-import type { ButtonProps } from "react95";
+import type { ButtonProps } from "react95-tailwind";
 
-import { Button } from "react95";
+import { Button } from "react95-tailwind";
 
 import { playButtonSound } from "@/utils/interactionSounds";
 

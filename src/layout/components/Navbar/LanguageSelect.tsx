@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MenuList, MenuListItem } from "react95";
+import { MenuList, MenuListItem } from "react95-tailwind";
 import { useFloating } from "@floating-ui/react-dom";
 import ClickAwayListener from "react-click-away-listener";
 

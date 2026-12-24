@@ -42,6 +42,7 @@
 }
 
 .site {
+  box-sizing: content-box;
   max-width: 680px;
   min-height: 100%;
   margin: 0 auto;

@@ -30,6 +30,13 @@ body {
   }
 }
 
+// The page's own text style, not the bold and monospace of the library's reset.
+strong,
+kbd,
+pre {
+  font: inherit;
+}
+
 a {
   img {
     &:hover {
