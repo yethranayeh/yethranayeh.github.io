@@ -1,4 +1,11 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type ChangeEventHandler,
+  type KeyboardEventHandler,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 
 import { ImgIcon } from "@/components/ImgIcon";
 
@@ -12,6 +19,12 @@ export interface AddressBarProps {
   icon?: string;
   /** Makes the field editable. Enter submits; returning `false` restores `value`. */
   onSubmit?: (value: string) => boolean;
+  /** Keydown on the editable field, before Enter is handled. Read-only fields ignore it. */
+  onInputKeyDown?: KeyboardEventHandler<HTMLInputElement>;
+  /** Change of the editable field. Read-only fields ignore it. */
+  onInputChange?: ChangeEventHandler<HTMLInputElement>;
+  /** Click on the editable field. Read-only fields ignore it. */
+  onInputClick?: MouseEventHandler<HTMLInputElement>;
   trailing?: ReactNode;
   "aria-label": string;
 }
@@ -22,6 +35,9 @@ export function AddressBar({
   label,
   icon,
   onSubmit,
+  onInputKeyDown,
+  onInputChange,
+  onInputClick,
   trailing,
   "aria-label": ariaLabel,
 }: AddressBarProps) {
@@ -44,9 +60,12 @@ export function AddressBar({
             aria-label={ariaLabel}
             spellCheck={false}
             onKeyDown={(event) => {
+              onInputKeyDown?.(event);
               if (event.key !== "Enter") return;
               if (!onSubmit(event.currentTarget.value)) event.currentTarget.value = value;
             }}
+            onChange={onInputChange}
+            onClick={onInputClick}
           />
         ) : (
           <output className={styles.addressText} aria-label={ariaLabel}>

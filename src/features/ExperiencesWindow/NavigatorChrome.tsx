@@ -1,12 +1,24 @@
-import type { ComponentType, ReactNode, RefObject, SVGProps } from "react";
+import type {
+  ChangeEvent,
+  ComponentType,
+  KeyboardEvent,
+  ReactNode,
+  RefObject,
+  SVGProps,
+} from "react";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar, ToolbarButton, ToolbarDivider } from "@/components/windows/Toolbar";
+import {
+  playTypingEdit,
+  playTypingSound,
+  prepareTypingSound,
+} from "@/utils/interactionSounds";
 
 import ArrowLeft from "pixelarticons/svg/arrow-left.svg?react";
 import ArrowRight from "pixelarticons/svg/arrow-right.svg?react";
@@ -81,6 +93,36 @@ export function NavigatorChrome({
 }: NavigatorChromeProps) {
   const { t } = useTranslation("content");
   const [hovered, setHovered] = useState<string | null>(null);
+  // A key press heard on keydown sets this so the input event that follows stays quiet.
+  const addressKeySoundPlayed = useRef(false);
+
+  const onAddressKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    addressKeySoundPlayed.current = false;
+    const { key } = event;
+    const shortcut =
+      event.metaKey ||
+      ((event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph"));
+    const editingKey =
+      (key.length === 1 || key === "Backspace" || key === "Delete") &&
+      !shortcut &&
+      !event.nativeEvent.isComposing;
+    if (!editingKey) return;
+    playTypingSound(key === " ");
+    addressKeySoundPlayed.current = true;
+  };
+
+  const onAddressChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (addressKeySoundPlayed.current) {
+      addressKeySoundPlayed.current = false;
+      return;
+    }
+    playTypingEdit(event.nativeEvent);
+  };
+
+  const onAddressClick = () => {
+    addressKeySoundPlayed.current = false;
+    void prepareTypingSound();
+  };
 
   useEffect(() => {
     setHovered(null);
@@ -215,6 +257,9 @@ export function NavigatorChrome({
         label={`${t("explorer.location")}:`}
         aria-label={t("explorer.location")}
         onSubmit={nav.goToUrl}
+        onInputKeyDown={onAddressKeyDown}
+        onInputChange={onAddressChange}
+        onInputClick={onAddressClick}
         trailing={<Throbber loading={nav.status === "loading"} />}
       />
 
