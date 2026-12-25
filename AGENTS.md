@@ -128,7 +128,8 @@ Clippy lives in `src/features/Clippy`: `Clippy.tsx` and `ClippyBubble.tsx`; `pla
 tested prototype player and `frameData.ts` holds the frame data from clippy.js. The 39 animation sheets are in
 `public/clippy/` (124x93 canvas, hard pixels), loaded only when needed and used only by `Clippy.tsx`. The rest
 pose shows from the start, and animations start and end in it. With `prefers-reduced-motion` it shows still poses
-only (no idle, no ride). The container keeps `data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect
+only (no idle, no ride). `idle.ts` holds the signs-of-life timing settings and choices, testable without the DOM.
+The container keeps `data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect
 leave him alone. License: `src/features/Clippy/LICENSE.clippy-js`.
 
 ### Routing

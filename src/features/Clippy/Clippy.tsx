@@ -14,6 +14,16 @@ import { playButtonSoundFor } from "@/utils/interactionSounds";
 
 import { ClippyBubble } from "./ClippyBubble";
 import { animations, frame, sheets } from "./frameData";
+import {
+  IDLE_TIMES,
+  bigAtMost,
+  bigDelay,
+  chooseBigMovement,
+  chooseSmallSign,
+  movedEnough,
+  smallDelay,
+} from "./idle";
+import type { Rect } from "./idle";
 import type { ClippySet } from "./player";
 import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
 import styles from "./Clippy.module.scss";
@@ -25,34 +35,9 @@ const factAutoDismissMs = 6000;
 // and context-aware scheduling without arbitrary delays.
 const minIntervalBetweenTipsMs = 5_000;
 const idleCheckMs = 250;
-const firstIdleMs = 12_000;
-const minIdleGapMs = 10_000;
-const randomIdleGapMs = 15_000;
-const idleAtMostMs = 14_000;
 const pointerRestMs = 5_000;
-const nightStartHour = 22;
-const morningHour = 6;
-
-const IDLE_DAY = [
-  "IdleFingerTap",
-  "IdleHeadScratch",
-  "IdleEyeBrowRaise",
-  "IdleSideToSide",
-  "Idle1_1",
-  "IdleAtom",
-  "IdleRopePile",
-  "LookLeft",
-  "LookUpLeft",
-  "LookUp",
-  "LookDown",
-];
-const IDLE_NIGHT = ["IdleSnooze", "IdleSnooze", "IdleSideToSide", "IdleHeadScratch", "LookLeft"];
 
 const clippySet: ClippySet = { frame, sheets, animations };
-
-function pick(list: string[]) {
-  return list[Math.floor(Math.random() * list.length)];
-}
 
 export function Clippy() {
   const { t } = useTranslation("content");
@@ -74,15 +59,35 @@ export function Clippy() {
   const shownFactsRef = useRef<Set<number>>(new Set());
   const lastDismissTimeRef = useRef(0);
 
+  const lastActivityRef = useRef(0);
+  const pointerTravelRef = useRef(0);
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const openedSinceGlanceRef = useRef<string[]>([]);
+  const previousWindowIdsRef = useRef<string[] | null>(null);
+
   const isBubbleVisible = activeTipId !== null || activeFact !== null;
 
   const facts = useMemo(() => t("clippy.facts", { returnObjects: true }) as string[], [t]);
 
   const resetIdleTimer = useCallback(() => {
     setIsIdle(false);
+    lastActivityRef.current = performance.now();
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     idleTimerRef.current = setTimeout(() => setIsIdle(true), idleThresholdMs);
   }, []);
+
+  useEffect(() => {
+    if (previousWindowIdsRef.current === null) {
+      previousWindowIdsRef.current = openWindowIds;
+      return;
+    }
+    for (const id of openWindowIds) {
+      if (!previousWindowIdsRef.current.includes(id)) {
+        openedSinceGlanceRef.current.push(id);
+      }
+    }
+    previousWindowIdsRef.current = openWindowIds;
+  }, [openWindowIds]);
 
   useEffect(() => {
     resetIdleTimer();
@@ -112,17 +117,47 @@ export function Clippy() {
       away: false,
     });
     playerRef.current = player;
+    lastActivityRef.current = performance.now();
+
+    let nextSmallAt: number | null = null;
+    let nextBigAt: number | null = null;
+    let lastBig: string | null = null;
+    const random = Math.random;
+    const scheduleFirst = () => {
+      if (nextSmallAt !== null) return;
+      const now = performance.now();
+      nextSmallAt = now + smallDelay(random, false, true);
+      nextBigAt = now + bigDelay(random);
+    };
 
     if (still) {
       player.setStill(true);
     } else {
-      player.play("Greeting", { priority: PRIORITY.ride, atMost: Infinity });
+      player.play("Greeting", {
+        priority: PRIORITY.ride,
+        atMost: Infinity,
+        onEnd: () => {
+          if (!motionQuery.matches) scheduleFirst();
+        },
+      });
     }
 
     const handleMotionChange = (event: MediaQueryListEvent) => {
       player.setStill(event.matches);
+      if (!event.matches) scheduleFirst();
     };
     motionQuery.addEventListener("change", handleMotionChange);
+
+    const handleWindowPointerMove = (event: PointerEvent) => {
+      const now = performance.now();
+      lastActivityRef.current = now;
+      const last = lastPointerRef.current;
+      if (last) {
+        pointerTravelRef.current += Math.hypot(event.clientX - last.x, event.clientY - last.y);
+      }
+      lastPointerRef.current = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener("pointermove", handleWindowPointerMove, { passive: true });
 
     let hand = { on: false, done: true, since: 0 };
     const handlePointerEnter = (event: PointerEvent) => {
@@ -144,19 +179,8 @@ export function Clippy() {
     canvas.addEventListener("pointerleave", handlePointerLeave);
     canvas.addEventListener("pointermove", handlePointerMove);
 
-    let nextIdle = performance.now() + firstIdleMs;
     const tick = () => {
       const now = performance.now();
-      if (now >= nextIdle) {
-        nextIdle = now + minIdleGapMs + Math.random() * randomIdleGapMs;
-        if (!motionQuery.matches && !document.hidden && !bubbleVisibleRef.current) {
-          const hour = new Date().getHours();
-          player.play(pick(hour >= nightStartHour || hour < morningHour ? IDLE_NIGHT : IDLE_DAY), {
-            priority: PRIORITY.idle,
-            atMost: idleAtMostMs,
-          });
-        }
-      }
       if (
         hand.on &&
         !hand.done &&
@@ -167,11 +191,61 @@ export function Clippy() {
         hand.done = true;
         player.play("LookUpLeft", { cut: true });
       }
+      if (motionQuery.matches || document.hidden || bubbleVisibleRef.current) return;
+      const quiet = now - lastActivityRef.current >= IDLE_TIMES.quietAfter;
+
+      if (nextBigAt !== null && now >= nextBigAt) {
+        if (quiet) {
+          nextBigAt = now + bigDelay(random);
+        } else {
+          const hour = new Date().getHours();
+          const night = hour >= IDLE_TIMES.nightFromHour || hour < IDLE_TIMES.nightUntilHour;
+          const name = chooseBigMovement({ random, night, last: lastBig });
+          const started = player.play(name, { priority: PRIORITY.idle, atMost: bigAtMost(name) });
+          if (started) {
+            lastBig = name;
+            nextBigAt = now + bigDelay(random);
+          }
+        }
+      }
+
+      if (nextSmallAt !== null && now >= nextSmallAt) {
+        const r = canvas.getBoundingClientRect();
+        const him: Rect = { x: r.x, y: r.y, w: r.width, h: r.height };
+        let windowTarget: Rect | null = null;
+        for (let i = openedSinceGlanceRef.current.length - 1; i >= 0; i--) {
+          const id = openedSinceGlanceRef.current[i];
+          const el = document.querySelector<HTMLElement>(
+            '[data-desktop-window="' + CSS.escape(id) + '"]',
+          );
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              windowTarget = { x: rect.x, y: rect.y, w: rect.width, h: rect.height };
+              break;
+            }
+          }
+        }
+        const pointer =
+          movedEnough(pointerTravelRef.current) && lastPointerRef.current
+            ? lastPointerRef.current
+            : null;
+        const sign = chooseSmallSign({ random, him, pointer, window: windowTarget });
+        const started = player.play(sign.animation, { priority: PRIORITY.idle });
+        if (started) {
+          if (sign.kind === "glance") {
+            pointerTravelRef.current = 0;
+            openedSinceGlanceRef.current = [];
+          }
+          nextSmallAt = now + smallDelay(random, quiet);
+        }
+      }
     };
     const timer = window.setInterval(tick, idleCheckMs);
 
     return () => {
       window.clearInterval(timer);
+      window.removeEventListener("pointermove", handleWindowPointerMove);
       canvas.removeEventListener("pointerenter", handlePointerEnter);
       canvas.removeEventListener("pointerleave", handlePointerLeave);
       canvas.removeEventListener("pointermove", handlePointerMove);
