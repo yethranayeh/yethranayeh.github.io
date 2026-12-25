@@ -101,11 +101,13 @@ test("TerminalShell runs virtual file commands, pipes, and redirection", async (
   assert.equal((await shell.execute("cat README.txt", ctx)).stdout.includes("virtual files"), true);
 });
 
-test("projects lists every project with its text", async () => {
+test("projects lists every project with its text and the folder path last", async () => {
   const result = await createShell().execute("projects", context().value);
   assert.equal(result.exitCode, 0, result.stderr);
   for (const name of ["Zinn", "PlayerType", "Sarmal", "Shades of Space"])
     assert.match(result.stdout, new RegExp(`^${name}\n  \\S.+$`, "m"));
+  const lastLine = result.stdout.trimEnd().split("\n").at(-1);
+  assert.ok(lastLine.includes("C:\\My Documents\\Projects"), lastLine);
 });
 
 test("TerminalShell returns shell status for unknown commands and failed conditionals", async () => {

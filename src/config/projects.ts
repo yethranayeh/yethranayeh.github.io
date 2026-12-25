@@ -3,6 +3,9 @@ import type { OpenWindowRequest, TextKey } from "./windows";
 
 import zinnPreview from "./zinn-preview.json";
 
+/** Explorer folder on drive C: that holds one `.url` shortcut per project. */
+export const projectsFolderPath = "C:\\My Documents\\Projects";
+
 /** The Terminal's `projects` command reads this list too, so it loads without the `@/` alias. */
 export interface Project {
   id: string;

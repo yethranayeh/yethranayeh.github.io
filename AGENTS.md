@@ -65,7 +65,8 @@ Jotai for state, i18next for text.
 
 Window state lives in Jotai atoms in `src/stores/window.atom.ts`: the open windows, stacking order, active window,
 focus requests and runtime titles, with actions to add (or restore and raise), remove, activate and minimize a
-window, and to handle taskbar clicks.
+window, and to handle taskbar clicks. The first visit opens Internet Explorer on the Zinn project page, and
+signing in resets the desktop to that window with `resetDesktopWindowsAtom`.
 
 Each window is defined once in `src/config/windows.ts`: id, title and help keys (with their namespace), icons,
 content, size (`layout`) and opening position (`placement`). Open one by its key, for example
@@ -108,10 +109,12 @@ its working-tree text, and without git (such as a `git archive` copy) the build 
 `src/vendor` is left out except `NOTICE*`/`LICENSE*` files, and any `LICENSE*`/`NOTICE*` file opens as text whatever
 its extension. The listing and `source-text.json` share one file set; symlinks and files over 1 MB stay out.
 
-The projects are data: `src/config/projects.ts` lists them for the Projects window, the terminal's `projects`
-command, the browser's project pages and its menus (Links bar, Bookmarks, sidebar and dev tools). Each page's
-layout, colours, heading font, picture and Facts live in `ProjectPageData`. Their pictures are in
-`public/projects/`; `npm run previews:sync` refreshes Zinn's.
+The projects are data: `src/config/projects.ts` lists them for the project pages, the Projects folder on drive
+C: (`C:\My Documents\Projects`, one `.url` shortcut per project), the terminal's `projects` command and the
+browser's menus (Links bar, Bookmarks, sidebar and dev tools). Each page's layout, colours, heading font, picture
+and Facts live in `ProjectPageData`. Their pictures are in `public/projects/`; `npm run previews:sync` refreshes
+Zinn's. The desktop's Projects icon opens the Explorer folder window (window id `projects`, content `computer`
+at `C:\My Documents\Projects`), and the terminal's `open projects` opens the same window.
 
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
 
@@ -127,7 +130,8 @@ worker and visitor files from `src/features/VisitorWorkspace`. Read
 `src/features/TerminalWindow/README.md` before changing it. `open` also accepts Explorer paths on drives `A:`,
 `C:` and `D:`, with drive `D:` reached through the shell context's `openSource` callback and drive `C:` through
 `openCDrive`; `/home/guest` stays unchanged in the Terminal. `open apps` and `open media` open My Computer at
-`C:\Program Files` and `C:\My Documents`. Vendored code is in `src/vendor`; the release evidence and its checks
+`C:\Program Files` and `C:\My Documents`; `open projects` opens the Projects folder at `C:\My Documents\Projects`,
+and the `projects` command ends with that folder path. Vendored code is in `src/vendor`; the release evidence and its checks
 are in `proofs/` and `tools/zinn-release/`.
 
 ### i18n

@@ -38,12 +38,6 @@ export const tips: Tip[] = [
     cooldownMs: COOLDOWN.windowSpecific,
   },
   {
-    id: "projects-open",
-    context: (ids) => ids.includes("projects"),
-    i18nKey: "clippy.tips.projectsOpen",
-    cooldownMs: COOLDOWN.windowSpecific,
-  },
-  {
     id: "idle",
     context: () => true,
     i18nKey: "clippy.tips.idle",

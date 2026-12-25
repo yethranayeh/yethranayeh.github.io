@@ -16,13 +16,15 @@ import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
 
 import styles from "./User.module.scss";
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { soundAtom } from "@/stores/soundAtom";
+import { resetDesktopWindowsAtom } from "@/stores/window.atom";
 
 export function User() {
   const { setIsLoggedIn } = useContext(AuthContext);
   const { t } = useTranslation();
   const [sound] = useAtom(soundAtom);
+  const resetDesktopWindows = useSetAtom(resetDesktopWindowsAtom);
 
   const [isFormError, setIsFormError] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -55,6 +57,7 @@ export function User() {
           onSubmit={(e) => {
             e.preventDefault();
             playLogin();
+            resetDesktopWindows();
             setIsLoggedIn(true);
             setBodyLoadingState("false");
             localStorage.setItem(isLoggedOutKey, "false");

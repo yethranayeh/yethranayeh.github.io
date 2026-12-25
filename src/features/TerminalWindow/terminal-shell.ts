@@ -5,7 +5,7 @@ import { zinnCommand } from "../../../proofs/zinn-shell-bridge/commands-adapter.
 import type { InvocationContext } from "./zinn-client";
 import { VisitorWorkspace, workspacePath, textContent } from "../VisitorWorkspace/workspace";
 import { splash } from "./splash";
-import { projects } from "../../config/projects";
+import { projects, projectsFolderPath } from "../../config/projects";
 import content from "../../i18n/en/content.json";
 import { parseExplorerPath } from "../../utils/explorerPaths";
 
@@ -94,7 +94,7 @@ export class TerminalShell {
           ({ name, teaser }) =>
             `${name}\n${content["project-teasers"][teaser].replace(lines, "  $1\n")}`,
         );
-        return `${list.join("")}\nUse open projects to browse, or zinn to run Zinn.\n`;
+        return `${list.join("")}\nUse open projects to browse, or zinn to run Zinn.\nThe shortcuts are in ${projectsFolderPath}.\n`;
       },
       splash: () => splash,
       open: ({ argv, cwd }) => {

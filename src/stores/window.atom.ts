@@ -3,6 +3,7 @@ import type { Getter, Setter } from "jotai";
 import { atom } from "jotai";
 import { windows as windowDefinitions } from "@/config/windows";
 import type { OpenWindowRequest, WindowDefinition } from "@/config/windows";
+import { projectUrl } from "@/features/ExperiencesWindow/pages";
 
 /** A window that is open or minimized. */
 export type AppWindow = WindowDefinition & {
@@ -15,9 +16,10 @@ export type AppWindow = WindowDefinition & {
 };
 
 const initialWindow: AppWindow = {
-  ...windowDefinitions.projects,
+  ...windowDefinitions.experiences,
   minimized: false,
   cascadeIndex: 0,
+  contentProps: { initialUrl: projectUrl("zinn") },
 };
 
 export const windowsAtom = atom<Array<AppWindow>>([initialWindow]);
@@ -54,6 +56,16 @@ export const windowFocusRequestAtom = atom<WindowFocusRequest>({ windowId: "", v
  * put the current document in the title bar, and the taskbar entry follows it.
  */
 export const windowTitlesAtom = atom<Record<string, string>>({});
+
+/** Puts the desktop back to its first window, as after a fresh visit. */
+export const resetDesktopWindowsAtom = atom(null, (_get, set) => {
+  set(windowsAtom, [initialWindow]);
+  set(windowStackingOrderAtom, [initialWindow.id]);
+  set(activeWindowIdAtom, initialWindow.id);
+  set(alwaysOnTopWindowIdsAtom, new Set<string>());
+  set(windowTitlesAtom, {});
+  set(windowFocusRequestAtom, { windowId: "", version: 0 });
+});
 
 function requestWindowFocus(get: Getter, set: Setter, windowId: string | null) {
   set(activeWindowIdAtom, windowId);
@@ -122,9 +134,10 @@ let launches = 0;
 
 /** Opens a window, or restores and raises it when it is already open. */
 export const addWindowAtom = atom(null, (get, set, request: OpenWindowRequest) => {
-  const { window, props } =
+  const { window, props: requestedProps } =
     typeof request === "string" ? { window: request, props: undefined } : request;
   const definition = typeof window === "string" ? windowDefinitions[window] : window;
+  const props = requestedProps ?? definition.contentProps;
   const windows = get(windowsAtom);
 
   const existing = windows.find((win) => win.id === definition.id);

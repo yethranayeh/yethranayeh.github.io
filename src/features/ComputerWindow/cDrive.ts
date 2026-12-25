@@ -1,4 +1,5 @@
-import { browserBookmarks, pageUrl } from "@/features/ExperiencesWindow/pages";
+import { projects } from "@/config/projects";
+import { browserBookmarks, pageUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
 
 /** Programs a file on drive C: can open. These are window keys in `src/config/windows.ts`. */
 export type CDriveProgramWindow = "winamp" | "terminal" | "experiences" | "vigenereCipher";
@@ -53,6 +54,15 @@ const children: CDriveEntry[] = [
         name: "todo.txt",
         publicPath: "/misc/todo.txt",
         open: { type: "text" },
+      },
+      {
+        kind: "folder",
+        name: "Projects",
+        children: projects.map((project) => ({
+          kind: "file" as const,
+          name: `${project.name}.url`,
+          open: { type: "url" as const, url: projectUrl(project.id) },
+        })),
       },
       {
         kind: "folder",

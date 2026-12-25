@@ -11,7 +11,6 @@
     "imageViewer": "Images open in a window; scroll down tall pictures. Use the title bar buttons to minimize or close.",
     "computer": "Browse drives A:, C: and D:. A: holds your visitor files, shared with Terminal at /home/guest; C: holds the site's own files (My Documents, Program Files, Windows), read-only; D: is the read-only portfolio source. Double-click or press Enter to open an item, or type a path such as A:\\notes. View → Large Icons or Details switches the layout, and in Details click a column header to sort by Name, Size or Type. View → Folders toggles a folder tree on the left (hidden below 768 px); clicking a folder in it opens it, and the tree follows the current folder. On A:, File → Copy disk… keeps a ZIP copy and File → Format… restores the starting files. While a file on D: loads, a small CD turns next to the pointer and the status bar shows the \"Reading drive D:...\" text.",
     "notepad": "A text editor for your visitor files, with one window per file. File → Save (Ctrl+S) keeps your changes in this browser, and File → Download saves a copy to your computer. Portfolio source files open read-only.",
-    "projects": "Click any project to view its details. Use the globe icon to visit the live deployment, or the GitHub icon to browse the source code.",
     "resume": "This is my resume. Scroll down to see my work experience, education, skills, and more.",
     "vigenereCipher": "Enter a message and a secret key phrase, then choose to encrypt or decrypt. The Vigenère cipher uses a repeating key to shift each letter of your message.",
     "videoPlayer": "Use the play, pause, and stop buttons to control playback. Drag the slider to seek through the video.",
@@ -191,7 +190,6 @@
       "helpOpen": "If you have feedback or find a bug, let me know! Your input is valuable.",
       "idle": "Need help? Click the Start menu for navigation tips and shortcuts.",
       "noWindows": "Nothing open? Try checking out my Resume or Projects!",
-      "projectsOpen": "Curious about my projects? {{action}} a project to see the details!",
       "resumeOpen": "Looks like you're reading my resume. Want to know more about my experience?"
     }
   },

@@ -124,7 +124,6 @@ export function Clippy() {
       "first-visit",
       "no-windows",
       "resume-open",
-      "projects-open",
       "help-open",
       "idle",
     ];

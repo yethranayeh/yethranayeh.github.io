@@ -19,10 +19,6 @@ type AnyComponent = ComponentType<any>;
 
 export const windowContent = {
   resume: () => import("@/features/ResumeWindow").then((m) => ({ default: m.ResumeWindow })),
-  projects: () =>
-    import("@/features/ProjectsWindow/ProjectsWindow").then((m) => ({
-      default: m.ProjectsWindow,
-    })),
   computer: () =>
     import("@/features/ComputerWindow/ComputerWindow").then((m) => ({
       default: m.ComputerWindow,
@@ -81,7 +77,6 @@ export interface WindowContentProps {
  * magnitude larger than everything here combined.
  */
 export const lightWindowContent = [
-  "projects",
   "resume",
   "computer",
   "notepad",

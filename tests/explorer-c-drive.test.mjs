@@ -10,7 +10,8 @@ const bundle = await build({
   stdin: {
     contents: `
       export * from "./src/features/ComputerWindow/cDrive.ts";
-      export { browserBookmarks, pageUrl } from "./src/features/ExperiencesWindow/pages.ts";
+      export { browserBookmarks, pageUrl, projectUrl } from "./src/features/ExperiencesWindow/pages.ts";
+      export { projects } from "./src/config/projects.ts";
     `,
     resolveDir: root,
     loader: "ts",
@@ -24,8 +25,16 @@ const bundle = await build({
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].contents).toString(
   "base64",
 )}`;
-const { cDriveRoot, cDriveChildren, cDriveEntryPath, findCDriveEntry, browserBookmarks, pageUrl } =
-  await import(moduleUrl);
+const {
+  cDriveRoot,
+  cDriveChildren,
+  cDriveEntryPath,
+  findCDriveEntry,
+  browserBookmarks,
+  pageUrl,
+  projectUrl,
+  projects,
+} = await import(moduleUrl);
 
 function walk(entries, parentPath = "/") {
   const result = [];
@@ -63,6 +72,13 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
         {
           file: "todo.txt",
           open: { type: "text" },
+        },
+        {
+          folder: "Projects",
+          children: projects.map((project) => ({
+            file: `${project.name}.url`,
+            open: { type: "url", url: projectUrl(project.id) },
+          })),
         },
         {
           folder: "Pictures",
@@ -154,7 +170,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
   const favorites = layout(cDriveChildren)[3].children[1];
   assert.equal(favorites.icon, "favorites");
   assert.equal(favorites.children.length, browserBookmarks.length);
-  const pictures = layout(cDriveChildren)[1].children[1];
+  const pictures = layout(cDriveChildren)[1].children[2];
   assert.equal(pictures.folder, "Pictures");
   assert.deepEqual(
     pictures.children.map((child) => [child.folder ?? child.file, child.icon]),
@@ -215,6 +231,7 @@ test("C: backing-style paths are canonical per entry", () => {
     return entryPath;
   });
   assert.ok(paths.includes("/My Documents/todo.txt"));
+  assert.ok(paths.includes("/My Documents/Projects/Zinn.url"));
   assert.ok(paths.includes("/Program Files/Vigenere Cipher"));
   assert.ok(paths.includes("/Windows/spider.gif"));
   assert.ok(paths.includes("/Windows/Favorites/Blog.url"));
@@ -231,6 +248,10 @@ test("C: lookup is case-insensitive, canonical and undefined when missing", () =
   assert.equal(todo.node.kind, "file");
   assert.equal(todo.node.open.type, "text");
   assert.equal(todo.path, "/My Documents/todo.txt");
+  const zinn = findCDriveEntry("/my documents/projects/ZINN.URL");
+  assert.equal(zinn?.node.kind, "file");
+  assert.equal(zinn?.node.open.type, "url");
+  assert.equal(zinn?.path, "/My Documents/Projects/Zinn.url");
   assert.equal(findCDriveEntry("/Windows/Favorites/blog.url")?.node.name, "Blog.url");
 
   for (const missing of [

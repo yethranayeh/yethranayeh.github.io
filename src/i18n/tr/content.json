@@ -11,7 +11,6 @@
     "imageViewer": "Resimler bir pencerede açılır; uzun resimleri aşağı kaydır. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullan.",
     "computer": "A:, C: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; C: sitenin kendi dosyalarını (My Documents, Program Files, Windows) salt okunur olarak tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir.",
     "notepad": "Ziyaretçi dosyaların için bir metin düzenleyici; her dosya kendi penceresinde açılır. Dosya → Kaydet (Ctrl+S) değişikliklerini bu tarayıcıda saklar, Dosya → İndir bilgisayarına bir kopya kaydeder. Portfolyo kaynak dosyaları salt okunur açılır.",
-    "projects": "Detaylarını görmek için bir projeye tıklayın. Canlı siteyi ziyaret etmek için dünya simgesini, kaynak kodunu incelemek için GitHub simgesini kullanın.",
     "resume": "Bu benim özgeçmişim. İş deneyimimi, eğitimimi, becerilerimi ve daha fazlasını görmek için aşağı kaydırın.",
     "vigenereCipher": "Bir mesaj ve gizli bir anahtar girin, ardından şifreleme veya çözme seçeneğini seçin. Vigenère şifrelemesi, mesajınızdaki her harfi kaydırmak için tekrar eden bir anahtar kullanır.",
     "videoPlayer": "Oynatma, duraklatma ve durdurma düğmelerini kullanarak kontrol edin. Videoda gezinmek için kaydırıcıyı sürükleyin.",
@@ -191,7 +190,6 @@
       "helpOpen": "Geri bildirimin varsa veya bir hata bulursan bana bildir! Senin görüşlerin değerli.",
       "idle": "Yardıma mı ihtiyacın var? Gezinme ipuçları ve kısayollar için Başlat Menüsüne tıkla.",
       "noWindows": "Hiçbir şey açık değil? Özgeçmişime veya projelerime göz at!",
-      "projectsOpen": "Projelerimi merak ediyor musun? Detayları görmek için bir projeye {{action}}!",
       "resumeOpen": "Özgeçmişimi okuyorsun gibi görünüyor. Deneyimlerim hakkında daha fazla bilgi ister misin?"
     }
   },

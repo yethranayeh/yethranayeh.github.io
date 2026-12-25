@@ -1,3 +1,4 @@
+import { projectsFolderPath } from "@/config/projects";
 import type { WindowContentKey, WindowContentProps } from "@/config/windowContent";
 
 /** An i18n key with its namespace, so every caller resolves it to the same text. */
@@ -41,6 +42,8 @@ export interface WindowDefinition {
   fillHeightOnMobile?: boolean;
   /** Defaults to "cascade". */
   placement?: WindowPlacement;
+  /** Props used when the window is opened by key alone. */
+  contentProps?: Record<string, unknown>;
 }
 
 const definitions = {
@@ -55,9 +58,12 @@ const definitions = {
   projects: {
     id: "projects",
     title: "menu:window.projects",
-    icon: "/icon/desktop.ico",
-    content: "projects",
-    help: "content:windowHelp.projects",
+    icon: "/icon/folder.ico",
+    openIcon: "/icon/folder_open.ico",
+    content: "computer",
+    help: "content:windowHelp.computer",
+    layout: { kind: "sized", width: "620px", height: "520px" },
+    contentProps: { initialPath: projectsFolderPath },
   },
   resume: {
     id: "resume",
