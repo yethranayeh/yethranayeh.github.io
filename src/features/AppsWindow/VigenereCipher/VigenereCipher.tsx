@@ -7,7 +7,11 @@ import { handleVigenere } from "./utils";
 import { Flex, Text } from "@/components/Styled";
 import { AudioButton } from "@/components/AudioButton";
 import { WindowBody } from "@/components/windows/WindowBody";
-import { playTypingEdit, prepareTypingSound } from "@/utils/interactionSounds";
+import {
+  playButtonSoundFor,
+  playTypingEdit,
+  prepareTypingSound,
+} from "@/utils/interactionSounds";
 
 import styles from "./VigenereCipher.module.scss";
 
@@ -45,13 +49,19 @@ export function VigenereCipher() {
           label={t("vigenere-cipher.encrypt")}
           checked={method === "encrypt"}
           value="encrpyt"
-          onChange={() => setMethod("encrypt")}
+          onChange={(event) => {
+            setMethod("encrypt");
+            playButtonSoundFor(event.currentTarget);
+          }}
         />
         <Radio
           label={t("vigenere-cipher.decrypt")}
           checked={method === "decrypt"}
           value="decrypt"
-          onChange={() => setMethod("decrypt")}
+          onChange={(event) => {
+            setMethod("decrypt");
+            playButtonSoundFor(event.currentTarget);
+          }}
         />
       </GroupBox>
       <Flex direction="column" gap={4}>

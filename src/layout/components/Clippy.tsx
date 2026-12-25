@@ -1,6 +1,8 @@
 // https://codepen.io/Jemimaabu/pen/BaOLPby
 // TODO: Add easter eggs: hidden interactions (e.g. rapid clicks, secret combos) trigger surprise animations or hidden content
 // TODO: Add mini game: click Clippy to play a tiny game (coin flip, guess the number, rock-paper-scissors)
+import type { KeyboardEvent, MouseEvent } from "react";
+
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue, useStore } from "jotai";
 import { useTranslation } from "react-i18next";
@@ -8,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { addWindowAtom, windowsAtom } from "@/stores/window.atom";
 import { tips } from "@/config/clippyTips";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { playButtonSoundFor } from "@/utils/interactionSounds";
 
 import { ClippyBubble } from "./ClippyBubble";
 import styles from "./Clippy.module.scss";
@@ -192,38 +195,42 @@ export function Clippy() {
     handleDismiss();
   }, [activeTipId, store, handleDismiss]);
 
-  const handleClick = useCallback(() => {
-    if (isBubbleVisible || isTransitioning) {
-      return;
-    }
-
-    const newCount = clickCountRef.current + 1;
-    clickCountRef.current = newCount;
-
-    let factText: string;
-
-    if (newCount === 5) {
-      factText = t("clippy.milestones.click5");
-    } else if (newCount === 10) {
-      factText = t("clippy.milestones.click10");
-    } else if (newCount > 10) {
-      factText = t("clippy.milestones.click11Plus");
-    } else {
-      const availableFacts = facts.map((_, i) => i).filter((i) => !shownFactsRef.current.has(i));
-
-      if (availableFacts.length === 0) {
-        shownFactsRef.current = new Set();
-        const randomIndex = Math.floor(Math.random() * facts.length);
-        factText = facts[randomIndex];
-      } else {
-        const randomIndex = availableFacts[Math.floor(Math.random() * availableFacts.length)];
-        factText = facts[randomIndex];
-        shownFactsRef.current.add(randomIndex);
+  const handleClick = useCallback(
+    (event: MouseEvent<HTMLImageElement> | KeyboardEvent<HTMLImageElement>) => {
+      if (isBubbleVisible || isTransitioning) {
+        return;
       }
-    }
+      playButtonSoundFor(event.currentTarget);
 
-    setActiveFact(factText);
-  }, [isBubbleVisible, isTransitioning, facts, t]);
+      const newCount = clickCountRef.current + 1;
+      clickCountRef.current = newCount;
+
+      let factText: string;
+
+      if (newCount === 5) {
+        factText = t("clippy.milestones.click5");
+      } else if (newCount === 10) {
+        factText = t("clippy.milestones.click10");
+      } else if (newCount > 10) {
+        factText = t("clippy.milestones.click11Plus");
+      } else {
+        const availableFacts = facts.map((_, i) => i).filter((i) => !shownFactsRef.current.has(i));
+
+        if (availableFacts.length === 0) {
+          shownFactsRef.current = new Set();
+          const randomIndex = Math.floor(Math.random() * facts.length);
+          factText = facts[randomIndex];
+        } else {
+          const randomIndex = availableFacts[Math.floor(Math.random() * availableFacts.length)];
+          factText = facts[randomIndex];
+          shownFactsRef.current.add(randomIndex);
+        }
+      }
+
+      setActiveFact(factText);
+    },
+    [isBubbleVisible, isTransitioning, facts, t],
+  );
 
   if (!shouldRender) {
     return null;
@@ -263,7 +270,16 @@ export function Clippy() {
         className={styles.clippy}
         title="Clippy"
         alt="Microsoft Clippy animation"
+        role="button"
+        tabIndex={0}
         onClick={handleClick}
+        onKeyDown={(event) => {
+          if (event.repeat || (event.key !== "Enter" && event.key !== " ")) {
+            return;
+          }
+          event.preventDefault();
+          handleClick(event);
+        }}
         onMouseEnter={() => !isTransitioning && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={() => !isTransitioning && setIsHovered(true)}

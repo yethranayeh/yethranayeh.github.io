@@ -5,7 +5,7 @@ import { playButtonSound } from "@/utils/interactionSounds";
 // The address bar is the only untyped text field the browser renders; the quiz
 // pages only add radio inputs.
 const addressInput = "input:not([type])";
-const clickSurface = `button, a[href], ${addressInput}`;
+const clickSurface = `button, a[href], ${addressInput}, input[type="radio"]`;
 const disabledSurface = ":disabled, [aria-disabled='true']";
 
 type ClickSoundHandlers = Pick<DOMAttributes<HTMLDivElement>, "onClickCapture" | "onKeyDown">;

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Frame, Anchor } from "react95-tailwind";
+import { Frame } from "react95-tailwind";
 
+import { Anchor } from "@/components/Anchor";
 import { Flex } from "@/components/Styled";
 import { SocialLink } from "@/components/SocialLink";
 import { MailLink } from "@/components/MailLink";

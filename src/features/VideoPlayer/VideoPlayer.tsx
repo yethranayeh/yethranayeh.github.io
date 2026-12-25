@@ -9,6 +9,7 @@ import { SVGIcon } from "@/components/SVGIcon";
 import { WindowBody } from "@/components/windows/WindowBody";
 import { useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
+import { playButtonSoundFor } from "@/utils/interactionSounds";
 
 import styles from "./VideoPlayer.module.scss";
 
@@ -107,11 +108,22 @@ export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
           size="sm"
           square
           aria-label={t(playing ? "winamp.pause" : "winamp.play")}
-          onClick={togglePlay}
+          onClick={(event) => {
+            playButtonSoundFor(event.currentTarget);
+            togglePlay();
+          }}
         >
           <SVGIcon Icon={playing ? PauseIcon : PlayIcon} aria-hidden />
         </Button>
-        <Button size="sm" square aria-label={t("winamp.stop")} onClick={handleStop}>
+        <Button
+          size="sm"
+          square
+          aria-label={t("winamp.stop")}
+          onClick={(event) => {
+            playButtonSoundFor(event.currentTarget);
+            handleStop();
+          }}
+        >
           <SVGIcon Icon={StopIcon} aria-hidden />
         </Button>
         <div className={styles.sliderWrap}>
