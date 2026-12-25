@@ -69,7 +69,7 @@ export type WindowContentKey = keyof typeof windowContent;
 /** Props a caller may pass when it opens a window. Content that is not listed takes none. */
 export interface WindowContentProps {
   terminal: { initialCommand: string };
-  /** A folder of the visitor files. */
+  /** An Explorer path such as "A:\\notes" or "D:\\features". */
   computer: { initialPath: string };
   notepad: { path: string; readOnly: boolean };
   experiences: { initialUrl: string };

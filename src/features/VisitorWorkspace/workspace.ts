@@ -53,7 +53,7 @@ export class VisitorWorkspace implements HostFileSystem {
   private changed = false;
   persistence: "saved" | "session" = "session";
   resetGeneration = 0;
-  notice = "Files are available for this session. Export a copy to keep them.";
+  notice = "Files are available for this session. Use Copy disk in My Computer to keep them.";
 
   private seed() {
     return new Map<string, Entry>([
@@ -80,7 +80,8 @@ export class VisitorWorkspace implements HostFileSystem {
       workspace.database.onversionchange = () => workspace.database?.close();
       await workspace.load();
       workspace.persistence = "saved";
-      workspace.notice = "Saved in this browser. Export a copy before clearing browser data.";
+      workspace.notice =
+        "Saved in this browser. Use Copy disk in My Computer before clearing browser data.";
       // Initial documents are committed just like all later file changes.
       await workspace.run(() => {
         workspace.changed = workspace.revision === 0;
@@ -89,7 +90,7 @@ export class VisitorWorkspace implements HostFileSystem {
       // A failed read must never replace an existing saved drive with sample files.
       workspace.database?.close();
       workspace.database = undefined;
-      workspace.notice = `Storage unavailable. Files are session-only. Export a copy before leaving. ${error instanceof Error ? error.message : ""}`;
+      workspace.notice = `Storage unavailable. Files are session-only. Use Copy disk in My Computer before leaving. ${error instanceof Error ? error.message : ""}`;
       workspace.persistence = "session";
     }
     if (workspace.database && typeof BroadcastChannel !== "undefined") {
@@ -182,7 +183,7 @@ export class VisitorWorkspace implements HostFileSystem {
           new Error(
             conflict
               ? "Visitor files changed in another tab. Retry your action."
-              : "Couldn't save visitor files. Changes were rolled back. Export a copy or free browser storage.",
+              : "Couldn't save visitor files. Changes were rolled back. Use Copy disk or free browser storage.",
           ),
         );
     });
@@ -251,7 +252,7 @@ export class VisitorWorkspace implements HostFileSystem {
     if (total > maxTotalBytes || (!old && this.entries.size >= 515))
       fail(
         "EPERM",
-        "Workspace limit reached (20 MB or 512 entries). Export or remove files first.",
+        "Workspace limit reached (20 MB or 512 entries). Use Copy disk or remove files first.",
       );
     this.entries.set(path, { kind: "file", bytes: new Uint8Array(bytes) });
     this.changed = true;

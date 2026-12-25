@@ -15,7 +15,7 @@ npm run lint                # oxlint
 npm run lint:fix            # oxlint with auto-fix
 npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
-npm run test:terminal       # Node tests for the Terminal (tests/terminal-*.test.mjs)
+npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
@@ -84,6 +84,14 @@ window from outside with `closeWindowAtom`, which runs that check;
 a window with props again, for example the Terminal with a second command, reaches the content through
 `useLaunchRequest`.
 
+My Computer (`src/features/ComputerWindow`, window id `computer`) is an Explorer backed by one path model,
+`src/utils/explorerPaths.ts`. Drives come from `explorerDrives`, so do not hardcode backing paths: `A:` is the
+visitor files at `/home/guest` and `D:` is the read-only portfolio source tree at `/`; `C:` joins the drive
+table later. Explorer paths such as `My Computer`, `A:\notes` and `D:\features` map to backing paths, the
+address bar accepts typed Explorer paths, the File menu has Copy disk and Format on `A:`, questions use
+`MessageBox` dialogs, and clicks sound once through the shared `playButtonSound`, `MenuBar` and `MessageBox`
+helpers.
+
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows
 its working-tree text, and without git (such as a `git archive` copy) the build warns and scans `src` instead.
@@ -106,8 +114,10 @@ Window ids are matched in other places (Clippy tips, the terminal's `open` comma
 
 `src/features/TerminalWindow` runs a BashKit shell in ghostty-web, with a pinned public Zinn CLI release in a
 worker and visitor files from `src/features/VisitorWorkspace`. Read
-`src/features/TerminalWindow/README.md` before changing it. Vendored code is in `src/vendor`; the release
-evidence and its checks are in `proofs/` and `tools/zinn-release/`.
+`src/features/TerminalWindow/README.md` before changing it. `open` also accepts Explorer paths on drives `A:`
+and `D:`, with drive `D:` reached through the shell context's `openSource` callback; `/home/guest` stays
+unchanged in the Terminal. Vendored code is in `src/vendor`; the release evidence and its checks are in
+`proofs/` and `tools/zinn-release/`.
 
 ### i18n
 

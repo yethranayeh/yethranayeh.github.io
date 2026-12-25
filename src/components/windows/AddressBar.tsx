@@ -62,6 +62,9 @@ export function AddressBar({
             onKeyDown={(event) => {
               onInputKeyDown?.(event);
               if (event.key !== "Enter") return;
+              // Enter's default activation would land on whatever gets focused next, such as
+              // the default button of a message box this submit opens, and close it at once.
+              event.preventDefault();
               if (!onSubmit(event.currentTarget.value)) event.currentTarget.value = value;
             }}
             onChange={onInputChange}

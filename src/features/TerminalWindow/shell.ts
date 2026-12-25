@@ -4,6 +4,8 @@ export interface ShellContext {
   open: (name: string) => boolean;
   openFile?: (path: string) => void;
   openFolder?: (path: string) => void;
+  /** Opens a path on drive D: (the read-only source tree). Throws when it is missing or cannot be opened. */
+  openSource?: (path: string) => void;
   columns?: number | (() => number);
   zinn: (
     args: string[],

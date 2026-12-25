@@ -198,6 +198,47 @@ test("open <folder> goes to the folder opener, and a binary file is refused", as
   assert.deepEqual(ctx.openedFiles, []);
 });
 
+test("open accepts A: paths case-insensitively and reports missing entries", async () => {
+  useFreshStorage();
+  const workspace = await VisitorWorkspace.open();
+  const shell = new TerminalShell(Bash, workspace);
+  const ctx = context();
+  await shell.execute("mkdir notes", ctx.value);
+
+  const root = await shell.execute("open A:\\", ctx.value);
+  assert.equal(root.exitCode, 0, root.stderr);
+  assert.deepEqual(ctx.openedFolders, [visitorHome]);
+
+  const file = await shell.execute("open a:/readme.txt", ctx.value);
+  assert.equal(file.exitCode, 0, file.stderr);
+  assert.deepEqual(ctx.openedFiles, [`${visitorHome}/README.txt`]);
+
+  const folder = await shell.execute("open 'A:\\notes'", ctx.value);
+  assert.equal(folder.exitCode, 0, folder.stderr);
+  assert.deepEqual(ctx.openedFolders, [visitorHome, `${visitorHome}/notes`]);
+
+  const missing = await shell.execute("open 'A:\\missing'", ctx.value);
+  assert.notEqual(missing.exitCode, 0);
+  assert.match(missing.stderr, /Cannot find/);
+});
+
+test("open sends D: source paths to the source opener", async () => {
+  useFreshStorage();
+  const workspace = await VisitorWorkspace.open();
+  const shell = new TerminalShell(Bash, workspace);
+  const sources = [];
+  const ctx = context({ openSource: (sourcePath) => sources.push(sourcePath) });
+
+  const result = await shell.execute("open 'D:\\features\\Notepad'", ctx.value);
+  assert.equal(result.exitCode, 0, result.stderr);
+  assert.deepEqual(sources, ["/features/Notepad"]);
+
+  const missingCallback = context();
+  const unavailable = await shell.execute("open 'D:\\features'", missingCallback.value);
+  assert.notEqual(unavailable.exitCode, 0);
+  assert.match(unavailable.stderr, /File opening is unavailable/);
+});
+
 test("binary upload reaches TerminalShell intact and duplicate uploads reject without replacing it", async () => {
   useFreshStorage();
   const workspace = await VisitorWorkspace.open();
@@ -296,7 +337,7 @@ test("path normalization cannot expose owner source or write outside the visitor
   assert.equal(
     new TextDecoder()
       .decode(workspace.read(`${visitorHome}/README.txt`))
-      .includes("Portfolio source is a separate"),
+      .includes("separate read-only view"),
     true,
   );
 });

@@ -8,6 +8,9 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad, windows } from "@/config/windows";
+import { formatExplorerPath, placeFromBackingPath } from "@/utils/explorerPaths";
+import { findSourceEntry } from "@/features/ComputerWindow/explorerFiles";
+import { srcTree } from "virtual:source-files";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
@@ -210,7 +213,26 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
             addWindow(openInNotepad(path));
           },
           openFolder: (path) => {
-            addWindow({ window: "computer", props: { initialPath: path } });
+            const explorerPath = formatExplorerPath(
+              placeFromBackingPath("A", path) ?? { kind: "computer" },
+            );
+            addWindow({ window: "computer", props: { initialPath: explorerPath } });
+          },
+          openSource: (path) => {
+            const entry = findSourceEntry(srcTree, path);
+            if (!entry) throw new Error(`Cannot find ${path}`);
+            if (entry.kind === "folder") {
+              const explorerPath = formatExplorerPath({
+                kind: "drive",
+                drive: "D",
+                path: entry.path,
+              });
+              addWindow({ window: "computer", props: { initialPath: explorerPath } });
+              return;
+            }
+            if (!entry.hasText)
+              throw new Error("No program on this computer opens this type of file.");
+            addWindow(openInNotepad(entry.path, { readOnly: true }));
           },
           open: (name) => {
             const id = name === "my computer" ? "computer" : name;

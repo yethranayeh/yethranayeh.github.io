@@ -1,232 +1,447 @@
-import type { SrcFolder, SrcEntry } from "virtual:source-files";
-import { useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { useSetAtom } from "jotai";
-import { Button, MessageBox, ScrollView } from "react95-tailwind";
+import { MessageBox, ScrollView } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:source-files";
+import { AudioButton } from "@/components/AudioButton";
 import { AddressBar } from "@/components/windows/AddressBar";
+import { MenuBar, type MenuItem } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar } from "@/components/windows/Toolbar";
-import { useLaunchRequest } from "@/components/windows/WindowContext";
+import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad } from "@/config/windows";
+import { useWindowTitle } from "@/hooks/useWindowTitle";
 import { addWindowAtom } from "@/stores/window.atom";
-import { playMessageBoxButtonSound } from "@/utils/interactionSounds";
+import {
+  explorerDrives,
+  formatExplorerPath,
+  parentPlace,
+  parseExplorerPath,
+  type DriveLetter,
+  type ExplorerPlace,
+} from "@/utils/explorerPaths";
+import { playButtonSound, playMessageBoxButtonSound } from "@/utils/interactionSounds";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
-import { textContent, visitorHome } from "../VisitorWorkspace/workspace";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
+import { textContent, visitorHome, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
+import {
+  addressIcon,
+  driveDisplay,
+  fileIcon,
+  findSourceEntry,
+  findSourceFolder,
+} from "./explorerFiles";
 import styles from "./ComputerWindow.module.scss";
 
-function findFolder(root: SrcFolder, path: string): SrcFolder {
-  let folder = root;
-  for (const part of path.split("/").filter(Boolean)) {
-    const next = folder.children.find(
-      (entry): entry is SrcFolder => entry.kind === "folder" && entry.name === part,
-    );
-    if (!next) return root;
-    folder = next;
-  }
-  return folder;
+const driveLetters = Object.keys(explorerDrives) as DriveLetter[];
+
+type FileTarget = { drive: DriveLetter; path: string; name: string };
+
+type ExplorerItem =
+  | { kind: "drive"; key: string; name: string; icon: string; drive: DriveLetter }
+  | { kind: "folder"; key: string; name: string; icon: string; place: ExplorerPlace }
+  | { kind: "file"; key: string; name: string; icon: string; file: FileTarget };
+
+type Dialog =
+  | { kind: "copy" }
+  | { kind: "format" }
+  | { kind: "notFound"; value: string }
+  | { kind: "cannotOpen"; name: string }
+  | { kind: "error"; message: string };
+
+type ResolvedVisitorPath =
+  | { kind: "folder"; place: ExplorerPlace }
+  | { kind: "file"; file: FileTarget };
+
+function isCoarsePointer() {
+  return matchMedia("(pointer: coarse)").matches;
 }
 
-type FileItem = { path: string; name: string; folder: boolean; source?: SrcEntry };
+function readVisitorDir(workspace: VisitorWorkspace | undefined, path: string) {
+  if (!workspace) return undefined;
+  try {
+    if (!workspace.exists(path) || workspace.stat(path).type !== "dir") return undefined;
+    return workspace.readDir(path);
+  } catch {
+    return undefined;
+  }
+}
+
+function resolveVisitorPath(
+  workspace: VisitorWorkspace | undefined,
+  path: string,
+): ResolvedVisitorPath | undefined {
+  if (path === visitorHome) {
+    return { kind: "folder", place: { kind: "drive", drive: "A", path: visitorHome } };
+  }
+  if (!workspace || !path.startsWith(`${visitorHome}/`)) return undefined;
+  const segments = path.slice(visitorHome.length + 1).split("/");
+  let current = visitorHome;
+  for (let index = 0; index < segments.length; index++) {
+    const segment = segments[index];
+    if (!segment) return undefined;
+    let entries;
+    try {
+      entries = workspace.readDir(current);
+    } catch {
+      return undefined;
+    }
+    const lower = segment.toLowerCase();
+    const match = entries.find((entry) => entry.name.toLowerCase() === lower);
+    if (!match) return undefined;
+    current = `${current}/${match.name}`;
+    const last = index === segments.length - 1;
+    if (match.type === "dir") {
+      if (last) return { kind: "folder", place: { kind: "drive", drive: "A", path: current } };
+    } else if (last) {
+      return { kind: "file", file: { drive: "A", path: current, name: match.name } };
+    } else {
+      return undefined;
+    }
+  }
+  return undefined;
+}
 
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
+  const { close } = useWindowContext();
   const workspace = useWorkspace();
-  const [drive, setDrive] = useState<"visitor" | "source">("visitor");
-  const [currentPath, setCurrentPath] = useState(visitorHome);
-  const [error, setError] = useState("");
+  const [place, setPlace] = useState<ExplorerPlace>({ kind: "computer" });
+  const [selectedKey, setSelectedKey] = useState<string>();
+  const [dialog, setDialog] = useState<Dialog>();
   const [busy, setBusy] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
 
   useLaunchRequest(() => {
-    if (!initialPath) return;
-    setDrive("visitor");
-    setCurrentPath(initialPath);
-    setError("");
+    const parsed = initialPath ? parseExplorerPath(initialPath) : undefined;
+    if (parsed) setPlace(parsed);
+    setSelectedKey(undefined);
+    setDialog(undefined);
   });
 
-  const path =
-    drive === "visitor" &&
-    (!workspace?.exists(currentPath) || workspace.stat(currentPath).type !== "dir")
-      ? visitorHome
-      : currentPath;
-  const items: FileItem[] =
-    drive === "source"
-      ? findFolder(srcTree, path).children.map((entry) => ({
-          path: entry.path,
-          name: entry.name,
-          folder: entry.kind === "folder",
-          source: entry,
-        }))
-      : (workspace?.readDir(path).map((entry) => ({
-          path: `${path}/${entry.name}`,
-          name: entry.name,
-          folder: entry.type === "dir",
-        })) ?? []);
+  const placeDrive = place.kind === "drive" ? place : undefined;
+  const visitorEntries =
+    placeDrive?.drive === "A" ? readVisitorDir(workspace, placeDrive.path) : undefined;
+  const sourceFolder =
+    placeDrive?.drive === "D" ? findSourceFolder(srcTree, placeDrive.path) : undefined;
+  const visitorPlaceMissing =
+    placeDrive?.drive === "A" && workspace !== undefined && visitorEntries === undefined;
+  const sourcePlaceMissing = placeDrive?.drive === "D" && sourceFolder === undefined;
 
-  function open(item: FileItem) {
-    setError("");
-    if (item.folder) {
-      setCurrentPath(item.path);
+  useEffect(() => {
+    if (place.kind !== "drive") return;
+    if (!visitorPlaceMissing && !sourcePlaceMissing) return;
+    setPlace({ kind: "drive", drive: place.drive, path: explorerDrives[place.drive].root });
+    setSelectedKey(undefined);
+  }, [place, visitorPlaceMissing, sourcePlaceMissing]);
+
+  const driveRoot = placeDrive ? explorerDrives[placeDrive.drive].root : undefined;
+  const folderName =
+    placeDrive && placeDrive.path !== driveRoot
+      ? (placeDrive.path.split("/").filter(Boolean).pop() ?? driveDisplay[placeDrive.drive].name)
+      : undefined;
+  useWindowTitle(
+    place.kind === "computer"
+      ? t("menu:window.myComputer")
+      : (folderName ?? driveDisplay[place.drive].name),
+  );
+
+  const addressValue =
+    place.kind === "computer" ? t("menu:window.myComputer") : formatExplorerPath(place);
+
+  function navigate(next: ExplorerPlace) {
+    setPlace(next);
+    setSelectedKey(undefined);
+  }
+
+  let items: ExplorerItem[];
+  if (place.kind === "computer") {
+    items = driveLetters.map((drive) => ({
+      kind: "drive",
+      key: `drive:${drive}`,
+      name: driveDisplay[drive].name,
+      icon: driveDisplay[drive].icon,
+      drive,
+    }));
+  } else if (place.drive === "A") {
+    const folderPath = place.path;
+    items = (visitorEntries ?? []).map((entry): ExplorerItem => {
+      const itemPath = `${folderPath}/${entry.name}`;
+      return entry.type === "dir"
+        ? {
+            kind: "folder",
+            key: `A:${itemPath}`,
+            name: entry.name,
+            icon: "/icon/folder.ico",
+            place: { kind: "drive", drive: "A", path: itemPath },
+          }
+        : {
+            kind: "file",
+            key: `A:${itemPath}`,
+            name: entry.name,
+            icon: fileIcon(entry.name),
+            file: { drive: "A", path: itemPath, name: entry.name },
+          };
+    });
+  } else {
+    items = (sourceFolder?.children ?? []).map(
+      (entry): ExplorerItem =>
+        entry.kind === "folder"
+          ? {
+              kind: "folder",
+              key: `D:${entry.path}`,
+              name: entry.name,
+              icon: "/icon/folder.ico",
+              place: { kind: "drive", drive: "D", path: entry.path },
+            }
+          : {
+              kind: "file",
+              key: `D:${entry.path}`,
+              name: entry.name,
+              icon: fileIcon(entry.name),
+              file: { drive: "D", path: entry.path, name: entry.name },
+            },
+    );
+  }
+
+  const loading = placeDrive?.drive === "A" && workspace === undefined;
+  const selectedItem = items.find((item) => item.key === selectedKey);
+  const onDriveA = placeDrive?.drive === "A";
+
+  function openFile(file: FileTarget) {
+    if (file.drive === "D") {
+      const entry = findSourceEntry(srcTree, file.path);
+      if (entry?.kind !== "file" || !entry.hasText) {
+        setDialog({ kind: "cannotOpen", name: entry?.name ?? file.name });
+        return;
+      }
+      addWindow(openInNotepad(entry.path, { readOnly: true }));
+      return;
+    }
+    if (!workspace) {
+      setDialog({ kind: "cannotOpen", name: file.name });
       return;
     }
     try {
-      if (item.source?.kind === "file") {
-        if (!item.source.hasText) throw new Error(t("computer.previewUnavailable"));
-        addWindow(openInNotepad(item.path, { readOnly: true }));
-        return;
-      }
-      const bytes = workspace?.read(item.path);
-      if (!bytes) throw new Error(t("computer.previewUnavailable"));
-      // Throws for a file that is not text, so the reason shows here instead of an empty Notepad.
+      const bytes = workspace.read(file.path);
+      // Throws for a file that is not text, so the dialog shows instead of an empty Notepad.
       textContent(bytes);
-      addWindow(openInNotepad(item.path));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't open file.");
+      addWindow(openInNotepad(file.path));
+    } catch {
+      setDialog({ kind: "cannotOpen", name: file.name });
     }
   }
 
-  async function exportFiles() {
+  function openItem(item: ExplorerItem, sound: boolean) {
+    if (sound) playButtonSound();
+    if (item.kind === "drive") {
+      navigate({ kind: "drive", drive: item.drive, path: explorerDrives[item.drive].root });
+    } else if (item.kind === "folder") {
+      navigate(item.place);
+    } else {
+      openFile(item.file);
+    }
+  }
+
+  function resolveTypedPlace(input: string) {
+    const typed = input.trim();
+    const myComputer = t("menu:window.myComputer");
+    const parsed: ExplorerPlace | undefined =
+      typed.toLowerCase() === myComputer.toLowerCase()
+        ? { kind: "computer" }
+        : parseExplorerPath(typed);
+    if (!parsed) return undefined;
+    if (parsed.kind === "computer") return { kind: "place" as const, place: parsed };
+    if (parsed.drive === "A") {
+      const resolved = resolveVisitorPath(workspace, parsed.path);
+      if (!resolved) return undefined;
+      return resolved.kind === "folder"
+        ? { kind: "place" as const, place: resolved.place }
+        : { kind: "file" as const, file: resolved.file };
+    }
+    const entry = findSourceEntry(srcTree, parsed.path);
+    if (!entry) return undefined;
+    if (entry.kind === "folder") {
+      return {
+        kind: "place" as const,
+        place: { kind: "drive", drive: "D", path: entry.path } as const,
+      };
+    }
+    return {
+      kind: "file" as const,
+      file: { drive: "D" as const, path: entry.path, name: entry.name },
+    };
+  }
+
+  function handleAddressSubmit(input: string): boolean {
+    const typed = input.trim();
+    const resolved = resolveTypedPlace(typed);
+    if (!resolved) {
+      setDialog({ kind: "notFound", value: typed });
+      return false;
+    }
+    if (resolved.kind === "place") {
+      navigate(resolved.place);
+      return false;
+    }
+    const parent = parentPlace({
+      kind: "drive",
+      drive: resolved.file.drive,
+      path: resolved.file.path,
+    });
+    if (parent) navigate(parent);
+    openFile(resolved.file);
+    return false;
+  }
+
+  function handleAddressKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== "Escape") return;
+    event.currentTarget.value = addressValue;
+    event.stopPropagation();
+  }
+
+  async function copyDisk() {
     if (!workspace) return;
     setBusy(true);
-    setError("");
     try {
       const bytes = await workspace.run(() => workspaceZip(workspace.files()));
       downloadFile("visitor-files.zip", bytes, "application/zip");
+      setDialog(undefined);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Export failed.");
+      setDialog({ kind: "error", message: err instanceof Error ? err.message : String(err) });
     } finally {
       setBusy(false);
     }
   }
 
+  function formatDisk() {
+    if (!workspace) return;
+    setBusy(true);
+    void workspace
+      .reset()
+      .then(() => {
+        navigate({ kind: "drive", drive: "A", path: visitorHome });
+        setDialog(undefined);
+      })
+      .catch((err: unknown) => {
+        setDialog({ kind: "error", message: err instanceof Error ? err.message : String(err) });
+      })
+      .finally(() => setBusy(false));
+  }
+
+  const fileMenuItems: MenuItem[] = [
+    {
+      label: t("computer.open"),
+      disabled: !selectedItem,
+      onSelect: () => {
+        if (selectedItem) openItem(selectedItem, false);
+      },
+    },
+    { separator: true },
+    ...(onDriveA
+      ? [
+          {
+            label: t("computer.copyDisk"),
+            disabled: !workspace || busy,
+            onSelect: () => setDialog({ kind: "copy" }),
+          },
+          {
+            label: t("computer.format"),
+            disabled: !workspace || busy,
+            onSelect: () => setDialog({ kind: "format" }),
+          },
+          { separator: true as const },
+        ]
+      : []),
+    { label: t("windowControls.close"), onSelect: close },
+  ];
+
+  const parent = parentPlace(place);
+
   return (
     <section className={styles.wrapper} aria-label={t("computer.label")}>
-      <div className={styles.content} inert={resetOpen}>
-        <Toolbar as="nav" aria-label={t("computer.drives")}>
-          <Button
-            size="sm"
-            active={drive === "visitor"}
-            onClick={() => {
-              setDrive("visitor");
-              setCurrentPath(visitorHome);
-              setError("");
-            }}
-          >
-            {t("computer.visitor")}
-          </Button>
-          <Button
-            size="sm"
-            active={drive === "source"}
-            onClick={() => {
-              setDrive("source");
-              setCurrentPath("/");
-              setError("");
-            }}
-          >
-            {t("computer.source")}
-          </Button>
-        </Toolbar>
+      <div className={styles.content} inert={dialog !== undefined}>
+        <MenuBar
+          aria-label={t("computer.menuLabel")}
+          menus={[{ label: t("computer.fileMenu"), items: fileMenuItems }]}
+        />
         <Toolbar>
-          <Button
+          <AudioButton
             size="sm"
             aria-label={t("computer.up")}
-            disabled={path === (drive === "visitor" ? visitorHome : "/")}
-            onClick={() => setCurrentPath(path.slice(0, path.lastIndexOf("/")) || "/")}
+            disabled={!parent}
+            onClick={() => {
+              if (parent) navigate(parent);
+            }}
           >
             ↑
-          </Button>
+          </AudioButton>
           <AddressBar
-            value={drive === "source" ? `Portfolio source${path}` : path}
-            icon="/icon/folder_open.ico"
+            value={addressValue}
+            icon={addressIcon(place)}
             aria-label={t("computer.location")}
+            onSubmit={handleAddressSubmit}
+            onInputKeyDown={handleAddressKeyDown}
           />
         </Toolbar>
-        {drive === "visitor" && (
-          <Toolbar>
-            <Button size="sm" disabled={!workspace || busy} onClick={() => void exportFiles()}>
-              {t("computer.export")}
-            </Button>
-            <Button size="sm" disabled={!workspace || busy} onClick={() => setResetOpen(true)}>
-              {t("computer.reset")}
-            </Button>
-          </Toolbar>
-        )}
         <ScrollView className={styles.scroll}>
           <div className={styles.grid}>
             {items.map((item) => (
               <button
                 type="button"
                 className={styles.file}
-                key={item.path}
-                onDoubleClick={() => open(item)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    open(item);
-                  }
+                key={item.key}
+                data-selected={item.key === selectedKey || undefined}
+                onDoubleClick={() => {
+                  if (!isCoarsePointer()) openItem(item, true);
                 }}
                 onClick={(event) => {
-                  if (event.detail === 0 || matchMedia("(pointer: coarse)").matches) open(item);
+                  setSelectedKey(item.key);
+                  if (event.detail === 0 || (isCoarsePointer() && event.detail <= 1)) {
+                    openItem(item, true);
+                  }
                 }}
-                aria-label={`${item.folder ? t("computer.folder") : t("computer.file")} ${item.name}`}
+                aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
               >
-                <img src={item.folder ? "/icon/folder.ico" : "/icon/book.ico"} alt="" />
+                <img src={item.icon} alt="" />
                 <span>{item.name}</span>
               </button>
             ))}
             {!items.length && (
               <p className={styles.empty}>
-                {workspace ? t("computer.empty") : t("computer.loading")}
+                {loading ? t("computer.loading") : t("computer.empty")}
               </p>
             )}
           </div>
         </ScrollView>
-        {error && (
-          <p role="alert" className={styles.error}>
-            {error}
-          </p>
-        )}
         <StatusBar multiline>
-          {drive === "source" ? (
-            <StatusBar.Cell grow>{t("computer.readOnly")}</StatusBar.Cell>
-          ) : (
-            <>
-              <StatusBar.Cell grow>{t("computer.hint")}</StatusBar.Cell>
-              <StatusBar.Cell grow role="status">
-                {workspace?.notice ?? t("computer.loading")}
-              </StatusBar.Cell>
-            </>
+          <StatusBar.Cell grow>
+            {items.length} {items.length === 1 ? t("computer.object") : t("computer.objects")}
+          </StatusBar.Cell>
+          {placeDrive?.drive === "D" && (
+            <StatusBar.Cell>{t("computer.readOnlyStatus")}</StatusBar.Cell>
+          )}
+          {placeDrive?.drive === "A" && (
+            <StatusBar.Cell grow role="status">
+              {workspace?.notice ?? t("computer.loading")}
+            </StatusBar.Cell>
           )}
         </StatusBar>
       </div>
-      {resetOpen && (
+      {dialog?.kind === "copy" && (
         <MessageBox
           placement="window"
-          title={t("computer.reset")}
-          icon={<img src="/icon/dialog_warning.ico" alt="" />}
-          onCancel={() => setResetOpen(false)}
+          title={t("computer.copyDiskTitle")}
+          icon={<img src="/icon/diskettes_copy.ico" alt="" />}
+          onCancel={() => setDialog(undefined)}
           buttons={[
             {
-              label: t("computer.confirmReset"),
+              label: t("computer.copyButton"),
               disabled: busy,
               onClick: () => {
                 playMessageBoxButtonSound();
-                setBusy(true);
-                void workspace
-                  ?.reset()
-                  .then(() => {
-                    setCurrentPath(visitorHome);
-                    setResetOpen(false);
-                  })
-                  .catch((err: Error) => {
-                    setError(err.message);
-                    setResetOpen(false);
-                  })
-                  .finally(() => setBusy(false));
+                void copyDisk();
               },
             },
             {
@@ -234,12 +449,115 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
               disabled: busy,
               onClick: () => {
                 playMessageBoxButtonSound();
-                setResetOpen(false);
+                setDialog(undefined);
               },
             },
           ]}
         >
-          {t("computer.resetDescription")}
+          <dl className={styles.copyList}>
+            <dt>{t("computer.copyFrom")}</dt>
+            <dd>{driveDisplay.A.name}</dd>
+            <dt>{t("computer.copyTo")}</dt>
+            <dd>{t("computer.copyDestination")}</dd>
+          </dl>
+          <p>{t("computer.copyDescription")}</p>
+        </MessageBox>
+      )}
+      {dialog?.kind === "format" && (
+        <MessageBox
+          placement="window"
+          title={t("computer.formatTitle")}
+          icon={<img src="/icon/dialog_warning.ico" alt="" />}
+          onCancel={() => setDialog(undefined)}
+          buttons={[
+            {
+              label: t("computer.formatButton"),
+              disabled: busy,
+              onClick: () => {
+                playMessageBoxButtonSound();
+                formatDisk();
+              },
+            },
+            {
+              label: t("computer.copyDisk"),
+              disabled: busy,
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setDialog({ kind: "copy" });
+              },
+            },
+            {
+              label: t("computer.cancel"),
+              default: true,
+              disabled: busy,
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setDialog(undefined);
+              },
+            },
+          ]}
+        >
+          <p>{t("computer.formatDescription1")}</p>
+          <p>{t("computer.formatDescription2")}</p>
+        </MessageBox>
+      )}
+      {dialog?.kind === "notFound" && (
+        <MessageBox
+          placement="window"
+          title={t("computer.addressErrorTitle")}
+          icon={<img src="/icon/dialog_error.ico" alt="" />}
+          onCancel={() => setDialog(undefined)}
+          buttons={[
+            {
+              label: t("computer.ok"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setDialog(undefined);
+              },
+            },
+          ]}
+        >
+          <p>{t("computer.addressNotFound", { path: dialog.value })}</p>
+          <p>{t("computer.checkSpelling")}</p>
+        </MessageBox>
+      )}
+      {dialog?.kind === "cannotOpen" && (
+        <MessageBox
+          placement="window"
+          title={dialog.name}
+          icon={<img src="/icon/dialog_error.ico" alt="" />}
+          onCancel={() => setDialog(undefined)}
+          buttons={[
+            {
+              label: t("computer.ok"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setDialog(undefined);
+              },
+            },
+          ]}
+        >
+          <p>{t("computer.cannotOpen", { name: dialog.name })}</p>
+          <p>{t("computer.noProgram")}</p>
+        </MessageBox>
+      )}
+      {dialog?.kind === "error" && (
+        <MessageBox
+          placement="window"
+          title={t("computer.errorTitle")}
+          icon={<img src="/icon/dialog_error.ico" alt="" />}
+          onCancel={() => setDialog(undefined)}
+          buttons={[
+            {
+              label: t("computer.ok"),
+              onClick: () => {
+                playMessageBoxButtonSound();
+                setDialog(undefined);
+              },
+            },
+          ]}
+        >
+          <p>{dialog.message}</p>
         </MessageBox>
       )}
     </section>

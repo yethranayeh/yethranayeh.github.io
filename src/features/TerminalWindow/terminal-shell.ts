@@ -7,6 +7,7 @@ import { VisitorWorkspace, workspacePath, textContent } from "../VisitorWorkspac
 import { splash } from "./splash";
 import { projects } from "../../config/projects";
 import content from "../../i18n/en/content.json";
+import { parseExplorerPath } from "../../utils/explorerPaths";
 
 const home = "/home/guest";
 
@@ -27,7 +28,7 @@ const commandHelp =
     "  zinn import <file>    Import a backup (browser extension)",
     "  about / projects      About this portfolio",
     "  splash                Show the startup screen",
-    "  open <app|file>       Open a desktop app, a text file in Notepad or a folder",
+    "  open <app|file>       Open an app, file or folder (also A:/notes and D:/features)",
     "  download <file>       Save a virtual file to your computer",
     "  history               Show this session's command history",
     "  clear / exit          Clear the screen or close Terminal",
@@ -38,7 +39,7 @@ const commandHelp =
     "Escape: leave editing for the menu  |  Shift+PageUp/PageDown: scrollback",
     "",
     "This shell runs in your browser with its own virtual files.",
-    "My Computer shares /home/guest. Use it to browse, export or reset visitor files.",
+    "My Computer shows /home/guest as drive A:. Its File menu has Copy disk and Format.",
   ].join("\n") + "\n";
 
 export class TerminalShell {
@@ -97,6 +98,42 @@ export class TerminalShell {
       splash: () => splash,
       open: ({ argv, cwd }) => {
         if (argv.length !== 1) throw new Error("Usage: open <app|file>");
+        const place = parseExplorerPath(argv[0]);
+        if (place?.kind === "drive") {
+          if (place.drive === "A") {
+            // Match workspace entries case-insensitively and keep their canonical names.
+            if (place.path !== home && !place.path.startsWith(`${home}/`))
+              throw new Error(`Cannot find ${argv[0]}`);
+            let current = home;
+            let kind: "dir" | "file" = "dir";
+            const segments =
+              place.path === home ? [] : place.path.slice(home.length + 1).split("/");
+            for (const segment of segments) {
+              if (kind !== "dir") throw new Error(`Cannot find ${argv[0]}`);
+              const entry = this.workspace
+                .readDir(current)
+                .find((item) => item.name.toLowerCase() === segment.toLowerCase());
+              if (!entry) throw new Error(`Cannot find ${argv[0]}`);
+              current = `${current}/${entry.name}`;
+              kind = entry.type === "dir" ? "dir" : "file";
+            }
+            const { openFile, openFolder } = this.requireContext();
+            const openPath = kind === "dir" ? openFolder : openFile;
+            if (!openPath) throw new Error("File opening is unavailable.");
+            if (kind === "file") {
+              // Throws for a file that is not text, so the reason shows here instead of an empty Notepad.
+              textContent(this.workspace.read(current));
+            }
+            openPath(current);
+            return "";
+          }
+          if (place.drive === "D") {
+            const { openSource } = this.requireContext();
+            if (!openSource) throw new Error("File opening is unavailable.");
+            openSource(place.path);
+            return "";
+          }
+        }
         const path = workspacePath(argv[0], cwd);
         if (this.workspace.exists(path)) {
           const isFolder = this.workspace.stat(path).type === "dir";
@@ -306,7 +343,7 @@ export class TerminalShell {
           ...new Set([
             ...this.notices,
             ...(this.workspace.persistence === "session"
-              ? ["Visitor files are session-only. Export files in My Computer before leaving."]
+              ? ["Visitor files are session-only. Use Copy disk in My Computer before leaving."]
               : []),
           ]),
         ],
