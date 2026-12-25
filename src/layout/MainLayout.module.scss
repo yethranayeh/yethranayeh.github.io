@@ -21,6 +21,9 @@
   box-sizing: content-box;
   min-height: calc(100svh - variables.$navbar-height);
   padding-top: variables.$navbar-height;
+  // Clips windows dragged past the viewport so they cannot make the page scroll.
+  position: relative;
+  overflow: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {

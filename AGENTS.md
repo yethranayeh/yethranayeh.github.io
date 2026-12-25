@@ -17,6 +17,7 @@ npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs, tests/explorer-c-drive.test.mjs)
 npm run test:clippy         # Node tests for the Clippy player (tests/clippy-*.test.mjs)
+npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)

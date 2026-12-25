@@ -4,6 +4,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { malwareIcon } from "@/config/desktop";
 import type { WindowPlacement } from "@/config/windows";
+import type { WindowArea, WindowBounds, WindowLimits } from "@/utils/windowBounds";
+import { clampWindowPlace, windowBounds } from "@/utils/windowBounds";
+
+import styles from "./Window.module.scss";
 
 type Point = { x: number; y: number };
 
@@ -18,7 +22,40 @@ function findIconGrid(root: HTMLElement) {
   return root.closest("main")?.querySelector<HTMLElement>("[data-desktop-icons]");
 }
 
-function cascadeStart(grid: HTMLElement, area: DOMRect): Point {
+function findTitleBar(root: HTMLElement, isAppChrome: boolean) {
+  return root.querySelector<HTMLElement>(
+    isAppChrome ? "[data-window-drag-handle]" : `.${styles.header}`,
+  );
+}
+
+function measureLimits(root: HTMLElement, isAppChrome: boolean): WindowLimits | undefined {
+  const grid = findIconGrid(root);
+  if (!grid) {
+    return undefined;
+  }
+  const area = grid.getBoundingClientRect();
+  const header = findTitleBar(root, isAppChrome);
+  return {
+    area: { left: area.left, top: area.top, right: area.right, bottom: area.bottom },
+    size: { width: root.offsetWidth, height: root.offsetHeight },
+    titleBarHeight: header
+      ? header.getBoundingClientRect().bottom - root.getBoundingClientRect().top
+      : 0,
+    staysInside: isAppChrome,
+  };
+}
+
+function sameBounds(current: WindowBounds | undefined, next: WindowBounds) {
+  return (
+    current !== undefined &&
+    current.left === next.left &&
+    current.top === next.top &&
+    current.right === next.right &&
+    current.bottom === next.bottom
+  );
+}
+
+function cascadeStart(grid: HTMLElement, area: WindowArea): Point {
   // Layout offsets, because Winamp's desktop effects move the icons on screen. The malware icon
   // sits alone at the right edge.
   const icons = [...grid.querySelectorAll<HTMLElement>("[data-desktop-icon]")]
@@ -32,38 +69,40 @@ function cascadeStart(grid: HTMLElement, area: DOMRect): Point {
   };
 }
 
-/** Moves the window left and up until it fits. One that is too large starts at the top left. */
-function fitInside({ x, y }: Point, root: HTMLElement, area: DOMRect): Point {
-  return {
-    x: Math.max(area.left, Math.min(x, Math.floor(area.right - root.offsetWidth))),
-    y: Math.max(area.top, Math.min(y, Math.floor(area.bottom - root.offsetHeight))),
-  };
-}
-
-function openingPosition(root: HTMLElement, placement: WindowPlacement, cascadeIndex: number) {
+/** Opens with the whole window inside, then keeps the place within the drag bounds too. */
+function openingPosition(
+  root: HTMLElement,
+  placement: WindowPlacement,
+  cascadeIndex: number,
+  limits: WindowLimits,
+): Point {
   const grid = findIconGrid(root);
   if (!grid) {
     return { x: 0, y: 0 };
   }
-  const area = grid.getBoundingClientRect();
+  const area = limits.area;
+  const inside = { ...limits, staysInside: true };
   if (placement === "center") {
     const centered = {
-      x: Math.round(area.left + (area.width - root.offsetWidth) / 2),
-      y: Math.round(area.top + (area.height - root.offsetHeight) / 2),
+      x: Math.round(area.left + (area.right - area.left - limits.size.width) / 2),
+      y: Math.round(area.top + (area.bottom - area.top - limits.size.height) / 2),
     };
-    return fitInside(centered, root, area);
+    return clampWindowPlace(clampWindowPlace(centered, inside), limits);
   }
   const start = cascadeStart(grid, area);
   const offset = (cascadeIndex % cascadeLength) * cascadeOffset;
-  return fitInside({ x: start.x + offset, y: start.y + offset }, root, area);
+  const wanted = { x: start.x + offset, y: start.y + offset };
+  return clampWindowPlace(clampWindowPlace(wanted, inside), limits);
 }
 
 /**
  * Where a window is on the desktop. It is placed once, when `ready` says that it has its size, and
- * `position` is undefined until then. After that only the visitor moves it, except that a window
- * which grows past the edge of the desktop is moved back inside:
- * - "auto" windows until the visitor first moves them, for example when an image loads.
- * - "app" windows always, because they set their own size, also when the viewport shrinks.
+ * `position` is undefined until then. After that the visitor moves it within `bounds`, except that
+ * when the desktop or the window resizes the window is moved back just enough to keep its title bar
+ * reachable (`windowBounds.ts`):
+ * - "always" and unmoved "until-moved" windows keep the whole window inside, for example when an
+ *   image loads or the viewport shrinks.
+ * - moved "until-moved" and "never" windows only keep the title bar reachable.
  */
 export function useWindowPlacement(
   windowRef: RefObject<HTMLElement | null>,
@@ -73,6 +112,7 @@ export function useWindowPlacement(
     ready,
     enabled,
     keepInside,
+    isAppChrome,
   }: {
     placement: WindowPlacement;
     cascadeIndex: number;
@@ -80,29 +120,42 @@ export function useWindowPlacement(
     /** False while the window is minimized or CSS alone positions it. */
     enabled: boolean;
     keepInside: "always" | "until-moved" | "never";
+    isAppChrome: boolean;
   },
 ) {
   const [position, setPosition] = useState<Point>();
+  const [bounds, setBounds] = useState<WindowBounds>();
   const [moved, setMoved] = useState(false);
   const draggingRef = useRef(false);
   const draggedToRef = useRef<Point | undefined>(undefined);
   const placed = position !== undefined;
+  const keepsWhole = keepInside === "always" || (keepInside === "until-moved" && !moved);
 
   useLayoutEffect(() => {
     if (enabled && ready && !placed && windowRef.current) {
-      setPosition(openingPosition(windowRef.current, placement, cascadeIndex));
+      const root = windowRef.current;
+      const limits = measureLimits(root, isAppChrome);
+      setPosition(limits ? openingPosition(root, placement, cascadeIndex, limits) : { x: 0, y: 0 });
+      if (limits) {
+        setBounds(windowBounds(limits));
+      }
     }
-  }, [enabled, ready, placed, windowRef, placement, cascadeIndex]);
+  }, [enabled, ready, placed, windowRef, placement, cascadeIndex, isAppChrome]);
 
-  const followsSize = keepInside === "always" || (keepInside === "until-moved" && !moved);
   useLayoutEffect(() => {
     const root = windowRef.current;
     const grid = root && findIconGrid(root);
-    if (!enabled || !placed || !followsSize || !root || !grid) {
+    if (!enabled || !placed || !root || !grid) {
       return;
     }
 
-    const observer = new ResizeObserver(() => {
+    const refresh = () => {
+      const limits = measureLimits(root, isAppChrome);
+      if (!limits) {
+        return;
+      }
+      const nextBounds = windowBounds(limits);
+      setBounds((current) => (sameBounds(current, nextBounds) ? current : nextBounds));
       if (draggingRef.current) {
         return;
       }
@@ -110,16 +163,21 @@ export function useWindowPlacement(
         if (!current) {
           return current;
         }
-        const next = fitInside(current, root, grid.getBoundingClientRect());
+        const next = clampWindowPlace(current, { ...limits, staysInside: keepsWhole });
         return next.x === current.x && next.y === current.y ? current : next;
       });
-    });
+    };
+
+    const header = findTitleBar(root, isAppChrome);
+    const observer = new ResizeObserver(refresh);
     observer.observe(root);
-    if (keepInside === "always") {
-      observer.observe(grid);
+    observer.observe(grid);
+    if (header) {
+      observer.observe(header);
     }
+    refresh();
     return () => observer.disconnect();
-  }, [enabled, placed, followsSize, keepInside, windowRef]);
+  }, [enabled, placed, keepsWhole, isAppChrome, windowRef]);
 
   const startDrag = () => {
     draggingRef.current = true;
@@ -133,11 +191,14 @@ export function useWindowPlacement(
   // Uses the last move, because the position that react-draggable reports on release can be older.
   const endDrag = () => {
     draggingRef.current = false;
-    if (draggedToRef.current) {
-      setPosition(draggedToRef.current);
-      setMoved(true);
+    const draggedTo = draggedToRef.current;
+    draggedToRef.current = undefined;
+    if (!draggedTo || (position && position.x === draggedTo.x && position.y === draggedTo.y)) {
+      return;
     }
+    setPosition(draggedTo);
+    setMoved(true);
   };
 
-  return { position, startDrag, drag, endDrag };
+  return { position, bounds, startDrag, drag, endDrag };
 }

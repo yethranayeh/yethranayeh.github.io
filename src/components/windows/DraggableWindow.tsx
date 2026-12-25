@@ -108,12 +108,13 @@ export const DraggableWindow = ({
   const [contentMounted, setContentMounted] = useState(false);
   const isSized = layout.kind === "sized";
   const isFixed = isMobile || layout.kind === "fullscreen";
-  const { position, startDrag, drag, endDrag } = useWindowPlacement(windowRef, {
+  const { position, bounds, startDrag, drag, endDrag } = useWindowPlacement(windowRef, {
     placement,
     cascadeIndex,
     ready: contentMounted || isSized,
     enabled: !isFixed && !isMinimized,
     keepInside: isAppChrome ? "always" : isSized ? "never" : "until-moved",
+    isAppChrome,
   });
   const isPlacing = !isFixed && !position;
   const headerIsActive = isActive ?? slotProps?.header?.active ?? true;
@@ -204,7 +205,7 @@ export const DraggableWindow = ({
       onStart={handleDragStart}
       onDrag={(_event, data) => drag(data)}
       onStop={handleDragStop}
-      bounds="main"
+      bounds={bounds}
       handle={isAppChrome ? "[data-window-drag-handle]" : "." + styles.header}
       cancel={
         isAppChrome
