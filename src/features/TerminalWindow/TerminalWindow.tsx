@@ -14,6 +14,7 @@ import { findCDriveEntry } from "@/features/ComputerWindow/cDrive";
 import { openCDriveFile } from "@/features/ComputerWindow/cDriveOpen";
 import { srcTree } from "virtual:source-files";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import { addWindowAtom } from "@/stores/window.atom";
@@ -90,6 +91,8 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
   const isVisible = !isMinimized;
   const hostRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const errorRef = useRef<HTMLPreElement>(null);
+  const transcriptRef = useRef<HTMLPreElement>(null);
   const fallbackRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const terminalRef = useRef<Terminal | undefined>(undefined);
@@ -723,7 +726,13 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
             }}
             hidden={rendererFailed}
           />
-          {rendererFailed && <pre className={styles.error}>{transcript}</pre>}
+          {rendererFailed && (
+            <ScrollArea target={errorRef} className={styles.errorArea}>
+              <pre ref={errorRef} className={styles.error}>
+                {transcript}
+              </pre>
+            </ScrollArea>
+          )}
           {rendererFailed && (
             <form
               className={styles.command}
@@ -781,9 +790,11 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
             },
           ]}
         >
-          <pre tabIndex={0} className={styles.transcript}>
-            {transcript}
-          </pre>
+          <ScrollArea target={transcriptRef}>
+            <pre ref={transcriptRef} tabIndex={0} className={styles.transcript}>
+              {transcript}
+            </pre>
+          </ScrollArea>
         </MessageBox>
       )}
     </section>

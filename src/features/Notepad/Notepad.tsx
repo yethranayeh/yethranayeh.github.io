@@ -3,6 +3,7 @@ import { Button, MessageBox } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { useCloseCheck, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
@@ -250,20 +251,22 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
     >
       <div className={styles.content} inert={question !== undefined}>
         <MenuBar menus={menus} aria-label={t("notepad.menu")} />
-        <textarea
-          ref={textRef}
-          className={styles.text}
-          aria-label={t("notepad.text")}
-          value={isLoaded || problem ? text : t("notepad.loading")}
-          readOnly={!canEdit}
-          spellCheck={false}
-          wrap={wordWrap ? "soft" : "off"}
-          onClick={canEdit ? () => void prepareTypingSound() : undefined}
-          onChange={(event) => {
-            setDraft(event.currentTarget.value);
-            playTypingEdit(event.nativeEvent);
-          }}
-        />
+        <ScrollArea target={textRef} className={styles.textArea}>
+          <textarea
+            ref={textRef}
+            className={styles.text}
+            aria-label={t("notepad.text")}
+            value={isLoaded || problem ? text : t("notepad.loading")}
+            readOnly={!canEdit}
+            spellCheck={false}
+            wrap={wordWrap ? "soft" : "off"}
+            onClick={canEdit ? () => void prepareTypingSound() : undefined}
+            onChange={(event) => {
+              setDraft(event.currentTarget.value);
+              playTypingEdit(event.nativeEvent);
+            }}
+          />
+        </ScrollArea>
         {problem && (
           <div role="alert" className={styles.problem}>
             <p>{problem}</p>

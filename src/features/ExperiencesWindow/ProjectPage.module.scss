@@ -5,6 +5,13 @@
  * CSS custom properties from ProjectPage.tsx, because they belong to each
  * project's data; the bevel is the site's theme.
  */
+.pageArea {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .page {
   width: 100%;
   height: 100%;

@@ -1,8 +1,10 @@
 import type { CSSProperties, MouseEvent } from "react";
+import { useRef } from "react";
 
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import type { Project } from "@/config/projects";
 import { projects } from "@/config/projects";
 import { addWindowAtom } from "@/stores/window.atom";
@@ -19,6 +21,7 @@ interface ProjectPageProps {
 
 export function ProjectPage({ project, onNavigate }: ProjectPageProps) {
   const { t } = useTranslation("content");
+  const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
   const { page, teaser, picture, website, repo, action } = project;
   const { colors } = page;
@@ -142,42 +145,46 @@ export function ProjectPage({ project, onNavigate }: ProjectPageProps) {
 
   if (page.layout === "side") {
     return (
-      <article className={styles.page} style={style}>
-        <div className={styles.layoutSide}>
-          <aside className={styles.side}>
-            <b>{t("project-pages.more")}</b>
-            {otherProjects.map(projectLink)}
-            <div className={styles.sideGap} />
-            {resumeLink}
-            {homeLink}
-          </aside>
-          <div className={styles.main}>
-            <div className={styles.header}>
-              <h1>{project.name}</h1>
+      <ScrollArea target={pageRef} className={styles.pageArea}>
+        <article ref={pageRef} className={styles.page} style={style}>
+          <div className={styles.layoutSide}>
+            <aside className={styles.side}>
+              <b>{t("project-pages.more")}</b>
+              {otherProjects.map(projectLink)}
+              <div className={styles.sideGap} />
+              {resumeLink}
+              {homeLink}
+            </aside>
+            <div className={styles.main}>
+              <div className={styles.header}>
+                <h1>{project.name}</h1>
+              </div>
+              {hero}
+              {body}
             </div>
-            {hero}
-            {body}
           </div>
-        </div>
-      </article>
+        </article>
+      </ScrollArea>
     );
   }
 
   return (
-    <article className={`${styles.page} ${styles.top}`} style={style}>
-      <div className={styles.topCol}>
-        <h1 className={styles.head}>{project.name}</h1>
-      </div>
-      <div className={styles.rule} />
-      <div className={`${styles.topCol} ${styles.topBodyCol}`}>
-        {hero}
-        {body}
-        <div className={styles.more}>
-          {t("project-pages.moreInline")} {otherProjects.map(projectLink)}
-          {resumeLink}
-          {homeLink}
+    <ScrollArea target={pageRef} className={styles.pageArea}>
+      <article ref={pageRef} className={`${styles.page} ${styles.top}`} style={style}>
+        <div className={styles.topCol}>
+          <h1 className={styles.head}>{project.name}</h1>
         </div>
-      </div>
-    </article>
+        <div className={styles.rule} />
+        <div className={`${styles.topCol} ${styles.topBodyCol}`}>
+          {hero}
+          {body}
+          <div className={styles.more}>
+            {t("project-pages.moreInline")} {otherProjects.map(projectLink)}
+            {resumeLink}
+            {homeLink}
+          </div>
+        </div>
+      </article>
+    </ScrollArea>
   );
 }

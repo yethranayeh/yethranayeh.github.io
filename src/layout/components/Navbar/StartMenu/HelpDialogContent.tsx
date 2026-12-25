@@ -30,7 +30,7 @@ const HelpDialogContent = () => {
   return (
     <WindowBody>
       {/* 400 px where the window is as tall as its content (phones), else the rest of the window. */}
-      <ScrollView style={{ flex: "1 1 400px", minHeight: 0 }}>
+      <ScrollView scrollbars="drawn" style={{ flex: "1 1 400px", minHeight: 0 }}>
         <div
           style={{
             background: "#ffffe1",

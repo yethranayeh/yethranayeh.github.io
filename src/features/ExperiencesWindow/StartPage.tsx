@@ -1,8 +1,10 @@
 import type { MouseEvent } from "react";
+import { useRef } from "react";
 
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { projects } from "@/config/projects";
 import { addWindowAtom } from "@/stores/window.atom";
 
@@ -18,6 +20,7 @@ interface StartPageProps {
 
 export function StartPage({ onNavigate }: StartPageProps) {
   const { t } = useTranslation("content");
+  const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
 
   const follow = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -47,97 +50,109 @@ export function StartPage({ onNavigate }: StartPageProps) {
   );
 
   return (
-    <article className={styles.page}>
-      <div className={styles.inner}>
-        <h1>{t("explorer.home.title")}</h1>
-        <p className={styles.tagline}>{t("explorer.home.tagline")}</p>
+    <ScrollArea target={pageRef} className={styles.pageArea}>
+      <article ref={pageRef} className={styles.page}>
+        <div className={styles.inner}>
+          <h1>{t("explorer.home.title")}</h1>
+          <p className={styles.tagline}>{t("explorer.home.tagline")}</p>
 
-        <hr />
+          <hr />
 
-        <h2 className={styles.projectsHeading}>{t("explorer.home.projects")}</h2>
-        <table className={styles.list}>
-          <thead>
-            <tr>
-              <th scope="col">{t("explorer.home.picture")}</th>
-              <th scope="col">{t("explorer.home.project")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {projects.map((project) => {
-              const href = projectUrl(project.id);
-              const onClick = follow(projectPage(project.id));
-              return (
-                <tr key={project.id}>
-                  <td>
-                    <a className={styles.pictureLink} href={href} data-href={href} onClick={onClick}>
-                      <img
-                        className={styles.picture}
-                        src={project.picture.src}
-                        alt={project.picture.alt}
-                        width={project.picture.width}
-                        height={project.picture.height}
-                      />
-                    </a>
-                  </td>
-                  <td>
-                    <b>
-                      <a className={styles.nameLink} href={href} data-href={href} onClick={onClick}>
-                        {project.name}
+          <h2 className={styles.projectsHeading}>{t("explorer.home.projects")}</h2>
+          <table className={styles.list}>
+            <thead>
+              <tr>
+                <th scope="col">{t("explorer.home.picture")}</th>
+                <th scope="col">{t("explorer.home.project")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {projects.map((project) => {
+                const href = projectUrl(project.id);
+                const onClick = follow(projectPage(project.id));
+                return (
+                  <tr key={project.id}>
+                    <td>
+                      <a
+                        className={styles.pictureLink}
+                        href={href}
+                        data-href={href}
+                        onClick={onClick}
+                      >
+                        <img
+                          className={styles.picture}
+                          src={project.picture.src}
+                          alt={project.picture.alt}
+                          width={project.picture.width}
+                          height={project.picture.height}
+                        />
                       </a>
-                    </b>
-                    <br />
-                    {t(`project-teasers.${project.teaser}`)}
-                  </td>
-                </tr>
+                    </td>
+                    <td>
+                      <b>
+                        <a
+                          className={styles.nameLink}
+                          href={href}
+                          data-href={href}
+                          onClick={onClick}
+                        >
+                          {project.name}
+                        </a>
+                      </b>
+                      <br />
+                      {t(`project-teasers.${project.teaser}`)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+
+          <h2>{t("explorer.home.experiences")}</h2>
+          <p className={styles.small}>{t("explorer.home.experiencesTagline")}</p>
+          <p className={styles.small}>{t("explorer.home.intro")}</p>
+          <p className={styles.small}>{t("explorer.home.aboutBody")}</p>
+
+          <ul>
+            {experiences.map((item) => {
+              const page: Page = { kind: "experience", slug: item.slug };
+              const href = experienceHref(item.slug);
+              return (
+                <li key={item.slug}>
+                  {item.slug === featured?.slug && (
+                    <span className={styles.badge}>{t("explorer.home.new")}</span>
+                  )}
+                  <a href={href} data-href={href} onClick={follow(page)}>
+                    {item.title}
+                  </a>{" "}
+                  <span className={styles.blurb}>— {blurb(item.slug)}</span>{" "}
+                  {item.credit && (
+                    <span className={styles.credit}>
+                      ({t("explorer.credit", { name: item.credit })})
+                    </span>
+                  )}
+                </li>
               );
             })}
-          </tbody>
-        </table>
+          </ul>
 
-        <h2>{t("explorer.home.experiences")}</h2>
-        <p className={styles.small}>{t("explorer.home.experiencesTagline")}</p>
-        <p className={styles.small}>{t("explorer.home.intro")}</p>
-        <p className={styles.small}>{t("explorer.home.aboutBody")}</p>
-
-        <ul>
-          {experiences.map((item) => {
-            const page: Page = { kind: "experience", slug: item.slug };
-            const href = experienceHref(item.slug);
-            return (
-              <li key={item.slug}>
-                {item.slug === featured?.slug && (
-                  <span className={styles.badge}>{t("explorer.home.new")}</span>
-                )}
-                <a href={href} data-href={href} onClick={follow(page)}>
-                  {item.title}
-                </a>{" "}
-                <span className={styles.blurb}>— {blurb(item.slug)}</span>{" "}
-                {item.credit && (
-                  <span className={styles.credit}>
-                    ({t("explorer.credit", { name: item.credit })})
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <h2>{t("explorer.home.about")}</h2>
-        <p className={styles.copy}>{t("help-dialog.information-body")}</p>
-        <p className={styles.links}>
-          {resumeLink}
-          {" | "}
-          {blogLink}
-        </p>
-
-        <div className={styles.footer}>
-          <p className={styles.small}>
-            {t("explorer.home.visitor")} <span className={styles.counter}>000314</span>
+          <h2>{t("explorer.home.about")}</h2>
+          <p className={styles.copy}>{t("help-dialog.information-body")}</p>
+          <p className={styles.links}>
+            {resumeLink}
+            {" | "}
+            {blogLink}
           </p>
-          <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
-          <p className={styles.address}>~alper/</p>
+
+          <div className={styles.footer}>
+            <p className={styles.small}>
+              {t("explorer.home.visitor")} <span className={styles.counter}>000314</span>
+            </p>
+            <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
+            <p className={styles.address}>~alper/</p>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </ScrollArea>
   );
 }

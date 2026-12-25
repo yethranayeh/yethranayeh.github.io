@@ -1,12 +1,22 @@
 @use "../styles/mixins.scss";
 
+.frameArea {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
 .frame {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .iframe {
-  width: 21.5cm;
+  width: 100%;
   height: calc(30cm * 2);
 }
 
@@ -21,6 +31,10 @@
   }
 
   // Fill the height left between the link and the footer.
+  .frameArea {
+    flex: 1 1 auto;
+  }
+
   .frame {
     display: flex;
     flex: 1 1 auto;

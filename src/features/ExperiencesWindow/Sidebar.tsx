@@ -1,4 +1,7 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+
+import { ScrollArea } from "@/components/windows/ScrollArea";
 
 import { experiences } from "./experiences";
 import { blogPage, homePage, pageKey, pageTitle, projectBookmarks } from "./pages";
@@ -13,6 +16,7 @@ interface SidebarProps {
 
 export function Sidebar({ nav }: SidebarProps) {
   const { t } = useTranslation("content");
+  const paneRef = useRef<HTMLDivElement>(null);
   const rows: Array<{ page: Page; label: string; icon: string }> = [
     { page: homePage, label: t("explorer.homePage"), icon: "/icon/internet_explorer.ico" },
     ...projectBookmarks.map((bookmark) => ({
@@ -29,21 +33,23 @@ export function Sidebar({ nav }: SidebarProps) {
   ];
 
   return (
-    <div className={styles.indexPane}>
-      <div className={styles.indexList}>
-        {rows.map((row) => (
-          <button
-            key={row.label}
-            type="button"
-            className={styles.indexRow}
-            data-active={pageKey(nav.page) === pageKey(row.page) ? "" : undefined}
-            onClick={() => nav.navigate(row.page)}
-          >
-            <img src={row.icon} className={styles.pageIcon} alt="" />
-            <span>{row.label}</span>
-          </button>
-        ))}
+    <ScrollArea target={paneRef} className={styles.indexArea}>
+      <div ref={paneRef} className={styles.indexPane}>
+        <div className={styles.indexList}>
+          {rows.map((row) => (
+            <button
+              key={row.label}
+              type="button"
+              className={styles.indexRow}
+              data-active={pageKey(nav.page) === pageKey(row.page) ? "" : undefined}
+              onClick={() => nav.navigate(row.page)}
+            >
+              <img src={row.icon} className={styles.pageIcon} alt="" />
+              <span>{row.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    </ScrollArea>
   );
 }

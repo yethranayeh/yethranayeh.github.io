@@ -102,9 +102,14 @@
 
 /* ── Sidebar ──────────────────────────────────────────────────────────────── */
 
+.indexArea {
+  display: flex;
+  flex: none;
+  min-height: 0;
+}
+
 .indexPane {
   box-sizing: content-box;
-  flex: none;
   width: 206px;
   min-width: 150px;
   max-width: 380px;

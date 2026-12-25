@@ -16,6 +16,7 @@ import { AudioButton } from "@/components/AudioButton";
 import { DiscLoader } from "@/components/DiscLoader";
 import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type MenuItem } from "@/components/windows/MenuBar";
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar } from "@/components/windows/Toolbar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
@@ -241,6 +242,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const workspace = useWorkspace();
   const isMobile = useIsMobile();
   const treeRef = useRef<HTMLUListElement>(null);
+  const treePaneRef = useRef<HTMLElement>(null);
   const sourceTextLoading = useAtomValue(sourceTextLoadingAtom);
   const sourceLoading = sourceTextLoading > 0;
   const [showReadDisc, setShowReadDisc] = useState(false);
@@ -788,24 +790,26 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         </Toolbar>
         <div className={styles.body}>
           {showTree && !isMobile && (
-            <nav className={styles.treePane} aria-label={t("computer.folders")}>
-              <TreeView
-                ref={treeRef}
-                className={styles.tree}
-                tree={treeNodes}
-                expanded={expanded}
-                selected={currentId}
-                onNodeSelect={(_event, id) => {
-                  const parsed = parseExplorerPath(id);
-                  if (!parsed) return;
-                  navigate(parsed);
-                  playButtonSound();
-                }}
-                onNodeToggle={(_event, ids) => setExpanded(ids)}
-              />
-            </nav>
+            <ScrollArea target={treePaneRef} className={styles.treeScroll}>
+              <nav ref={treePaneRef} className={styles.treePane} aria-label={t("computer.folders")}>
+                <TreeView
+                  ref={treeRef}
+                  className={styles.tree}
+                  tree={treeNodes}
+                  expanded={expanded}
+                  selected={currentId}
+                  onNodeSelect={(_event, id) => {
+                    const parsed = parseExplorerPath(id);
+                    if (!parsed) return;
+                    navigate(parsed);
+                    playButtonSound();
+                  }}
+                  onNodeToggle={(_event, ids) => setExpanded(ids)}
+                />
+              </nav>
+            </ScrollArea>
           )}
-          <ScrollView className={styles.scroll}>
+          <ScrollView scrollbars="drawn" className={styles.scroll}>
             {view === "icons" ? (
               <div className={styles.grid}>
                 {items.map((item) => (

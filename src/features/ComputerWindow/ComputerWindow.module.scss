@@ -77,11 +77,17 @@
   padding-top: 3px;
 }
 
-.treePane {
-  box-sizing: border-box;
+.treeScroll {
   flex: none;
   width: min(206px, 33%);
   min-height: 0;
+  display: flex;
+}
+
+.treePane {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
   padding: 4px;
   overflow: auto;
   background: var(--color-canvas);

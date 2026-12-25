@@ -1,3 +1,10 @@
+.pageArea {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .page {
   --quiz-page-background: #d7d5eb;
   --quiz-site-border: #58759a;
@@ -29,9 +36,8 @@
   --quiz-card-padding: 14px 12px 16px;
   --quiz-question-margin: 10px 0;
 
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
+  width: 100%;
+  height: 100%;
   overflow: auto;
   padding: 12px 16px;
   background: var(--quiz-page-background);
