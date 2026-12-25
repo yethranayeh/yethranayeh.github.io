@@ -72,6 +72,7 @@ const definitions = {
     content: "resume",
     help: "content:windowHelp.resume",
     layout: { kind: "auto", width: "22.7cm" },
+    fillHeightOnMobile: true,
   },
   terminal: {
     id: "terminal",
