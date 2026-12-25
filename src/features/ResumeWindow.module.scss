@@ -17,7 +17,9 @@
 
 .iframe {
   width: 100%;
-  height: calc(30cm * 2);
+  // The page inside is 21 cm wide. Its height is two A4 pages and the language links.
+  min-width: 21cm;
+  height: 61.5cm;
 }
 
 @include mixins.media-max-md {

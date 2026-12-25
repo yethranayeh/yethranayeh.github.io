@@ -71,7 +71,7 @@ const definitions = {
     icon: "/icon/user_card.ico",
     content: "resume",
     help: "content:windowHelp.resume",
-    layout: { kind: "auto", width: "22.7cm" },
+    layout: { kind: "auto", width: "23.4cm" },
     fillHeightOnMobile: true,
   },
   terminal: {
