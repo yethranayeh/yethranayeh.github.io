@@ -533,6 +533,8 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         return t("computer.typeAudio", { ext: extension });
       case "program":
         return t("computer.typeProgram");
+      case "shortcut":
+        return t("computer.typeShortcut");
       case "other":
         return extension ? t("computer.typeOther", { ext: extension }) : t("computer.typeFile");
     }

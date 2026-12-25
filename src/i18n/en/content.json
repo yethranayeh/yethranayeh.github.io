@@ -380,6 +380,7 @@
     "typePicture": "{{ext}} Image",
     "typeAudio": "{{ext}} Audio",
     "typeProgram": "Application",
+    "typeShortcut": "Internet Shortcut",
     "typeOther": "{{ext}} File",
     "typeFile": "File",
     "sizeKb": "{{value}} KB",

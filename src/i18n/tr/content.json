@@ -380,6 +380,7 @@
     "typePicture": "{{ext}} Görüntüsü",
     "typeAudio": "{{ext}} Ses Dosyası",
     "typeProgram": "Uygulama",
+    "typeShortcut": "İnternet Kısayolu",
     "typeOther": "{{ext}} Dosyası",
     "typeFile": "Dosya",
     "sizeKb": "{{value}} KB",

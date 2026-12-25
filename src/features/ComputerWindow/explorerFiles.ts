@@ -22,13 +22,14 @@ const pictureExtensions = new Set([
 ]);
 const soundExtensions = new Set(["mp3", "wav", "ogg", "aac", "m4a", "flac"]);
 const programExtensions = new Set(["exe", "com", "bat", "cmd"]);
+const shortcutExtensions = new Set(["url"]);
 
 export function fileExtension(name: string): string {
   const dot = name.lastIndexOf(".");
   return dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
 }
 
-export type FileTypeKind = "text" | "picture" | "sound" | "program" | "other";
+export type FileTypeKind = "text" | "picture" | "sound" | "program" | "shortcut" | "other";
 
 /** Kind of a file by its extension. */
 export function fileTypeKind(name: string): FileTypeKind {
@@ -37,6 +38,7 @@ export function fileTypeKind(name: string): FileTypeKind {
   if (pictureExtensions.has(extension)) return "picture";
   if (soundExtensions.has(extension)) return "sound";
   if (programExtensions.has(extension)) return "program";
+  if (shortcutExtensions.has(extension)) return "shortcut";
   return "other";
 }
 
@@ -51,6 +53,8 @@ export function fileIcon(name: string): string {
       return "/icon/file_sound.ico";
     case "program":
       return "/icon/file_program.ico";
+    case "shortcut":
+      return "/icon/internet_document.ico";
     case "other":
       return "/icon/file_other.ico";
   }
@@ -65,6 +69,7 @@ export type ExplorerTypeKind =
   | "picture"
   | "sound"
   | "program"
+  | "shortcut"
   | "other";
 
 /** Classifies an Explorer item: drives by letter, folders, or a file by its extension. */
