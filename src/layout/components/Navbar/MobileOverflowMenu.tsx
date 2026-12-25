@@ -17,6 +17,7 @@ import { ImgIcon } from "@/components/ImgIcon";
 import { SVGIcon } from "@/components/SVGIcon";
 import { soundAtom } from "@/stores/soundAtom";
 import { playButtonSound } from "@/utils/interactionSounds";
+import { CurrentTime } from "./CurrentTime";
 
 import styles from "./MobileOverflowMenu.module.scss";
 
@@ -75,6 +76,8 @@ export function MobileOverflowMenu() {
       <button
         ref={refs.setReference}
         className={styles.button}
+        aria-label={t("overflowMenu")}
+        aria-expanded={isMenuOpen}
         onClick={() => {
           playButtonSound();
           setIsMenuOpen(!isMenuOpen);
@@ -85,6 +88,12 @@ export function MobileOverflowMenu() {
       {isMenuOpen && (
         <ClickAwayListener onClickAway={() => setIsMenuOpen(false)}>
           <MenuList ref={refs.setFloating} style={floatingStyles}>
+            <MenuListItem>
+              <CurrentTime />
+            </MenuListItem>
+
+            <Separator />
+
             <MenuListItem
               onClick={() => {
                 playButtonSound();

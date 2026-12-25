@@ -20,6 +20,21 @@
     overflow-x: hidden;
     gap: variables.$spacing-2 !important;
   }
+
+  @include mixins.media-max-sm {
+    scrollbar-width: none;
+    scroll-snap-type: none;
+    touch-action: pan-x;
+    overscroll-behavior: contain;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    & > button {
+      scroll-snap-align: none;
+    }
+  }
 }
 
 .button {
@@ -32,6 +47,15 @@
   @include mixins.media-min-sm {
     flex: 0 1 auto;
     max-width: 200px;
+  }
+
+  @include mixins.media-max-sm {
+    flex: none;
+    gap: 6px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 100%;
+    padding: 0 6px;
   }
 
   img {

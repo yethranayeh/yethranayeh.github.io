@@ -8,6 +8,7 @@
   },
   "loading": "Loading",
   "password": "Password",
+  "overflowMenu": "Menu",
   "sound": {
     "on": "Sound On",
     "off": "Sound Off"

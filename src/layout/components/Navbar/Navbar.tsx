@@ -13,6 +13,7 @@ import { MobileOverflowMenu } from "./MobileOverflowMenu";
 import styles from "./Navbar.module.scss";
 
 const trayStyle = { height: 35, display: "flex", alignItems: "center" } as const;
+const mobileTrayStyle = { height: 44, display: "flex", alignItems: "center" } as const;
 
 export const Navbar = () => {
   const biggerThanSm = useMediaQuery("sm");
@@ -39,9 +40,8 @@ export const Navbar = () => {
               </Flex>
             </Frame>
           ) : (
-            <Frame variant="well" style={trayStyle}>
-              <Flex gap={2} align="center" style={{ padding: "0 8px" }}>
-                <CurrentTime />
+            <Frame variant="well" style={mobileTrayStyle}>
+              <Flex gap={2} align="center" style={{ padding: "0 2px" }}>
                 <MobileOverflowMenu />
               </Flex>
             </Frame>

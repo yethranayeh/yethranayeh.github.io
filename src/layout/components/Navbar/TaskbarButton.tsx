@@ -9,9 +9,17 @@ interface TaskbarButtonProps {
   onClick: () => void;
   isActive?: boolean;
   iconSrc?: string;
+  showText?: boolean;
 }
 
-export function TaskbarButton({ windowId, onClick, isActive, iconSrc, text }: TaskbarButtonProps) {
+export function TaskbarButton({
+  windowId,
+  onClick,
+  isActive,
+  iconSrc,
+  text,
+  showText = true,
+}: TaskbarButtonProps) {
   return (
     <AudioButton
       active={isActive}
@@ -19,9 +27,10 @@ export function TaskbarButton({ windowId, onClick, isActive, iconSrc, text }: Ta
       onClick={onClick}
       className={styles.button}
       title={text}
+      aria-label={text}
     >
       {iconSrc && <ImgIcon src={iconSrc} />}
-      <span className={styles.text}>{text}</span>
+      {showText && <span className={styles.text}>{text}</span>}
     </AudioButton>
   );
 }
