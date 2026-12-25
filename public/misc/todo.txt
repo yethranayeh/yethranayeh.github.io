@@ -1,0 +1,8 @@
+TODO
+
+[x] move the website to a new server
+[x] new logo!!
+[ ] defrag C:
+[ ] finish the projects folder
+[ ] do something about 1158 unread e-mails
+[ ] finish the waiting drafts in blog

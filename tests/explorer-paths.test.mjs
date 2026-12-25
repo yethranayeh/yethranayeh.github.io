@@ -27,13 +27,15 @@ const {
 const computer = { kind: "computer" };
 const drive = (letter, backing) => ({ kind: "drive", drive: letter, path: backing });
 
-test("drive table has only A and D, and C: or unknown drives do not parse yet", () => {
-  assert.deepEqual(Object.keys(explorerDrives), ["A", "D"]);
+test("drive table lists A, C and D, and C: parses while unknown drives stay invalid", () => {
+  assert.deepEqual(Object.keys(explorerDrives), ["A", "C", "D"]);
   assert.equal(explorerDrives.A.root, "/home/guest");
+  assert.equal(explorerDrives.C.root, "/");
   assert.equal(explorerDrives.D.root, "/");
-  assert.equal(parseExplorerPath("C:"), undefined);
-  assert.equal(parseExplorerPath("c:/Windows"), undefined);
+  assert.deepEqual(parseExplorerPath("C:"), drive("C", "/"));
+  assert.deepEqual(parseExplorerPath("c:/Windows"), drive("C", "/Windows"));
   assert.equal(parseExplorerPath("Z:\\"), undefined);
+  assert.equal(parseExplorerPath("B:"), undefined);
 });
 
 test("My Computer names and empty input parse to computer, format back, and have no parent", () => {
@@ -45,10 +47,13 @@ test("My Computer names and empty input parse to computer, format back, and have
   assert.equal(parentPlace(computer), undefined);
 });
 
-test("A: and D: map to backing paths and round-trip in both directions", () => {
+test("A:, C: and D: map to backing paths and round-trip in both directions", () => {
   const cases = [
     ["A:\\", "A", "/home/guest"],
     ["A:\\notes", "A", "/home/guest/notes"],
+    ["C:\\", "C", "/"],
+    ["C:\\Windows\\Media", "C", "/Windows/Media"],
+    ["C:\\My Documents\\todo.txt", "C", "/My Documents/todo.txt"],
     ["D:\\", "D", "/"],
     ["D:\\features\\Notepad", "D", "/features/Notepad"],
     ["A:\\My Notes\\read me.txt", "A", "/home/guest/My Notes/read me.txt"],
@@ -87,6 +92,8 @@ test("dot segments resolve and .. above the drive root is rejected", () => {
   assert.equal(parseExplorerPath("A:\\.."), undefined);
   assert.equal(parseExplorerPath("A:\\notes\\..\\.."), undefined);
   assert.equal(parseExplorerPath("D:\\..\\x"), undefined);
+  assert.equal(parseExplorerPath("C:\\.."), undefined);
+  assert.deepEqual(parseExplorerPath("C:\\Windows\\.\\Media"), drive("C", "/Windows/Media"));
 });
 
 test("malformed and unknown Explorer paths are rejected", () => {
@@ -128,10 +135,11 @@ test("placeFromBackingPath enforces drive roots, nesting and containment", () =>
   assert.equal(placeFromBackingPath("A", "/home/guests"), undefined);
   assert.equal(placeFromBackingPath("A", "/home/guest/../x"), undefined);
   assert.equal(placeFromBackingPath("A", "/home/guest\0"), undefined);
+  assert.deepEqual(placeFromBackingPath("C", "/"), drive("C", "/"));
+  assert.deepEqual(placeFromBackingPath("C", "/Windows"), drive("C", "/Windows"));
+  assert.equal(placeFromBackingPath("C", "Windows"), undefined);
   assert.equal(placeFromBackingPath("D", "features/Notepad"), undefined);
   assert.equal(placeFromBackingPath("D", "/../x"), undefined);
-  assert.equal(placeFromBackingPath("C", "/"), undefined);
-  assert.equal(placeFromBackingPath("C", "/Windows"), undefined);
 });
 
 test("formatExplorerPath emits canonical strings and rejects invalid places with RangeError", () => {
@@ -142,7 +150,8 @@ test("formatExplorerPath emits canonical strings and rejects invalid places with
   );
   assert.equal(formatExplorerPath(drive("D", "/features/Notepad/")), "D:\\features\\Notepad");
   assert.equal(formatExplorerPath(drive("D", "/")), "D:\\");
-  assert.throws(() => formatExplorerPath(drive("C", "/")), RangeError);
+  assert.equal(formatExplorerPath(drive("C", "/")), "C:\\");
+  assert.equal(formatExplorerPath(drive("C", "/Windows/Media/")), "C:\\Windows\\Media");
   assert.throws(() => formatExplorerPath(drive("A", "/etc")), RangeError);
   assert.throws(() => formatExplorerPath(drive("A", "/home/guests")), RangeError);
   assert.throws(() => formatExplorerPath(drive("A", "home/guest")), RangeError);
@@ -158,7 +167,8 @@ test("parentPlace walks up to My Computer and returns undefined for invalid plac
   assert.deepEqual(parentOf("D:\\"), computer);
   assert.equal(formatExplorerPath(parentOf("D:\\features\\Notepad")), "D:\\features");
   assert.equal(formatExplorerPath(parentOf("D:\\features")), "D:\\");
-  assert.equal(parentPlace(drive("C", "/")), undefined);
+  assert.deepEqual(parentOf("C:\\"), computer);
+  assert.equal(formatExplorerPath(parentOf("C:\\Windows\\Media")), "C:\\Windows");
   assert.equal(parentPlace(drive("A", "/etc")), undefined);
   assert.equal(parentPlace(drive("A", "/home/guest/../x")), undefined);
   assert.equal(parentPlace(drive("A", "home/guest")), undefined);

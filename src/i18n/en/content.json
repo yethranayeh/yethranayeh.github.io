@@ -6,12 +6,10 @@
   "base-url": "C:\\Users",
   "windowHelp": {
     "dismiss": "Got it",
-    "apps": "Available applications you can launch inside this operating system. Double-click or press Enter to open an app.",
     "experiences": "A small browser for my projects and interactive experiences. The home page starts with the projects and lists the experiences below them, with links to my resume and my blog in About. Click a link on the home page, in the Links bar or on a project page, use View → Sidebar for a permanent index, and Back/Forward to move through what you have opened.",
     "generic": "Use the buttons in the title bar to minimize or close this window.",
-    "media": "Double-click a file or select it and press Enter. Audio opens in Winamp, videos in the Video Player, and images in the Image Viewer.",
     "imageViewer": "View images in full window. Use the title bar buttons to minimize or close.",
-    "computer": "Browse drives A: and D:. A: holds your visitor files, shared with Terminal at /home/guest; D: is the read-only portfolio source. Double-click or press Enter to open an item, or type a path such as A:\\notes. View → Large Icons or Details switches the layout, and in Details click a column header to sort by Name, Size or Type. View → Folders toggles a folder tree on the left (hidden below 768 px); clicking a folder in it opens it, and the tree follows the current folder. On A:, File → Copy disk… keeps a ZIP copy and File → Format… restores the starting files. While a file on D: loads, a small CD turns next to the pointer and the status bar shows the \"Reading drive D:...\" text.",
+    "computer": "Browse drives A:, C: and D:. A: holds your visitor files, shared with Terminal at /home/guest; C: holds the site's own files (My Documents, Program Files, Windows), read-only; D: is the read-only portfolio source. Double-click or press Enter to open an item, or type a path such as A:\\notes. View → Large Icons or Details switches the layout, and in Details click a column header to sort by Name, Size or Type. View → Folders toggles a folder tree on the left (hidden below 768 px); clicking a folder in it opens it, and the tree follows the current folder. On A:, File → Copy disk… keeps a ZIP copy and File → Format… restores the starting files. While a file on D: loads, a small CD turns next to the pointer and the status bar shows the \"Reading drive D:...\" text.",
     "notepad": "A text editor for your visitor files, with one window per file. File → Save (Ctrl+S) keeps your changes in this browser, and File → Download saves a copy to your computer. Portfolio source files open read-only.",
     "projects": "Click any project to view its details. Use the globe icon to visit the live deployment, or the GitHub icon to browse the source code.",
     "resume": "This is my resume. Scroll down to see my work experience, education, skills, and more.",
@@ -166,7 +164,6 @@
       "tap": "Tap"
     },
     "actions": {
-      "openCipher": "Open Cipher",
       "openResume": "Open Resume",
       "showHelp": "Show Help",
       "viewTechStack": "View Tech Stack"
@@ -190,7 +187,6 @@
       "click11Plus": "Still going? I respect that."
     },
     "tips": {
-      "appsOpen": "Try the Vigenère Cipher to encrypt and decrypt secret messages!",
       "firstVisit": "Welcome! {{action}} an icon on the desktop to get started.",
       "helpOpen": "If you have feedback or find a bug, let me know! Your input is valuable.",
       "idle": "Need help? Click the Start menu for navigation tips and shortcuts.",
@@ -380,6 +376,7 @@
     "columnType": "Type",
     "typeFolder": "File Folder",
     "typeDriveA": "3½-Inch Floppy Disk",
+    "typeDriveC": "Local Disk",
     "typeDriveD": "CD-ROM Disc",
     "typeText": "Text Document",
     "typePicture": "{{ext}} Image",

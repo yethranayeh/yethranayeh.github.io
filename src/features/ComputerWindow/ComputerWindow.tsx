@@ -48,6 +48,16 @@ import {
   sortExplorerEntries,
   type ExplorerSortColumn,
 } from "./explorerFiles";
+import {
+  cDriveEntryPath,
+  cDriveRoot,
+  findCDriveEntry,
+  type CDriveEntry,
+  type CDriveFile,
+  type CDriveFolder,
+  type CDriveProgramWindow,
+} from "./cDrive";
+import { openCDriveFile } from "./cDriveOpen";
 import styles from "./ComputerWindow.module.scss";
 
 const driveLetters = Object.keys(explorerDrives) as DriveLetter[];
@@ -57,7 +67,7 @@ type FileTarget = { drive: DriveLetter; path: string; name: string };
 type ExplorerItem =
   | { kind: "drive"; key: string; name: string; icon: string; drive: DriveLetter }
   | { kind: "folder"; key: string; name: string; icon: string; place: ExplorerPlace }
-  | { kind: "file"; key: string; name: string; icon: string; file: FileTarget; size: number };
+  | { kind: "file"; key: string; name: string; icon: string; file: FileTarget; size?: number };
 
 type Dialog =
   | { kind: "copy" }
@@ -138,6 +148,62 @@ function visitorFolderNodes(
     });
   }
   return nodes;
+}
+
+function cDriveFolderNodes(folder: CDriveFolder, currentId: string): TreeLeaf<string>[] {
+  const nodes: TreeLeaf<string>[] = [];
+  for (const entry of folder.children) {
+    if (entry.kind !== "folder") continue;
+    const path = cDriveEntryPath(entry);
+    if (path === undefined) continue;
+    const id = formatExplorerPath({ kind: "drive", drive: "C", path });
+    const children = cDriveFolderNodes(entry, currentId);
+    const icon =
+      entry.icon === "favorites"
+        ? "/icon/folder_favorites.ico"
+        : id === currentId
+          ? "/icon/folder_open.ico"
+          : "/icon/folder.ico";
+    nodes.push({
+      id,
+      label: entry.name,
+      icon: <img src={icon} alt="" />,
+      items: children.length ? children : undefined,
+    });
+  }
+  return nodes;
+}
+
+const programIcons: Record<CDriveProgramWindow, string> = {
+  winamp: "/icon/winamp.svg",
+  terminal: "/icon/terminal.svg",
+  experiences: "/icon/internet_explorer.ico",
+  vigenereCipher: "/icon/program.ico",
+};
+
+function cDriveItem(entry: CDriveEntry, path: string): ExplorerItem {
+  if (entry.kind === "folder") {
+    return {
+      kind: "folder",
+      key: `C:${path}`,
+      name: entry.name,
+      icon: entry.icon === "favorites" ? "/icon/folder_favorites.ico" : "/icon/folder.ico",
+      place: { kind: "drive", drive: "C", path },
+    };
+  }
+  return {
+    kind: "file",
+    key: `C:${path}`,
+    name: entry.name,
+    icon: cDriveFileIcon(entry),
+    file: { drive: "C", path, name: entry.name },
+  };
+}
+
+function cDriveFileIcon(entry: CDriveFile): string {
+  return entry.open.type === "program"
+    ? programIcons[entry.open.window]
+    : fileIcon(entry.name);
 }
 
 function sourceFolderNodes(folder: SrcFolder, currentId: string): TreeLeaf<string>[] {
@@ -226,16 +292,19 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     placeDrive?.drive === "A" ? readVisitorDir(workspace, placeDrive.path) : undefined;
   const sourceFolder =
     placeDrive?.drive === "D" ? findSourceFolder(srcTree, placeDrive.path) : undefined;
+  const cFolder =
+    placeDrive?.drive === "C" ? findCDriveEntry(placeDrive.path)?.node : undefined;
   const visitorPlaceMissing =
     placeDrive?.drive === "A" && workspace !== undefined && visitorEntries === undefined;
   const sourcePlaceMissing = placeDrive?.drive === "D" && sourceFolder === undefined;
+  const cPlaceMissing = placeDrive?.drive === "C" && cFolder?.kind !== "folder";
 
   useEffect(() => {
     if (place.kind !== "drive") return;
-    if (!visitorPlaceMissing && !sourcePlaceMissing) return;
+    if (!visitorPlaceMissing && !sourcePlaceMissing && !cPlaceMissing) return;
     setPlace({ kind: "drive", drive: place.drive, path: explorerDrives[place.drive].root });
     setSelectedKey(undefined);
-  }, [place, visitorPlaceMissing, sourcePlaceMissing]);
+  }, [place, visitorPlaceMissing, sourcePlaceMissing, cPlaceMissing]);
 
   // Keep the tree open down to the current folder without collapsing user-expanded branches.
   useEffect(() => {
@@ -301,7 +370,9 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           items:
             drive === "A"
               ? visitorFolderNodes(workspace, root, currentId)
-              : sourceFolderNodes(srcTree, currentId),
+              : drive === "C"
+                ? cDriveFolderNodes(cDriveRoot, currentId)
+                : sourceFolderNodes(srcTree, currentId),
         };
       }),
     },
@@ -342,6 +413,12 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             size: entry.size ?? 0,
           };
     });
+  } else if (place.drive === "C") {
+    const folder = cFolder?.kind === "folder" ? cFolder : undefined;
+    items = (folder?.children ?? []).flatMap((entry) => {
+      const entryPath = cDriveEntryPath(entry);
+      return entryPath === undefined ? [] : [cDriveItem(entry, entryPath)];
+    });
   } else {
     items = (sourceFolder?.children ?? []).map(
       (entry): ExplorerItem =>
@@ -369,6 +446,15 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const onDriveA = placeDrive?.drive === "A";
 
   function openFile(file: FileTarget) {
+    if (file.drive === "C") {
+      const entry = findCDriveEntry(file.path);
+      if (entry?.node.kind !== "file") {
+        setDialog({ kind: "cannotOpen", name: file.name });
+        return;
+      }
+      openCDriveFile(entry, addWindow);
+      return;
+    }
     if (file.drive === "D") {
       const entry = findSourceEntry(srcTree, file.path);
       if (entry?.kind !== "file" || !entry.hasText) {
@@ -413,12 +499,23 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   }
 
   function typeLabel(item: ExplorerItem): string {
+    if (item.kind === "file" && item.file.drive === "C") {
+      const entry = findCDriveEntry(item.file.path);
+      if (
+        entry?.node.kind === "file" &&
+        (entry.node.open.type === "program" || entry.node.open.type === "batch")
+      ) {
+        return t("computer.typeProgram");
+      }
+    }
     const extension = fileExtension(item.name).toUpperCase();
     switch (explorerTypeKind(item)) {
       case "folder":
         return t("computer.typeFolder");
       case "driveA":
         return t("computer.typeDriveA");
+      case "driveC":
+        return t("computer.typeDriveC");
       case "driveD":
         return t("computer.typeDriveD");
       case "text":
@@ -435,7 +532,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   }
 
   function sizeLabel(item: ExplorerItem): string {
-    if (item.kind !== "file") return "";
+    if (item.kind !== "file" || item.size === undefined) return "";
     const value = Math.max(1, Math.ceil(item.size / 1024));
     return t("computer.sizeKb", { value: value.toLocaleString(i18n.language) });
   }
@@ -464,6 +561,20 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       return resolved.kind === "folder"
         ? { kind: "place" as const, place: resolved.place }
         : { kind: "file" as const, file: resolved.file };
+    }
+    if (parsed.drive === "C") {
+      const found = findCDriveEntry(parsed.path);
+      if (!found) return undefined;
+      if (found.node.kind === "folder") {
+        return {
+          kind: "place" as const,
+          place: { kind: "drive", drive: "C", path: found.path } as const,
+        };
+      }
+      return {
+        kind: "file" as const,
+        file: { drive: "C" as const, path: found.path, name: found.node.name },
+      };
     }
     const entry = findSourceEntry(srcTree, parsed.path);
     if (!entry) return undefined;
@@ -748,7 +859,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           <StatusBar.Cell grow>
             {items.length} {items.length === 1 ? t("computer.object") : t("computer.objects")}
           </StatusBar.Cell>
-          {placeDrive?.drive === "D" && (
+          {(placeDrive?.drive === "C" || placeDrive?.drive === "D") && (
             <StatusBar.Cell>{t("computer.readOnlyStatus")}</StatusBar.Cell>
           )}
           {placeDrive?.drive === "A" && (

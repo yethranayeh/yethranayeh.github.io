@@ -35,12 +35,12 @@ function loadedSource(path: string) {
   return text === undefined ? undefined : fromText(text);
 }
 
-export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
+export function Notepad({ path, readOnly, url }: WindowContentProps["notepad"]) {
   const { t } = useTranslation("content");
   const { isActive, close } = useWindowContext();
   const workspace = useWorkspace();
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const [file, setFile] = useState(() => (readOnly ? loadedSource(path) : undefined));
+  const [file, setFile] = useState(() => (readOnly && !url ? loadedSource(path) : undefined));
   const [draft, setDraft] = useState(file?.text ?? "");
   const [downloadFailed, setDownloadFailed] = useState(false);
   const [error, setError] = useState("");
@@ -48,7 +48,7 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
   const [wordWrap, setWordWrap] = useState(true);
   const [question, setQuestion] = useState<"close" | "reload">();
 
-  const name = path.split("/").pop()!;
+  const name = path.split(/[\\/]/).pop()!;
   const isLoaded = file !== undefined;
   const dirty = isLoaded && draft !== file.text;
   const canEdit = isLoaded && !readOnly && !busy;
@@ -84,7 +84,13 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
   useEffect(() => {
     if (!readOnly || isLoaded || downloadFailed) return;
     let closed = false;
-    loadSourceText(path).then(
+    const load = url
+      ? fetch(url).then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+      : loadSourceText(path);
+    load.then(
       (text) => {
         if (closed) return;
         setFile(fromText(text));
@@ -97,7 +103,7 @@ export function Notepad({ path, readOnly }: WindowContentProps["notepad"]) {
     return () => {
       closed = true;
     };
-  }, [readOnly, isLoaded, downloadFailed, path]);
+  }, [readOnly, isLoaded, downloadFailed, path, url]);
 
   // Without unsaved text the window follows the file. A file that is gone leaves its last text.
   useEffect(() => {

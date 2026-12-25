@@ -6,8 +6,6 @@
     "start": "Başlat"
   },
   "window": {
-    "apps": "Uygulamalar",
-    "media": "Medya",
     "projects": "Projeler",
     "resume": "Özgeçmiş",
     "videoPlayer": "Video Oynatıcı",
@@ -16,7 +14,6 @@
     "terminal": "Terminal",
     "experiences": "Internet Explorer",
     "loveLetter": "LOVE-LETTER-FOR-YOU.TXT",
-    "winamp": "Winamp",
-    "atomBat": "ATOM.BAT"
+    "winamp": "Winamp"
   }
 }

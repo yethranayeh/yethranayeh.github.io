@@ -20,8 +20,6 @@ const LIMIT_TOTAL = 60 * 1024;
 const prefixes = [
   "ProjectsWindow-",
   "ResumeWindow-",
-  "AppsWindow-",
-  "MediaWindow-",
   "ComputerWindow-",
   "Notepad-",
   "ExperiencesWindow-",

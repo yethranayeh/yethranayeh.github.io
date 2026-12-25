@@ -28,7 +28,7 @@ const commandHelp =
     "  zinn import <file>    Import a backup (browser extension)",
     "  about / projects      About this portfolio",
     "  splash                Show the startup screen",
-    "  open <app|file>       Open an app, file or folder (also A:/notes and D:/features)",
+    "  open <app|file>       Open an app, file or folder (also A:/notes, C:/Windows and D:/features)",
     "  download <file>       Save a virtual file to your computer",
     "  history               Show this session's command history",
     "  clear / exit          Clear the screen or close Terminal",
@@ -39,7 +39,8 @@ const commandHelp =
     "Escape: leave editing for the menu  |  Shift+PageUp/PageDown: scrollback",
     "",
     "This shell runs in your browser with its own virtual files.",
-    "My Computer shows /home/guest as drive A:. Its File menu has Copy disk and Format.",
+    "My Computer shows /home/guest as drive A:, the site's own files as drive C: and the read-only",
+    "source as drive D:. Its File menu has Copy disk and Format on A:.",
   ].join("\n") + "\n";
 
 export class TerminalShell {
@@ -133,6 +134,12 @@ export class TerminalShell {
             openSource(place.path);
             return "";
           }
+          if (place.drive === "C") {
+            const { openCDrive } = this.requireContext();
+            if (!openCDrive) throw new Error("File opening is unavailable.");
+            openCDrive(place.path);
+            return "";
+          }
         }
         const path = workspacePath(argv[0], cwd);
         if (this.workspace.exists(path)) {
@@ -147,7 +154,7 @@ export class TerminalShell {
           openPath(path);
         } else if (!this.requireContext().open(argv[0].toLowerCase()))
           throw new Error(
-            "Usage: open <file> or open projects|resume|apps|media|computer|terminal",
+            "Usage: open <file>, a path on A:, C: or D:, or open projects|resume|apps|media|computer|terminal",
           );
         return "";
       },

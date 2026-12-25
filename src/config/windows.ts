@@ -1,4 +1,3 @@
-import type { PublicFile } from "virtual:public-files";
 import type { WindowContentKey, WindowContentProps } from "@/config/windowContent";
 
 /** An i18n key with its namespace, so every caller resolves it to the same text. */
@@ -67,22 +66,6 @@ const definitions = {
     content: "resume",
     help: "content:windowHelp.resume",
     layout: { kind: "auto", width: "22.7cm" },
-  },
-  apps: {
-    id: "apps",
-    title: "menu:window.apps",
-    icon: "/icon/folder.ico",
-    openIcon: "/icon/folder_open.ico",
-    content: "apps",
-    help: "content:windowHelp.apps",
-  },
-  media: {
-    id: "media",
-    title: "menu:window.media",
-    icon: "/icon/folder-media.svg",
-    openIcon: "/icon/folder-media-open.svg",
-    content: "media",
-    help: "content:windowHelp.media",
   },
   terminal: {
     id: "terminal",
@@ -166,17 +149,16 @@ export type OpenWindowRequest =
   | { window: MediaViewerWindow; props: PropsOf<MediaViewerContent> }
   | { window: NotepadWindow; props: PropsOf<"notepad"> };
 
-/** Programs listed in the Apps window. */
-export const programWindows: WindowKey[] = ["vigenereCipher"];
-
 /** One window per image or video file. */
+export type MediaViewerSource = { name: string; path: string; kind: "image" | "video" };
+
 export function mediaViewerWindow(
-  entry: PublicFile,
+  source: MediaViewerSource,
   { fullscreen = false }: { fullscreen?: boolean } = {},
 ): MediaViewerWindow {
-  const isImage = entry.mediaType === "image";
+  const isImage = source.kind === "image";
   return {
-    id: `media:${entry.path}`,
+    id: `media:${source.path}`,
     title: isImage ? "menu:window.imageViewer" : "menu:window.videoPlayer",
     icon: "/icon/media-player.svg",
     content: isImage ? "imageViewer" : "videoPlayer",
@@ -188,7 +170,7 @@ export function mediaViewerWindow(
 /** Opens a text file in Notepad, one window per file: a visitor file, or a read-only source file. */
 export function openInNotepad(
   path: string,
-  { readOnly = false }: { readOnly?: boolean } = {},
+  { readOnly = false, url }: { readOnly?: boolean; url?: string } = {},
 ): OpenWindowRequest {
   return {
     window: {
@@ -200,6 +182,6 @@ export function openInNotepad(
       layout: { kind: "sized", width: "640px", height: "480px", minHeight: 260, resizable: true },
       fillHeightOnMobile: true,
     },
-    props: { path, readOnly },
+    props: { path, readOnly, ...(url === undefined ? {} : { url }) },
   };
 }

@@ -5,8 +5,6 @@ export const desktopWindows: WindowKey[] = [
   "computer",
   "projects",
   "resume",
-  "apps",
-  "media",
   "terminal",
   "experiences",
   "winamp",
@@ -17,13 +15,6 @@ interface DesktopFile {
   title: TextKey;
   icon: string;
 }
-
-/** Desktop batch file that opens Terminal with the startup splash. It has no window of its own. */
-export const atomBatIcon: DesktopFile = {
-  id: "atom-bat",
-  title: "menu:window.atomBat",
-  icon: "/icon/batch.ico",
-};
 
 /** Desktop file that starts the easter egg directly. It has no window of its own. */
 export const malwareIcon: DesktopFile = {

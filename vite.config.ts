@@ -29,7 +29,6 @@ export default defineConfig({
       },
     },
     publicFilesPlugin({
-      publicDir: path.resolve(__dirname, "public"),
       srcDir: path.resolve(__dirname, "src"),
       rootDir: __dirname,
     }),

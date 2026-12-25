@@ -1,0 +1,186 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+import { test } from "node:test";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const bundle = await build({
+  stdin: {
+    contents: `
+      export * from "./src/features/ComputerWindow/cDrive.ts";
+      export { browserBookmarks, pageUrl } from "./src/features/ExperiencesWindow/pages.ts";
+    `,
+    resolveDir: root,
+    loader: "ts",
+  },
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  write: false,
+  alias: { "@": path.join(root, "src") },
+});
+const moduleUrl = `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].contents).toString(
+  "base64",
+)}`;
+const { cDriveRoot, cDriveChildren, cDriveEntryPath, findCDriveEntry, browserBookmarks, pageUrl } =
+  await import(moduleUrl);
+
+function walk(entries, parentPath = "/") {
+  const result = [];
+  for (const entry of entries) {
+    const entryPath = parentPath === "/" ? `/${entry.name}` : `${parentPath}/${entry.name}`;
+    result.push({ entry, path: entryPath });
+    if (entry.kind === "folder") result.push(...walk(entry.children, entryPath));
+  }
+  return result;
+}
+
+function layout(entries) {
+  return entries.map((entry) =>
+    entry.kind === "folder"
+      ? {
+          folder: entry.name,
+          ...(entry.icon && { icon: entry.icon }),
+          children: layout(entry.children),
+        }
+      : { file: entry.name, open: entry.open },
+  );
+}
+
+test("C: root, folders, files and open kinds match the hand-made list", () => {
+  assert.deepEqual(Object.keys(cDriveRoot).sort(), ["children", "kind", "name"]);
+  assert.equal(cDriveRoot.kind, "folder");
+  assert.equal(cDriveRoot.name, "C:");
+  assert.equal(cDriveChildren, cDriveRoot.children);
+
+  const expected = [
+    { file: "ATOM.BAT", open: { type: "batch" } },
+    {
+      folder: "My Documents",
+      children: [
+        {
+          file: "todo.txt",
+          open: { type: "text" },
+        },
+        {
+          folder: "Pictures",
+          children: [
+            { file: "portrait.png", open: { type: "image" } },
+            { file: "blinking.webp", open: { type: "image" } },
+          ],
+        },
+        {
+          folder: "Music",
+          children: [{ file: "winamp.mp3", open: { type: "audio" } }],
+        },
+        {
+          folder: "Videos",
+          children: [{ file: "screensaver.mp4", open: { type: "video" } }],
+        },
+      ],
+    },
+    {
+      folder: "Program Files",
+      children: [
+        { file: "Winamp", open: { type: "program", window: "winamp" } },
+        { file: "Terminal", open: { type: "program", window: "terminal" } },
+        { file: "Internet Explorer", open: { type: "program", window: "experiences" } },
+        { file: "Vigenere Cipher", open: { type: "program", window: "vigenereCipher" } },
+      ],
+    },
+    {
+      folder: "Windows",
+      children: [
+        {
+          file: "spider.gif",
+          open: { type: "image", fullscreen: true, lunge: true },
+        },
+        {
+          folder: "Favorites",
+          icon: "favorites",
+          children: browserBookmarks.map((bookmark) => ({
+            file: `${bookmark.label}.url`,
+            open: { type: "url", url: pageUrl(bookmark.page) },
+          })),
+        },
+        {
+          folder: "Media",
+          children: ["click", "error", "login", "logoff", "typing"].map((name) => ({
+            file: `${name}.mp3`,
+            open: { type: "audio" },
+          })),
+        },
+      ],
+    },
+  ];
+
+  assert.deepEqual(layout(cDriveChildren), expected);
+  const favorites = layout(cDriveChildren)[3].children[1];
+  assert.equal(favorites.children.length, browserBookmarks.length);
+});
+
+test("C: files with a publicPath exist under public/ and virtual files have none", () => {
+  for (const { entry, path: entryPath } of walk(cDriveChildren)) {
+    if (entry.kind !== "file") continue;
+    const needsPublic = ["image", "video", "audio", "text"].includes(entry.open.type);
+    if (needsPublic) {
+      assert.ok(entry.publicPath, `${entryPath} needs a publicPath`);
+      assert.ok(
+        fs.existsSync(path.join(root, "public", entry.publicPath)),
+        `${entry.publicPath} missing for ${entryPath}`,
+      );
+    } else {
+      assert.ok(["url", "program", "batch"].includes(entry.open.type), entryPath);
+      assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
+    }
+  }
+});
+
+test("C: sibling names are unique in every folder", () => {
+  const folders = [cDriveRoot, ...walk(cDriveChildren).map(({ entry }) => entry)].filter(
+    (entry) => entry.kind === "folder",
+  );
+  for (const folder of folders) {
+    const names = folder.children.map((child) => child.name.toLowerCase());
+    assert.equal(new Set(names).size, names.length, `${folder.name} has duplicate names`);
+  }
+});
+
+test("C: backing-style paths are canonical per entry", () => {
+  const paths = walk(cDriveChildren).map(({ entry, path: entryPath }) => {
+    assert.equal(cDriveEntryPath(entry), entryPath);
+    return entryPath;
+  });
+  assert.ok(paths.includes("/My Documents/todo.txt"));
+  assert.ok(paths.includes("/Program Files/Vigenere Cipher"));
+  assert.ok(paths.includes("/Windows/spider.gif"));
+  assert.ok(paths.includes("/Windows/Favorites/Blog.url"));
+  assert.ok(paths.includes("/Windows/Media/typing.mp3"));
+});
+
+test("C: lookup is case-insensitive, canonical and undefined when missing", () => {
+  assert.deepEqual(findCDriveEntry("/"), { node: cDriveRoot, path: "/" });
+  const media = findCDriveEntry("/windows/media");
+  assert.equal(media.node.name, "Media");
+  assert.equal(media.path, "/Windows/Media");
+  assert.equal(findCDriveEntry("/WINDOWS/MEDIA/")?.path, "/Windows/Media");
+  const todo = findCDriveEntry("/my documents/TODO.TXT");
+  assert.equal(todo.node.kind, "file");
+  assert.equal(todo.node.open.type, "text");
+  assert.equal(todo.path, "/My Documents/todo.txt");
+  assert.equal(findCDriveEntry("/Windows/Favorites/blog.url")?.node.name, "Blog.url");
+
+  for (const missing of [
+    "/Windows/Nope",
+    "/Program Files/Winamp.exe",
+    "/Windows/Favorites/NoSuch.url",
+    "Windows/Media",
+    "",
+    "/..",
+    "/Windows\0",
+  ]) {
+    assert.equal(findCDriveEntry(missing), undefined, missing);
+  }
+});

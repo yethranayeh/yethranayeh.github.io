@@ -6,8 +6,6 @@
     "start": "Start"
   },
   "window": {
-    "apps": "Apps",
-    "media": "Medien",
     "projects": "Projekte",
     "resume": "Lebenslauf",
     "videoPlayer": "Video-Player",
@@ -16,7 +14,6 @@
     "terminal": "Terminal",
     "experiences": "Internet Explorer",
     "loveLetter": "LOVE-LETTER-FOR-YOU.TXT",
-    "winamp": "Winamp",
-    "atomBat": "ATOM.BAT"
+    "winamp": "Winamp"
   }
 }

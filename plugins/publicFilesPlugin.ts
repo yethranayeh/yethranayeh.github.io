@@ -4,84 +4,11 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import ignore from "ignore";
 
-// Two listings, so that a window only pulls in the one it shows. The text of the source files is
-// far larger than both, so it is a JSON file that the browser fetches when a source file is opened.
-const PUBLIC_ID = "virtual:public-files";
+// The text of the source files is far larger than the listing, so it is a JSON file that the
+// browser fetches when a source file is opened.
 const SOURCE_ID = "virtual:source-files";
 const SOURCE_TEXT_FILE = "source-text.json";
 const resolved = (id: string) => `\0${id}`;
-
-// ─── public/ scanning ────────────────────────────────────────────────────────
-
-const IMAGE_EXTS = new Set(["png", "jpg", "jpeg", "gif", "webp", "bmp", "ico", "svg", "avif"]);
-const VIDEO_EXTS = new Set(["mp4", "webm", "ogv", "mov"]);
-const AUDIO_EXTS = new Set(["mp3", "wav", "ogg", "aac", "m4a", "flac"]);
-
-type MediaType = "image" | "video" | "audio" | "other";
-
-function getMediaType(ext: string): MediaType {
-  if (IMAGE_EXTS.has(ext)) {
-    return "image";
-  }
-
-  if (VIDEO_EXTS.has(ext)) {
-    return "video";
-  }
-
-  if (AUDIO_EXTS.has(ext)) {
-    return "audio";
-  }
-
-  return "other";
-}
-
-type PublicFile = {
-  kind: "file";
-  name: string;
-  path: string;
-  ext: string;
-  mediaType: MediaType;
-};
-
-type PublicFolder = {
-  kind: "folder";
-  name: string;
-  path: string;
-  children: (PublicFile | PublicFolder)[];
-};
-
-function scanPublicDir(dirPath: string, urlPath: string): PublicFolder {
-  const folder: PublicFolder = {
-    kind: "folder",
-    name: path.basename(dirPath),
-    path: urlPath || "/",
-    children: [],
-  };
-
-  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name.startsWith(".")) {
-      continue;
-    }
-
-    const entryUrlPath = `${urlPath}/${entry.name}`;
-
-    if (entry.isDirectory()) {
-      folder.children.push(scanPublicDir(path.join(dirPath, entry.name), entryUrlPath));
-    } else {
-      const ext = path.extname(entry.name).slice(1).toLowerCase();
-      folder.children.push({
-        kind: "file",
-        name: entry.name,
-        path: entryUrlPath,
-        ext,
-        mediaType: getMediaType(ext),
-      });
-    }
-  }
-
-  return folder;
-}
 
 // ─── src/ scanning ───────────────────────────────────────────────────────────
 
@@ -262,12 +189,11 @@ let fallbackWarned = false;
 // ─── Plugin ──────────────────────────────────────────────────────────────────
 
 interface PluginOptions {
-  publicDir: string;
   srcDir: string;
   rootDir: string;
 }
 
-export function publicFilesPlugin({ publicDir, srcDir, rootDir }: PluginOptions): Plugin {
+export function publicFilesPlugin({ srcDir, rootDir }: PluginOptions): Plugin {
   let building = false;
 
   function scanSource() {
@@ -300,13 +226,9 @@ export function publicFilesPlugin({ publicDir, srcDir, rootDir }: PluginOptions)
       building = config.command === "build";
     },
     resolveId(id) {
-      if (id === PUBLIC_ID || id === SOURCE_ID) return resolved(id);
+      if (id === SOURCE_ID) return resolved(id);
     },
     load(id) {
-      if (id === resolved(PUBLIC_ID)) {
-        return `export const tree = ${JSON.stringify(scanPublicDir(publicDir, ""))};`;
-      }
-
       if (id === resolved(SOURCE_ID)) {
         const { tree, text } = scanSource();
         const url = building
@@ -324,14 +246,11 @@ export function publicFilesPlugin({ publicDir, srcDir, rootDir }: PluginOptions)
         response.end(scanSource().text);
       });
 
-      server.watcher.add(publicDir);
       server.watcher.add(srcDir);
       server.watcher.on("all", (_event, file) => {
-        if (file.startsWith(publicDir) || file.startsWith(srcDir)) {
-          for (const id of [PUBLIC_ID, SOURCE_ID]) {
-            const mod = server.moduleGraph.getModuleById(resolved(id));
-            if (mod) server.moduleGraph.invalidateModule(mod);
-          }
+        if (file.startsWith(srcDir)) {
+          const mod = server.moduleGraph.getModuleById(resolved(SOURCE_ID));
+          if (mod) server.moduleGraph.invalidateModule(mod);
         }
       });
     },

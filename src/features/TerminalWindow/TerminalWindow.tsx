@@ -10,6 +10,8 @@ import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad, windows } from "@/config/windows";
 import { formatExplorerPath, placeFromBackingPath } from "@/utils/explorerPaths";
 import { findSourceEntry } from "@/features/ComputerWindow/explorerFiles";
+import { findCDriveEntry } from "@/features/ComputerWindow/cDrive";
+import { openCDriveFile } from "@/features/ComputerWindow/cDriveOpen";
 import { srcTree } from "virtual:source-files";
 import { MenuBar, type Menu } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
@@ -234,7 +236,30 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
               throw new Error("No program on this computer opens this type of file.");
             addWindow(openInNotepad(entry.path, { readOnly: true }));
           },
+          openCDrive: (path) => {
+            const entry = findCDriveEntry(path);
+            if (!entry) throw new Error(`Cannot find ${path}`);
+            if (entry.node.kind === "folder") {
+              const explorerPath = formatExplorerPath({
+                kind: "drive",
+                drive: "C",
+                path: entry.path,
+              });
+              addWindow({ window: "computer", props: { initialPath: explorerPath } });
+              return;
+            }
+            openCDriveFile(entry, addWindow);
+          },
           open: (name) => {
+            if (name === "apps" || name === "media") {
+              addWindow({
+                window: "computer",
+                props: {
+                  initialPath: name === "apps" ? "C:\\Program Files" : "C:\\My Documents",
+                },
+              });
+              return true;
+            }
             const id = name === "my computer" ? "computer" : name;
             const key = desktopWindows.find((item) => windows[item].id === id);
             if (!key) return false;

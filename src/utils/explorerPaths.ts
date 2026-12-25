@@ -1,11 +1,13 @@
 export const MY_COMPUTER = "My Computer";
 
 /**
- * Drives Explorer shows. A: is the visitor's files rooted at /home/guest; D: is the portfolio source tree rooted at /.
- * Drive C: (PORT-136) joins this table later; adding an entry extends DriveLetter and the parser without a rewrite.
+ * Drives Explorer shows. A: is the visitor's files rooted at /home/guest; C: is the site's own
+ * hand-made files (see `src/features/ComputerWindow/cDrive.ts`) rooted at /; D: is the portfolio
+ * source tree rooted at /. Adding an entry extends DriveLetter and the parser without a rewrite.
  */
 export const explorerDrives = {
   A: { root: "/home/guest" },
+  C: { root: "/" },
   D: { root: "/" },
 } as const satisfies Record<string, { root: string }>;
 
@@ -16,7 +18,7 @@ export type ExplorerPlace =
   | {
       readonly kind: "drive";
       readonly drive: DriveLetter;
-      /** Absolute path in the drive's backing store, normalized: "/home/guest", "/home/guest/notes", "/", "/features/Notepad". */
+      /** Absolute path in the drive's backing store, normalized: "/home/guest", "/home/guest/notes", "/", "/Windows/Media". */
       readonly path: string;
     };
 

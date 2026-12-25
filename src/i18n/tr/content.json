@@ -6,12 +6,10 @@
   "base-url": "C:\\Kullanıcılar",
   "windowHelp": {
     "dismiss": "Anladım",
-    "apps": "Bu işletim sisteminde başlatabileceğiniz uygulamalar. Bir uygulamayı açmak için çift tıklayın veya Enter'a basın.",
     "experiences": "Projelerim ve etkileşimli deneyimlerim için küçük bir tarayıcı. Ana sayfa projelerle başlar ve deneyimleri altında listeler; Hakkında bölümünde özgeçmişim ve bloguma bağlantılar vardır. Ana sayfada, Bağlantılar çubuğunda veya bir proje sayfasında bir bağlantıya tıklayın, kalıcı bir dizin için Görünüm → Kenar Çubuğu’nu kullanın; açtıklarınız arasında gezinmek için Geri/İleri.",
     "generic": "Bu pencereyi simge durumuna küçültmek veya kapatmak için başlık çubuğundaki düğmeleri kullanın.",
-    "media": "Bir dosyaya çift tıklayın veya dosyayı seçip Enter tuşuna basın. Sesler Winamp’ta, videolar Video Oynatıcıda, resimler Resim Görüntüleyicide açılır.",
     "imageViewer": "Resimleri tam pencerede görüntüleyin. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullanın.",
-    "computer": "A: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir.",
+    "computer": "A:, C: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; C: sitenin kendi dosyalarını (My Documents, Program Files, Windows) salt okunur olarak tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir.",
     "notepad": "Ziyaretçi dosyaların için bir metin düzenleyici; her dosya kendi penceresinde açılır. Dosya → Kaydet (Ctrl+S) değişikliklerini bu tarayıcıda saklar, Dosya → İndir bilgisayarına bir kopya kaydeder. Portfolyo kaynak dosyaları salt okunur açılır.",
     "projects": "Detaylarını görmek için bir projeye tıklayın. Canlı siteyi ziyaret etmek için dünya simgesini, kaynak kodunu incelemek için GitHub simgesini kullanın.",
     "resume": "Bu benim özgeçmişim. İş deneyimimi, eğitimimi, becerilerimi ve daha fazlasını görmek için aşağı kaydırın.",
@@ -166,7 +164,6 @@
       "tap": "dokun"
     },
     "actions": {
-      "openCipher": "Şifrelemeyi Aç",
       "openResume": "Özgeçmişi Aç",
       "showHelp": "Yardımı Göster",
       "viewTechStack": "Teknoloji Yığınını Gör"
@@ -190,7 +187,6 @@
       "click11Plus": "Hala devam mı ediyorsun? Saygı duyuyorum."
     },
     "tips": {
-      "appsOpen": "Vigenère Şifrelemesini dene — gizli mesajları şifrele ve çöz!",
       "firstVisit": "Hoş geldin! Başlamak için masaüstündeki bir simgeye {{action}}.",
       "helpOpen": "Geri bildirimin varsa veya bir hata bulursan bana bildir! Senin görüşlerin değerli.",
       "idle": "Yardıma mı ihtiyacın var? Gezinme ipuçları ve kısayollar için Başlat Menüsüne tıkla.",
@@ -380,6 +376,7 @@
     "columnType": "Tür",
     "typeFolder": "Dosya Klasörü",
     "typeDriveA": "3½ İnç Disk",
+    "typeDriveC": "Yerel Disk",
     "typeDriveD": "CD-ROM Sürücüsü",
     "typeText": "Metin Belgesi",
     "typePicture": "{{ext}} Görüntüsü",

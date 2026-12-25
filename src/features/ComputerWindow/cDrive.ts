@@ -1,0 +1,217 @@
+import { browserBookmarks, pageUrl } from "@/features/ExperiencesWindow/pages";
+
+/** Programs a file on drive C: can open. These are window keys in `src/config/windows.ts`. */
+export type CDriveProgramWindow = "winamp" | "terminal" | "experiences" | "vigenereCipher";
+
+/** What opening a file on C: does. */
+export type CDriveOpen =
+  | { type: "image"; fullscreen?: boolean; lunge?: boolean }
+  | { type: "video" }
+  | { type: "audio" }
+  | { type: "text" }
+  | { type: "url"; url: string }
+  | { type: "program"; window: CDriveProgramWindow }
+  | { type: "batch" };
+
+export type CDriveFolder = {
+  kind: "folder";
+  name: string;
+  /** Special folder icons understood by Explorer. */
+  icon?: "favorites";
+  children: CDriveEntry[];
+};
+
+export type CDriveFile = {
+  kind: "file";
+  name: string;
+  /** Public URL path of the real file, such as "/misc/todo.txt". Virtual files have none. */
+  publicPath?: string;
+  open: CDriveOpen;
+};
+
+export type CDriveEntry = CDriveFolder | CDriveFile;
+
+/** A file found by path, with its canonical backing-style path such as "/Windows/Media". */
+export type CDriveLookupEntry = { readonly node: CDriveEntry; readonly path: string };
+
+function favoriteEntries(): CDriveFile[] {
+  return browserBookmarks.map((bookmark) => ({
+    kind: "file",
+    name: `${bookmark.label}.url`,
+    open: { type: "url", url: pageUrl(bookmark.page) },
+  }));
+}
+
+const children: CDriveEntry[] = [
+  { kind: "file", name: "ATOM.BAT", open: { type: "batch" } },
+  {
+    kind: "folder",
+    name: "My Documents",
+    children: [
+      {
+        kind: "file",
+        name: "todo.txt",
+        publicPath: "/misc/todo.txt",
+        open: { type: "text" },
+      },
+      {
+        kind: "folder",
+        name: "Pictures",
+        children: [
+          {
+            kind: "file",
+            name: "portrait.png",
+            publicPath: "/misc/portrait.png",
+            open: { type: "image" },
+          },
+          {
+            kind: "file",
+            name: "blinking.webp",
+            publicPath: "/misc/blinking.webp",
+            open: { type: "image" },
+          },
+        ],
+      },
+      {
+        kind: "folder",
+        name: "Music",
+        children: [
+          {
+            kind: "file",
+            name: "winamp.mp3",
+            publicPath: "/audio/winamp.mp3",
+            open: { type: "audio" },
+          },
+        ],
+      },
+      {
+        kind: "folder",
+        name: "Videos",
+        children: [
+          {
+            kind: "file",
+            name: "screensaver.mp4",
+            publicPath: "/video/screensaver.mp4",
+            open: { type: "video" },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    kind: "folder",
+    name: "Program Files",
+    children: [
+      { kind: "file", name: "Winamp", open: { type: "program", window: "winamp" } },
+      { kind: "file", name: "Terminal", open: { type: "program", window: "terminal" } },
+      {
+        kind: "file",
+        name: "Internet Explorer",
+        open: { type: "program", window: "experiences" },
+      },
+      {
+        kind: "file",
+        name: "Vigenere Cipher",
+        open: { type: "program", window: "vigenereCipher" },
+      },
+    ],
+  },
+  {
+    kind: "folder",
+    name: "Windows",
+    children: [
+      {
+        kind: "file",
+        name: "spider.gif",
+        publicPath: "/console/spider.gif",
+        open: { type: "image", fullscreen: true, lunge: true },
+      },
+      {
+        kind: "folder",
+        name: "Favorites",
+        icon: "favorites",
+        children: favoriteEntries(),
+      },
+      {
+        kind: "folder",
+        name: "Media",
+        children: [
+          {
+            kind: "file",
+            name: "click.mp3",
+            publicPath: "/audio/click.mp3",
+            open: { type: "audio" },
+          },
+          {
+            kind: "file",
+            name: "error.mp3",
+            publicPath: "/audio/error.mp3",
+            open: { type: "audio" },
+          },
+          {
+            kind: "file",
+            name: "login.mp3",
+            publicPath: "/audio/login.mp3",
+            open: { type: "audio" },
+          },
+          {
+            kind: "file",
+            name: "logoff.mp3",
+            publicPath: "/audio/logoff.mp3",
+            open: { type: "audio" },
+          },
+          {
+            kind: "file",
+            name: "typing.mp3",
+            publicPath: "/audio/typing.mp3",
+            open: { type: "audio" },
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/** The root of drive C:; its backing-style path is "/". */
+export const cDriveRoot: CDriveFolder = { kind: "folder", name: "C:", children };
+
+/** The top-level entries listed in C:\. */
+export const cDriveChildren: readonly CDriveEntry[] = cDriveRoot.children;
+
+const pathsByEntry = new Map<CDriveEntry, string>();
+const entriesByLowerPath = new Map<string, CDriveEntry>();
+
+function indexEntries(entry: CDriveEntry, path: string) {
+  pathsByEntry.set(entry, path);
+  entriesByLowerPath.set(path.toLowerCase(), entry);
+  if (entry.kind !== "folder") return;
+  for (const child of entry.children) {
+    indexEntries(child, path === "/" ? `/${child.name}` : `${path}/${child.name}`);
+  }
+}
+
+indexEntries(cDriveRoot, "/");
+
+/** Canonical backing-style path of an entry in the C: list, such as "/Windows/Media". */
+export function cDriveEntryPath(entry: CDriveEntry): string | undefined {
+  return pathsByEntry.get(entry);
+}
+
+/** Case-insensitive lookup by backing-style path, such as "/windows/media". Root is "/". */
+export function findCDriveEntry(path: string): CDriveLookupEntry | undefined {
+  if (!path.startsWith("/") || path.includes("\0")) return undefined;
+  const segments: string[] = [];
+  for (const segment of path.split("/")) {
+    if (segment === "" || segment === ".") continue;
+    if (segment === "..") {
+      if (segments.length === 0) return undefined;
+      segments.pop();
+      continue;
+    }
+    segments.push(segment);
+  }
+  const node = entriesByLowerPath.get(`/${segments.join("/")}`.toLowerCase());
+  if (!node) return undefined;
+  const canonical = pathsByEntry.get(node);
+  return canonical === undefined ? undefined : { node, path: canonical };
+}

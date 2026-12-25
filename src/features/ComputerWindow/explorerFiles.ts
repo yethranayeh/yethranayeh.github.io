@@ -4,6 +4,7 @@ import { explorerDrives, type DriveLetter, type ExplorerPlace } from "@/utils/ex
 /** Drive names and icons; drive names are English in every language. */
 export const driveDisplay: Record<DriveLetter, { name: string; icon: string }> = {
   A: { name: "3½ Floppy (A:)", icon: "/icon/floppy_drive.ico" },
+  C: { name: "Local Disk (C:)", icon: "/icon/hard_disk_drive.ico" },
   D: { name: "PORTFOLIO (D:)", icon: "/icon/cd_drive.ico" },
 };
 
@@ -58,6 +59,7 @@ export function fileIcon(name: string): string {
 export type ExplorerTypeKind =
   | "folder"
   | "driveA"
+  | "driveC"
   | "driveD"
   | "text"
   | "picture"
@@ -72,7 +74,16 @@ export function explorerTypeKind(
     | { kind: "folder" }
     | { kind: "file"; name: string },
 ): ExplorerTypeKind {
-  if (item.kind === "drive") return item.drive === "A" ? "driveA" : "driveD";
+  if (item.kind === "drive") {
+    switch (item.drive) {
+      case "A":
+        return "driveA";
+      case "C":
+        return "driveC";
+      case "D":
+        return "driveD";
+    }
+  }
   if (item.kind === "folder") return "folder";
   return fileTypeKind(item.name);
 }

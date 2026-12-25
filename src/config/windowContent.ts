@@ -23,9 +23,6 @@ export const windowContent = {
     import("@/features/ProjectsWindow/ProjectsWindow").then((m) => ({
       default: m.ProjectsWindow,
     })),
-  apps: () => import("@/features/AppsWindow/AppsWindow").then((m) => ({ default: m.AppsWindow })),
-  media: () =>
-    import("@/features/MediaWindow/MediaWindow").then((m) => ({ default: m.MediaWindow })),
   computer: () =>
     import("@/features/ComputerWindow/ComputerWindow").then((m) => ({
       default: m.ComputerWindow,
@@ -71,7 +68,7 @@ export interface WindowContentProps {
   terminal: { initialCommand: string };
   /** An Explorer path such as "A:\\notes" or "D:\\features". */
   computer: { initialPath: string };
-  notepad: { path: string; readOnly: boolean };
+  notepad: { path: string; readOnly: boolean; url?: string };
   experiences: { initialUrl: string };
   winamp: { openTrack: { url: string; title: string } };
   imageViewer: { src: string; lunge?: boolean; fullscreen?: boolean };
@@ -86,8 +83,6 @@ export interface WindowContentProps {
 export const lightWindowContent = [
   "projects",
   "resume",
-  "apps",
-  "media",
   "computer",
   "notepad",
   "experiences",
