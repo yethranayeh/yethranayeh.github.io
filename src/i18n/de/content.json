@@ -167,6 +167,7 @@
       "showHelp": "Hilfe anzeigen",
       "viewTechStack": "Tech-Stack ansehen"
     },
+    "canvasLabel": "Microsoft Clippy Animation",
     "dismiss": "Schließen",
     "facts": [
       "Wusstest du? Dieses Portfolio ist mit React, TypeScript und viel Nostalgie gebaut!",
@@ -176,7 +177,7 @@
       "Clippy wurde in Office 97 eingeführt und in Office 2007 entfernt. Er hatte einen guten Lauf.",
       "Diese Seite nutzt Jotai für das State-Management — wie Reacts useState, aber auf Steroiden.",
       "Das originale Windows 95 benötigte 4MB RAM. Dieses Portfolio verbraucht wahrscheinlich mehr nur für den Ladebildschirm.",
-      "Ich habe eigentlich keine Gefühle, aber ich habe 11 verschiedene GIFs."
+      "Ich habe eigentlich keine Gefühle, aber ich habe 43 verschiedene Animationen."
     ],
     "greeting": "Hallo, ich bin Clippy!",
     "milestones": {

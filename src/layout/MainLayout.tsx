@@ -16,7 +16,7 @@ import {
 
 import { Navbar } from "./components/Navbar";
 import { LoadingScreen } from "./components/LoadingScreen";
-import { Clippy } from "./components/Clippy";
+import { Clippy } from "@/features/Clippy/Clippy";
 import { WindowsOutlet } from "./components/WindowsOutlet";
 import DesktopOutlet from "./components/DesktopOutlet";
 import { Loader } from "@/components/Loader";

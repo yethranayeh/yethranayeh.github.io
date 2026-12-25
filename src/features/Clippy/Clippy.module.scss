@@ -13,10 +13,19 @@
 }
 
 .clippy {
-  @include mixins.inline-image;
-  width: auto;
-  height: auto;
+  display: block;
+  width: 124px;
+  height: 93px;
   cursor: pointer;
+
+  border: 0;
+  padding: 0;
+  background: none;
+  image-rendering: pixelated;
+  -webkit-tap-highlight-color: transparent;
+
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .tooltip {

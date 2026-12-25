@@ -3,7 +3,7 @@
 // TODO: Add mini game: click Clippy to play a tiny game (coin flip, guess the number, rock-paper-scissors)
 import type { KeyboardEvent, MouseEvent } from "react";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue, useStore } from "jotai";
 import { useTranslation } from "react-i18next";
 
@@ -13,39 +13,45 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 
 import { ClippyBubble } from "./ClippyBubble";
+import { animations, frame, sheets } from "./frameData";
+import type { ClippySet } from "./player";
+import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
 import styles from "./Clippy.module.scss";
 
-const initialRenderDelay = 1000;
 const idleThresholdMs = 30_000;
 const factAutoDismissMs = 6000;
 // TODO: Replace this global cooldown with a queue-based tip system (FIFO) where
 // tips enqueue themselves when their conditions are met, allowing natural pacing
 // and context-aware scheduling without arbitrary delays.
 const minIntervalBetweenTipsMs = 5_000;
+const idleCheckMs = 250;
+const firstIdleMs = 12_000;
+const minIdleGapMs = 10_000;
+const randomIdleGapMs = 15_000;
+const idleAtMostMs = 14_000;
+const pointerRestMs = 5_000;
+const nightStartHour = 22;
+const morningHour = 6;
 
-type ClippyStateObj<T> = Record<T extends string ? T : string, { src: string; duration: number }>;
-type TransitionState = "stationary" | "bikeIn" | "bikeOut";
-type CycleState = "atom" | "dozing" | "laze" | "music" | "grinder" | "tapping" | "thinking";
+const IDLE_DAY = [
+  "IdleFingerTap",
+  "IdleHeadScratch",
+  "IdleEyeBrowRaise",
+  "IdleSideToSide",
+  "Idle1_1",
+  "IdleAtom",
+  "IdleRopePile",
+  "LookLeft",
+  "LookUpLeft",
+  "LookUp",
+  "LookDown",
+];
+const IDLE_NIGHT = ["IdleSnooze", "IdleSnooze", "IdleSideToSide", "IdleHeadScratch", "LookLeft"];
 
-const transitionState: ClippyStateObj<TransitionState> = {
-  stationary: { src: "/clippy/stationary.gif", duration: 4000 },
-  bikeIn: { src: "/clippy/bike_in.gif", duration: 3500 },
-  bikeOut: { src: "/clippy/bike_out.gif", duration: 4000 },
-};
-const cycleState: ClippyStateObj<CycleState> = {
-  atom: { src: "/clippy/atom.gif", duration: 4500 },
-  dozing: { src: "/clippy/dozing.gif", duration: 7500 },
-  laze: { src: "/clippy/laze.gif", duration: 13800 },
-  music: { src: "/clippy/listening_music.gif", duration: 5400 },
-  grinder: { src: "/clippy/grinder.gif", duration: 8400 },
-  tapping: { src: "/clippy/tapping_screen.gif", duration: 2500 },
-  thinking: { src: "/clippy/thinking.gif", duration: 1900 },
-};
+const clippySet: ClippySet = { frame, sheets, animations };
 
-function getRandomClippyState() {
-  const stateKeys = Object.keys(cycleState) as Array<CycleState>;
-  const selectedKey = stateKeys[Math.floor(Math.random() * stateKeys.length)];
-  return cycleState[selectedKey];
+function pick(list: string[]) {
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 export function Clippy() {
@@ -55,25 +61,19 @@ export function Clippy() {
   const openWindows = useAtomValue(windowsAtom);
   const openWindowIds = useMemo(() => openWindows.map((w) => w.id), [openWindows]);
 
-  const [shouldRender, setShouldRender] = useState(false);
-  const [stateCounter, setStateCounter] = useState(-1);
-  const [currentState, setCurrentState] = useState<(typeof cycleState)[keyof typeof cycleState]>(
-    transitionState.bikeIn,
-  );
-  const [isHovered, setIsHovered] = useState(false);
+  const [isIdle, setIsIdle] = useState(false);
   const [lastShownTimes, setLastShownTimes] = useState<Map<string, number>>(new Map());
   const [activeTipId, setActiveTipId] = useState<string | null>(null);
-  const [isIdle, setIsIdle] = useState(false);
+  const [activeFact, setActiveFact] = useState<string | null>(null);
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const playerRef = useRef<ClippyPlayer | null>(null);
+  const bubbleVisibleRef = useRef(false);
 
   const clickCountRef = useRef(0);
   const shownFactsRef = useRef<Set<number>>(new Set());
   const lastDismissTimeRef = useRef(0);
-  const [activeFact, setActiveFact] = useState<string | null>(null);
 
-  const isTransitioning =
-    currentState.src === transitionState.bikeIn.src ||
-    currentState.src === transitionState.bikeOut.src;
   const isBubbleVisible = activeTipId !== null || activeFact !== null;
 
   const facts = useMemo(() => t("clippy.facts", { returnObjects: true }) as string[], [t]);
@@ -95,6 +95,99 @@ export function Clippy() {
       }
     };
   }, [resetIdleTimer]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const still = motionQuery.matches;
+
+    const sheetImages = createSheetImages(clippySet, (sheet) => `/clippy/${sheet}.webp`);
+    const canvasDraw = createCanvasDraw(canvas, clippySet, sheetImages);
+    const player = new ClippyPlayer({
+      draw: canvasDraw.draw,
+      set: clippySet,
+      sheets: sheetImages,
+      away: false,
+    });
+    playerRef.current = player;
+
+    if (still) {
+      player.setStill(true);
+    } else {
+      player.play("Greeting", { priority: PRIORITY.ride, atMost: Infinity });
+    }
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      player.setStill(event.matches);
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    let hand = { on: false, done: true, since: 0 };
+    const handlePointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") {
+        hand = { on: true, done: false, since: performance.now() };
+      }
+    };
+    const handlePointerLeave = () => {
+      if (hand.on) {
+        hand = { on: false, done: true, since: hand.since };
+      }
+    };
+    const handlePointerMove = (event: PointerEvent) => {
+      if (hand.on && !hand.done && event.pointerType === "mouse") {
+        hand.since = performance.now();
+      }
+    };
+    canvas.addEventListener("pointerenter", handlePointerEnter);
+    canvas.addEventListener("pointerleave", handlePointerLeave);
+    canvas.addEventListener("pointermove", handlePointerMove);
+
+    let nextIdle = performance.now() + firstIdleMs;
+    const tick = () => {
+      const now = performance.now();
+      if (now >= nextIdle) {
+        nextIdle = now + minIdleGapMs + Math.random() * randomIdleGapMs;
+        if (!motionQuery.matches && !document.hidden && !bubbleVisibleRef.current) {
+          const hour = new Date().getHours();
+          player.play(pick(hour >= nightStartHour || hour < morningHour ? IDLE_NIGHT : IDLE_DAY), {
+            priority: PRIORITY.idle,
+            atMost: idleAtMostMs,
+          });
+        }
+      }
+      if (
+        hand.on &&
+        !hand.done &&
+        !bubbleVisibleRef.current &&
+        !player.away &&
+        now - hand.since >= pointerRestMs
+      ) {
+        hand.done = true;
+        player.play("LookUpLeft", { cut: true });
+      }
+    };
+    const timer = window.setInterval(tick, idleCheckMs);
+
+    return () => {
+      window.clearInterval(timer);
+      canvas.removeEventListener("pointerenter", handlePointerEnter);
+      canvas.removeEventListener("pointerleave", handlePointerLeave);
+      canvas.removeEventListener("pointermove", handlePointerMove);
+      motionQuery.removeEventListener("change", handleMotionChange);
+      player.dispose();
+      canvasDraw.dispose();
+      playerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    bubbleVisibleRef.current = isBubbleVisible;
+    if (isBubbleVisible) {
+      playerRef.current?.play("RestPose", { cut: true });
+    }
+  }, [isBubbleVisible]);
 
   const selectTip = useCallback(() => {
     const now = Date.now();
@@ -123,13 +216,7 @@ export function Clippy() {
       return;
     }
 
-    const priorityOrder = [
-      "first-visit",
-      "no-windows",
-      "resume-open",
-      "help-open",
-      "idle",
-    ];
+    const priorityOrder = ["first-visit", "no-windows", "resume-open", "help-open", "idle"];
     const sorted = matchingTips.sort(
       (a, b) => priorityOrder.indexOf(a.id) - priorityOrder.indexOf(b.id),
     );
@@ -137,7 +224,7 @@ export function Clippy() {
   }, [openWindowIds, lastShownTimes, isIdle]);
 
   useEffect(() => {
-    if (!shouldRender || isBubbleVisible) {
+    if (isBubbleVisible) {
       return;
     }
 
@@ -145,37 +232,7 @@ export function Clippy() {
     if (tip) {
       setActiveTipId(tip.id);
     }
-  }, [shouldRender, openWindowIds, isIdle, selectTip, isBubbleVisible]);
-
-  useLayoutEffect(() => {
-    const timeout = setTimeout(() => setShouldRender(true), initialRenderDelay);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  useLayoutEffect(() => {
-    const timeout = setTimeout(
-      () => setCurrentState(transitionState.stationary),
-      transitionState.bikeIn.duration,
-    );
-    if (!shouldRender) {
-      clearTimeout(timeout);
-    }
-    return () => clearTimeout(timeout);
-  }, [shouldRender]);
-
-  useLayoutEffect(() => {
-    const isCounterOdd = stateCounter % 2 !== 0;
-    const randomState = getRandomClippyState();
-    const timeout = setTimeout(() => {
-      setCurrentState(isCounterOdd ? transitionState.stationary : randomState);
-      setStateCounter((prev) => prev + 1);
-    }, currentState.duration);
-
-    if (!shouldRender) {
-      clearTimeout(timeout);
-    }
-    return () => clearTimeout(timeout);
-  }, [stateCounter, currentState, shouldRender]);
+  }, [openWindowIds, isIdle, selectTip, isBubbleVisible]);
 
   const handleDismiss = useCallback(() => {
     if (activeTipId) {
@@ -196,8 +253,14 @@ export function Clippy() {
   }, [activeTipId, store, handleDismiss]);
 
   const handleClick = useCallback(
-    (event: MouseEvent<HTMLImageElement> | KeyboardEvent<HTMLImageElement>) => {
-      if (isBubbleVisible || isTransitioning) {
+    (event: MouseEvent<HTMLCanvasElement> | KeyboardEvent<HTMLCanvasElement>) => {
+      const player = playerRef.current;
+      if (
+        isBubbleVisible ||
+        !player ||
+        player.away ||
+        (player.current && [...GONE, ...COMES].includes(player.current.name))
+      ) {
         return;
       }
       playButtonSoundFor(event.currentTarget);
@@ -229,12 +292,8 @@ export function Clippy() {
 
       setActiveFact(factText);
     },
-    [isBubbleVisible, isTransitioning, facts, t],
+    [isBubbleVisible, facts, t],
   );
-
-  if (!shouldRender) {
-    return null;
-  }
 
   const activeTip = tips.find((t) => t.id === activeTipId);
 
@@ -259,19 +318,15 @@ export function Clippy() {
         />
       )}
 
-      <img
-        src={
-          isBubbleVisible
-            ? "/clippy/stationary.gif"
-            : isHovered
-              ? "/clippy/looking_down.gif"
-              : currentState.src
-        }
+      <canvas
+        ref={canvasRef}
         className={styles.clippy}
+        width={frame[0]}
+        height={frame[1]}
         title="Clippy"
-        alt="Microsoft Clippy animation"
         role="button"
         tabIndex={0}
+        aria-label={t("clippy.canvasLabel")}
         onClick={handleClick}
         onKeyDown={(event) => {
           if (event.repeat || (event.key !== "Enter" && event.key !== " ")) {
@@ -280,10 +335,6 @@ export function Clippy() {
           event.preventDefault();
           handleClick(event);
         }}
-        onMouseEnter={() => !isTransitioning && setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onTouchStart={() => !isTransitioning && setIsHovered(true)}
-        onTouchEnd={() => setIsHovered(false)}
       />
     </div>
   );

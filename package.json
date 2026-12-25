@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "deploy": "(npm run previews:sync || true) && npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
     "test:terminal": "npm run zinn:prepare && node --test tests/terminal-*.test.mjs tests/explorer-paths.test.mjs tests/explorer-c-drive.test.mjs",
+    "test:clippy": "node --test tests/clippy-*.test.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",

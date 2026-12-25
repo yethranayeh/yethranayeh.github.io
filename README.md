@@ -17,3 +17,4 @@ Artwork, music and code made by others belong to their owners and keep their own
 ## Credits
 
 - [React logo](https://skfb.ly/oERzY) by [xenadus](https://sketchfab.com/xenadus) is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
+- Clippy animation frame data comes from clippy.js by Smore (MIT, copyright 2012 Fireplace, Inc; license text in `src/features/Clippy/LICENSE.clippy-js`). The Clippy character and pictures belong to Microsoft.

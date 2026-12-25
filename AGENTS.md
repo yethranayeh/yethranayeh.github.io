@@ -16,6 +16,7 @@ npm run lint:fix            # oxlint with auto-fix
 npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs, tests/explorer-c-drive.test.mjs)
+npm run test:clippy         # Node tests for the Clippy player (tests/clippy-*.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
@@ -40,7 +41,7 @@ included, so deploy only when the owner asks. `dist/` is not committed.
   `yethranayeh.github.io` to the real site.
 
 Run the three checks before handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
-`src/features/VisitorWorkspace` or `src/vendor`.
+`src/features/VisitorWorkspace` or `src/vendor`, and `npm run test:clippy` when you change `src/features/Clippy`.
 
 There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
 window is full width under the navbar and as tall as its content, or full height with `fillHeightOnMobile`.
@@ -59,7 +60,8 @@ Jotai for state, i18next for text.
 2. Login page: when localStorage key `logged-out` (`isLoggedOutKey` in `src/config/storage.ts`) is `"true"`.
    Login state is shared through `src/context/AuthContext.ts`.
 3. Desktop: `Navbar` (taskbar and Start menu), `DesktopOutlet` (icons), the router outlet, `WindowsOutlet` (open
-   windows) and `Clippy`. The ILOVEYOU effect (`src/features/Malware`) and the screensaver mount beside it.
+   windows) and `Clippy` (`src/features/Clippy`). The ILOVEYOU effect (`src/features/Malware`) and the screensaver
+   mount beside it.
 
 ### Windows
 
@@ -119,6 +121,15 @@ Zinn's. The desktop's Projects icon opens the Explorer folder window (window id 
 at `C:\My Documents\Projects`), and the terminal's `open projects` opens the same window.
 
 Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
+
+### Clippy
+
+Clippy lives in `src/features/Clippy`: `Clippy.tsx` and `ClippyBubble.tsx`; `player.ts` is a typed port of the
+tested prototype player and `frameData.ts` holds the frame data from clippy.js. The 39 animation sheets are in
+`public/clippy/` (124x93 canvas, hard pixels), loaded only when needed and used only by `Clippy.tsx`. The rest
+pose shows from the start, and animations start and end in it. With `prefers-reduced-motion` it shows still poses
+only (no idle, no ride). The container keeps `data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect
+leave him alone. License: `src/features/Clippy/LICENSE.clippy-js`.
 
 ### Routing
 

@@ -167,6 +167,7 @@
       "showHelp": "Yardımı Göster",
       "viewTechStack": "Teknoloji Yığınını Gör"
     },
+    "canvasLabel": "Microsoft Clippy animasyonu",
     "dismiss": "Kapat",
     "facts": [
       "Biliyor muydun? Bu portföy React, TypeScript ve bolca nostalji ile yapıldı!",
@@ -176,7 +177,7 @@
       "Clippy Office 97'de tanıtıldı ve Office 2007'de kaldırıldı. Güzel bir yolculuktu.",
       "Bu site state yönetimi için Jotai kullanıyor — React'in useState'i gibi ama steroidli.",
       "Orijinal Windows 95'in 4MB RAM'e ihtiyacı vardı. Bu portföy muhtemelen sadece yükleme ekranı için daha fazlasını kullanıyor.",
-      "Gerçekten hislerim yok ama 11 farklı GIF'im var."
+      "Gerçekten hislerim yok ama 43 farklı animasyonum var."
     ],
     "greeting": "Merhaba, ben Clippy!",
     "milestones": {
