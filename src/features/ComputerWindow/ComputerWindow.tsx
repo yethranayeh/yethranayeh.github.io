@@ -1,8 +1,8 @@
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSetAtom } from "jotai";
-import { MessageBox, ScrollView } from "react95-tailwind";
+import { MessageBox, ScrollView, TreeView, type TreeLeaf } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
-import { srcTree } from "virtual:source-files";
+import { srcTree, type SrcFolder } from "virtual:source-files";
 import GridIcon from "pixelarticons/svg/grid.svg?react";
 import ListIcon from "pixelarticons/svg/list.svg?react";
 import { AudioButton } from "@/components/AudioButton";
@@ -13,6 +13,7 @@ import { Toolbar } from "@/components/windows/Toolbar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad } from "@/config/windows";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
 import { addWindowAtom } from "@/stores/window.atom";
 import {
@@ -109,12 +110,53 @@ function resolveVisitorPath(
   return undefined;
 }
 
+function visitorFolderNodes(
+  workspace: VisitorWorkspace | undefined,
+  path: string,
+  currentId: string,
+): TreeLeaf<string>[] {
+  const nodes: TreeLeaf<string>[] = [];
+  for (const entry of readVisitorDir(workspace, path) ?? []) {
+    if (entry.type !== "dir") continue;
+    const childPath = `${path}/${entry.name}`;
+    const id = formatExplorerPath({ kind: "drive", drive: "A", path: childPath });
+    const children = visitorFolderNodes(workspace, childPath, currentId);
+    nodes.push({
+      id,
+      label: entry.name,
+      icon: <img src={id === currentId ? "/icon/folder_open.ico" : "/icon/folder.ico"} alt="" />,
+      items: children.length ? children : undefined,
+    });
+  }
+  return nodes;
+}
+
+function sourceFolderNodes(folder: SrcFolder, currentId: string): TreeLeaf<string>[] {
+  const nodes: TreeLeaf<string>[] = [];
+  for (const entry of folder.children) {
+    if (entry.kind !== "folder") continue;
+    const id = formatExplorerPath({ kind: "drive", drive: "D", path: entry.path });
+    const children = sourceFolderNodes(entry, currentId);
+    nodes.push({
+      id,
+      label: entry.name,
+      icon: <img src={id === currentId ? "/icon/folder_open.ico" : "/icon/folder.ico"} alt="" />,
+      items: children.length ? children : undefined,
+    });
+  }
+  return nodes;
+}
+
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t, i18n } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
   const { close } = useWindowContext();
   const workspace = useWorkspace();
+  const isMobile = useIsMobile();
+  const treeRef = useRef<HTMLUListElement>(null);
   const [place, setPlace] = useState<ExplorerPlace>({ kind: "computer" });
+  const [showTree, setShowTree] = useState(false);
+  const [expanded, setExpanded] = useState<string[]>([]);
   const [selectedKey, setSelectedKey] = useState<string>();
   const [dialog, setDialog] = useState<Dialog>();
   const [busy, setBusy] = useState(false);
@@ -147,6 +189,41 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     setSelectedKey(undefined);
   }, [place, visitorPlaceMissing, sourcePlaceMissing]);
 
+  // Keep the tree open down to the current folder without collapsing user-expanded branches.
+  useEffect(() => {
+    const required = new Set<string>([formatExplorerPath({ kind: "computer" })]);
+    if (place.kind === "drive") {
+      required.add(
+        formatExplorerPath({
+          kind: "drive",
+          drive: place.drive,
+          path: explorerDrives[place.drive].root,
+        }),
+      );
+      for (let parent = parentPlace(place); parent?.kind === "drive"; parent = parentPlace(parent)) {
+        required.add(formatExplorerPath(parent));
+      }
+    }
+    setExpanded((current) => {
+      const missing = [...required].filter((id) => !current.includes(id));
+      return missing.length ? [...current, ...missing] : current;
+    });
+  }, [place, showTree, isMobile]);
+
+  // Scroll the selected item into view inside the tree pane after expansion has rendered.
+  useEffect(() => {
+    if (!showTree || isMobile) return;
+    const tree = treeRef.current;
+    const pane = tree?.parentElement;
+    if (!tree || !pane) return;
+    const selected = tree.querySelector<HTMLElement>('[role="treeitem"][aria-selected="true"]');
+    if (!selected) return;
+    const itemRect = selected.getBoundingClientRect();
+    const paneRect = pane.getBoundingClientRect();
+    if (itemRect.top < paneRect.top) pane.scrollTop += itemRect.top - paneRect.top;
+    else if (itemRect.bottom > paneRect.bottom) pane.scrollTop += itemRect.bottom - paneRect.bottom;
+  }, [place, expanded, showTree, isMobile]);
+
   const driveRoot = placeDrive ? explorerDrives[placeDrive.drive].root : undefined;
   const folderName =
     placeDrive && placeDrive.path !== driveRoot
@@ -160,6 +237,27 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
 
   const addressValue =
     place.kind === "computer" ? t("menu:window.myComputer") : formatExplorerPath(place);
+  const currentId = formatExplorerPath(place);
+
+  const treeNodes: TreeLeaf<string>[] = [
+    {
+      id: formatExplorerPath({ kind: "computer" }),
+      label: t("menu:window.myComputer"),
+      icon: <img src="/icon/program.ico" alt="" />,
+      items: driveLetters.map((drive): TreeLeaf<string> => {
+        const root = explorerDrives[drive].root;
+        return {
+          id: formatExplorerPath({ kind: "drive", drive, path: root }),
+          label: driveDisplay[drive].name,
+          icon: <img src={driveDisplay[drive].icon} alt="" />,
+          items:
+            drive === "A"
+              ? visitorFolderNodes(workspace, root, currentId)
+              : sourceFolderNodes(srcTree, currentId),
+        };
+      }),
+    },
+  ];
 
   function navigate(next: ExplorerPlace) {
     setPlace(next);
@@ -427,6 +525,16 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       checked: view === "details",
       onSelect: () => setView("details"),
     },
+    ...(isMobile
+      ? []
+      : [
+          { separator: true as const },
+          {
+            label: t("computer.folders"),
+            checked: showTree,
+            onSelect: () => setShowTree((current) => !current),
+          },
+        ]),
   ];
 
   const columns: { column: ExplorerSortColumn; label: string; className?: string }[] = [
@@ -500,69 +608,89 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             <ListIcon aria-hidden="true" />
           </AudioButton>
         </Toolbar>
-        <ScrollView className={styles.scroll}>
-          {view === "icons" ? (
-            <div className={styles.grid}>
-              {items.map((item) => (
-                <button
-                  type="button"
-                  className={styles.file}
-                  key={item.key}
-                  data-selected={item.key === selectedKey || undefined}
-                  onDoubleClick={() => handleItemDoubleClick(item)}
-                  onClick={(event) => handleItemClick(item, event.detail)}
-                  aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
-                >
-                  <img src={item.icon} alt="" />
-                  <span>{item.name}</span>
-                </button>
-              ))}
-              {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
-            </div>
-          ) : (
-            <div className={styles.details}>
-              <div role="row" className={styles.detailHeader}>
-                {columns.map(({ column, label, className }) => {
-                  const active = sort.column === column;
-                  return (
-                    <button
-                      key={column}
-                      type="button"
-                      role="columnheader"
-                      className={`${styles.detailHeaderCell}${className ? ` ${className}` : ""}`}
-                      aria-sort={
-                        active ? (sort.ascending ? "ascending" : "descending") : undefined
-                      }
-                      onClick={() => changeSort(column)}
-                    >
-                      <span>{label}</span>
-                      {active && <span aria-hidden="true">{sort.ascending ? "▲" : "▼"}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-              {sortedItems.map((item) => (
-                <button
-                  type="button"
-                  className={styles.detailItem}
-                  key={item.key}
-                  data-selected={item.key === selectedKey || undefined}
-                  onDoubleClick={() => handleItemDoubleClick(item)}
-                  onClick={(event) => handleItemClick(item, event.detail)}
-                  aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
-                >
-                  <span className={styles.detailName}>
+        <div className={styles.body}>
+          {showTree && !isMobile && (
+            <nav className={styles.treePane} aria-label={t("computer.folders")}>
+              <TreeView
+                ref={treeRef}
+                className={styles.tree}
+                tree={treeNodes}
+                expanded={expanded}
+                selected={currentId}
+                onNodeSelect={(_event, id) => {
+                  const parsed = parseExplorerPath(id);
+                  if (!parsed) return;
+                  navigate(parsed);
+                  playButtonSound();
+                }}
+                onNodeToggle={(_event, ids) => setExpanded(ids)}
+              />
+            </nav>
+          )}
+          <ScrollView className={styles.scroll}>
+            {view === "icons" ? (
+              <div className={styles.grid}>
+                {items.map((item) => (
+                  <button
+                    type="button"
+                    className={styles.file}
+                    key={item.key}
+                    data-selected={item.key === selectedKey || undefined}
+                    onDoubleClick={() => handleItemDoubleClick(item)}
+                    onClick={(event) => handleItemClick(item, event.detail)}
+                    aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                  >
                     <img src={item.icon} alt="" />
                     <span>{item.name}</span>
-                  </span>
-                  <span className={styles.detailSize}>{sizeLabel(item)}</span>
-                  <span className={styles.detailType}>{item.typeText}</span>
-                </button>
-              ))}
-              {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
-            </div>
-          )}
-        </ScrollView>
+                  </button>
+                ))}
+                {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
+              </div>
+            ) : (
+              <div className={styles.details}>
+                <div role="row" className={styles.detailHeader}>
+                  {columns.map(({ column, label, className }) => {
+                    const active = sort.column === column;
+                    return (
+                      <button
+                        key={column}
+                        type="button"
+                        role="columnheader"
+                        className={`${styles.detailHeaderCell}${className ? ` ${className}` : ""}`}
+                        aria-sort={
+                          active ? (sort.ascending ? "ascending" : "descending") : undefined
+                        }
+                        onClick={() => changeSort(column)}
+                      >
+                        <span>{label}</span>
+                        {active && <span aria-hidden="true">{sort.ascending ? "▲" : "▼"}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+                {sortedItems.map((item) => (
+                  <button
+                    type="button"
+                    className={styles.detailItem}
+                    key={item.key}
+                    data-selected={item.key === selectedKey || undefined}
+                    onDoubleClick={() => handleItemDoubleClick(item)}
+                    onClick={(event) => handleItemClick(item, event.detail)}
+                    aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                  >
+                    <span className={styles.detailName}>
+                      <img src={item.icon} alt="" />
+                      <span>{item.name}</span>
+                    </span>
+                    <span className={styles.detailSize}>{sizeLabel(item)}</span>
+                    <span className={styles.detailType}>{item.typeText}</span>
+                  </button>
+                ))}
+                {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
+              </div>
+            )}
+          </ScrollView>
+        </div>
         <StatusBar multiline>
           <StatusBar.Cell grow>
             {items.length} {items.length === 1 ? t("computer.object") : t("computer.objects")}

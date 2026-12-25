@@ -92,7 +92,7 @@ address bar accepts typed Explorer paths, the File menu has Copy disk and Format
 `MessageBox` dialogs, and clicks sound once through the shared `playButtonSound`, `MenuBar` and `MessageBox`
 helpers. The View menu and two toolbar buttons (hidden below 768 px) switch between Large Icons and Details;
 Details sorts by clicking a column header (Name, Size, Type), and the chosen view and sort stay while the
-window is open.
+window is open. View → Folders shows an optional folder tree on the left (TreeView), hidden below 768 px.
 
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows
