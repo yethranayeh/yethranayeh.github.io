@@ -170,7 +170,7 @@ export function mediaViewerWindow(
 /** Opens a text file in Notepad, one window per file: a visitor file, or a read-only source file. */
 export function openInNotepad(
   path: string,
-  { readOnly = false, url }: { readOnly?: boolean; url?: string } = {},
+  { readOnly = false, url, textKey }: { readOnly?: boolean; url?: string; textKey?: string } = {},
 ): OpenWindowRequest {
   return {
     window: {
@@ -182,6 +182,11 @@ export function openInNotepad(
       layout: { kind: "sized", width: "640px", height: "480px", minHeight: 260, resizable: true },
       fillHeightOnMobile: true,
     },
-    props: { path, readOnly, ...(url === undefined ? {} : { url }) },
+    props: {
+      path,
+      readOnly,
+      ...(url === undefined ? {} : { url }),
+      ...(textKey === undefined ? {} : { textKey }),
+    },
   };
 }

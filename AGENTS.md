@@ -88,7 +88,9 @@ My Computer (`src/features/ComputerWindow`, window id `computer`) is an Explorer
 `src/utils/explorerPaths.ts`. Drives come from `explorerDrives`, so do not hardcode backing paths: `A:` is the
 visitor files at `/home/guest`, `C:` is the read-only hand-made site files listed in
 `src/features/ComputerWindow/cDrive.ts` (My Documents, Program Files, Windows) whose files open as before, and
-`D:` is the read-only portfolio source tree at `/`. Explorer paths such as `My Computer`, `A:\notes` and
+`D:` is the read-only portfolio source tree at `/`. Pictures holds `Logo` and `Old websites` (the pictures are
+lossless WebP in `public/pictures/` shown under their `.png` names; `Old websites\readme.txt` is an i18n textKey
+shown read-only in Notepad; tall images scroll in Image Viewer). Explorer paths such as `My Computer`, `A:\notes` and
 `D:\features` map to backing paths, the
 address bar accepts typed Explorer paths, the File menu has Copy disk and Format on `A:`, questions use
 `MessageBox` dialogs, and clicks sound once through the shared `playButtonSound`, `MenuBar` and `MessageBox`

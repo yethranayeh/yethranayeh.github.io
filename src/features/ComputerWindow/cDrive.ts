@@ -8,7 +8,7 @@ export type CDriveOpen =
   | { type: "image"; fullscreen?: boolean; lunge?: boolean }
   | { type: "video" }
   | { type: "audio" }
-  | { type: "text" }
+  | { type: "text"; textKey?: string }
   | { type: "url"; url: string }
   | { type: "program"; window: CDriveProgramWindow }
   | { type: "batch" };
@@ -17,7 +17,7 @@ export type CDriveFolder = {
   kind: "folder";
   name: string;
   /** Special folder icons understood by Explorer. */
-  icon?: "favorites";
+  icon?: "favorites" | "pictures";
   children: CDriveEntry[];
 };
 
@@ -69,6 +69,58 @@ const children: CDriveEntry[] = [
             name: "blinking.webp",
             publicPath: "/misc/blinking.webp",
             open: { type: "image" },
+          },
+          {
+            kind: "folder",
+            name: "Logo",
+            icon: "pictures",
+            children: [
+              "01-block-map",
+              "02-ball",
+              "03-ball-blue",
+              "04-spin",
+              "05-name-orbit",
+              "06-signature",
+              "07-ah",
+              "08-depth",
+              "09-spin-dots",
+              "10-a-tom",
+              "11-alive",
+              "12-wire",
+              "13-gyro",
+              "14-kit",
+              "15-final",
+            ].map((name) => ({
+              kind: "file" as const,
+              name: `${name}.png`,
+              publicPath: `/pictures/logo/${name}.webp`,
+              open: { type: "image" as const },
+            })),
+          },
+          {
+            kind: "folder",
+            name: "Old websites",
+            icon: "pictures",
+            children: [
+              ...[
+                "2021-11-14",
+                "2022-09-17",
+                "2023-11-24",
+                "2024-01-07",
+                "2025-02-07",
+                "2026-06-06",
+              ].map((name) => ({
+                kind: "file" as const,
+                name: `${name}.png`,
+                publicPath: `/pictures/old-websites/${name}.webp`,
+                open: { type: "image" as const },
+              })),
+              {
+                kind: "file" as const,
+                name: "readme.txt",
+                open: { type: "text" as const, textKey: "computer.oldWebsitesReadme" },
+              },
+            ],
           },
         ],
       },

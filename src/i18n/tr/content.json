@@ -8,7 +8,7 @@
     "dismiss": "Anladım",
     "experiences": "Projelerim ve etkileşimli deneyimlerim için küçük bir tarayıcı. Ana sayfa projelerle başlar ve deneyimleri altında listeler; Hakkında bölümünde özgeçmişim ve bloguma bağlantılar vardır. Ana sayfada, Bağlantılar çubuğunda veya bir proje sayfasında bir bağlantıya tıklayın, kalıcı bir dizin için Görünüm → Kenar Çubuğu’nu kullanın; açtıklarınız arasında gezinmek için Geri/İleri.",
     "generic": "Bu pencereyi simge durumuna küçültmek veya kapatmak için başlık çubuğundaki düğmeleri kullanın.",
-    "imageViewer": "Resimleri tam pencerede görüntüleyin. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullanın.",
+    "imageViewer": "Resimler bir pencerede açılır; uzun resimleri aşağı kaydır. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullan.",
     "computer": "A:, C: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; C: sitenin kendi dosyalarını (My Documents, Program Files, Windows) salt okunur olarak tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir.",
     "notepad": "Ziyaretçi dosyaların için bir metin düzenleyici; her dosya kendi penceresinde açılır. Dosya → Kaydet (Ctrl+S) değişikliklerini bu tarayıcıda saklar, Dosya → İndir bilgisayarına bir kopya kaydeder. Portfolyo kaynak dosyaları salt okunur açılır.",
     "projects": "Detaylarını görmek için bir projeye tıklayın. Canlı siteyi ziyaret etmek için dünya simgesini, kaynak kodunu incelemek için GitHub simgesini kullanın.",
@@ -384,7 +384,8 @@
     "typeProgram": "Uygulama",
     "typeOther": "{{ext}} Dosyası",
     "typeFile": "Dosya",
-    "sizeKb": "{{value}} KB"
+    "sizeKb": "{{value}} KB",
+    "oldWebsitesReadme": "2021-11-14  İlk gerçek sürüm. Bootstrap, tek bir renk geçişi ve bir ürün fikri.\n2022-09-17  React'ten önceki son sürüm.\n2023-11-24  Windows 95 geliyor.\n2024-01-07  Clippy bir ay önce taşındı.\n2025-02-07  Ses ve tarama çizgileri.\n2026-06-06  Masaüstünde simgeler."
   },
   "notepad": {
     "title": "Not Defteri",

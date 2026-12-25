@@ -8,7 +8,7 @@
     "dismiss": "Verstanden",
     "experiences": "Ein kleiner Browser für meine Projekte und interaktiven Erlebnisse. Die Startseite beginnt mit den Projekten und listet darunter die Erlebnisse auf, mit Links zu meinem Lebenslauf und meinem Blog unter Über. Klicke auf einen Link auf der Startseite, in der Links-Leiste oder auf einer Projektseite, nutze Ansicht → Seitenleiste als festes Verzeichnis und Zurück/Vorwärts, um durch das Geöffnete zu navigieren.",
     "generic": "Verwenden Sie die Schaltflächen in der Titelleiste, um dieses Fenster zu minimieren oder zu schließen.",
-    "imageViewer": "Bilder im Vollbild anzeigen. Verwenden Sie die Titelleistenschaltflächen zum Minimieren oder Schließen.",
+    "imageViewer": "Bilder öffnen sich im Fenster; hohe Bilder scrollst du nach unten. Mit den Schaltflächen in der Titelleiste minimierst oder schließt du das Fenster.",
     "computer": "Durchsuche die Laufwerke A:, C: und D:. A: enthält deine Besucherdateien, die mit Terminal unter /home/guest geteilt werden; C: enthält die eigenen Dateien der Seite (My Documents, Program Files, Windows) und ist schreibgeschützt; D: ist der schreibgeschützte Portfolio-Quellcode. Öffne ein Element mit Doppelklick oder Eingabetaste oder gib einen Pfad wie A:\\notes ein. Ansicht → Große Symbole oder Details wechselt die Darstellung; in Details sortierst du per Klick auf eine Spaltenüberschrift nach Name, Größe oder Typ. Ansicht → Ordner blendet links einen Ordnerbaum ein oder aus (unter 768 px ausgeblendet); ein Klick auf einen Ordner darin öffnet ihn, und der Baum folgt dem aktuellen Ordner. Auf A: speichert Datei → Diskette kopieren… eine ZIP-Kopie und Datei → Formatieren… stellt die Startdateien wieder her. Während eine Datei auf D: lädt, dreht sich eine kleine CD neben dem Zeiger und die Statusleiste zeigt den Text „Laufwerk D: wird gelesen...“.",
     "notepad": "Ein Texteditor für deine Besucherdateien, mit einem Fenster pro Datei. Datei → Speichern (Strg+S) behält deine Änderungen in diesem Browser, Datei → Herunterladen legt eine Kopie auf deinem Computer ab. Portfolio-Quelldateien sind schreibgeschützt.",
     "projects": "Klicken Sie auf ein Projekt, um Details anzuzeigen. Verwenden Sie das Globus-Symbol, um die Live-Seite zu besuchen, oder das GitHub-Symbol, um den Quellcode zu durchsuchen.",
@@ -384,7 +384,8 @@
     "typeProgram": "Anwendung",
     "typeOther": "{{ext}}-Datei",
     "typeFile": "Datei",
-    "sizeKb": "{{value}} KB"
+    "sizeKb": "{{value}} KB",
+    "oldWebsitesReadme": "2021-11-14  Die erste echte Version. Bootstrap, ein Farbverlauf und eine Produktidee.\n2022-09-17  Die letzte Version vor React.\n2023-11-24  Windows 95 kommt.\n2024-01-07  Clippy zog einen Monat vorher ein.\n2025-02-07  Sound und Scanlines.\n2026-06-06  Symbole auf dem Desktop."
   },
   "notepad": {
     "title": "Editor",

@@ -68,7 +68,7 @@ export interface WindowContentProps {
   terminal: { initialCommand: string };
   /** An Explorer path such as "A:\\notes" or "D:\\features". */
   computer: { initialPath: string };
-  notepad: { path: string; readOnly: boolean; url?: string };
+  notepad: { path: string; readOnly: boolean; url?: string; textKey?: string };
   experiences: { initialUrl: string };
   winamp: { openTrack: { url: string; title: string } };
   imageViewer: { src: string; lunge?: boolean; fullscreen?: boolean };

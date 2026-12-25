@@ -69,6 +69,40 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
           children: [
             { file: "portrait.png", open: { type: "image" } },
             { file: "blinking.webp", open: { type: "image" } },
+            {
+              folder: "Logo",
+              icon: "pictures",
+              children: [
+                "01-block-map",
+                "02-ball",
+                "03-ball-blue",
+                "04-spin",
+                "05-name-orbit",
+                "06-signature",
+                "07-ah",
+                "08-depth",
+                "09-spin-dots",
+                "10-a-tom",
+                "11-alive",
+                "12-wire",
+                "13-gyro",
+                "14-kit",
+                "15-final",
+              ].map((name) => ({ file: `${name}.png`, open: { type: "image" } })),
+            },
+            {
+              folder: "Old websites",
+              icon: "pictures",
+              children: [
+                ...["2021-11-14", "2022-09-17", "2023-11-24", "2024-01-07", "2025-02-07", "2026-06-06"].map(
+                  (name) => ({ file: `${name}.png`, open: { type: "image" } }),
+                ),
+                {
+                  file: "readme.txt",
+                  open: { type: "text", textKey: "computer.oldWebsitesReadme" },
+                },
+              ],
+            },
           ],
         },
         {
@@ -118,24 +152,51 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
 
   assert.deepEqual(layout(cDriveChildren), expected);
   const favorites = layout(cDriveChildren)[3].children[1];
+  assert.equal(favorites.icon, "favorites");
   assert.equal(favorites.children.length, browserBookmarks.length);
+  const pictures = layout(cDriveChildren)[1].children[1];
+  assert.equal(pictures.folder, "Pictures");
+  assert.deepEqual(
+    pictures.children.map((child) => [child.folder ?? child.file, child.icon]),
+    [
+      ["portrait.png", undefined],
+      ["blinking.webp", undefined],
+      ["Logo", "pictures"],
+      ["Old websites", "pictures"],
+    ],
+  );
 });
 
 test("C: files with a publicPath exist under public/ and virtual files have none", () => {
   for (const { entry, path: entryPath } of walk(cDriveChildren)) {
     if (entry.kind !== "file") continue;
-    const needsPublic = ["image", "video", "audio", "text"].includes(entry.open.type);
-    if (needsPublic) {
+    if (["image", "video", "audio"].includes(entry.open.type)) {
       assert.ok(entry.publicPath, `${entryPath} needs a publicPath`);
       assert.ok(
         fs.existsSync(path.join(root, "public", entry.publicPath)),
         `${entry.publicPath} missing for ${entryPath}`,
       );
-    } else {
-      assert.ok(["url", "program", "batch"].includes(entry.open.type), entryPath);
-      assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
+      continue;
     }
+    if (entry.open.type === "text" && entry.open.textKey) {
+      assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
+      continue;
+    }
+    if (entry.open.type === "text") {
+      assert.ok(entry.publicPath, `${entryPath} needs a publicPath`);
+      assert.ok(
+        fs.existsSync(path.join(root, "public", entry.publicPath)),
+        `${entry.publicPath} missing for ${entryPath}`,
+      );
+      continue;
+    }
+    assert.ok(["url", "program", "batch"].includes(entry.open.type), entryPath);
+    assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
   }
+  const readme = findCDriveEntry("/My Documents/Pictures/Old websites/readme.txt");
+  assert.equal(readme?.node.kind, "file");
+  assert.equal(readme?.node.publicPath, undefined);
+  assert.deepEqual(readme?.node.open, { type: "text", textKey: "computer.oldWebsitesReadme" });
 });
 
 test("C: sibling names are unique in every folder", () => {

@@ -35,12 +35,15 @@ function loadedSource(path: string) {
   return text === undefined ? undefined : fromText(text);
 }
 
-export function Notepad({ path, readOnly, url }: WindowContentProps["notepad"]) {
+export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["notepad"]) {
   const { t } = useTranslation("content");
   const { isActive, close } = useWindowContext();
   const workspace = useWorkspace();
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const [file, setFile] = useState(() => (readOnly && !url ? loadedSource(path) : undefined));
+  const localText = readOnly && textKey ? t(textKey) : undefined;
+  const [file, setFile] = useState(() =>
+    readOnly && !url && !textKey ? loadedSource(path) : undefined,
+  );
   const [draft, setDraft] = useState(file?.text ?? "");
   const [downloadFailed, setDownloadFailed] = useState(false);
   const [error, setError] = useState("");
@@ -49,8 +52,9 @@ export function Notepad({ path, readOnly, url }: WindowContentProps["notepad"]) 
   const [question, setQuestion] = useState<"close" | "reload">();
 
   const name = path.split(/[\\/]/).pop()!;
-  const isLoaded = file !== undefined;
-  const dirty = isLoaded && draft !== file.text;
+  const isLoaded = localText !== undefined || file !== undefined;
+  const text = localText ?? draft;
+  const dirty = localText === undefined && isLoaded && file !== undefined && draft !== file.text;
   const canEdit = isLoaded && !readOnly && !busy;
 
   useWindowTitle(
@@ -197,7 +201,7 @@ export function Notepad({ path, readOnly, url }: WindowContentProps["notepad"]) 
         {
           label: t("notepad.download"),
           onSelect: () =>
-            downloadFile(name, new TextEncoder().encode(draft), "text/plain;charset=utf-8"),
+            downloadFile(name, new TextEncoder().encode(text), "text/plain;charset=utf-8"),
           disabled: !isLoaded,
         },
         { separator: true },
@@ -243,7 +247,7 @@ export function Notepad({ path, readOnly, url }: WindowContentProps["notepad"]) 
           ref={textRef}
           className={styles.text}
           aria-label={t("notepad.text")}
-          value={isLoaded || problem ? draft : t("notepad.loading")}
+          value={isLoaded || problem ? text : t("notepad.loading")}
           readOnly={!canEdit}
           spellCheck={false}
           wrap={wordWrap ? "soft" : "off"}

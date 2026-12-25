@@ -65,7 +65,7 @@ export function openCDriveFile(
       addWindow(
         openInNotepad(
           formatExplorerPath({ kind: "drive", drive: "C", path: entry.path }),
-          { readOnly: true, url: file.publicPath },
+          { readOnly: true, url: file.publicPath, textKey: open.textKey },
         ),
       );
       return;
