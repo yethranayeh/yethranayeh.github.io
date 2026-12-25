@@ -1,11 +1,19 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { useSetAtom } from "jotai";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { createPortal } from "react-dom";
+import { useAtomValue, useSetAtom } from "jotai";
 import { MessageBox, ScrollView, TreeView, type TreeLeaf } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree, type SrcFolder } from "virtual:source-files";
 import GridIcon from "pixelarticons/svg/grid.svg?react";
 import ListIcon from "pixelarticons/svg/list.svg?react";
 import { AudioButton } from "@/components/AudioButton";
+import { DiscLoader } from "@/components/DiscLoader";
 import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type MenuItem } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
@@ -26,6 +34,7 @@ import {
 } from "@/utils/explorerPaths";
 import { playButtonSound, playMessageBoxButtonSound } from "@/utils/interactionSounds";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
+import { sourceTextLoadingAtom } from "../Notepad/sourceText";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
 import { textContent, visitorHome, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import {
@@ -150,10 +159,15 @@ function sourceFolderNodes(folder: SrcFolder, currentId: string): TreeLeaf<strin
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
   const { t, i18n } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
-  const { close } = useWindowContext();
+  const { close, isMinimized } = useWindowContext();
   const workspace = useWorkspace();
   const isMobile = useIsMobile();
   const treeRef = useRef<HTMLUListElement>(null);
+  const sourceTextLoading = useAtomValue(sourceTextLoadingAtom);
+  const sourceLoading = sourceTextLoading > 0;
+  const [showReadDisc, setShowReadDisc] = useState(false);
+  const [pointer, setPointer] = useState<{ x: number; y: number }>();
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const [place, setPlace] = useState<ExplorerPlace>({ kind: "computer" });
   const [showTree, setShowTree] = useState(false);
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -165,6 +179,40 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     column: "name",
     ascending: true,
   });
+
+  useEffect(() => {
+    if (!sourceLoading) {
+      setShowReadDisc(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setPointer(pointerRef.current ?? undefined);
+      setShowReadDisc(true);
+    }, 200);
+    return () => {
+      window.clearTimeout(timer);
+      setShowReadDisc(false);
+    };
+  }, [sourceLoading]);
+
+  useEffect(() => {
+    if (!showReadDisc || isCoarsePointer()) return;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const next = { x: event.clientX, y: event.clientY };
+      pointerRef.current = next;
+      setPointer(next);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, [showReadDisc]);
+
+  function trackPointer(event: ReactPointerEvent<HTMLElement>) {
+    if (event.pointerType === "touch") return;
+    const next = { x: event.clientX, y: event.clientY };
+    pointerRef.current = next;
+    if (showReadDisc) setPointer(next);
+  }
 
   useLaunchRequest(() => {
     const parsed = initialPath ? parseExplorerPath(initialPath) : undefined;
@@ -556,7 +604,12 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const parent = parentPlace(place);
 
   return (
-    <section className={styles.wrapper} aria-label={t("computer.label")}>
+    <section
+      className={styles.wrapper}
+      aria-label={t("computer.label")}
+      onPointerMove={trackPointer}
+      onPointerDown={trackPointer}
+    >
       <div className={styles.content} inert={dialog !== undefined}>
         <MenuBar
           aria-label={t("computer.menuLabel")}
@@ -703,8 +756,33 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
               {workspace?.notice ?? t("computer.loading")}
             </StatusBar.Cell>
           )}
+          {placeDrive?.drive === "D" && (
+            <StatusBar.Cell grow={showReadDisc} role="status" aria-live="polite">
+              {showReadDisc ? (
+                <>
+                  <DiscLoader size={16} /> {t("computer.readingDriveD")}
+                </>
+              ) : (
+                ""
+              )}
+            </StatusBar.Cell>
+          )}
         </StatusBar>
       </div>
+      {showReadDisc &&
+        !isCoarsePointer() &&
+        pointer &&
+        !isMinimized &&
+        createPortal(
+          <span
+            className={styles.pointerDisc}
+            style={{ left: pointer.x + 12, top: pointer.y + 16 }}
+            aria-hidden="true"
+          >
+            <DiscLoader size={32} />
+          </span>,
+          document.body,
+        )}
       {dialog?.kind === "copy" && (
         <MessageBox
           placement="window"

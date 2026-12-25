@@ -1,4 +1,8 @@
+import { atom, getDefaultStore } from "jotai";
 import { sourceTextUrl } from "virtual:source-files";
+
+/** Number of in-flight `loadSourceText` waits. */
+export const sourceTextLoadingAtom = atom(0);
 
 let texts: Record<string, string> | undefined;
 let download: Promise<Record<string, string>> | undefined;
@@ -19,14 +23,20 @@ export function loadedSourceText(path: string) {
  * may remember a failed `import()`, and a retry must be able to succeed.
  */
 export async function loadSourceText(path: string) {
-  download ??= fetchTexts();
+  const store = getDefaultStore();
+  store.set(sourceTextLoadingAtom, (count) => count + 1);
   try {
-    texts = await download;
-  } catch (error) {
-    download = undefined;
-    throw error;
+    download ??= fetchTexts();
+    try {
+      texts = await download;
+    } catch (error) {
+      download = undefined;
+      throw error;
+    }
+    const text = texts[path];
+    if (text === undefined) throw new Error(`No source text for ${path}`);
+    return text;
+  } finally {
+    store.set(sourceTextLoadingAtom, (count) => count - 1);
   }
-  const text = texts[path];
-  if (text === undefined) throw new Error(`No source text for ${path}`);
-  return text;
 }

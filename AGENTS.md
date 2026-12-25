@@ -93,6 +93,10 @@ address bar accepts typed Explorer paths, the File menu has Copy disk and Format
 helpers. The View menu and two toolbar buttons (hidden below 768 px) switch between Large Icons and Details;
 Details sorts by clicking a column header (Name, Size, Type), and the chosen view and sort stay while the
 window is open. View → Folders shows an optional folder tree on the left (TreeView), hidden below 768 px.
+While a source file on D: loads, the disc strips in `public/icon/disc-loader-{16,32,48}.png` turn through
+`DiscLoader` (`src/components/DiscLoader.tsx`) once `sourceTextLoadingAtom` in
+`src/features/Notepad/sourceText.ts` has been above zero for 200 ms: a 16 px disc beside the "Reading drive D:..."
+status bar text, and a 32 px disc following the pointer on fine pointers only.
 
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows

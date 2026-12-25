@@ -1,0 +1,40 @@
+.disc {
+  display: inline-block;
+  flex: none;
+  width: var(--disc-size);
+  height: var(--disc-size);
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  animation: disc-turn 2s steps(20) infinite;
+}
+
+.size16 {
+  --disc-size: 16px;
+  background-image: url("/icon/disc-loader-16.png");
+}
+
+.size32 {
+  --disc-size: 32px;
+  background-image: url("/icon/disc-loader-32.png");
+}
+
+.size48 {
+  --disc-size: 48px;
+  background-image: url("/icon/disc-loader-48.png");
+}
+
+@keyframes disc-turn {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(var(--disc-size) * -20);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc {
+    animation: none;
+  }
+}
