@@ -1,5 +1,6 @@
 import type { HostFileSystem, HostDirent } from "@everruns/bashkit-wasm";
 import { initialFiles } from "./initial-files";
+import { WorkspaceError, type WorkspaceFailure, type WorkspaceNotice } from "./messages";
 
 export const visitorHome = "/home/guest";
 const maxFileBytes = 5 * 1024 * 1024;
@@ -7,8 +8,8 @@ const maxTotalBytes = 20 * 1024 * 1024;
 type Entry = { kind: "file"; bytes: Uint8Array } | { kind: "dir" };
 type SavedWorkspace = { revision: number; resetGeneration?: number; entries: [string, Entry][] };
 
-function fail(code: string, message: string): never {
-  throw Object.assign(new Error(message), { code });
+function fail(failure: WorkspaceFailure): never {
+  throw new WorkspaceError(failure);
 }
 
 export function workspacePath(path: string, cwd = visitorHome) {
@@ -27,17 +28,15 @@ export function sameBytes(a: Uint8Array, b: Uint8Array) {
 }
 
 export function textContent(bytes: Uint8Array) {
-  if (bytes.length > 1024 * 1024)
-    throw new Error("The text editor supports files up to 1 MB. Download this file to open it.");
+  if (bytes.length > 1024 * 1024) throw new WorkspaceError({ kind: "editorTooLarge" });
   let text: string;
   try {
     text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   } catch {
-    throw new Error("This file is not UTF-8 text. Download it to open it on your computer.");
+    throw new WorkspaceError({ kind: "notUtf8" });
   }
   // oxlint-disable-next-line no-control-regex -- Binary files must not be edited as text.
-  if (/[\u0000-\u0008\u000e-\u001f]/.test(text))
-    throw new Error("This is a binary file. Download it to open it on your computer.");
+  if (/[\u0000-\u0008\u000e-\u001f]/.test(text)) throw new WorkspaceError({ kind: "binaryFile" });
   return text;
 }
 
@@ -53,7 +52,7 @@ export class VisitorWorkspace implements HostFileSystem {
   private changed = false;
   persistence: "saved" | "session" = "session";
   resetGeneration = 0;
-  notice = "Files are available for this session. Use Copy disk in My Computer to keep them.";
+  notice: WorkspaceNotice = { kind: "session" };
 
   private seed() {
     return new Map<string, Entry>([
@@ -75,13 +74,12 @@ export class VisitorWorkspace implements HostFileSystem {
         request.onupgradeneeded = () => request.result.createObjectStore("snapshots");
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
-        request.onblocked = () => reject(new Error("Storage is busy in another tab."));
+        request.onblocked = () => reject(new WorkspaceError({ kind: "storageBusy" }));
       });
       workspace.database.onversionchange = () => workspace.database?.close();
       await workspace.load();
       workspace.persistence = "saved";
-      workspace.notice =
-        "Saved in this browser. Use Copy disk in My Computer before clearing browser data.";
+      workspace.notice = { kind: "saved" };
       // Initial documents are committed just like all later file changes.
       await workspace.run(() => {
         workspace.changed = workspace.revision === 0;
@@ -90,7 +88,15 @@ export class VisitorWorkspace implements HostFileSystem {
       // A failed read must never replace an existing saved drive with sample files.
       workspace.database?.close();
       workspace.database = undefined;
-      workspace.notice = `Storage unavailable. Files are session-only. Use Copy disk in My Computer before leaving. ${error instanceof Error ? error.message : ""}`;
+      if (error instanceof WorkspaceError && error.failure.kind === "storageBusy")
+        workspace.notice = { kind: "storageBusy" };
+      else if (error instanceof WorkspaceError)
+        workspace.notice = { kind: "storageUnavailable", error: error.failure };
+      else
+        workspace.notice = {
+          kind: "storageUnavailable",
+          error: error instanceof Error ? error.message : String(error),
+        };
       workspace.persistence = "session";
     }
     if (workspace.database && typeof BroadcastChannel !== "undefined") {
@@ -120,7 +126,8 @@ export class VisitorWorkspace implements HostFileSystem {
       const tx = this.database!.transaction("snapshots", "readonly");
       const request = tx.objectStore("snapshots").get("files");
       tx.oncomplete = () => resolve(request.result);
-      tx.onabort = tx.onerror = () => reject(tx.error ?? new Error("Couldn't read visitor files."));
+      tx.onabort = tx.onerror = () =>
+        reject(tx.error ?? new WorkspaceError({ kind: "readFailed" }));
     });
     if (!saved || saved.revision === this.revision) return;
     const entries = this.seed();
@@ -133,25 +140,25 @@ export class VisitorWorkspace implements HostFileSystem {
       !Array.isArray(saved.entries) ||
       saved.entries.length > 512
     )
-      throw new Error("Saved visitor files are invalid.");
+      throw new WorkspaceError({ kind: "savedFilesInvalid" });
     for (const [path, entry] of saved.entries) {
       if (
         path !== workspacePath(path) ||
         !path.startsWith(visitorHome + "/") ||
         (entry.kind !== "dir" && entry.kind !== "file")
       )
-        throw new Error("Saved visitor file paths are invalid.");
+        throw new WorkspaceError({ kind: "savedPathsInvalid" });
       if (entry.kind === "file") {
         if (!(entry.bytes instanceof Uint8Array) || entry.bytes.length > maxFileBytes)
-          throw new Error("Saved visitor file is invalid.");
+          throw new WorkspaceError({ kind: "savedFileInvalid" });
         total += entry.bytes.length;
       }
       entries.set(path, entry);
     }
-    if (total > maxTotalBytes) throw new Error("Saved workspace is too large.");
+    if (total > maxTotalBytes) throw new WorkspaceError({ kind: "savedTooLarge" });
     for (const path of entries.keys()) {
       if (path !== "/" && entries.get(path.slice(0, path.lastIndexOf("/")) || "/")?.kind !== "dir")
-        throw new Error("Saved workspace has a missing parent folder.");
+        throw new WorkspaceError({ kind: "savedMissingParent" });
     }
     this.entries = entries;
     this.revision = saved.revision;
@@ -179,13 +186,7 @@ export class VisitorWorkspace implements HostFileSystem {
       };
       tx.oncomplete = () => resolve();
       tx.onabort = tx.onerror = () =>
-        reject(
-          new Error(
-            conflict
-              ? "Visitor files changed in another tab. Retry your action."
-              : "Couldn't save visitor files. Changes were rolled back. Use Copy disk or free browser storage.",
-          ),
-        );
+        reject(new WorkspaceError({ kind: conflict ? "saveConflict" : "saveFailed" }));
     });
     this.revision++;
     this.channel?.postMessage(this.revision);
@@ -216,11 +217,11 @@ export class VisitorWorkspace implements HostFileSystem {
 
   private writable(path: string) {
     if (path !== workspacePath(path) || path.includes("\0") || !path.startsWith(visitorHome + "/"))
-      fail("EACCES", "Only /home/guest is writable.");
+      fail({ kind: "notWritable" });
   }
   private entry(path: string) {
     const entry = this.entries.get(path);
-    if (!entry) fail("ENOENT", `File not found: ${path}`);
+    if (!entry) fail({ kind: "fileNotFound", path });
     return entry;
   }
   exists(path: string) {
@@ -234,39 +235,36 @@ export class VisitorWorkspace implements HostFileSystem {
   read(path: string): Uint8Array {
     if (path === "/dev/null") return new Uint8Array();
     const entry = this.entry(path);
-    if (entry.kind !== "file") fail("EISDIR", "This is a folder.");
+    if (entry.kind !== "file") fail({ kind: "isFolder" });
     return new Uint8Array(entry.bytes);
   }
   write(path: string, bytes: Uint8Array) {
     if (path === "/dev/null") return;
     this.writable(path);
-    if (this.entries.get(path)?.kind === "dir") fail("EISDIR", "This is a folder.");
+    if (this.entries.get(path)?.kind === "dir") fail({ kind: "isFolder" });
     const parent = path.slice(0, path.lastIndexOf("/"));
-    if (this.entry(parent).kind !== "dir") fail("ENOTDIR", "Parent is not a folder.");
+    if (this.entry(parent).kind !== "dir") fail({ kind: "parentNotFolder" });
     const old = this.entries.get(path);
     if (old?.kind === "file" && sameBytes(old.bytes, bytes)) return;
-    if (bytes.length > maxFileBytes) fail("EPERM", "Files must be smaller than 5 MB.");
+    if (bytes.length > maxFileBytes) fail({ kind: "fileTooLarge" });
     let total = bytes.length;
     for (const [name, entry] of this.entries)
       if (name !== path && entry.kind === "file") total += entry.bytes.length;
     if (total > maxTotalBytes || (!old && this.entries.size >= 515))
-      fail(
-        "EPERM",
-        "Workspace limit reached (20 MB or 512 entries). Use Copy disk or remove files first.",
-      );
+      fail({ kind: "workspaceLimit" });
     this.entries.set(path, { kind: "file", bytes: new Uint8Array(bytes) });
     this.changed = true;
   }
   mkdir(path: string, recursive: boolean) {
     if (this.entries.has(path)) {
-      if (this.entry(path).kind !== "dir") fail("EEXIST", "A file already exists here.");
+      if (this.entry(path).kind !== "dir") fail({ kind: "entryExists" });
       return;
     }
     this.writable(path);
     const parent = path.slice(0, path.lastIndexOf("/"));
     if (recursive && !this.entries.has(parent)) this.mkdir(parent, true);
-    if (this.entry(parent).kind !== "dir") fail("ENOTDIR", "Parent is not a folder.");
-    if (this.entries.size >= 515) fail("EPERM", "Workspace limit reached (512 entries).");
+    if (this.entry(parent).kind !== "dir") fail({ kind: "parentNotFolder" });
+    if (this.entries.size >= 515) fail({ kind: "entryLimit" });
     this.entries.set(path, { kind: "dir" });
     this.changed = true;
   }
@@ -274,13 +272,12 @@ export class VisitorWorkspace implements HostFileSystem {
     this.writable(path);
     this.entry(path);
     const children = [...this.entries.keys()].filter((name) => name.startsWith(path + "/"));
-    if (children.length && !recursive) fail("ENOTEMPTY", "Folder is not empty.");
+    if (children.length && !recursive) fail({ kind: "folderNotEmpty" });
     for (const name of [path, ...children]) this.entries.delete(name);
     this.changed = true;
   }
   copy(from: string, to: string) {
-    if (to === from || to.startsWith(from + "/"))
-      fail("EPERM", "Cannot copy a folder into itself.");
+    if (to === from || to.startsWith(from + "/")) fail({ kind: "copyIntoSelf" });
     const source = this.entry(from);
     if (source.kind === "file") {
       this.write(to, source.bytes);
@@ -298,15 +295,13 @@ export class VisitorWorkspace implements HostFileSystem {
     this.writable(from);
     this.writable(to);
     if (from === to) return;
-    if (to.startsWith(from + "/")) fail("EPERM", "Cannot move a folder into itself.");
+    if (to.startsWith(from + "/")) fail({ kind: "moveIntoSelf" });
     const source = this.entry(from);
     if (this.entry(to.slice(0, to.lastIndexOf("/"))).kind !== "dir")
-      fail("ENOTDIR", "Parent is not a folder.");
+      fail({ kind: "parentNotFolder" });
     const target = this.entries.get(to);
-    if (target && target.kind !== source.kind)
-      fail("EEXIST", "The destination has a different file type.");
-    if (target?.kind === "dir" && this.readDir(to).length)
-      fail("ENOTEMPTY", "Destination folder is not empty.");
+    if (target && target.kind !== source.kind) fail({ kind: "destinationDifferentType" });
+    if (target?.kind === "dir" && this.readDir(to).length) fail({ kind: "destinationNotEmpty" });
     const moving = [...this.entries].filter(
       ([path]) => path === from || path.startsWith(from + "/"),
     );
@@ -315,7 +310,7 @@ export class VisitorWorkspace implements HostFileSystem {
     this.changed = true;
   }
   readDir(path: string): HostDirent[] {
-    if (this.entry(path).kind !== "dir") fail("ENOTDIR", "This is not a folder.");
+    if (this.entry(path).kind !== "dir") fail({ kind: "notAFolder" });
     const prefix = path === "/" ? "/" : path + "/";
     return [...this.entries]
       .filter(([name]) => name.startsWith(prefix) && !name.slice(prefix.length).includes("/"))
@@ -335,12 +330,9 @@ export class VisitorWorkspace implements HostFileSystem {
       // oxlint-disable-next-line no-control-regex -- Replace invalid uploaded filename bytes.
       const safeName = name.replace(/[\\/\x00-\x1f]/g, "_");
       if (!safeName || safeName === "." || safeName === "..")
-        throw new Error("Choose a valid filename.");
+        throw new WorkspaceError({ kind: "invalidFilename" });
       const path = `${visitorHome}/${safeName}`;
-      if (this.exists(path))
-        throw new Error(
-          `File already exists: ${path}. Rename or remove it before uploading another copy.`,
-        );
+      if (this.exists(path)) throw new WorkspaceError({ kind: "uploadExists", path });
       this.write(path, bytes);
       return path;
     });
@@ -349,8 +341,7 @@ export class VisitorWorkspace implements HostFileSystem {
     return this.run(() => {
       const bytes = new TextEncoder().encode(text);
       textContent(bytes);
-      if (!sameBytes(this.read(path), expected))
-        throw new Error("This file changed. Reload it or download your draft before trying again.");
+      if (!sameBytes(this.read(path), expected)) throw new WorkspaceError({ kind: "fileChanged" });
       this.write(path, bytes);
     });
   }

@@ -36,6 +36,11 @@ import { playButtonSound, playMessageBoxButtonSound } from "@/utils/interactionS
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { sourceTextLoadingAtom } from "../Notepad/sourceText";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
+import {
+  workspaceErrorMessage,
+  workspaceMessageText,
+  type WorkspaceTranslator,
+} from "../VisitorWorkspace/messages";
 import { textContent, visitorHome, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import {
   addressIcon,
@@ -74,7 +79,7 @@ type Dialog =
   | { kind: "format" }
   | { kind: "notFound"; value: string }
   | { kind: "cannotOpen"; name: string }
-  | { kind: "error"; message: string };
+  | { kind: "error"; error: unknown };
 
 type ResolvedVisitorPath =
   | { kind: "folder"; place: ExplorerPlace }
@@ -634,7 +639,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       downloadFile("visitor-files.zip", bytes, "application/zip");
       setDialog(undefined);
     } catch (err) {
-      setDialog({ kind: "error", message: err instanceof Error ? err.message : String(err) });
+      setDialog({ kind: "error", error: err });
     } finally {
       setBusy(false);
     }
@@ -650,7 +655,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
         setDialog(undefined);
       })
       .catch((err: unknown) => {
-        setDialog({ kind: "error", message: err instanceof Error ? err.message : String(err) });
+        setDialog({ kind: "error", error: err });
       })
       .finally(() => setBusy(false));
   }
@@ -873,7 +878,9 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           )}
           {placeDrive?.drive === "A" && (
             <StatusBar.Cell grow role="status">
-              {workspace?.notice ?? t("computer.loading")}
+              {workspace
+                ? workspaceMessageText(workspace.notice, t as unknown as WorkspaceTranslator)
+                : t("computer.loading")}
             </StatusBar.Cell>
           )}
           {placeDrive?.drive === "D" && (
@@ -1031,7 +1038,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             },
           ]}
         >
-          <p>{dialog.message}</p>
+          <p>{workspaceErrorMessage(dialog.error, t as unknown as WorkspaceTranslator)}</p>
         </MessageBox>
       )}
     </section>

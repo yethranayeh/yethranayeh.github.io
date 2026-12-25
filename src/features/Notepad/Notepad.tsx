@@ -14,6 +14,7 @@ import {
 } from "@/utils/interactionSounds";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
+import { workspaceErrorMessage, type WorkspaceTranslator } from "../VisitorWorkspace/messages";
 import { sameBytes, textContent, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import { loadedSourceText, loadSourceText } from "./sourceText";
 import styles from "./Notepad.module.scss";
@@ -46,7 +47,7 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   );
   const [draft, setDraft] = useState(file?.text ?? "");
   const [downloadFailed, setDownloadFailed] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const [wordWrap, setWordWrap] = useState(true);
   const [question, setQuestion] = useState<"close" | "reload">();
@@ -118,9 +119,9 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
         const next = readVisitorFile(workspace, path);
         setFile(next);
         setDraft(next.text);
-        setError("");
+        setError(undefined);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Couldn't open file.");
+        setError(err instanceof Error ? err : "notepad.openFailed");
       }
     };
     follow();
@@ -139,13 +140,13 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   async function save() {
     if (!workspace || !file) return false;
     setBusy(true);
-    setError("");
+    setError(undefined);
     try {
       await workspace.saveText(path, draft, file.bytes);
       setFile(fromText(draft));
       return true;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't save file.");
+      setError(err instanceof Error ? err : "notepad.saveFailed");
       return false;
     } finally {
       setBusy(false);
@@ -158,9 +159,9 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
       const next = readVisitorFile(workspace, path);
       setFile(next);
       setDraft(next.text);
-      setError("");
+      setError(undefined);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't reload file.");
+      setError(err instanceof Error ? err : "notepad.reloadFailed");
     }
   }
 
@@ -177,7 +178,13 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   const elsewhere = changeElsewhere();
   const problem = elsewhere
     ? t(`notepad.${elsewhere}`)
-    : error || (downloadFailed ? t("notepad.loadFailed") : "");
+    : error !== undefined
+      ? error instanceof Error
+        ? workspaceErrorMessage(error, t as unknown as WorkspaceTranslator)
+        : t(error as "notepad.openFailed" | "notepad.saveFailed" | "notepad.reloadFailed")
+      : downloadFailed
+        ? t("notepad.loadFailed")
+        : "";
 
   const menus: Menu[] = [
     {
