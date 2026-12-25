@@ -28,6 +28,7 @@ declare module "virtual:source-files" {
     path: string;
     ext: string;
     hasText: boolean;
+    size: number;
   };
 
   export type SrcFolder = {

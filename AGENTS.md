@@ -90,7 +90,9 @@ visitor files at `/home/guest` and `D:` is the read-only portfolio source tree a
 table later. Explorer paths such as `My Computer`, `A:\notes` and `D:\features` map to backing paths, the
 address bar accepts typed Explorer paths, the File menu has Copy disk and Format on `A:`, questions use
 `MessageBox` dialogs, and clicks sound once through the shared `playButtonSound`, `MenuBar` and `MessageBox`
-helpers.
+helpers. The View menu and two toolbar buttons (hidden below 768 px) switch between Large Icons and Details;
+Details sorts by clicking a column header (Name, Size, Type), and the chosen view and sort stay while the
+window is open.
 
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows

@@ -22,15 +22,113 @@ const pictureExtensions = new Set([
 const soundExtensions = new Set(["mp3", "wav", "ogg", "aac", "m4a", "flac"]);
 const programExtensions = new Set(["exe", "com", "bat", "cmd"]);
 
+export function fileExtension(name: string): string {
+  const dot = name.lastIndexOf(".");
+  return dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
+}
+
+export type FileTypeKind = "text" | "picture" | "sound" | "program" | "other";
+
+/** Kind of a file by its extension. */
+export function fileTypeKind(name: string): FileTypeKind {
+  const extension = fileExtension(name);
+  if (textExtensions.has(extension)) return "text";
+  if (pictureExtensions.has(extension)) return "picture";
+  if (soundExtensions.has(extension)) return "sound";
+  if (programExtensions.has(extension)) return "program";
+  return "other";
+}
+
 /** Icon for a file by kind: text, picture, sound, program, everything else. */
 export function fileIcon(name: string): string {
-  const dot = name.lastIndexOf(".");
-  const extension = dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
-  if (textExtensions.has(extension)) return "/icon/file_text.ico";
-  if (pictureExtensions.has(extension)) return "/icon/file_picture.ico";
-  if (soundExtensions.has(extension)) return "/icon/file_sound.ico";
-  if (programExtensions.has(extension)) return "/icon/file_program.ico";
-  return "/icon/file_other.ico";
+  switch (fileTypeKind(name)) {
+    case "text":
+      return "/icon/file_text.ico";
+    case "picture":
+      return "/icon/file_picture.ico";
+    case "sound":
+      return "/icon/file_sound.ico";
+    case "program":
+      return "/icon/file_program.ico";
+    case "other":
+      return "/icon/file_other.ico";
+  }
+}
+
+export type ExplorerTypeKind =
+  | "folder"
+  | "driveA"
+  | "driveD"
+  | "text"
+  | "picture"
+  | "sound"
+  | "program"
+  | "other";
+
+/** Classifies an Explorer item: drives by letter, folders, or a file by its extension. */
+export function explorerTypeKind(
+  item:
+    | { kind: "drive"; drive: DriveLetter }
+    | { kind: "folder" }
+    | { kind: "file"; name: string },
+): ExplorerTypeKind {
+  if (item.kind === "drive") return item.drive === "A" ? "driveA" : "driveD";
+  if (item.kind === "folder") return "folder";
+  return fileTypeKind(item.name);
+}
+
+export type ExplorerSortColumn = "name" | "size" | "type";
+
+export interface ExplorerSortEntry {
+  kind: "drive" | "folder" | "file";
+  name: string;
+  /** File size in bytes; folders and drives have none. */
+  size?: number;
+  /** Displayed, localized type text. */
+  typeText: string;
+}
+
+function compareText(a: string, b: string) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function compareEntries(
+  a: ExplorerSortEntry,
+  b: ExplorerSortEntry,
+  column: ExplorerSortColumn,
+): number {
+  switch (column) {
+    case "name": {
+      const insensitive = compareText(a.name.toLowerCase(), b.name.toLowerCase());
+      return insensitive !== 0 ? insensitive : compareText(a.name, b.name);
+    }
+    case "size":
+      return (a.size ?? 0) - (b.size ?? 0);
+    case "type":
+      return compareText(a.typeText, b.typeText);
+  }
+}
+
+/**
+ * Sorts a listing for the Details view. Folders and drives stay ahead of files in both
+ * directions; equal values keep their listing order.
+ */
+export function sortExplorerEntries<T extends ExplorerSortEntry>(
+  entries: readonly T[],
+  column: ExplorerSortColumn,
+  ascending: boolean,
+): T[] {
+  const direction = ascending ? 1 : -1;
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => {
+      const groupA = a.entry.kind === "file" ? 1 : 0;
+      const groupB = b.entry.kind === "file" ? 1 : 0;
+      if (groupA !== groupB) return groupA - groupB;
+      const compared = compareEntries(a.entry, b.entry, column);
+      return compared !== 0 ? compared * direction : a.index - b.index;
+    })
+    .map(({ entry }) => entry);
 }
 
 /** Icon inside the address bar for the current place. */

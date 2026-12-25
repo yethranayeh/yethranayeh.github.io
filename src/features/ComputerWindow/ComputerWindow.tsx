@@ -3,6 +3,8 @@ import { useSetAtom } from "jotai";
 import { MessageBox, ScrollView } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 import { srcTree } from "virtual:source-files";
+import GridIcon from "pixelarticons/svg/grid.svg?react";
+import ListIcon from "pixelarticons/svg/list.svg?react";
 import { AudioButton } from "@/components/AudioButton";
 import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type MenuItem } from "@/components/windows/MenuBar";
@@ -28,9 +30,13 @@ import { textContent, visitorHome, type VisitorWorkspace } from "../VisitorWorks
 import {
   addressIcon,
   driveDisplay,
+  explorerTypeKind,
+  fileExtension,
   fileIcon,
   findSourceEntry,
   findSourceFolder,
+  sortExplorerEntries,
+  type ExplorerSortColumn,
 } from "./explorerFiles";
 import styles from "./ComputerWindow.module.scss";
 
@@ -41,7 +47,7 @@ type FileTarget = { drive: DriveLetter; path: string; name: string };
 type ExplorerItem =
   | { kind: "drive"; key: string; name: string; icon: string; drive: DriveLetter }
   | { kind: "folder"; key: string; name: string; icon: string; place: ExplorerPlace }
-  | { kind: "file"; key: string; name: string; icon: string; file: FileTarget };
+  | { kind: "file"; key: string; name: string; icon: string; file: FileTarget; size: number };
 
 type Dialog =
   | { kind: "copy" }
@@ -104,7 +110,7 @@ function resolveVisitorPath(
 }
 
 export function ComputerWindow({ initialPath }: Partial<WindowContentProps["computer"]>) {
-  const { t } = useTranslation("content");
+  const { t, i18n } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
   const { close } = useWindowContext();
   const workspace = useWorkspace();
@@ -112,6 +118,11 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const [selectedKey, setSelectedKey] = useState<string>();
   const [dialog, setDialog] = useState<Dialog>();
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<"icons" | "details">("icons");
+  const [sort, setSort] = useState<{ column: ExplorerSortColumn; ascending: boolean }>({
+    column: "name",
+    ascending: true,
+  });
 
   useLaunchRequest(() => {
     const parsed = initialPath ? parseExplorerPath(initialPath) : undefined;
@@ -182,6 +193,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             name: entry.name,
             icon: fileIcon(entry.name),
             file: { drive: "A", path: itemPath, name: entry.name },
+            size: entry.size ?? 0,
           };
     });
   } else {
@@ -201,6 +213,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
               name: entry.name,
               icon: fileIcon(entry.name),
               file: { drive: "D", path: entry.path, name: entry.name },
+              size: entry.size,
             },
     );
   }
@@ -242,6 +255,52 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     } else {
       openFile(item.file);
     }
+  }
+
+  function handleItemClick(item: ExplorerItem, detail: number) {
+    setSelectedKey(item.key);
+    if (detail === 0 || (isCoarsePointer() && detail <= 1)) openItem(item, true);
+  }
+
+  function handleItemDoubleClick(item: ExplorerItem) {
+    if (!isCoarsePointer()) openItem(item, true);
+  }
+
+  function typeLabel(item: ExplorerItem): string {
+    const extension = fileExtension(item.name).toUpperCase();
+    switch (explorerTypeKind(item)) {
+      case "folder":
+        return t("computer.typeFolder");
+      case "driveA":
+        return t("computer.typeDriveA");
+      case "driveD":
+        return t("computer.typeDriveD");
+      case "text":
+        return t("computer.typeText");
+      case "picture":
+        return t("computer.typePicture", { ext: extension });
+      case "sound":
+        return t("computer.typeAudio", { ext: extension });
+      case "program":
+        return t("computer.typeProgram");
+      case "other":
+        return extension ? t("computer.typeOther", { ext: extension }) : t("computer.typeFile");
+    }
+  }
+
+  function sizeLabel(item: ExplorerItem): string {
+    if (item.kind !== "file") return "";
+    const value = Math.max(1, Math.ceil(item.size / 1024));
+    return t("computer.sizeKb", { value: value.toLocaleString(i18n.language) });
+  }
+
+  function changeSort(column: ExplorerSortColumn) {
+    playButtonSound();
+    setSort((current) =>
+      current.column === column
+        ? { column, ascending: !current.ascending }
+        : { column, ascending: true },
+    );
   }
 
   function resolveTypedPlace(input: string) {
@@ -357,6 +416,35 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     { label: t("windowControls.close"), onSelect: close },
   ];
 
+  const viewMenuItems: MenuItem[] = [
+    {
+      label: t("computer.largeIcons"),
+      checked: view === "icons",
+      onSelect: () => setView("icons"),
+    },
+    {
+      label: t("computer.details"),
+      checked: view === "details",
+      onSelect: () => setView("details"),
+    },
+  ];
+
+  const columns: { column: ExplorerSortColumn; label: string; className?: string }[] = [
+    { column: "name", label: t("computer.columnName") },
+    { column: "size", label: t("computer.columnSize"), className: styles.detailSize },
+    { column: "type", label: t("computer.columnType"), className: styles.detailType },
+  ];
+
+  const sortedItems =
+    view === "details"
+      ? sortExplorerEntries(
+          items.map((item) => ({ ...item, typeText: typeLabel(item) })),
+          sort.column,
+          sort.ascending,
+        )
+      : [];
+  const emptyMessage = loading ? t("computer.loading") : t("computer.empty");
+
   const parent = parentPlace(place);
 
   return (
@@ -364,7 +452,10 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       <div className={styles.content} inert={dialog !== undefined}>
         <MenuBar
           aria-label={t("computer.menuLabel")}
-          menus={[{ label: t("computer.fileMenu"), items: fileMenuItems }]}
+          menus={[
+            { label: t("computer.fileMenu"), items: fileMenuItems },
+            { label: t("computer.viewMenu"), items: viewMenuItems },
+          ]}
         />
         <Toolbar>
           <AudioButton
@@ -384,36 +475,93 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
             onSubmit={handleAddressSubmit}
             onInputKeyDown={handleAddressKeyDown}
           />
+          <AudioButton
+            size="sm"
+            square
+            className={styles.viewButton}
+            aria-label={t("computer.largeIcons")}
+            title={t("computer.largeIcons")}
+            aria-pressed={view === "icons"}
+            active={view === "icons"}
+            onClick={() => setView("icons")}
+          >
+            <GridIcon aria-hidden="true" />
+          </AudioButton>
+          <AudioButton
+            size="sm"
+            square
+            className={styles.viewButton}
+            aria-label={t("computer.details")}
+            title={t("computer.details")}
+            aria-pressed={view === "details"}
+            active={view === "details"}
+            onClick={() => setView("details")}
+          >
+            <ListIcon aria-hidden="true" />
+          </AudioButton>
         </Toolbar>
         <ScrollView className={styles.scroll}>
-          <div className={styles.grid}>
-            {items.map((item) => (
-              <button
-                type="button"
-                className={styles.file}
-                key={item.key}
-                data-selected={item.key === selectedKey || undefined}
-                onDoubleClick={() => {
-                  if (!isCoarsePointer()) openItem(item, true);
-                }}
-                onClick={(event) => {
-                  setSelectedKey(item.key);
-                  if (event.detail === 0 || (isCoarsePointer() && event.detail <= 1)) {
-                    openItem(item, true);
-                  }
-                }}
-                aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
-              >
-                <img src={item.icon} alt="" />
-                <span>{item.name}</span>
-              </button>
-            ))}
-            {!items.length && (
-              <p className={styles.empty}>
-                {loading ? t("computer.loading") : t("computer.empty")}
-              </p>
-            )}
-          </div>
+          {view === "icons" ? (
+            <div className={styles.grid}>
+              {items.map((item) => (
+                <button
+                  type="button"
+                  className={styles.file}
+                  key={item.key}
+                  data-selected={item.key === selectedKey || undefined}
+                  onDoubleClick={() => handleItemDoubleClick(item)}
+                  onClick={(event) => handleItemClick(item, event.detail)}
+                  aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                >
+                  <img src={item.icon} alt="" />
+                  <span>{item.name}</span>
+                </button>
+              ))}
+              {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
+            </div>
+          ) : (
+            <div className={styles.details}>
+              <div role="row" className={styles.detailHeader}>
+                {columns.map(({ column, label, className }) => {
+                  const active = sort.column === column;
+                  return (
+                    <button
+                      key={column}
+                      type="button"
+                      role="columnheader"
+                      className={`${styles.detailHeaderCell}${className ? ` ${className}` : ""}`}
+                      aria-sort={
+                        active ? (sort.ascending ? "ascending" : "descending") : undefined
+                      }
+                      onClick={() => changeSort(column)}
+                    >
+                      <span>{label}</span>
+                      {active && <span aria-hidden="true">{sort.ascending ? "▲" : "▼"}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+              {sortedItems.map((item) => (
+                <button
+                  type="button"
+                  className={styles.detailItem}
+                  key={item.key}
+                  data-selected={item.key === selectedKey || undefined}
+                  onDoubleClick={() => handleItemDoubleClick(item)}
+                  onClick={(event) => handleItemClick(item, event.detail)}
+                  aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                >
+                  <span className={styles.detailName}>
+                    <img src={item.icon} alt="" />
+                    <span>{item.name}</span>
+                  </span>
+                  <span className={styles.detailSize}>{sizeLabel(item)}</span>
+                  <span className={styles.detailType}>{item.typeText}</span>
+                </button>
+              ))}
+              {!items.length && <p className={styles.empty}>{emptyMessage}</p>}
+            </div>
+          )}
         </ScrollView>
         <StatusBar multiline>
           <StatusBar.Cell grow>

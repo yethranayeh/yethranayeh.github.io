@@ -94,6 +94,7 @@ type SrcFile = {
   path: string;
   ext: string;
   hasText: boolean;
+  size: number;
 };
 
 type SrcFolder = {
@@ -194,7 +195,7 @@ function scanSrcFallback(srcDir: string, rootDir: string): string[] {
   return paths;
 }
 
-type SelectedFile = { relPath: string; absPath: string };
+type SelectedFile = { relPath: string; absPath: string; size: number };
 
 /**
  * The one file set for both the listing and the text JSON: regular files inside the size limit,
@@ -208,7 +209,7 @@ function selectFile(srcDir: string, relPath: string): SelectedFile | undefined {
   const stats = fs.lstatSync(absPath, { throwIfNoEntry: false });
   if (!stats || !stats.isFile() || stats.size > MAX_TEXT_BYTES) return undefined;
 
-  return { relPath, absPath };
+  return { relPath, absPath, size: stats.size };
 }
 
 function sortChildren(folder: SrcFolder) {
@@ -228,7 +229,7 @@ function buildSource(srcDir: string, files: SelectedFile[]) {
   const text: Record<string, string> = {};
 
   const sorted = [...files].sort((a, b) => (a.relPath < b.relPath ? -1 : a.relPath > b.relPath ? 1 : 0));
-  for (const { relPath, absPath } of sorted) {
+  for (const { relPath, absPath, size } of sorted) {
     const parts = relPath.split("/");
     const name = parts.pop()!;
     let folder = root;
@@ -249,7 +250,7 @@ function buildSource(srcDir: string, files: SelectedFile[]) {
     const ext = path.posix.extname(name).slice(1).toLowerCase();
     const hasText = TEXT_EXTS.has(ext) || isNoticeFile(name);
     if (hasText) text[urlPath] = fs.readFileSync(absPath, "utf-8");
-    folder.children.push({ kind: "file", name, path: urlPath, ext, hasText });
+    folder.children.push({ kind: "file", name, path: urlPath, ext, hasText, size });
   }
 
   sortChildren(root);
