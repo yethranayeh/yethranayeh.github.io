@@ -9,13 +9,14 @@
     "experiences": "Projelerim ve etkileşimli deneyimlerim için küçük bir tarayıcı. Ana sayfa projelerle başlar ve deneyimleri altında listeler; Hakkında bölümünde özgeçmişim ve bloguma bağlantılar vardır. Ana sayfada, Bağlantılar çubuğunda veya bir proje sayfasında bir bağlantıya tıklayın, kalıcı bir dizin için Görünüm → Kenar Çubuğu’nu kullanın; açtıklarınız arasında gezinmek için Geri/İleri.",
     "generic": "Bu pencereyi simge durumuna küçültmek veya kapatmak için başlık çubuğundaki düğmeleri kullanın.",
     "imageViewer": "Resimler bir pencerede açılır; uzun resimleri aşağı kaydır. Küçültmek veya kapatmak için başlık çubuğu düğmelerini kullan.",
-    "computer": "A:, C: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; C: sitenin kendi dosyalarını (My Documents, Program Files, Windows) tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir.",
+    "computer": "A:, C: ve D: sürücülerine göz at. A:, Terminal ile /home/guest konumunda paylaşılan ziyaretçi dosyalarını tutar; C: sitenin kendi dosyalarını (My Documents, Program Files, Windows) tutar; D: salt okunur portfolyo kaynak kodudur. Bir öğeyi açmak için çift tıkla veya Enter'a bas ya da A:\\notes gibi bir yol yaz. Görünüm → Büyük Simgeler veya Ayrıntılar yerleşimi değiştirir; Ayrıntılar görünümünde Ad, Boyut veya Tür sütun başlığına tıklayarak sıralayabilirsin. Görünüm → Klasörler soldaki klasör ağacını açar veya kapatır (768 px altında gizlenir); ağaçtaki bir klasöre tıklamak onu açar ve ağaç geçerli klasörü izler. A: üzerinde Dosya → Diski kopyala… bir ZIP kopyası saklar ve Dosya → Biçimlendir… başlangıç dosyalarını geri yükler. D: üzerindeki bir dosya yüklenirken imlecin yanında küçük bir CD döner ve durum çubuğu \"D: sürücüsü okunuyor...\" metnini gösterir. Denetim Masası sürücülerden sonra gelir ve Klavye Özellikleri'ni içerir.",
     "notepad": "Metin dosyaları için bir metin düzenleyici; her dosya kendi penceresinde açılır. Dosya → Kaydet (Ctrl+S) değişikliklerini bu tarayıcıda saklar, Dosya → İndir bilgisayarına bir kopya kaydeder. Portfolyo kaynak dosyaları salt okunur açılır.",
     "resume": "Bu benim özgeçmişim. İş deneyimimi, eğitimimi, becerilerimi ve daha fazlasını görmek için aşağı kaydırın.",
     "vigenereCipher": "Bir mesaj ve gizli bir anahtar girin, ardından şifreleme veya çözme seçeneğini seçin. Vigenère şifrelemesi, mesajınızdaki her harfi kaydırmak için tekrar eden bir anahtar kullanır.",
     "videoPlayer": "Oynatma, duraklatma ve durdurma düğmelerini kullanarak kontrol edin. Videoda gezinmek için kaydırıcıyı sürükleyin.",
     "terminal": "Sanal dosyalara sahip bir tarayıcı kabuğu. Komutlar için help, Zinn için zinn help yazın. Geçmiş için ok tuşlarını, iptal etmek için Ctrl+C kullanın. Yükleme ve metin dökümü işlemleri Dosya menüsündedir.",
-    "winamp": "Parça eklemek için Çıkar veya Dosya → Dosya Ekle’yi kullanın. CONFIG seçenekleri, PL çalma listesini açar. Z/X/C/V/B önceki/oynat/duraklat/durdur/sonraki; R tekrarla, S karıştır, M sessiz."
+    "winamp": "Parça eklemek için Çıkar veya Dosya → Dosya Ekle’yi kullanın. CONFIG seçenekleri, PL çalma listesini açar. Z/X/C/V/B önceki/oynat/duraklat/durdur/sonraki; R tekrarla, S karıştır, M sessiz.",
+    "keyboard": "Klavye Özellikleri, kaydedilmiş TypeRacer verilerinden yazma hızını, geçmişi ve yarışları gösterir. Hız, ortalamaları, en iyi yarışı ve ortalama hızda bir yazma örneğini gösterir; Tekrar oynat onu yeniden yazar. Geçmiş, WPM'in zaman içindeki grafiğini ve bir histogramı çizer; bir yarışın değerlerini grafiğin altında okumak için üzerine gel veya dokun. Yarışlar tüm kaydedilmiş yarışları listeler ve bir sütun başlığına tıklayınca sıralar. Burada hiçbir şey canlı olarak alınmaz."
   },
   "winamp": {
     "addYoutubeLink": "YouTube bağlantısı ekle…",
@@ -385,7 +386,64 @@
       "uploadExists": "Dosya zaten var: {{path}}. Başka bir kopya yüklemeden önce adını değiştir veya kaldır.",
       "fileChanged": "Bu dosya değişti. Tekrar denemeden önce yeniden yükle veya taslağını indir."
     },
-    "oldWebsitesReadme": "2021-11-14  İlk gerçek sürüm. Bootstrap, tek bir renk geçişi ve bir ürün fikri.\n2022-09-17  React'ten önceki son sürüm.\n2023-11-24  Windows 95 geliyor.\n2024-01-07  Clippy bir ay önce taşındı.\n2025-02-07  Ses ve tarama çizgileri.\n2026-06-06  Masaüstünde simgeler."
+    "oldWebsitesReadme": "2021-11-14  İlk gerçek sürüm. Bootstrap, tek bir renk geçişi ve bir ürün fikri.\n2022-09-17  React'ten önceki son sürüm.\n2023-11-24  Windows 95 geliyor.\n2024-01-07  Clippy bir ay önce taşındı.\n2025-02-07  Ses ve tarama çizgileri.\n2026-06-06  Masaüstünde simgeler.",
+    "controlPanel": "Denetim Masası",
+    "keyboard": "Klavye",
+    "typeControlPanel": "Denetim Masası",
+    "typeControlPanelItem": "Denetim Masası Öğesi"
+  },
+  "keyboard": {
+    "tabs": {
+      "label": "Klavye Özellikleri sekmeleri",
+      "speed": "Hız",
+      "history": "Geçmiş",
+      "races": "Yarışlar"
+    },
+    "speed": {
+      "average": "Ortalama hız",
+      "lastRaces_one": "Son yarış",
+      "lastRaces_other": "Son {{count}} yarış",
+      "races": "Yarış",
+      "wpm": "{{value}} WPM",
+      "scale": "Yavaştan hızlıya yazma hızı, ortalama işaretli, en iyi {{best}} WPM",
+      "slow": "Yavaş",
+      "fast": "Hızlı",
+      "bestValue": "en iyi: {{value}}",
+      "seeThisSpeed": "Bu hızı gör",
+      "sampleSource": "Queen — Bohemian Rhapsody",
+      "replay": "Tekrar oynat",
+      "noRaces": "Henüz kaydedilmiş yarış yok."
+    },
+    "history": {
+      "overTime": "Zaman içinde WPM",
+      "histogram": "5 WPM başına yarışlar",
+      "last100": "Son 100 yarış",
+      "all": "Tüm yarışlar",
+      "rangeLabel": "Grafik aralığı",
+      "summaryTime": "Zaman içinde WPM: {{first}} ile {{last}} arasında {{races}} yarış. En iyi {{best}} WPM, ortalama {{average}} WPM.",
+      "summaryHistogram": "5 WPM aralıklarında {{races}} yarışın histogramı, {{min}} ile {{max}} WPM arası; en çok yarış ({{peak}}) {{bucket}} aralığında.",
+      "bucketRange": "{{from}}–{{to}} WPM",
+      "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
+      "xAxisTime": "Tarih",
+      "yAxisWpm": "WPM",
+      "xAxisWpm": "WPM",
+      "yAxisRaces": "Yarışlar",
+      "noRaces": "Henüz kaydedilmiş yarış yok."
+    },
+    "races": {
+      "date": "Tarih",
+      "wpm": "WPM",
+      "accuracy": "Doğruluk",
+      "place": "Sıra",
+      "placing": "{{place}} / {{racers}}",
+      "caption": "{{races}} kaydedilmiş yarış",
+      "sortBy": "{{column}} sütununa göre sırala",
+      "empty": "Henüz kaydedilmiş yarış yok."
+    },
+    "footer": {
+      "asOf": "{{date}} itibarıyla",
+      "profile": "TypeRacer profili"
+    }
   },
   "notepad": {
     "title": "Not Defteri",

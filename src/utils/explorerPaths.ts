@@ -1,4 +1,5 @@
 export const MY_COMPUTER = "My Computer";
+export const CONTROL_PANEL = "Control Panel";
 
 /**
  * Drives Explorer shows. A: is the visitor's files rooted at /home/guest; C: is the site's own
@@ -15,6 +16,8 @@ export type DriveLetter = keyof typeof explorerDrives;
 
 export type ExplorerPlace =
   | { readonly kind: "computer" }
+  /** The Control Panel beside the drives in My Computer; not a folder on any drive. */
+  | { readonly kind: "controlPanel" }
   | {
       readonly kind: "drive";
       readonly drive: DriveLetter;
@@ -46,6 +49,9 @@ export function parseExplorerPath(value: string): ExplorerPlace | undefined {
   const trimmed = value.trim();
   if (trimmed === "" || trimmed.toLowerCase() === MY_COMPUTER.toLowerCase()) {
     return { kind: "computer" };
+  }
+  if (trimmed.toLowerCase() === CONTROL_PANEL.toLowerCase()) {
+    return { kind: "controlPanel" };
   }
   const match = /^([A-Za-z]):(.*)$/.exec(trimmed);
   if (!match) return undefined;
@@ -84,6 +90,7 @@ export function placeFromBackingPath(drive: DriveLetter, path: string): Explorer
 
 export function formatExplorerPath(place: ExplorerPlace): string {
   if (place.kind === "computer") return MY_COMPUTER;
+  if (place.kind === "controlPanel") return CONTROL_PANEL;
   const normalized = placeFromBackingPath(place.drive, place.path);
   if (normalized === undefined || normalized.kind !== "drive") {
     throw new RangeError("Not an Explorer drive path");
@@ -96,6 +103,7 @@ export function formatExplorerPath(place: ExplorerPlace): string {
 
 export function parentPlace(place: ExplorerPlace): ExplorerPlace | undefined {
   if (place.kind === "computer") return undefined;
+  if (place.kind === "controlPanel") return { kind: "computer" };
   const normalized = placeFromBackingPath(place.drive, place.path);
   if (normalized === undefined || normalized.kind !== "drive") return undefined;
   if (normalized.path === explorerDrives[normalized.drive].root) return { kind: "computer" };

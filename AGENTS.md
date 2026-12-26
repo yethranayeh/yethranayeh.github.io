@@ -16,11 +16,13 @@ npm run lint:fix            # oxlint with auto-fix
 npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs, tests/explorer-c-drive.test.mjs)
+npm run test:typeracer      # Node tests for the TypeRacer sync merge and validation (tests/typeracer-sync.test.mjs)
 npm run test:clippy         # Node tests for Clippy: player, signs of life, brain and wording (tests/clippy-*.test.mjs)
 npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs, tests/window-resize.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
+npm run typeracer:sync      # Merge TypeRacer race history into src/config/typeracer.json
 ```
 
 `dev`, `build`, `build:dev` and `test:terminal` first run `zinn:prepare`, which verifies the pinned Zinn
@@ -29,10 +31,11 @@ scripts maintain that pinned release (see Terminal).
 
 ## Checks and deployment
 
-`npm run deploy` is the only way to publish. It refreshes the project previews, runs `npm run lint`,
+`npm run deploy` is the only way to publish. It first runs `(npm run typeracer:sync || true)` and
+`(npm run previews:sync || true)` (a TypeRacer or preview outage never blocks a deploy), then runs `npm run lint`,
 `npm run build` and `npm run check:window-budget`, then uploads `dist/` to the Cloudflare Worker `portfolio`
 (`wrangler.jsonc`), which serves https://www.aktasalper.com. It publishes the working tree, uncommitted changes
-included, so deploy only when the owner asks. `dist/` is not committed.
+included, so deploy only when the owner asks. `dist/` is not committed. `npm run build` never calls TypeRacer.
 
 - `worker/index.ts` runs only for `/video/*` and `/audio/*`, to answer the byte-range requests Safari needs.
 - `public/_headers` and `public/_redirects` hold the response headers and the redirects for projects that used
@@ -42,7 +45,9 @@ included, so deploy only when the owner asks. `dist/` is not committed.
   `yethranayeh.github.io` to the real site.
 
 Run the three checks before handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
-`src/features/VisitorWorkspace` or `src/vendor`, and `npm run test:clippy` when you change `src/features/Clippy`.
+`src/features/VisitorWorkspace` or `src/vendor`, `npm run test:typeracer` when you change
+`tools/sync-typeracer.mjs` or `src/config/typeracer.json`, and `npm run test:clippy` when you change
+`src/features/Clippy`.
 
 There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
 window is full width under the navbar and as tall as its content, or full height with `fillHeightOnMobile`.
@@ -123,6 +128,14 @@ While a source file on D: loads, the disc strips in `public/icon/disc-loader-{16
 `src/features/Notepad/sourceText.ts` has been above zero for 200 ms: a 16 px disc beside the "Reading drive D:..."
 status bar text, and a 32 px disc following the pointer on fine pointers only.
 
+Control Panel sits beside the drives in My Computer as its own place in `explorerPaths.ts` (`kind:
+"controlPanel"`, not a folder on C:); `formatExplorerPath` returns `Control Panel`, the address bar accepts
+`Control Panel` in any case (and the localized name), Up returns to My Computer, and the icons and Details views
+and the folder tree show it. Its items are the small list `controlPanelItems` in
+`src/features/ComputerWindow/explorerFiles.ts`; Keyboard is the only item for now and opens the `keyboard`
+window, which has no desktop icon and no Start menu entry (the Terminal's `open keyboard` reaches it through a
+separate list beside `desktopWindows`).
+
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
 `{ readOnly: true }` for a file of the portfolio source and `{ clippyLog: true }` for Clippy's log. The log is
 rendered from Clippy's notes in the current language, appends new notes live while open without moving the caret
@@ -141,6 +154,31 @@ Zinn's. The desktop's Projects icon opens the Explorer folder window (window id 
 at `C:\My Documents\Projects`), and the terminal's `open projects` opens the same window.
 
 Window ids are matched in other places (Clippy's lines, the terminal's `open` command), so do not rename them.
+
+### Keyboard Properties and TypeRacer data
+
+Keyboard Properties (`src/features/Keyboard`, window id `keyboard`, content key `keyboard`) reads only
+`src/config/typeracer.json`, imported inside that feature so the data lands in the lazy Keyboard chunk and never
+in the entry chunk, ComputerWindow or the warmed `lightWindowContent` set. The window has Speed, History and
+Races tabs and its footer shows the last sync date and links to the TypeRacer profile. Speed uses the profile
+totals for average, best and race count when they cover more races than the saved list, and averages the last up
+to 10 saved races; its typing sample runs once at the average WPM (delay `60000 / (WPM * 5)` ms), has no input
+control and is silent, and with `prefers-reduced-motion` starts showing the full sentence until Replay is pressed.
+History draws a WPM-over-time chart (one dot per race, 10-race rolling average line) and a 5 WPM histogram on
+canvas in a black/dark-green/bright-green System Monitor style, with Last 100 / All races buttons and the
+pointed or tapped race in a line under the chart; both canvases have screen-reader summaries. Races is a
+virtualized sortable Table (date, WPM, accuracy, place) that defaults to newest first.
+
+`tools/sync-typeracer.mjs` (`npm run typeracer:sync`) is the only code that reads `TYPERACER_API` (from the
+environment or the gitignored `.env`); never give it a `VITE_` name or import it under `src`. It authenticates
+as the `alperhalil` `play` profile, validates the stats and race pages, and atomically writes
+`src/config/typeracer.json` (committed): `syncedAt`, profile totals and saved races with only `id` (`rid`, or the
+fallback `universe|timestamp|race number`), `date` (ISO), `wpm`, `accuracy` (percent, one decimal), `place`,
+`racers` and `universe`. Each run merges by id: new races are added, known ones updated in place, and saved
+races missing from a response are never removed, so two syncs leave no duplicates. The first sync pages back
+through the API's accessible history (last year); later syncs fetch the newest page and page back until a page
+contains a saved race. Races without a per-race WPM are rejected; the API's cold archive and keylogs are
+Ultimate-only, and a failed sync exits non-zero leaving the file untouched.
 
 ### Clippy
 
@@ -236,7 +274,9 @@ worker and visitor files from `src/features/VisitorWorkspace`. Read
 `C:` and `D:`, with drive `D:` reached through the shell context's `openSource` callback and drive `C:` through
 `openCDrive`; `/home/guest` stays unchanged in the Terminal. `open apps` and `open media` open My Computer at
 `C:\Program Files` and `C:\My Documents`; `open projects` opens the Projects folder at `C:\My Documents\Projects`,
-and the `projects` command ends with that folder path. The Terminal has no C: listing; only `open` takes C: paths. Vendored code is in `src/vendor`; the release evidence and its checks
+and the `projects` command ends with that folder path. `open keyboard` opens Keyboard Properties through a
+separate Terminal list beside `desktopWindows`, which itself stays free of the Keyboard window. The Terminal has
+no C: listing; only `open` takes C: paths. Vendored code is in `src/vendor`; the release evidence and its checks
 are in `proofs/` and `tools/zinn-release/`.
 
 ### i18n
@@ -293,6 +333,11 @@ is never a build dependency.
 `public/white-room/` (the room shown after Shut Down, `src/features/WhiteRoom`) is made by the sibling checkout
 `../white-room` (`make-room.mjs`) and copied by hand; its `manifest.json` lists each file's SHA-256 and the
 recipe commit. `npm run white-room:check` verifies the copied files against it.
+
+`src/config/typeracer.json` is kept up to date by `tools/sync-typeracer.mjs` (`npm run typeracer:sync`), which
+merges TypeRacer's per-race history into the file and is also run first by `npm run deploy` with failures
+ignored. It is committed so the site never calls TypeRacer at runtime; see Keyboard Properties and TypeRacer
+data above.
 
 ## Lint, format and React Compiler
 

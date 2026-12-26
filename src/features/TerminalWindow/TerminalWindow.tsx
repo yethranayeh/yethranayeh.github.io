@@ -7,7 +7,7 @@ import wasmUrl from "ghostty-web/ghostty-vt.wasm?url";
 
 import { desktopWindows } from "@/config/desktop";
 import type { WindowContentProps } from "@/config/windowContent";
-import { openInNotepad, windows } from "@/config/windows";
+import { openInNotepad, windows, type WindowKey } from "@/config/windows";
 import { formatExplorerPath, placeFromBackingPath } from "@/utils/explorerPaths";
 import { findSourceEntry } from "@/features/ComputerWindow/explorerFiles";
 import { findCDriveEntry } from "@/features/ComputerWindow/cDrive";
@@ -40,6 +40,9 @@ const session = {
   display: welcome,
   history: [] as string[],
 };
+
+/** Windows the Terminal's `open` reaches. Keyboard has no desktop icon or Start menu entry. */
+const terminalWindows: WindowKey[] = [...desktopWindows, "keyboard"];
 
 function prefersSavingData() {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -264,7 +267,7 @@ export function TerminalWindow({ initialCommand }: Partial<WindowContentProps["t
               return true;
             }
             const id = name === "my computer" ? "computer" : name;
-            const key = desktopWindows.find((item) => windows[item].id === id);
+            const key = terminalWindows.find((item) => windows[item].id === id);
             if (!key) return false;
             addWindow(key);
             return true;

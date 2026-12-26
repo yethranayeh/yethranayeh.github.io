@@ -9,13 +9,14 @@
     "experiences": "Ein kleiner Browser für meine Projekte und interaktiven Erlebnisse. Die Startseite beginnt mit den Projekten und listet darunter die Erlebnisse auf, mit Links zu meinem Lebenslauf und meinem Blog unter Über. Klicke auf einen Link auf der Startseite, in der Links-Leiste oder auf einer Projektseite, nutze Ansicht → Seitenleiste als festes Verzeichnis und Zurück/Vorwärts, um durch das Geöffnete zu navigieren.",
     "generic": "Verwenden Sie die Schaltflächen in der Titelleiste, um dieses Fenster zu minimieren oder zu schließen.",
     "imageViewer": "Bilder öffnen sich im Fenster; hohe Bilder scrollst du nach unten. Mit den Schaltflächen in der Titelleiste minimierst oder schließt du das Fenster.",
-    "computer": "Durchsuche die Laufwerke A:, C: und D:. A: enthält deine Besucherdateien, die mit Terminal unter /home/guest geteilt werden; C: enthält die eigenen Dateien der Seite (My Documents, Program Files, Windows); D: ist der schreibgeschützte Portfolio-Quellcode. Öffne ein Element mit Doppelklick oder Eingabetaste oder gib einen Pfad wie A:\\notes ein. Ansicht → Große Symbole oder Details wechselt die Darstellung; in Details sortierst du per Klick auf eine Spaltenüberschrift nach Name, Größe oder Typ. Ansicht → Ordner blendet links einen Ordnerbaum ein oder aus (unter 768 px ausgeblendet); ein Klick auf einen Ordner darin öffnet ihn, und der Baum folgt dem aktuellen Ordner. Auf A: speichert Datei → Diskette kopieren… eine ZIP-Kopie und Datei → Formatieren… stellt die Startdateien wieder her. Während eine Datei auf D: lädt, dreht sich eine kleine CD neben dem Zeiger und die Statusleiste zeigt den Text „Laufwerk D: wird gelesen...“.",
+    "computer": "Durchsuche die Laufwerke A:, C: und D:. A: enthält deine Besucherdateien, die mit Terminal unter /home/guest geteilt werden; C: enthält die eigenen Dateien der Seite (My Documents, Program Files, Windows); D: ist der schreibgeschützte Portfolio-Quellcode. Öffne ein Element mit Doppelklick oder Eingabetaste oder gib einen Pfad wie A:\\notes ein. Ansicht → Große Symbole oder Details wechselt die Darstellung; in Details sortierst du per Klick auf eine Spaltenüberschrift nach Name, Größe oder Typ. Ansicht → Ordner blendet links einen Ordnerbaum ein oder aus (unter 768 px ausgeblendet); ein Klick auf einen Ordner darin öffnet ihn, und der Baum folgt dem aktuellen Ordner. Auf A: speichert Datei → Diskette kopieren… eine ZIP-Kopie und Datei → Formatieren… stellt die Startdateien wieder her. Während eine Datei auf D: lädt, dreht sich eine kleine CD neben dem Zeiger und die Statusleiste zeigt den Text „Laufwerk D: wird gelesen...“. Die Systemsteuerung steht nach den Laufwerken und enthält die Tastatureigenschaften.",
     "notepad": "Ein Texteditor für Textdateien, mit einem Fenster pro Datei. Datei → Speichern (Strg+S) behält deine Änderungen in diesem Browser, Datei → Herunterladen legt eine Kopie auf deinem Computer ab. Portfolio-Quelldateien sind schreibgeschützt.",
     "resume": "Dies ist mein Lebenslauf. Scrollen Sie nach unten, um meine Berufserfahrung, Ausbildung, Fähigkeiten und mehr zu sehen.",
     "vigenereCipher": "Geben Sie eine Nachricht und einen geheimen Schlüssel ein und wählen Sie Verschlüsseln oder Entschlüsseln. Die Vigenère-Chiffre verwendet einen sich wiederholenden Schlüssel, um jeden Buchstaben Ihrer Nachricht zu verschieben.",
     "videoPlayer": "Verwenden Sie die Wiedergabe-, Pause- und Stopp-Tasten zur Steuerung. Ziehen Sie den Regler, um durch das Video zu navigieren.",
     "terminal": "Eine Browser-Shell mit virtuellen Dateien. Mit help sehen Sie die Befehle, mit zinn help die Zinn-Befehle. Pfeiltasten navigieren durch den Verlauf. Strg+C bricht ab. Unter Datei finden Sie Upload und Textprotokoll.",
-    "winamp": "Fügen Sie Titel über Auswerfen oder Datei → Dateien hinzufügen hinzu. CONFIG öffnet die Optionen, PL die Wiedergabeliste. Z/X/C/V/B steuern zurück/abspielen/pause/stop/weiter; R wiederholt, S mischt, M schaltet stumm."
+    "winamp": "Fügen Sie Titel über Auswerfen oder Datei → Dateien hinzufügen hinzu. CONFIG öffnet die Optionen, PL die Wiedergabeliste. Z/X/C/V/B steuern zurück/abspielen/pause/stop/weiter; R wiederholt, S mischt, M schaltet stumm.",
+    "keyboard": "Tastatureigenschaften zeigt Tippgeschwindigkeit, Verlauf und Rennen aus den gespeicherten TypeRacer-Daten. Geschwindigkeit zeigt die Durchschnitte, das beste Rennen und ein Tippbeispiel im Durchschnittstempo; Wiederholen tippt es erneut. Verlauf stellt WPM im Zeitverlauf und ein Histogramm dar; zeige auf ein Rennen oder tippe darauf, um seine Werte unter dem Diagramm zu lesen. Rennen listet alle gespeicherten Rennen und sortiert beim Klick auf eine Spaltenüberschrift. Nichts wird live abgerufen."
   },
   "winamp": {
     "addYoutubeLink": "YouTube-Link hinzufügen…",
@@ -385,7 +386,64 @@
       "uploadExists": "Die Datei existiert bereits: {{path}}. Benenne sie um oder entferne sie, bevor du eine weitere Kopie hochlädst.",
       "fileChanged": "Diese Datei wurde geändert. Lade sie neu oder lade deinen Entwurf herunter, bevor du es erneut versuchst."
     },
-    "oldWebsitesReadme": "2021-11-14  Die erste echte Version. Bootstrap, ein Farbverlauf und eine Produktidee.\n2022-09-17  Die letzte Version vor React.\n2023-11-24  Windows 95 kommt.\n2024-01-07  Clippy zog einen Monat vorher ein.\n2025-02-07  Sound und Scanlines.\n2026-06-06  Symbole auf dem Desktop."
+    "oldWebsitesReadme": "2021-11-14  Die erste echte Version. Bootstrap, ein Farbverlauf und eine Produktidee.\n2022-09-17  Die letzte Version vor React.\n2023-11-24  Windows 95 kommt.\n2024-01-07  Clippy zog einen Monat vorher ein.\n2025-02-07  Sound und Scanlines.\n2026-06-06  Symbole auf dem Desktop.",
+    "controlPanel": "Systemsteuerung",
+    "keyboard": "Tastatur",
+    "typeControlPanel": "Systemsteuerung",
+    "typeControlPanelItem": "Systemsteuerungselement"
+  },
+  "keyboard": {
+    "tabs": {
+      "label": "Registerkarten der Tastatureigenschaften",
+      "speed": "Geschwindigkeit",
+      "history": "Verlauf",
+      "races": "Rennen"
+    },
+    "speed": {
+      "average": "Durchschnittstempo",
+      "lastRaces_one": "Letztes Rennen",
+      "lastRaces_other": "Letzte {{count}} Rennen",
+      "races": "Rennen",
+      "wpm": "{{value}} WPM",
+      "scale": "Tippgeschwindigkeit von langsam bis schnell, Durchschnitt markiert, Bestwert {{best}} WPM",
+      "slow": "Langsam",
+      "fast": "Schnell",
+      "bestValue": "Bestwert: {{value}}",
+      "seeThisSpeed": "Dieses Tempo ansehen",
+      "sampleSource": "Queen — Bohemian Rhapsody",
+      "replay": "Wiederholen",
+      "noRaces": "Noch keine Rennen gespeichert."
+    },
+    "history": {
+      "overTime": "WPM im Zeitverlauf",
+      "histogram": "Rennen pro 5 WPM",
+      "last100": "Letzte 100 Rennen",
+      "all": "Alle Rennen",
+      "rangeLabel": "Diagrammbereich",
+      "summaryTime": "WPM im Zeitverlauf: {{races}} Rennen, von {{first}} bis {{last}}. Bestwert {{best}} WPM, Durchschnitt {{average}} WPM.",
+      "summaryHistogram": "Histogramm von {{races}} Rennen in 5-WPM-Bereichen, von {{min}} bis {{max}} WPM; die meisten Rennen ({{peak}}) liegen bei {{bucket}}.",
+      "bucketRange": "{{from}}–{{to}} WPM",
+      "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
+      "xAxisTime": "Datum",
+      "yAxisWpm": "WPM",
+      "xAxisWpm": "WPM",
+      "yAxisRaces": "Rennen",
+      "noRaces": "Noch keine Rennen gespeichert."
+    },
+    "races": {
+      "date": "Datum",
+      "wpm": "WPM",
+      "accuracy": "Genauigkeit",
+      "place": "Platz",
+      "placing": "{{place}} / {{racers}}",
+      "caption": "{{races}} gespeicherte Rennen",
+      "sortBy": "Nach {{column}} sortieren",
+      "empty": "Noch keine Rennen gespeichert."
+    },
+    "footer": {
+      "asOf": "Stand {{date}}",
+      "profile": "TypeRacer-Profil"
+    }
   },
   "notepad": {
     "title": "Editor",

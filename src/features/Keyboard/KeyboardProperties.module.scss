@@ -1,0 +1,393 @@
+@use "../../styles/variables.module.scss";
+@use "../../styles/mixins.scss";
+
+.keyboard {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  // The window is content-sized horizontally: ignore the content's intrinsic width so the
+  // typing sample and charts never widen the window while they animate or resize.
+  contain: inline-size;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--space-8) 0;
+}
+
+.tabs {
+  margin-top: 8px;
+}
+
+.tabBody {
+  margin-top: -2px;
+  padding: 12px;
+}
+
+.profileLink {
+  flex: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 4px;
+  text-align: center;
+}
+
+/* ── Speed tab ────────────────────────────────────────────────────────────── */
+
+.speedTab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+
+  dt {
+    margin: 0 0 3px;
+    color: var(--color-material-text);
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+@include mixins.media-max-sm {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.scaleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  @include mixins.no-select;
+  cursor: default;
+}
+
+.scaleWord {
+  flex: none;
+  font-size: 11px;
+}
+
+.scaleTrack {
+  position: relative;
+  flex: 1 1 auto;
+  height: 14px;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-border-dark) 0,
+    var(--color-border-dark) 1px,
+    transparent 1px,
+    transparent calc(100% / 8)
+  );
+  box-shadow: var(--shadow-in);
+  pointer-events: none;
+  cursor: default;
+}
+
+.scaleMarker {
+  position: absolute;
+  top: -1px;
+  transform: translateX(-50%);
+  color: var(--color-material-text);
+  font-size: 12px;
+  line-height: 15px;
+  pointer-events: none;
+}
+
+.scaleBest {
+  color: var(--color-material-text);
+  font-size: 11px;
+  text-align: right;
+}
+
+.sampleGroup {
+  min-width: 0;
+}
+
+.sampleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sampleText {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.6em;
+  margin: 0;
+  padding: 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+// Each word stays together while its letters are revealed in place; hidden letters keep
+// their space so the sentence's wrapping and the window size never shift.
+.word {
+  display: inline-flex;
+  flex: none;
+  white-space: pre;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  visibility: hidden;
+}
+
+.typed {
+  visibility: visible;
+}
+
+.caretBefore::before,
+.caretAfter::after {
+  content: "";
+  position: absolute;
+  top: 0.08em;
+  width: 2px;
+  height: 1.05em;
+  background: currentColor;
+  visibility: visible;
+  animation: caretBlink 1s step-end infinite;
+}
+
+.caretBefore::before {
+  left: -1px;
+}
+
+.caretAfter::after {
+  right: -1px;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caretBefore::before,
+  .caretAfter::after {
+    animation: none;
+  }
+}
+
+.replayButton {
+  flex: none;
+}
+
+.sampleSource {
+  margin: 6px 0 0;
+  font-size: 10px;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+
+/* ── History tab ──────────────────────────────────────────────────────────── */
+
+.historyTab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.historyToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rangeLabel {
+  font-size: 11px;
+}
+
+.rangeButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.chartFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+}
+
+.chartTitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.canvasWrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  background: #000;
+  box-shadow: var(--shadow-in);
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.chartCanvas {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+.timeCanvas {
+  height: 205px;
+}
+
+.histogramCanvas {
+  height: 155px;
+}
+
+.overlayCanvas {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.raceInfo {
+  min-height: 1.3em;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ── Races tab ────────────────────────────────────────────────────────────── */
+
+.tableScroll {
+  height: 264px;
+  overflow: auto;
+  min-width: 0;
+  contain: inline-size;
+}
+
+.racesTable {
+  table-layout: fixed;
+  font-size: 12px;
+
+  th:nth-child(1),
+  td:nth-child(1) {
+    width: 41%;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 16%;
+  }
+
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 22%;
+  }
+
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 21%;
+  }
+}
+
+.headRow {
+  height: 26px;
+  line-height: 26px;
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+.headCell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 26px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 26px;
+  white-space: nowrap;
+  cursor: default;
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    justify-content: flex-start;
+  }
+
+  &.numericCell > div {
+    justify-content: flex-end;
+  }
+}
+
+.raceRow {
+  height: 24px;
+  line-height: 24px;
+}
+
+.raceCell {
+  height: 24px;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dateCell {
+  text-align: left;
+}
+
+.numericCell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

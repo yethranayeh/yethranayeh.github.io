@@ -8,8 +8,9 @@
     "build": "npm run zinn:prepare && tsc && vite build",
     "build:dev": "npm run zinn:prepare && tsc && vite build --mode development",
     "preview": "vite preview",
-    "deploy": "(npm run previews:sync || true) && npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
+    "deploy": "(npm run typeracer:sync || true) && (npm run previews:sync || true) && npm run lint && npm run build && npm run check:window-budget && wrangler deploy",
     "test:terminal": "npm run zinn:prepare && node --test tests/terminal-*.test.mjs tests/explorer-paths.test.mjs tests/explorer-c-drive.test.mjs",
+    "test:typeracer": "node --test tests/typeracer-sync.test.mjs",
     "test:clippy": "node --test tests/clippy-*.test.mjs",
     "test:window-bounds": "node --test tests/window-bounds.test.mjs tests/window-resize.test.mjs",
     "lint": "oxlint",
@@ -25,6 +26,7 @@
     "test:zinn-clean": "node tools/zinn-release/verify-clean.mjs",
     "experiences:sync": "node tools/sync-experiences.mjs",
     "previews:sync": "node tools/sync-project-previews.mjs",
+    "typeracer:sync": "node tools/sync-typeracer.mjs",
     "white-room:check": "node tools/check-white-room.mjs",
     "check:window-budget": "node tools/check-window-budget.mjs"
   },

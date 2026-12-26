@@ -164,6 +164,20 @@ const definitions = {
     content: "vigenereCipher",
     help: "content:windowHelp.vigenereCipher",
   },
+  keyboard: {
+    id: "keyboard",
+    title: "menu:window.keyboard",
+    icon: "/icon/keyboard.ico",
+    content: "keyboard",
+    help: "content:windowHelp.keyboard",
+    layout: {
+      kind: "auto",
+      width: "460px",
+      minWidth: 340,
+      minHeight: 240,
+      resizable: true,
+    },
+  },
 } satisfies Record<string, WindowDefinition>;
 
 export type WindowKey = keyof typeof definitions;

@@ -1,4 +1,5 @@
 import type { SrcFolder, SrcEntry } from "virtual:source-files";
+import type { TextKey, WindowKey } from "@/config/windows";
 import { explorerDrives, type DriveLetter, type ExplorerPlace } from "@/utils/explorerPaths";
 
 /** Drive names and icons; drive names are English in every language. */
@@ -7,6 +8,25 @@ export const driveDisplay: Record<DriveLetter, { name: string; icon: string }> =
   C: { name: "Local Disk (C:)", icon: "/icon/hard_disk_drive.ico" },
   D: { name: "PORTFOLIO (D:)", icon: "/icon/cd_drive.ico" },
 };
+
+export interface ControlPanelItem {
+  id: string;
+  window: WindowKey;
+  icon: string;
+  nameKey: TextKey;
+  typeKey: TextKey;
+}
+
+/** Items inside Control Panel, in icon order. Keyboard is the only one for now. */
+export const controlPanelItems: readonly ControlPanelItem[] = [
+  {
+    id: "keyboard",
+    window: "keyboard",
+    icon: "/icon/keyboard.ico",
+    nameKey: "content:computer.keyboard",
+    typeKey: "content:computer.typeControlPanelItem",
+  },
+];
 
 const textExtensions = new Set(["txt", "md", "log"]);
 const pictureExtensions = new Set([
@@ -96,7 +116,7 @@ export function explorerTypeKind(
 export type ExplorerSortColumn = "name" | "size" | "type";
 
 export interface ExplorerSortEntry {
-  kind: "drive" | "folder" | "file";
+  kind: "drive" | "folder" | "file" | "controlPanel" | "applet";
   name: string;
   /** File size in bytes; folders and drives have none. */
   size?: number;
@@ -150,6 +170,7 @@ export function sortExplorerEntries<T extends ExplorerSortEntry>(
 /** Icon inside the address bar for the current place. */
 export function addressIcon(place: ExplorerPlace): string {
   if (place.kind === "computer") return "/icon/program.ico";
+  if (place.kind === "controlPanel") return "/icon/control_panel.ico";
   const root: string = explorerDrives[place.drive].root;
   return place.path === root ? driveDisplay[place.drive].icon : "/icon/folder_open.ico";
 }

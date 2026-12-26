@@ -50,6 +50,10 @@ export const windowContent = {
     import("@/features/AppsWindow/VigenereCipher/VigenereCipher").then((m) => ({
       default: m.VigenereCipher,
     })),
+  keyboard: () =>
+    import("@/features/Keyboard/KeyboardProperties").then((m) => ({
+      default: m.KeyboardProperties,
+    })),
 
   videoPlayer: () =>
     import("@/features/VideoPlayer/VideoPlayer").then((m) => ({ default: m.VideoPlayer })),

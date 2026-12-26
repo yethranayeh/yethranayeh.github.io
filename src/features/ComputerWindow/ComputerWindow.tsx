@@ -21,11 +21,12 @@ import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar } from "@/components/windows/Toolbar";
 import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
-import { openInNotepad } from "@/config/windows";
+import { openInNotepad, type WindowKey } from "@/config/windows";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
 import { addWindowAtom } from "@/stores/window.atom";
 import {
+  CONTROL_PANEL,
   explorerDrives,
   formatExplorerPath,
   parentPlace,
@@ -46,6 +47,7 @@ import {
 import { textContent, visitorHome, type VisitorWorkspace } from "../VisitorWorkspace/workspace";
 import {
   addressIcon,
+  controlPanelItems,
   driveDisplay,
   explorerTypeKind,
   fileExtension,
@@ -74,6 +76,15 @@ type FileTarget = { drive: DriveLetter; path: string; name: string };
 
 type ExplorerItem =
   | { kind: "drive"; key: string; name: string; icon: string; drive: DriveLetter }
+  | { kind: "controlPanel"; key: string; name: string; icon: string }
+  | {
+      kind: "applet";
+      key: string;
+      name: string;
+      icon: string;
+      window: WindowKey;
+      typeText: string;
+    }
   | { kind: "folder"; key: string; name: string; icon: string; place: ExplorerPlace }
   | { kind: "file"; key: string; name: string; icon: string; file: FileTarget; size?: number };
 
@@ -216,9 +227,7 @@ function cDriveItem(entry: CDriveEntry, path: string): ExplorerItem {
 }
 
 function cDriveFileIcon(entry: CDriveFile): string {
-  return entry.open.type === "program"
-    ? programIcons[entry.open.window]
-    : fileIcon(entry.name);
+  return entry.open.type === "program" ? programIcons[entry.open.window] : fileIcon(entry.name);
 }
 
 function sourceFolderNodes(folder: SrcFolder, currentId: string): TreeLeaf<string>[] {
@@ -310,8 +319,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     placeDrive?.drive === "A" ? readVisitorDir(workspace, placeDrive.path) : undefined;
   const sourceFolder =
     placeDrive?.drive === "D" ? findSourceFolder(srcTree, placeDrive.path) : undefined;
-  const cFolder =
-    placeDrive?.drive === "C" ? findCDriveEntry(placeDrive.path)?.node : undefined;
+  const cFolder = placeDrive?.drive === "C" ? findCDriveEntry(placeDrive.path)?.node : undefined;
   const visitorPlaceMissing =
     placeDrive?.drive === "A" && workspace !== undefined && visitorEntries === undefined;
   const sourcePlaceMissing = placeDrive?.drive === "D" && sourceFolder === undefined;
@@ -335,7 +343,11 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           path: explorerDrives[place.drive].root,
         }),
       );
-      for (let parent = parentPlace(place); parent?.kind === "drive"; parent = parentPlace(parent)) {
+      for (
+        let parent = parentPlace(place);
+        parent?.kind === "drive";
+        parent = parentPlace(parent)
+      ) {
         required.add(formatExplorerPath(parent));
       }
     }
@@ -367,11 +379,17 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   useWindowTitle(
     place.kind === "computer"
       ? t("menu:window.myComputer")
-      : (folderName ?? driveDisplay[place.drive].name),
+      : place.kind === "controlPanel"
+        ? t("computer.controlPanel")
+        : (folderName ?? driveDisplay[place.drive].name),
   );
 
   const addressValue =
-    place.kind === "computer" ? t("menu:window.myComputer") : formatExplorerPath(place);
+    place.kind === "computer"
+      ? t("menu:window.myComputer")
+      : place.kind === "controlPanel"
+        ? t("computer.controlPanel")
+        : formatExplorerPath(place);
   const currentId = formatExplorerPath(place);
 
   const treeNodes: TreeLeaf<string>[] = [
@@ -379,20 +397,27 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       id: formatExplorerPath({ kind: "computer" }),
       label: t("menu:window.myComputer"),
       icon: <img src="/icon/program.ico" alt="" />,
-      items: driveLetters.map((drive): TreeLeaf<string> => {
-        const root = explorerDrives[drive].root;
-        return {
-          id: formatExplorerPath({ kind: "drive", drive, path: root }),
-          label: driveDisplay[drive].name,
-          icon: <img src={driveDisplay[drive].icon} alt="" />,
-          items:
-            drive === "A"
-              ? visitorFolderNodes(workspace, root, currentId)
-              : drive === "C"
-                ? cDriveFolderNodes(cDriveRoot, currentId)
-                : sourceFolderNodes(srcTree, currentId),
-        };
-      }),
+      items: [
+        ...driveLetters.map((drive): TreeLeaf<string> => {
+          const root = explorerDrives[drive].root;
+          return {
+            id: formatExplorerPath({ kind: "drive", drive, path: root }),
+            label: driveDisplay[drive].name,
+            icon: <img src={driveDisplay[drive].icon} alt="" />,
+            items:
+              drive === "A"
+                ? visitorFolderNodes(workspace, root, currentId)
+                : drive === "C"
+                  ? cDriveFolderNodes(cDriveRoot, currentId)
+                  : sourceFolderNodes(srcTree, currentId),
+          };
+        }),
+        {
+          id: formatExplorerPath({ kind: "controlPanel" }),
+          label: t("computer.controlPanel"),
+          icon: <img src="/icon/control_panel.ico" alt="" />,
+        },
+      ],
     },
   ];
 
@@ -403,13 +428,34 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
 
   let items: ExplorerItem[];
   if (place.kind === "computer") {
-    items = driveLetters.map((drive) => ({
-      kind: "drive",
-      key: `drive:${drive}`,
-      name: driveDisplay[drive].name,
-      icon: driveDisplay[drive].icon,
-      drive,
-    }));
+    items = [
+      ...driveLetters.map(
+        (drive): ExplorerItem => ({
+          kind: "drive",
+          key: `drive:${drive}`,
+          name: driveDisplay[drive].name,
+          icon: driveDisplay[drive].icon,
+          drive,
+        }),
+      ),
+      {
+        kind: "controlPanel",
+        key: "place:controlPanel",
+        name: t("computer.controlPanel"),
+        icon: "/icon/control_panel.ico",
+      },
+    ];
+  } else if (place.kind === "controlPanel") {
+    items = controlPanelItems.map(
+      (entry): ExplorerItem => ({
+        kind: "applet",
+        key: `applet:${entry.id}`,
+        name: t(entry.nameKey),
+        icon: entry.icon,
+        window: entry.window,
+        typeText: t(entry.typeKey),
+      }),
+    );
   } else if (place.drive === "A") {
     const folderPath = place.path;
     items = (visitorEntries ?? []).map((entry): ExplorerItem => {
@@ -500,8 +546,12 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   function openItem(item: ExplorerItem) {
     if (item.kind === "drive") {
       navigate({ kind: "drive", drive: item.drive, path: explorerDrives[item.drive].root });
+    } else if (item.kind === "controlPanel") {
+      navigate({ kind: "controlPanel" });
     } else if (item.kind === "folder") {
       navigate(item.place);
+    } else if (item.kind === "applet") {
+      addWindow(item.window);
     } else {
       openFile(item.file);
     }
@@ -518,6 +568,8 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   }
 
   function typeLabel(item: ExplorerItem): string {
+    if (item.kind === "controlPanel") return t("computer.typeControlPanel");
+    if (item.kind === "applet") return item.typeText;
     if (item.kind === "file" && item.file.drive === "C") {
       const entry = findCDriveEntry(item.file.path);
       if (
@@ -558,6 +610,17 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     return t("computer.sizeKb", { value: value.toLocaleString(i18n.language) });
   }
 
+  function itemKindLabel(item: ExplorerItem): string {
+    if (item.kind === "file") return t("computer.file");
+    if (item.kind === "applet") return t("computer.typeControlPanelItem");
+    if (item.kind === "controlPanel") return t("computer.typeControlPanel");
+    return t("computer.folder");
+  }
+
+  function itemAriaLabel(item: ExplorerItem): string {
+    return item.kind === "controlPanel" ? item.name : `${itemKindLabel(item)} ${item.name}`;
+  }
+
   function changeSort(column: ExplorerSortColumn) {
     playButtonSound();
     setSort((current) =>
@@ -570,12 +633,27 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   function resolveTypedPlace(input: string) {
     const typed = input.trim();
     const myComputer = t("menu:window.myComputer");
+    const controlPanel = t("computer.controlPanel");
+    const parts = typed.split(/[\\/]/).map((part) => part.trim().toLowerCase());
+    if (
+      parts.length === 2 &&
+      (parts[0] === controlPanel.toLowerCase() || parts[0] === CONTROL_PANEL.toLowerCase())
+    ) {
+      const item = controlPanelItems.find(
+        (entry) => parts[1] === entry.id || parts[1] === t(entry.nameKey).toLowerCase(),
+      );
+      if (item) return { kind: "applet" as const, window: item.window };
+    }
     const parsed: ExplorerPlace | undefined =
       typed.toLowerCase() === myComputer.toLowerCase()
         ? { kind: "computer" }
-        : parseExplorerPath(typed);
+        : typed.toLowerCase() === controlPanel.toLowerCase()
+          ? { kind: "controlPanel" }
+          : parseExplorerPath(typed);
     if (!parsed) return undefined;
-    if (parsed.kind === "computer") return { kind: "place" as const, place: parsed };
+    if (parsed.kind === "computer" || parsed.kind === "controlPanel") {
+      return { kind: "place" as const, place: parsed };
+    }
     if (parsed.drive === "A") {
       const resolved = resolveVisitorPath(workspace, parsed.path);
       if (!resolved) return undefined;
@@ -620,6 +698,10 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     }
     if (resolved.kind === "place") {
       navigate(resolved.place);
+      return false;
+    }
+    if (resolved.kind === "applet") {
+      addWindow(resolved.window);
       return false;
     }
     const parent = parentPlace({
@@ -826,7 +908,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
                     data-selected={item.key === selectedKey || undefined}
                     onDoubleClick={() => handleItemDoubleClick(item)}
                     onClick={(event) => handleItemClick(item, event.detail)}
-                    aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                    aria-label={itemAriaLabel(item)}
                   >
                     <img src={item.icon} alt="" />
                     <span>{item.name}</span>
@@ -864,7 +946,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
                     data-selected={item.key === selectedKey || undefined}
                     onDoubleClick={() => handleItemDoubleClick(item)}
                     onClick={(event) => handleItemClick(item, event.detail)}
-                    aria-label={`${item.kind === "file" ? t("computer.file") : t("computer.folder")} ${item.name}`}
+                    aria-label={itemAriaLabel(item)}
                   >
                     <span className={styles.detailName}>
                       <img src={item.icon} alt="" />

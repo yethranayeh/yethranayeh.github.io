@@ -9,13 +9,14 @@
     "experiences": "A small browser for my projects and interactive experiences. The home page starts with the projects and lists the experiences below them, with links to my resume and my blog in About. Click a link on the home page, in the Links bar or on a project page, use View → Sidebar for a permanent index, and Back/Forward to move through what you have opened.",
     "generic": "Use the buttons in the title bar to minimize or close this window.",
     "imageViewer": "Images open in a window; scroll down tall pictures. Use the title bar buttons to minimize or close.",
-    "computer": "Browse drives A:, C: and D:. A: holds your visitor files, shared with Terminal at /home/guest; C: holds the site's own files (My Documents, Program Files, Windows); D: is the read-only portfolio source. Double-click or press Enter to open an item, or type a path such as A:\\notes. View → Large Icons or Details switches the layout, and in Details click a column header to sort by Name, Size or Type. View → Folders toggles a folder tree on the left (hidden below 768 px); clicking a folder in it opens it, and the tree follows the current folder. On A:, File → Copy disk… keeps a ZIP copy and File → Format… restores the starting files. While a file on D: loads, a small CD turns next to the pointer and the status bar shows the \"Reading drive D:...\" text.",
+    "computer": "Browse drives A:, C: and D:. A: holds your visitor files, shared with Terminal at /home/guest; C: holds the site's own files (My Documents, Program Files, Windows); D: is the read-only portfolio source. Double-click or press Enter to open an item, or type a path such as A:\\notes. View → Large Icons or Details switches the layout, and in Details click a column header to sort by Name, Size or Type. View → Folders toggles a folder tree on the left (hidden below 768 px); clicking a folder in it opens it, and the tree follows the current folder. On A:, File → Copy disk… keeps a ZIP copy and File → Format… restores the starting files. While a file on D: loads, a small CD turns next to the pointer and the status bar shows the \"Reading drive D:...\" text. Control Panel sits after the drives and holds Keyboard Properties.",
     "notepad": "A text editor for text files, with one window per file. File → Save (Ctrl+S) keeps your changes in this browser, and File → Download saves a copy to your computer. Portfolio source files open read-only.",
     "resume": "This is my resume. Scroll down to see my work experience, education, skills, and more.",
     "vigenereCipher": "Enter a message and a secret key phrase, then choose to encrypt or decrypt. The Vigenère cipher uses a repeating key to shift each letter of your message.",
     "videoPlayer": "Use the play, pause, and stop buttons to control playback. Drag the slider to seek through the video.",
     "terminal": "A browser shell with virtual files. Type help for commands, or zinn help for Zinn. Use Up and Down for history and Ctrl+C to cancel. File contains upload and transcript actions.",
-    "winamp": "Use Eject or File → Add Files to add tracks. CONFIG opens options; PL opens the playlist. Z/X/C/V/B control previous/play/pause/stop/next; R repeats, S shuffles, M mutes."
+    "winamp": "Use Eject or File → Add Files to add tracks. CONFIG opens options; PL opens the playlist. Z/X/C/V/B control previous/play/pause/stop/next; R repeats, S shuffles, M mutes.",
+    "keyboard": "Keyboard Properties shows typing speed, history and races from the saved TypeRacer data. Speed shows the averages, the best race and a typing sample at the average speed; Replay types it again. History plots WPM over time and a histogram; point at or tap a race to read its values below the chart. Races lists every saved race and sorts by clicking a column header. Nothing here is fetched live."
   },
   "winamp": {
     "addYoutubeLink": "Add YouTube Link…",
@@ -385,7 +386,64 @@
       "uploadExists": "File already exists: {{path}}. Rename or remove it before uploading another copy.",
       "fileChanged": "This file changed. Reload it or download your draft before trying again."
     },
-    "oldWebsitesReadme": "2021-11-14  The first real version. Bootstrap, one gradient and a product idea.\n2022-09-17  The last version before React.\n2023-11-24  Windows 95 arrives.\n2024-01-07  Clippy moved in a month before.\n2025-02-07  Sound and scan lines.\n2026-06-06  Icons on the desktop."
+    "oldWebsitesReadme": "2021-11-14  The first real version. Bootstrap, one gradient and a product idea.\n2022-09-17  The last version before React.\n2023-11-24  Windows 95 arrives.\n2024-01-07  Clippy moved in a month before.\n2025-02-07  Sound and scan lines.\n2026-06-06  Icons on the desktop.",
+    "controlPanel": "Control Panel",
+    "keyboard": "Keyboard",
+    "typeControlPanel": "Control Panel",
+    "typeControlPanelItem": "Control Panel Item"
+  },
+  "keyboard": {
+    "tabs": {
+      "label": "Keyboard Properties tabs",
+      "speed": "Speed",
+      "history": "History",
+      "races": "Races"
+    },
+    "speed": {
+      "average": "Average speed",
+      "lastRaces_one": "Last race",
+      "lastRaces_other": "Last {{count}} races",
+      "races": "Races",
+      "wpm": "{{value}} WPM",
+      "scale": "Typing speed from slow to fast, average marked, best {{best}} WPM",
+      "slow": "Slow",
+      "fast": "Fast",
+      "bestValue": "best: {{value}}",
+      "seeThisSpeed": "See this speed",
+      "sampleSource": "Queen — Bohemian Rhapsody",
+      "replay": "Replay",
+      "noRaces": "No races saved yet."
+    },
+    "history": {
+      "overTime": "WPM over time",
+      "histogram": "Races per 5 WPM",
+      "last100": "Last 100 races",
+      "all": "All races",
+      "rangeLabel": "Chart range",
+      "summaryTime": "WPM over time: {{races}} races, from {{first}} to {{last}}. Best {{best}} WPM, average {{average}} WPM.",
+      "summaryHistogram": "Histogram of {{races}} races in 5 WPM ranges, from {{min}} to {{max}} WPM; the most races ({{peak}}) are at {{bucket}}.",
+      "bucketRange": "{{from}}–{{to}} WPM",
+      "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
+      "xAxisTime": "Date",
+      "yAxisWpm": "WPM",
+      "xAxisWpm": "WPM",
+      "yAxisRaces": "Races",
+      "noRaces": "No races saved yet."
+    },
+    "races": {
+      "date": "Date",
+      "wpm": "WPM",
+      "accuracy": "Accuracy",
+      "place": "Place",
+      "placing": "{{place}} / {{racers}}",
+      "caption": "{{races}} saved races",
+      "sortBy": "Sort by {{column}}",
+      "empty": "No races saved yet."
+    },
+    "footer": {
+      "asOf": "As of {{date}}",
+      "profile": "TypeRacer profile"
+    }
   },
   "notepad": {
     "title": "Notepad",

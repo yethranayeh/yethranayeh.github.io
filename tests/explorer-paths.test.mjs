@@ -47,6 +47,17 @@ test("My Computer names and empty input parse to computer, format back, and have
   assert.equal(parentPlace(computer), undefined);
 });
 
+test("Control Panel parses in any case, formats back, and sits beside the drives under My Computer", () => {
+  const controlPanel = { kind: "controlPanel" };
+  for (const input of ["Control Panel", "control panel", "  CONTROL PANEL  "]) {
+    assert.deepEqual(parseExplorerPath(input), controlPanel, input);
+  }
+  assert.equal(formatExplorerPath(controlPanel), "Control Panel");
+  assert.deepEqual(parentPlace(controlPanel), computer);
+  assert.equal(parseExplorerPath("Control Panel\\Keyboard"), undefined);
+  assert.deepEqual(placeFromBackingPath("C", "/Control Panel"), drive("C", "/Control Panel"));
+});
+
 test("A:, C: and D: map to backing paths and round-trip in both directions", () => {
   const cases = [
     ["A:\\", "A", "/home/guest"],

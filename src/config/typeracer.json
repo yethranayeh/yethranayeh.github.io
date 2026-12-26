@@ -1,0 +1,66 @@
+{
+  "syncedAt": "2026-12-26T18:19:45.960Z",
+  "profile": {
+    "username": "alperhalil",
+    "totalRaces": 6,
+    "totalWins": 3,
+    "averageWpm": 80.5518872695,
+    "bestWpm": 92.6794598436
+  },
+  "races": [
+    {
+      "id": "gntDcgX97Rdm1cg6ibob-mQ",
+      "date": "2026-12-26T17:35:47.213Z",
+      "wpm": 59.5562475671,
+      "accuracy": 95.3,
+      "place": 1,
+      "racers": 5,
+      "universe": "play"
+    },
+    {
+      "id": "gdOUR-5QKSSKt_B_khqTFzA",
+      "date": "2026-12-26T17:36:42.179Z",
+      "wpm": 79.2492179353,
+      "accuracy": 95.6,
+      "place": 1,
+      "racers": 4,
+      "universe": "play"
+    },
+    {
+      "id": "gaMGP6-SES3mfiwk6kScU9w",
+      "date": "2026-12-26T17:37:25.243Z",
+      "wpm": 88.5069817401,
+      "accuracy": 96.7,
+      "place": 2,
+      "racers": 4,
+      "universe": "play"
+    },
+    {
+      "id": "gB7fr-gsUSUaUFL_9tg2a6w",
+      "date": "2026-12-26T17:38:07.097Z",
+      "wpm": 92.6794598436,
+      "accuracy": 96.7,
+      "place": 1,
+      "racers": 5,
+      "universe": "play"
+    },
+    {
+      "id": "gMDbS5h2ZRPar0S72GxhIBA",
+      "date": "2026-12-26T17:38:56.866Z",
+      "wpm": 83.0415754923,
+      "accuracy": 96.3,
+      "place": 5,
+      "racers": 5,
+      "universe": "play"
+    },
+    {
+      "id": "gQ308Id2PQBmU8jwKSuPuzg",
+      "date": "2026-12-26T17:39:51.959Z",
+      "wpm": 80.2778410385,
+      "accuracy": 94.7,
+      "place": 2,
+      "racers": 5,
+      "universe": "play"
+    }
+  ]
+}

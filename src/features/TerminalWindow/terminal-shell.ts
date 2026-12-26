@@ -28,7 +28,7 @@ const commandHelp =
     "  zinn import <file>    Import a backup (browser extension)",
     "  about / projects      About this portfolio",
     "  splash                Show the startup screen",
-    "  open <app|file>       Open an app, file or folder (also A:/notes, C:/Windows and D:/features)",
+    "  open <app|file>       Open an app, file or folder (keyboard, A:/notes, C:/Windows, D:/features)",
     "  download <file>       Save a virtual file to your computer",
     "  history               Show this session's command history",
     "  clear / exit          Clear the screen or close Terminal",
@@ -154,7 +154,7 @@ export class TerminalShell {
           openPath(path);
         } else if (!this.requireContext().open(argv[0].toLowerCase()))
           throw new Error(
-            "Usage: open <file>, a path on A:, C: or D:, or open projects|resume|apps|media|computer|terminal",
+            "Usage: open <file>, a path on A:, C: or D:, or open projects|resume|apps|media|computer|terminal|keyboard",
           );
         return "";
       },
