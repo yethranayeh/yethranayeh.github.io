@@ -1,6 +1,4 @@
 // https://codepen.io/Jemimaabu/pen/BaOLPby
-// TODO: Add easter eggs: hidden interactions (e.g. rapid clicks, secret combos) trigger surprise animations or hidden content
-// TODO: Add mini game: click Clippy to play a tiny game (coin flip, guess the number, rock-paper-scissors)
 import type {
   CSSProperties,
   KeyboardEvent,

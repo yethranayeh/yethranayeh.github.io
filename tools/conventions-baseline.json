@@ -1,0 +1,116 @@
+{
+  "src/app/components/ScanLineEffect.module.scss": {
+    "colour": 8
+  },
+  "src/app/routes/components/ErrorPage.tsx": {
+    "colour": 1
+  },
+  "src/components/DotMatrixAtom.tsx": {
+    "colour": 4
+  },
+  "src/components/Styled/Text.module.scss": {
+    "colour": 1
+  },
+  "src/components/windows/WindowBars.module.scss": {
+    "colour": 1
+  },
+  "src/components/windows/WindowBody.module.scss": {
+    "scroll": 1
+  },
+  "src/config/projects.ts": {
+    "colour": 20
+  },
+  "src/features/Clippy/ClippyBubble.module.scss": {
+    "scroll": 1
+  },
+  "src/features/Clippy/words.ts": {
+    "format": 2
+  },
+  "src/features/ComputerWindow/ComputerWindow.module.scss": {
+    "scroll": 1
+  },
+  "src/features/ComputerWindow/ComputerWindow.tsx": {
+    "format": 1,
+    "table": 2
+  },
+  "src/features/DesktopDance/DanceStage.module.scss": {
+    "colour": 4
+  },
+  "src/features/DesktopDance/stageCapture.ts": {
+    "colour": 1
+  },
+  "src/features/ImageViewer/ImageViewer.module.scss": {
+    "scroll": 1
+  },
+  "src/features/Keyboard/HistoryTab.tsx": {
+    "colour": 7
+  },
+  "src/features/Keyboard/KeyboardProperties.module.scss": {
+    "colour": 2,
+    "hidden": 1,
+    "scroll": 2
+  },
+  "src/features/Keyboard/format.ts": {
+    "format": 6
+  },
+  "src/features/LoginPage/ButtonTurnOff.module.scss": {
+    "colour": 11
+  },
+  "src/features/LoginPage/ButtonTurnOff.tsx": {
+    "colour": 1
+  },
+  "src/features/LoginPage/LoginPage.module.scss": {
+    "colour": 17
+  },
+  "src/features/Notepad/Notepad.module.scss": {
+    "scroll": 1
+  },
+  "src/features/ResumeWindow.module.scss": {
+    "scroll": 2
+  },
+  "src/features/TerminalWindow/TerminalWindow.module.scss": {
+    "colour": 5,
+    "scroll": 2
+  },
+  "src/features/TerminalWindow/TerminalWindow.tsx": {
+    "colour": 4
+  },
+  "src/features/VideoPlayer/VideoPlayer.module.scss": {
+    "colour": 1
+  },
+  "src/features/Winamp/ModernConfigDeck.tsx": {
+    "colour": 1
+  },
+  "src/features/Winamp/ModernFullView.tsx": {
+    "table": 1
+  },
+  "src/features/Winamp/visualizer/Visualizer.module.scss": {
+    "colour": 4
+  },
+  "src/features/Winamp/visualizer/canvasRenderer.ts": {
+    "colour": 21
+  },
+  "src/features/WindowSwitcher/WindowSwitcher.module.scss": {
+    "colour": 1,
+    "hidden": 1,
+    "scroll": 1
+  },
+  "src/layout/components/LoadingScreen.module.scss": {
+    "colour": 8
+  },
+  "src/layout/components/Navbar/CurrentTime.tsx": {
+    "format": 1
+  },
+  "src/layout/components/Navbar/MobileOverflowMenu.module.scss": {
+    "colour": 1
+  },
+  "src/layout/components/Navbar/StartMenu/HelpDialogContent.tsx": {
+    "colour": 1
+  },
+  "src/layout/components/Navbar/WindowTabs.module.scss": {
+    "scroll": 1
+  },
+  "src/styles/mixins.scss": {
+    "colour": 2
+  }
+}
