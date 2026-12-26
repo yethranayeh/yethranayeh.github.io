@@ -164,8 +164,23 @@ ILOVEYOU effect leave him alone. License: `src/features/Clippy/LICENSE.clippy-js
 closed and on top (`src/stores/window.atom.ts`; the Internet Explorer window that opens by itself on a first visit
 counts as automatic, not as the visitor's doing), pictures from `C:\My Documents\Pictures\Logo` and
 `Old websites` (`logos`, `website`), read-only D: source files in Notepad (`source`), his log in Notepad (`log`), clicks on him, typing
-(which keeps him quiet), visibility, pointer movement and time, language, dark mode, the screensaver, a playing
-video, ILOVEYOU and shut down. It also tells him what happens to him (mouse resting on him or petting him, lift,
+(which keeps him quiet), copy events on the page, file changes on drive A: (`floppy.changedFile` with the changed
+file's name; `greeting.floppy` on a later day) from the VisitorWorkspace subscription, typing in the Terminal
+(`noticed.typedInTerminal` when the visitor turns to something else or after 45 s without a key), Winamp playback
+from `winampPlaybackStatusAtom` (video tracks count the same: headphones while it plays, `noticed.musicStopped`
+after five minutes or more; the music start time lives in the memory session so a reload keeps the state), battery
+where `navigator.getBattery` exists (`device.batteryLow` at <= 20% not charging, `device.chargerPluggedIn` after
+his warning) and offline for 10 s (`device.offline`; nothing fires without those APIs), visibility, pointer
+movement and time, language, dark mode, the screensaver, a playing video, ILOVEYOU and shut down. Copy events
+come from `document`'s `copy` event, never the clipboard: only the site's own text counts (never input fields, the
+Terminal, the visitor's own A: files or Clippy's log; D: source files and browser pages count), classified by kind
+and length only and never stored. A selection that is the whole content of its element (heading, button, table
+cell, file name) is flagged `whole`, so `copying.singleWord` only fires for one word picked out of more text and
+otherwise the plain remark (or nothing) is used. The resume window is a cross-origin iframe
+(`resume.aktasalper.com`) and cannot send copy events, so it sends `{ type: "resume-copy", part: "<name>" }`
+messages, accepted only from origin `https://resume.aktasalper.com` and only from that iframe's window, with the
+passage names from `PARTS` in `lines.ts`; if the message never comes he says nothing about the resume (the resume
+repo's side is a separate task). It also tells him what happens to him (mouse resting on him or petting him, lift,
 drop with place, still carried, icon hover with time, seconds on a desktop icon before opening it; touch never
 fires these) and hands `Clippy.tsx` his saved place and the peek before a ride-in. He is silent while a video, the
 screensaver or ILOVEYOU run, on the login screen, and while carried (no speech animations or gestures). It answers
@@ -185,6 +200,7 @@ The pure-TypeScript modules take no page code and are testable without the DOM:
 - `words.ts`: turns a line key and facts into text, formatting numbers, durations and dates with `Intl`, and
   `splitEmphasis` for `*word*` and `**WORD**`.
 - `copied.ts`: classifies copied text (email, link, code...) and keeps nothing.
+- `resumeCopy.ts`: validates the resume iframe's `resume-copy` messages (origin and passage name) for the browser side.
 - `place.ts`: placement, bubble and peek maths (clamp, drag, drop near home, step aside, bubble side and
   beside width, small phone bubble) and where to look.
 - `hand.ts`: the pointer on him, carry and peek timing as pure numbers (rest, stroke/pet, icon hover, lift,

@@ -1366,6 +1366,40 @@ test("the world: midnight, offline, charger after his warning, dark, language, t
   );
 });
 
+test("music state survives a reload within the visit, and a fresh tab does not get it", () => {
+  const c = setup();
+  c.go("arrive");
+  c.go("open", { what: "winamp" });
+  c.go("music", { on: true });
+  const startedAt = c.brain.state().session.musicAt;
+  assert.equal(startedAt, c.now());
+  c.jump(2 * MINUTE);
+  c.go("leave");
+  c.jump(10 * SECOND);
+  const reloaded = setup({ storage: c.storage, at: new Date(c.now()) });
+  const todo = reloaded.go("arrive");
+  const phones = todo.find((x) => x.do === "headphones");
+  assert.ok(phones && phones.on, "headphones again after a reload");
+  assert.equal(reloaded.brain.state().session.music, startedAt, "the same music start time");
+  reloaded.jump(3 * MINUTE); // 5 minutes 10 seconds in all
+  const stop = reloaded.go("music", { on: false });
+  assert.ok(stop.some((x) => x.do === "headphones" && !x.on));
+  assert.equal(reloaded.brain.speaking().key, "noticed.musicStopped");
+  assert.equal(reloaded.brain.speaking().facts.duration, 5 * MINUTE + 10 * SECOND);
+  assert.equal(reloaded.brain.state().session.musicAt, null);
+
+  const first = setup();
+  first.go("arrive");
+  first.go("open", { what: "winamp" });
+  first.go("music", { on: true });
+  first.jump(MINUTE);
+  const other = setup({ storage: first.storage, at: new Date(first.now()) });
+  const otherTodo = other.go("arrive");
+  assert.ok(!otherTodo.some((x) => x.do === "headphones"), "music plays in one tab only");
+  assert.equal(other.brain.state().session.music, null, "a fresh tab without leave gets no music");
+  assert.equal(typeof first.brain.state().session.music, "number");
+});
+
 test("notes about leaving and about icons", () => {
   const c = setup();
   c.go("arrive");

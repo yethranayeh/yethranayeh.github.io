@@ -739,6 +739,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     <section
       className={styles.wrapper}
       aria-label={t("computer.label")}
+      data-explorer-drive={place.kind === "drive" ? place.drive : undefined}
       onPointerMove={trackPointer}
       onPointerDown={trackPointer}
     >

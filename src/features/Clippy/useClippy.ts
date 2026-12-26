@@ -9,8 +9,15 @@ import i18next from "i18next";
 import { windows as windowDefinitions } from "@/config/windows";
 import type { WindowKey } from "@/config/windows";
 import { malwareAtom } from "@/features/Malware/state";
+import { getWorkspace } from "@/features/VisitorWorkspace/browser-workspace";
+import {
+  sameBytes,
+  visitorHome,
+  type VisitorWorkspace,
+} from "@/features/VisitorWorkspace/workspace";
 import { poweredOffAtom } from "@/stores/power.atom";
 import { isScreensaverActiveAtom } from "@/stores/screensaver.atom";
+import { winampPlaybackStatusAtom } from "@/stores/winamp.atom";
 import {
   addWindowAtom,
   visibleWindowStackingOrderAtom,
@@ -26,11 +33,12 @@ import { clippyData, clippyNames } from "./data";
 import { hoverSeconds, iconHoverReport } from "./hand";
 import { lookAt } from "./idle";
 import type { Rect } from "./idle";
-import { LINES } from "./lines";
+import { LINES, PARTS } from "./lines";
 import { CLIPPY_TEXTS } from "./logText";
 import type { Place } from "./place";
 import type { ClippyPlayer } from "./player";
 import { PRIORITY } from "./player";
+import { RESUME_ORIGIN, resumeCopyPart } from "./resumeCopy";
 import { createWords } from "./words";
 
 type Lang = "en" | "de" | "tr";
@@ -93,6 +101,14 @@ export function clippyWindowWhat(win: ClippyWindowInfo): string {
   if (win.content === "notepad" && props?.clippyLog === true) {
     return "log";
   }
+  // The visitor's own A: files open in Notepad; never the site's own text.
+  if (
+    win.content === "notepad" &&
+    typeof props?.path === "string" &&
+    (props.path === visitorHome || props.path.startsWith(visitorHome + "/"))
+  ) {
+    return "floppy";
+  }
   // A source file from drive D: opens read-only in Notepad, with the tree path ("/src/...").
   if (
     win.content === "notepad" &&
@@ -145,6 +161,57 @@ const MEDIA_EVENTS = ["play", "pause", "ended", "emptied"] as const;
 
 function rectOf(r: { left: number; top: number; width: number; height: number }): Rect {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
+}
+
+type BatteryLike = {
+  level: number;
+  charging: boolean;
+  addEventListener(type: string, listener: () => void): void;
+  removeEventListener(type: string, listener: () => void): void;
+};
+
+function nodeElement(node: Node | null): Element | null {
+  if (!node) return null;
+  return node instanceof Element ? node : node.parentElement;
+}
+
+function inEditable(node: Node | null): boolean {
+  const el = nodeElement(node);
+  if (!el) return false;
+  const field = el.closest<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+  if (field) return !field.readOnly;
+  return el instanceof HTMLElement && el.isContentEditable;
+}
+
+function inDriveA(node: Node | null): boolean {
+  return !!nodeElement(node)?.closest('[data-explorer-drive="A"]');
+}
+
+function normalizeText(text: string | null | undefined): string {
+  return (text ?? "").replace(/\s+/g, " ").trim();
+}
+
+// True when the selection is all an element from its common ancestor up to the window shows.
+function coversWholeElement(
+  start: Element,
+  stop: Element | null,
+  selectionText: string,
+): boolean {
+  const wanted = normalizeText(selectionText);
+  if (!wanted) return false;
+  // Inline children (such as <em> in a sentence) do not make a selection whole on their own.
+  let startEl: Element | null = start;
+  while (startEl && startEl !== stop) {
+    const display = window.getComputedStyle(startEl).display;
+    if (!display.startsWith("inline") && display !== "contents") break;
+    startEl = startEl.parentElement;
+  }
+  const last = stop ?? document.body;
+  for (let el: Element | null = startEl; el; el = el.parentElement) {
+    if (normalizeText(el.textContent) === wanted) return true;
+    if (el === last) break;
+  }
+  return false;
 }
 
 export function useClippy({
@@ -592,7 +659,7 @@ export function useClippy({
       window.addEventListener(type, onMove, { passive: true });
     }
 
-    // --- Typing keeps him quiet; no `typing` event to the brain ---
+    // --- Typing keeps him quiet; only the Terminal reports `typing` ---
     let typingOn = false;
     let typingTimer: number | undefined;
     const endTyping = () => {
@@ -616,6 +683,143 @@ export function useClippy({
     window.addEventListener("keydown", onKeyDownTyping, { passive: true });
     window.addEventListener("pointerdown", onPointerDownTyping, { passive: true });
 
+    const onTerminalTyping = (event: KeyboardEvent) => {
+      if (stopped || MODIFIER_KEYS.has(event.key)) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target?.closest('[data-desktop-window="terminal"]')) return;
+      tell({ type: "typing", where: "terminal" });
+    };
+    window.addEventListener("keydown", onTerminalTyping, true);
+
+    // --- Copying: the page's own text, never inputs, the Terminal, A: files or the log ---
+    const onCopy = (event: Event) => {
+      if (stopped) return;
+      const selection = window.getSelection();
+      if (!selection || selection.rangeCount === 0) return;
+      const text = selection.toString();
+      if (text.trim() === "") return;
+      const target = event.target instanceof Node ? event.target : null;
+      const anchor = selection.anchorNode;
+      const focus = selection.focusNode;
+      if (inEditable(target) || inEditable(anchor) || inEditable(focus)) return;
+      if (inDriveA(anchor) || inDriveA(focus)) return;
+      const range = selection.getRangeAt(0);
+      const start = nodeElement(range.commonAncestorContainer);
+      if (!start) return;
+      const windowEl = start.closest<HTMLElement>("[data-desktop-window]");
+      const windowId = windowEl?.dataset.desktopWindow;
+      const what = windowId ? (tracked.get(windowId) ?? windowId) : null;
+      if (what === "terminal" || what === "floppy" || what === "log") return;
+      const whole = coversWholeElement(start, windowEl, text);
+      tell({ type: "copy", text, from: what, part: null, whole });
+    };
+    document.addEventListener("copy", onCopy);
+
+    // --- Resume: copy messages from its iframe (cross-origin, so no copy events) ---
+    const onResumeMessage = (event: MessageEvent) => {
+      if (stopped) return;
+      const iframe = [
+        ...document.querySelectorAll<HTMLIFrameElement>('[data-desktop-window="resume"] iframe'),
+      ].find((frame) => frame.src.startsWith(RESUME_ORIGIN));
+      const sourceMatches = !!iframe && event.source === iframe.contentWindow;
+      const part = resumeCopyPart({
+        origin: event.origin,
+        sourceMatches,
+        data: event.data,
+        parts: Object.keys(PARTS),
+      });
+      if (!part) return;
+      tell({ type: "copy", text: "", from: "resume", part, whole: false });
+    };
+    window.addEventListener("message", onResumeMessage);
+
+    // --- File changes on A: (the visitor's drive) ---
+    let stopWorkspace: (() => void) | undefined;
+    const subscribeWorkspace = (workspace: VisitorWorkspace) => {
+      const snapshot = () => {
+        const files = new Map<string, Uint8Array>();
+        for (const { path, bytes } of workspace.files()) {
+          if (path.endsWith("/")) continue;
+          files.set(path, bytes);
+        }
+        return files;
+      };
+      let before = snapshot();
+      return workspace.subscribe(() => {
+        if (stopped) return;
+        const now = snapshot();
+        const changed = new Set<string>();
+        for (const [path, bytes] of now) {
+          const old = before.get(path);
+          if (!old || !sameBytes(old, bytes)) changed.add(path);
+        }
+        for (const path of before.keys()) {
+          if (!now.has(path)) changed.add(path);
+        }
+        before = now;
+        for (const path of changed) {
+          const name = path.slice(path.lastIndexOf("/") + 1);
+          if (name) tell({ type: "change-file", name });
+        }
+      });
+    };
+    void getWorkspace().then(
+      (workspace) => {
+        if (stopped) return;
+        stopWorkspace = subscribeWorkspace(workspace);
+      },
+      () => {},
+    );
+
+    // --- Winamp: audio or video playing wears his headphones ---
+    const musicPlaying = () => {
+      const status = store.get(winampPlaybackStatusAtom);
+      return status === "playing" || status === "buffering";
+    };
+    let musicOn = musicPlaying();
+    tell({ type: "music", on: musicOn });
+    const unsubscribeMusic = store.sub(winampPlaybackStatusAtom, () => {
+      const on = musicPlaying();
+      if (on === musicOn) return;
+      musicOn = on;
+      tell({ type: "music", on });
+    });
+
+    // --- Offline and battery, where the browser has them ---
+    const onConnection = (event: Event) => {
+      tell({ type: "connection", online: event.type === "online" });
+    };
+    window.addEventListener("online", onConnection);
+    window.addEventListener("offline", onConnection);
+    if (!navigator.onLine) tell({ type: "connection", online: false });
+
+    let stopBattery: (() => void) | undefined;
+    const getBattery = (
+      navigator as Navigator & { getBattery?: () => Promise<BatteryLike> }
+    ).getBattery;
+    if (typeof getBattery === "function") {
+      void getBattery.call(navigator).then(
+        (battery) => {
+          if (stopped) return;
+          const report = () => {
+            tell({
+              type: "battery",
+              percent: Math.round(battery.level * 100),
+              charging: battery.charging,
+            });
+          };
+          report();
+          battery.addEventListener("levelchange", report);
+          battery.addEventListener("chargingchange", report);
+          stopBattery = () => {
+            battery.removeEventListener("levelchange", report);
+            battery.removeEventListener("chargingchange", report);
+          };
+        },
+        () => {},
+      );
+    }
+
     const brainTimer = window.setInterval(() => {
       syncVideoBusy();
       const todo = handleTick();
@@ -630,6 +834,9 @@ export function useClippy({
       unsubscribeScreensaver();
       unsubscribeMalware();
       unsubscribePower();
+      unsubscribeMusic();
+      stopWorkspace?.();
+      stopBattery?.();
       for (const type of MEDIA_EVENTS) {
         document.removeEventListener(type, syncVideoBusy, true);
       }
@@ -643,6 +850,11 @@ export function useClippy({
       }
       window.removeEventListener("keydown", onKeyDownTyping);
       window.removeEventListener("pointerdown", onPointerDownTyping);
+      window.removeEventListener("keydown", onTerminalTyping, true);
+      document.removeEventListener("copy", onCopy);
+      window.removeEventListener("message", onResumeMessage);
+      window.removeEventListener("online", onConnection);
+      window.removeEventListener("offline", onConnection);
       document.removeEventListener("pointerover", onIconOver);
       document.removeEventListener("pointerout", onIconOut);
       tellRef.current = () => {};

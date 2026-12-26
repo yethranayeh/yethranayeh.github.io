@@ -11,7 +11,8 @@
 // whatever language is chosen at that moment.
 //
 // Memory: "memory" is shared by all tabs and read again from storage before every change. "tab" is
-// what is only true for this tab (its windows, its music, what he is saying) and is never stored.
+// what is only true for this tab (its windows, whether music plays, what he is saying) and is never
+// stored; the session keeps when the music started so a reload within the visit still knows it.
 //
 // Ideas used:
 //   Lumiere (arXiv 1301.7385): keep probabilities about the visitor, and weigh the use of
@@ -214,7 +215,7 @@ export type ClippyEvent =
   | { type: "music"; on: boolean }
   | { type: "typing"; where: string }
   | { type: "busy"; what: string; on: boolean }
-  | { type: "copy"; text: string; from?: string | null; part?: string | null }
+  | { type: "copy"; text: string; from?: string | null; part?: string | null; whole?: boolean }
   | { type: "hover"; icon: string; seconds: number }
   | { type: "hidden" }
   | { type: "visible" }
@@ -318,6 +319,7 @@ interface Session {
   lastTime: number | null;
   lastWindow: string | null;
   left: { at: number; window: string | null; music: boolean } | null;
+  musicAt: number | null;
 }
 
 export interface Speaking {
@@ -461,6 +463,7 @@ const newSession = (now: number, days: number | null): Session => ({
   lastTime: null,
   lastWindow: null,
   left: null, // set when a tab closes, gone again when another one shows that somebody is here
+  musicAt: null, // when the music started, so a reload within the visit picks it up again
 });
 const newTab = (now: number): Tab => ({
   occasions: {},
@@ -956,7 +959,9 @@ export function createBrain({
       old = memory.session;
     tab = newTab(t);
     if (old && before !== null && t - before < RULES.sameVisit) {
-      // A reload, or one more tab.
+      // A reload, or one more tab. Only a tab that left with music playing gets it back; music
+      // plays in one tab only.
+      if (old.left && old.left.music && typeof old.musicAt === "number") tab.music = old.musicAt;
       if (old.left && t - old.left.at > MINUTE) note("visit.gone", { duration: t - old.left.at });
       tab.out = !!old.away;
       tab.arriving = !old.away;
@@ -1170,6 +1175,7 @@ export function createBrain({
     music({ on }) {
       if (on && tab.music === null) {
         tab.music = now();
+        session().musicAt = tab.music;
         learnAbout("music");
         note(isHere() || tab.arriving ? "music.started" : "music.startedWhileOut");
         return isHere() ? [{ do: "headphones", on: true }] : [];
@@ -1177,6 +1183,7 @@ export function createBrain({
       if (!on && tab.music !== null) {
         tab.musicFor = now() - tab.music;
         tab.music = null;
+        session().musicAt = null;
         note("music.stopped", { duration: tab.musicFor });
         if (tab.musicFor >= RULES.longMusic && isHere()) happened("music-end");
         return [{ do: "headphones", on: false }];
@@ -1202,28 +1209,36 @@ export function createBrain({
     },
     // The text is looked at once and never kept: only its kind and its length.
     // part: which passage of the resume it is from, if it is from exactly one.
-    copy({ text, from = null, part = null }) {
+    // whole: the selection is the whole content of its element, not one word picked out of more text.
+    copy({ text, from = null, part = null, whole = false }) {
       if (from !== null && NOT_THE_SITE.includes(from)) return undefined;
       const s = session(),
         t = now(),
-        seen = describeCopy(text);
-      if (!seen) return undefined;
-      let { kind } = seen;
-      if (text === lastCopy) kind = "same";
-      else if (
-        part &&
-        lines.some((l) => l.id === "resume.copied." + part) &&
-        (kind === "plain" || kind === "email")
-      )
+        empty = typeof text !== "string" || text.trim() === "",
+        knownPart = !!part && lines.some((l) => l.id === "resume.copied." + part);
+      // An empty text is only a copy when it names a known resume passage from the resume itself.
+      if (empty && (!knownPart || from === null)) return undefined;
+      const seen = empty ? null : describeCopy(text);
+      if (!empty && !seen) return undefined;
+      let kind: string, chars: number;
+      if (empty) {
         kind = "part";
-      lastCopy = text;
+        chars = 0;
+      } else {
+        kind = seen!.kind;
+        chars = seen!.chars;
+        if (text === lastCopy) kind = "same";
+        else if (knownPart && from !== null && (kind === "plain" || kind === "email")) kind = "part";
+        else if (whole === true && kind === "single") kind = "plain";
+        lastCopy = text;
+      }
       s.copies += 1;
       if (memory.copied.day !== midnight(t)) memory.copied = { day: midnight(t), times: 0 };
       memory.copied.times += 1;
-      tab.copied = { kind, chars: seen.chars, part, from };
+      tab.copied = { kind, chars, part, from };
       if (tab.reading) tab.reading.from = t + RULES.copyPause;
       if (kind === "part") note("copying.fromResume");
-      else note("copying.text", { what: "copying.what." + kind, chars: seen.chars });
+      else note("copying.text", { what: "copying.what." + kind, chars });
       learnAbout("copy");
       happened("copy");
       return undefined;
