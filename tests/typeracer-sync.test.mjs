@@ -184,7 +184,11 @@ test("sync merges by id over two runs, and a failed run leaves the file byte-ide
       fetchImpl: async (url) =>
         url.includes("/stats")
           ? jsonResponse(stats)
-          : jsonResponse({ success: true, error: null, data: [{ ...apiRace(4), wpm: null }] }),
+          : jsonResponse({
+              success: true,
+              error: null,
+              data: [{ ...apiRace(4), wpm: "fast" }],
+            }),
     }),
     /invalid WPM/,
   );
@@ -201,12 +205,145 @@ test("sync merges by id over two runs, and a failed run leaves the file byte-ide
   assert.ok(firstText.includes('"syncedAt"'));
 });
 
+test("skips and counts races without a WPM while rejecting malformed ones", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "typeracer-sync-"));
+  const outputPath = path.join(dir, "typeracer.json");
+  const stats = {
+    success: true,
+    error: null,
+    data: [
+      {
+        username: "alperhalil",
+        universe: "play",
+        total_races: 1,
+        total_wins: 0,
+        avg_wpm: 80,
+        best_wpm: 80,
+      },
+    ],
+  };
+  const page = [apiRace(2), { ...apiRace(1), wpm: null }];
+  const fetchImpl = async (url) => {
+    if (url.includes("/stats")) return jsonResponse(stats);
+    if (url.includes("/races")) return jsonResponse({ success: true, error: null, data: page });
+    throw new Error(`unexpected url ${url}`);
+  };
+
+  const result = await syncTyperacer({ apiKey: "test-key", outputPath, fetchImpl });
+  assert.equal(result.fetched, 1);
+  assert.equal(result.skipped, 1);
+  assert.deepEqual(
+    result.document.races.map((item) => item.id),
+    ["rid-2"],
+  );
+
+  const normalized = normalizeRacePage({ success: true, error: null, data: page });
+  assert.equal(normalized.rawCount, 2);
+  assert.equal(normalized.skipped, 1);
+  assert.equal(normalized.oldestRawTime, page[1].t);
+  assert.deepEqual(
+    normalized.entries.map((entry) => entry.race.id),
+    ["rid-2"],
+  );
+});
+
+test("pages back with an injectable page size, advancing past a skipped race", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "typeracer-sync-"));
+  const outputPath = path.join(dir, "typeracer.json");
+  const stats = {
+    success: true,
+    error: null,
+    data: [
+      {
+        username: "alperhalil",
+        universe: "play",
+        total_races: 3,
+        total_wins: 0,
+        avg_wpm: 80,
+        best_wpm: 90,
+      },
+    ],
+  };
+  const skipped = { ...apiRace(3), wpm: null };
+  const requests = [];
+  const fetchImpl = async (url) => {
+    requests.push(url);
+    if (url.includes("/stats")) return jsonResponse(stats);
+    if (url.includes(`before=${encodeURIComponent(skipped.t)}`)) {
+      return jsonResponse({ success: true, error: null, data: [apiRace(2)] });
+    }
+    if (url.includes("/races")) {
+      return jsonResponse({ success: true, error: null, data: [apiRace(4), skipped] });
+    }
+    throw new Error(`unexpected url ${url}`);
+  };
+
+  const result = await syncTyperacer({
+    apiKey: "test-key",
+    outputPath,
+    fetchImpl,
+    pageSize: 2,
+  });
+  assert.equal(result.requests, 3);
+  assert.equal(result.fetched, 2);
+  assert.equal(result.skipped, 1);
+  assert.deepEqual(
+    result.document.races.map((item) => item.id),
+    ["rid-2", "rid-4"],
+  );
+  assert.equal(requests.filter((url) => url.includes("n=2")).length, 2);
+  assert.ok(requests.some((url) => url.includes(`before=${encodeURIComponent(skipped.t)}`)));
+});
+
+test("a failure on a later page leaves the saved file unchanged", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "typeracer-sync-"));
+  const outputPath = path.join(dir, "typeracer.json");
+  const stats = {
+    success: true,
+    error: null,
+    data: [
+      {
+        username: "alperhalil",
+        universe: "play",
+        total_races: 3,
+        total_wins: 0,
+        avg_wpm: 80,
+        best_wpm: 90,
+      },
+    ],
+  };
+  const seedFetch = async (url) =>
+    url.includes("/stats")
+      ? jsonResponse(stats)
+      : jsonResponse({ success: true, error: null, data: [apiRace(1)] });
+  await syncTyperacer({ apiKey: "test-key", outputPath, fetchImpl: seedFetch, pageSize: 2 });
+  const beforeFailure = await readFile(outputPath, "utf8");
+
+  const failingFetch = async (url) => {
+    if (url.includes("/stats")) return jsonResponse(stats);
+    if (url.includes("before=")) {
+      return jsonResponse({ success: false, error: { message: "page failed" }, data: null }, 500);
+    }
+    return jsonResponse({
+      success: true,
+      error: null,
+      data: [apiRace(3), apiRace(2)],
+    });
+  };
+  await assert.rejects(
+    syncTyperacer({ apiKey: "test-key", outputPath, fetchImpl: failingFetch, pageSize: 2 }),
+    /HTTP 500/,
+  );
+  assert.equal(await readFile(outputPath, "utf8"), beforeFailure);
+});
+
 test("normalizes API fields, keeps a fallback id, and rejects bad pages", () => {
-  const [entry] = normalizeRacePage({
+  const normalized = normalizeRacePage({
     success: true,
     error: null,
     data: [apiRace(7, { acc: 0.9469964664, wpm: 80.2778410385 })],
   });
+  const [entry] = normalized.entries;
   assert.deepEqual(entry.race, {
     id: "rid-7",
     date: "2026-01-01T00:00:07.000Z",
@@ -218,12 +355,12 @@ test("normalizes API fields, keeps a fallback id, and rejects bad pages", () => 
   });
 
   const { rid: _rid, ...withoutRid } = apiRace(8);
-  const [fallback] = normalizeRacePage({
+  const fallback = normalizeRacePage({
     success: true,
     error: null,
     data: [withoutRid],
   });
-  assert.equal(fallback.race.id, `play|${withoutRid.t}|8`);
+  assert.equal(fallback.entries[0].race.id, `play|${withoutRid.t}|8`);
 
   assert.throws(
     () => normalizeRacePage({ success: false, error: { message: "Bad" }, data: null }),

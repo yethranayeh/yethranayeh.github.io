@@ -42,10 +42,6 @@ export function formatFullDate(iso: string): string {
   return dateTimeFormatter.format(new Date(iso));
 }
 
-export function formatTableDate(iso: string): string {
-  return dateTimeFormatter.format(new Date(iso));
-}
-
 export function formatShortDate(iso: string): string {
   return dateFormatter.format(new Date(iso));
 }

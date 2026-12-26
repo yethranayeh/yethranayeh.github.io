@@ -133,19 +133,47 @@ export function validateEnvelope(payload) {
   return payload.data;
 }
 
-/** Validates one page of API RaceResults and keeps the raw timestamps for paging. */
+/**
+ * Validates one page of API RaceResults and keeps the raw timestamps for paging.
+ * Races without a WPM (null) are counted as skipped instead of rejecting the page;
+ * malformed races still reject it. Paging metadata covers every raw item, so a
+ * skipped race at the edge of a page still advances the cursor correctly.
+ */
 export function normalizeRacePage(payload) {
   const data = validateEnvelope(payload);
-  const page = data.map((item) => {
+  const entries = [];
+  const rawItems = [];
+  let skipped = 0;
+  for (const item of data) {
     try {
-      return { race: normalizeApiRace(item), rawTime: item.t };
+      if (!isRecord(item)) throw new Error("a race is not an object");
+      if (typeof item.univ !== "string" || !item.univ) throw new Error("a race has no universe");
+      const rawTime = item.t;
+      const date = parseApiDate(rawTime);
+      if (!date) throw new Error("a race has an invalid date");
+      rawItems.push({ rawTime, date });
+      if (item.wpm === null) {
+        skipped += 1;
+        continue;
+      }
+      entries.push({ race: normalizeApiRace(item), rawTime });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       throw new Error(`unexpected race data: ${detail}`);
     }
-  });
-  page.sort((a, b) => Date.parse(b.race.date) - Date.parse(a.race.date));
-  return page;
+  }
+  entries.sort((a, b) => Date.parse(b.race.date) - Date.parse(a.race.date));
+  rawItems.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const newest = rawItems[0];
+  const oldest = rawItems[rawItems.length - 1];
+  return {
+    entries,
+    skipped,
+    rawCount: data.length,
+    newestTime: newest?.date,
+    oldestTime: oldest?.date,
+    oldestRawTime: oldest?.rawTime,
+  };
 }
 
 function normalizeProfile(payload, expectedUsername) {
@@ -314,11 +342,13 @@ export async function syncTyperacer({
   now = () => new Date(),
   username = USERNAME,
   universe = UNIVERSE,
+  pageSize = PAGE_SIZE,
 } = {}) {
   if (!apiKey) throw new Error("TYPERACER_API is missing (read from .env or the environment)");
   if (username !== USERNAME || universe !== UNIVERSE) {
     throw new Error("this sync is configured for the alperhalil play profile");
   }
+  if (!isPositiveInteger(pageSize)) throw new Error("pageSize must be a positive integer");
 
   const existing = await readExisting(outputPath);
   const savedRaces = existing?.races ?? [];
@@ -331,33 +361,37 @@ export async function syncTyperacer({
 
   const statsUrl = `${API_BASE}/v1/racers/${encodeURIComponent(username)}/stats?universe=${universe}`;
   const racesUrl = (query) =>
-    `${API_BASE}/v1/racers/${encodeURIComponent(username)}/races?universe=${universe}&n=${PAGE_SIZE}${query}`;
+    `${API_BASE}/v1/racers/${encodeURIComponent(username)}/races?universe=${universe}&n=${pageSize}${query}`;
 
   const profile = normalizeProfile(await fetchApi(statsUrl), username);
 
   const fetched = [];
   const firstPage = normalizeRacePage(await fetchApi(racesUrl("")));
-  fetched.push(...firstPage.map((entry) => entry.race));
+  let skipped = firstPage.skipped;
+  fetched.push(...firstPage.entries.map((entry) => entry.race));
 
   let page = firstPage;
   const seenBefore = new Set();
   const isFirstSync = savedIds.size === 0;
 
-  while (page.length === PAGE_SIZE) {
-    if (!isFirstSync && page.some((entry) => savedIds.has(entry.race.id))) break;
-    const oldest = page[page.length - 1];
-    if (!oldest || typeof oldest.rawTime !== "string" || seenBefore.has(oldest.rawTime)) break;
-    seenBefore.add(oldest.rawTime);
+  while (page.rawCount === pageSize) {
+    if (!isFirstSync && page.entries.some((entry) => savedIds.has(entry.race.id))) break;
+    const oldestRawTime = page.oldestRawTime;
+    if (!oldestRawTime || seenBefore.has(oldestRawTime)) break;
+    seenBefore.add(oldestRawTime);
     const nextPage = normalizeRacePage(
-      await fetchApi(racesUrl(`&before=${encodeURIComponent(oldest.rawTime)}`)),
+      await fetchApi(racesUrl(`&before=${encodeURIComponent(oldestRawTime)}`)),
     );
-    if (nextPage.length === 0) break;
-    const newestNext = nextPage[0].race.date;
-    const oldestCurrent = oldest.race.date;
-    if (Date.parse(newestNext) >= Date.parse(oldestCurrent)) {
+    skipped += nextPage.skipped;
+    if (nextPage.rawCount === 0) break;
+    if (
+      !nextPage.newestTime ||
+      !page.oldestTime ||
+      Date.parse(nextPage.newestTime) >= Date.parse(page.oldestTime)
+    ) {
       throw new Error("TypeRacer paging did not move back in time");
     }
-    fetched.push(...nextPage.map((entry) => entry.race));
+    fetched.push(...nextPage.entries.map((entry) => entry.race));
     page = nextPage;
   }
 
@@ -382,6 +416,7 @@ export async function syncTyperacer({
     document,
     fetched: fetched.length,
     added,
+    skipped,
     requests: calledUrls.length,
   };
 }
@@ -396,8 +431,8 @@ async function main() {
     const { document } = result;
     process.stdout.write(
       `TypeRacer sync: fetched ${result.fetched} races (${result.added} new), ` +
-        `${document.races.length} saved, ${result.requests} requests -> ` +
-        `${path.relative(root, OUTPUT_PATH)}\n`,
+        `${document.races.length} saved, ${result.skipped} skipped without WPM, ` +
+        `${result.requests} requests -> ${path.relative(root, OUTPUT_PATH)}\n`,
     );
   } catch (error) {
     process.stderr.write(

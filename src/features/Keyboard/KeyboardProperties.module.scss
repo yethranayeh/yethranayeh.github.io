@@ -13,20 +13,41 @@
 }
 
 .content {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  overflow-y: auto;
   padding: 0 var(--space-8) 0;
 }
 
 .tabs {
+  flex: none;
   margin-top: 8px;
 }
 
 .tabBody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
   margin-top: -2px;
   padding: 12px;
+}
+
+.tabScrollArea {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tabScroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .profileLink {
@@ -126,11 +147,12 @@
 
 .scaleMarker {
   position: absolute;
-  top: -1px;
+  top: 1px;
+  width: 3px;
+  height: 12px;
   transform: translateX(-50%);
-  color: var(--color-material-text);
-  font-size: 12px;
-  line-height: 15px;
+  background: var(--color-material-text);
+  box-shadow: 1px 0 0 var(--color-border-lightest);
   pointer-events: none;
 }
 
@@ -282,14 +304,6 @@
   background: #000;
 }
 
-.timeCanvas {
-  height: 205px;
-}
-
-.histogramCanvas {
-  height: 155px;
-}
-
 .overlayCanvas {
   position: absolute;
   inset: 0;
@@ -306,11 +320,27 @@
 
 /* ── Races tab ────────────────────────────────────────────────────────────── */
 
-.tableScroll {
-  height: 264px;
-  overflow: auto;
+.racesTab {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-width: 0;
-  contain: inline-size;
+  min-height: 0;
+}
+
+.tableArea {
+  display: flex;
+  flex: 1 1 264px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tableScroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  contain: size;
 }
 
 .racesTable {
@@ -338,9 +368,11 @@
   }
 }
 
+$head-row-height: 26px;
+
 .headRow {
-  height: 26px;
-  line-height: 26px;
+  height: $head-row-height;
+  line-height: $head-row-height;
 
   &:hover {
     background: transparent;
@@ -351,10 +383,10 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 26px;
+  height: $head-row-height;
   padding: 0 6px;
   font-size: 11px;
-  line-height: 26px;
+  line-height: $head-row-height;
   white-space: nowrap;
   cursor: default;
 
@@ -371,12 +403,12 @@
 }
 
 .raceRow {
-  height: 24px;
-  line-height: 24px;
+  height: var(--race-row-height);
+  line-height: var(--race-row-height);
 }
 
 .raceCell {
-  height: 24px;
+  height: var(--race-row-height);
   padding: 0 6px;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -1,4 +1,4 @@
-import type { UIEvent } from "react";
+import type { CSSProperties, UIEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Table,
@@ -10,9 +10,10 @@ import {
 } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { playButtonSound } from "@/utils/interactionSounds";
 import { racesByDate } from "./data";
-import { formatNumber, formatPercent, formatSpeed, formatTableDate } from "./format";
+import { formatFullDate, formatNumber, formatPercent, formatSpeed } from "./format";
 import styles from "./KeyboardProperties.module.scss";
 
 type RaceSortColumn = "date" | "wpm" | "accuracy" | "place";
@@ -105,62 +106,69 @@ export function RacesTab() {
   const bottomSpacer = Math.max(0, (total - end) * ROW_HEIGHT);
 
   return (
-    <div ref={scrollRef} className={styles.tableScroll} onScroll={handleScroll}>
-      <Table className={styles.racesTable}>
-        <caption className={styles.srOnly}>
-          {t("keyboard.races.caption", { races: formatNumber(language, total) })}
-        </caption>
-        <TableHead>
-          <TableRow className={styles.headRow}>
-            {columns.map(({ column, label, numeric }) => {
-              const active = sort.column === column;
-              return (
-                <TableHeadCell
-                  key={column}
-                  className={`${styles.headCell}${numeric ? ` ${styles.numericCell}` : ""}`}
-                  sort={active ? (sort.ascending ? "asc" : "desc") : undefined}
-                  aria-label={t("keyboard.races.sortBy", { column: label })}
-                  onClick={() => changeSort(column)}
-                >
-                  <span>{label}</span>
-                  {active && <span aria-hidden="true">{sort.ascending ? "▲" : "▼"}</span>}
-                </TableHeadCell>
-              );
-            })}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {topSpacer > 0 && (
-            <tr aria-hidden="true">
-              <td colSpan={4} style={{ height: topSpacer, padding: 0, border: 0 }} />
-            </tr>
-          )}
-          {visible.map((race) => (
-            <TableRow key={race.id} className={styles.raceRow}>
-              <TableDataCell className={`${styles.raceCell} ${styles.dateCell}`}>
-                {formatTableDate(race.date)}
-              </TableDataCell>
-              <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
-                {formatSpeed(language, race.wpm)}
-              </TableDataCell>
-              <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
-                {formatPercent(language, race.accuracy)}
-              </TableDataCell>
-              <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
-                {t("keyboard.races.placing", {
-                  place: formatNumber(language, race.place),
-                  racers: formatNumber(language, race.racers),
+    <div
+      className={styles.racesTab}
+      style={{ "--race-row-height": `${ROW_HEIGHT}px` } as CSSProperties}
+    >
+      <ScrollArea target={scrollRef} className={styles.tableArea}>
+        <div ref={scrollRef} className={styles.tableScroll} onScroll={handleScroll}>
+          <Table className={styles.racesTable}>
+            <caption className={styles.srOnly}>
+              {t("keyboard.races.caption", { races: formatNumber(language, total) })}
+            </caption>
+            <TableHead>
+              <TableRow className={styles.headRow}>
+                {columns.map(({ column, label, numeric }) => {
+                  const active = sort.column === column;
+                  return (
+                    <TableHeadCell
+                      key={column}
+                      className={`${styles.headCell}${numeric ? ` ${styles.numericCell}` : ""}`}
+                      sort={active ? (sort.ascending ? "asc" : "desc") : undefined}
+                      title={t("keyboard.races.sortBy", { column: label })}
+                      onClick={() => changeSort(column)}
+                    >
+                      <span>{label}</span>
+                      {active && <span aria-hidden="true">{sort.ascending ? "▲" : "▼"}</span>}
+                    </TableHeadCell>
+                  );
                 })}
-              </TableDataCell>
-            </TableRow>
-          ))}
-          {bottomSpacer > 0 && (
-            <tr aria-hidden="true">
-              <td colSpan={4} style={{ height: bottomSpacer, padding: 0, border: 0 }} />
-            </tr>
-          )}
-        </TableBody>
-      </Table>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {topSpacer > 0 && (
+                <tr aria-hidden="true">
+                  <td colSpan={4} style={{ height: topSpacer, padding: 0, border: 0 }} />
+                </tr>
+              )}
+              {visible.map((race) => (
+                <TableRow key={race.id} className={styles.raceRow}>
+                  <TableDataCell className={`${styles.raceCell} ${styles.dateCell}`}>
+                    {formatFullDate(race.date)}
+                  </TableDataCell>
+                  <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
+                    {formatSpeed(language, race.wpm)}
+                  </TableDataCell>
+                  <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
+                    {formatPercent(language, race.accuracy)}
+                  </TableDataCell>
+                  <TableDataCell className={`${styles.raceCell} ${styles.numericCell}`}>
+                    {t("keyboard.races.placing", {
+                      place: formatNumber(language, race.place),
+                      racers: formatNumber(language, race.racers),
+                    })}
+                  </TableDataCell>
+                </TableRow>
+              ))}
+              {bottomSpacer > 0 && (
+                <tr aria-hidden="true">
+                  <td colSpan={4} style={{ height: bottomSpacer, padding: 0, border: 0 }} />
+                </tr>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      </ScrollArea>
     </div>
   );
 }

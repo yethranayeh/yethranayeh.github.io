@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AudioButton } from "@/components/AudioButton";
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import {
   histogramBuckets,
   historyWindow,
@@ -32,24 +33,24 @@ const DATA_POINT = "#00ff00";
 
 const rollingAll = rollingAverages(racesByDate);
 
-interface TimeGeometry {
-  times: number[];
+interface RaceGeometry {
+  count: number;
   left: number;
   right: number;
+  xLeft: number;
+  xRight: number;
   top: number;
   bottom: number;
-  domainMin: number;
-  domainMax: number;
   yMin: number;
   yMax: number;
 }
 
-function xForTime(time: number, geometry: TimeGeometry): number {
-  const ratio = (time - geometry.domainMin) / (geometry.domainMax - geometry.domainMin);
-  return geometry.left + ratio * (geometry.right - geometry.left);
+function xForIndex(index: number, geometry: RaceGeometry): number {
+  if (geometry.count <= 1) return (geometry.xLeft + geometry.xRight) / 2;
+  return geometry.xLeft + (index / (geometry.count - 1)) * (geometry.xRight - geometry.xLeft);
 }
 
-function yForValue(value: number, geometry: TimeGeometry): number {
+function yForValue(value: number, geometry: RaceGeometry): number {
   const ratio = (value - geometry.yMin) / (geometry.yMax - geometry.yMin);
   return geometry.bottom - ratio * (geometry.bottom - geometry.top);
 }
@@ -95,7 +96,7 @@ function WpmTimeChart({
   const [wrapperRef, width] = useMeasuredWidth();
   const baseRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
-  const geometryRef = useRef<TimeGeometry | null>(null);
+  const geometryRef = useRef<RaceGeometry | null>(null);
   const [activeIndex, setActiveIndex] = useState(Math.max(0, races.length - 1));
 
   const times = useMemo(() => races.map((race) => Date.parse(race.date)), [races]);
@@ -128,6 +129,9 @@ function WpmTimeChart({
     const top = 10;
     const bottom = TIME_HEIGHT - 32;
     const plotWidth = right - left;
+    const xPadding = Math.min(8, plotWidth * 0.1);
+    const xLeft = left + xPadding;
+    const xRight = right - xPadding;
 
     const values = [...races.map((race) => race.wpm), ...rolling];
     let minValue = Math.min(...values);
@@ -147,16 +151,14 @@ function WpmTimeChart({
     const minTime = Math.min(...times);
     const maxTime = Math.max(...times);
     const timeSpan = maxTime - minTime;
-    const domainMin = timeSpan > 0 ? minTime - timeSpan * 0.02 : minTime - 1000;
-    const domainMax = timeSpan > 0 ? maxTime + timeSpan * 0.02 : maxTime + 1000;
-    const geometry: TimeGeometry = {
-      times,
+    const geometry: RaceGeometry = {
+      count: races.length,
       left,
       right,
+      xLeft,
+      xRight,
       top,
       bottom,
-      domainMin,
-      domainMax,
       yMin,
       yMax,
     };
@@ -166,13 +168,25 @@ function WpmTimeChart({
     context.font = `11px ${fontFamily}`;
 
     const tickCount = plotWidth < 250 ? 3 : 4;
-    const xTicks: number[] = [];
-    if (minTime === maxTime) {
-      xTicks.push(minTime);
+    const candidateIndices: number[] = [];
+    if (races.length === 1) {
+      candidateIndices.push(0);
     } else {
-      for (let index = 0; index < tickCount; index++) {
-        xTicks.push(minTime + (timeSpan * index) / (tickCount - 1));
+      const maxTicks = Math.min(tickCount, races.length);
+      for (let index = 0; index < maxTicks; index++) {
+        candidateIndices.push(Math.round((index * (races.length - 1)) / (maxTicks - 1)));
       }
+    }
+    const tickIndices: number[] = [];
+    const tickLabels: string[] = [];
+    const usedLabels = new Set<string>();
+    for (const index of candidateIndices) {
+      if (tickIndices.includes(index)) continue;
+      const label = formatChartTick(times[index], timeSpan);
+      if (usedLabels.has(label)) continue;
+      usedLabels.add(label);
+      tickIndices.push(index);
+      tickLabels.push(label);
     }
 
     // Dark green grid.
@@ -184,8 +198,8 @@ function WpmTimeChart({
       context.moveTo(left, y);
       context.lineTo(right, y);
     }
-    for (const time of xTicks) {
-      const x = Math.round(xForTime(time, geometry)) + 0.5;
+    for (const index of tickIndices) {
+      const x = Math.round(xForIndex(index, geometry)) + 0.5;
       context.moveTo(x, top);
       context.lineTo(x, bottom);
     }
@@ -204,20 +218,16 @@ function WpmTimeChart({
     context.textBaseline = "middle";
     context.textAlign = "right";
     for (const value of yTicks) {
-      context.fillText(
-        formatNumber(language, value),
-        left - 6,
-        yForValue(value, geometry),
-      );
+      context.fillText(formatNumber(language, value), left - 6, yForValue(value, geometry));
     }
     context.textBaseline = "top";
-    xTicks.forEach((time, index) => {
-      const x = xForTime(time, geometry);
-      if (xTicks.length === 1) context.textAlign = "center";
-      else if (index === 0) context.textAlign = "left";
-      else if (index === xTicks.length - 1) context.textAlign = "right";
+    tickIndices.forEach((raceIndex, index) => {
+      const x = xForIndex(raceIndex, geometry);
+      if (tickIndices.length === 1) context.textAlign = "center";
+      else if (raceIndex === 0) context.textAlign = "left";
+      else if (raceIndex === races.length - 1) context.textAlign = "right";
       else context.textAlign = "center";
-      context.fillText(formatChartTick(time, timeSpan), x, bottom + 6);
+      context.fillText(tickLabels[index], x, bottom + 6);
     });
     context.textAlign = "center";
     context.textBaseline = "bottom";
@@ -234,7 +244,7 @@ function WpmTimeChart({
     context.lineWidth = 1.5;
     context.beginPath();
     rolling.forEach((value, index) => {
-      const x = xForTime(times[index], geometry);
+      const x = xForIndex(index, geometry);
       const y = yForValue(value, geometry);
       if (index === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
@@ -246,7 +256,7 @@ function WpmTimeChart({
     context.fillStyle = DATA_POINT;
     context.beginPath();
     races.forEach((race, index) => {
-      const x = xForTime(times[index], geometry);
+      const x = xForIndex(index, geometry);
       const y = yForValue(race.wpm, geometry);
       context.moveTo(x + radius, y);
       context.arc(x, y, radius, 0, Math.PI * 2);
@@ -263,7 +273,7 @@ function WpmTimeChart({
     if (!geometry || races.length === 0) return;
     const index = Math.min(Math.max(0, activeIndex), races.length - 1);
     const race = races[index];
-    const x = xForTime(geometry.times[index], geometry);
+    const x = xForIndex(index, geometry);
     const y = yForValue(race.wpm, geometry);
 
     context.strokeStyle = "rgba(0, 255, 0, 0.55)";
@@ -292,34 +302,18 @@ function WpmTimeChart({
 
   function pickRace(clientX: number, element: HTMLElement) {
     const geometry = geometryRef.current;
-    if (!geometry || geometry.times.length === 0) return;
+    if (!geometry || geometry.count === 0) return;
     const rect = element.getBoundingClientRect();
     const px = clientX - rect.left;
+    if (geometry.count === 1) {
+      setActiveIndex(0);
+      return;
+    }
     const ratio = Math.min(
       1,
-      Math.max(0, (px - geometry.left) / Math.max(1, geometry.right - geometry.left)),
+      Math.max(0, (px - geometry.xLeft) / Math.max(1, geometry.xRight - geometry.xLeft)),
     );
-    const target = geometry.domainMin + ratio * (geometry.domainMax - geometry.domainMin);
-    let low = 0;
-    let high = geometry.times.length - 1;
-    while (low < high) {
-      const middle = Math.floor((low + high) / 2);
-      if (geometry.times[middle] < target) low = middle + 1;
-      else high = middle;
-    }
-    const candidates = [low - 1, low].filter(
-      (index) => index >= 0 && index < geometry.times.length,
-    );
-    let closest = candidates[0] ?? 0;
-    let closestDistance = Infinity;
-    for (const candidate of candidates) {
-      const distance = Math.abs(geometry.times[candidate] - target);
-      if (distance < closestDistance) {
-        closest = candidate;
-        closestDistance = distance;
-      }
-    }
-    setActiveIndex(closest);
+    setActiveIndex(Math.round(ratio * (geometry.count - 1)));
   }
 
   const activeRace = races[Math.min(activeIndex, races.length - 1)] ?? races[races.length - 1];
@@ -344,13 +338,15 @@ function WpmTimeChart({
       >
         <canvas
           ref={baseRef}
-          className={`${styles.chartCanvas} ${styles.timeCanvas}`}
+          className={styles.chartCanvas}
+          style={{ height: TIME_HEIGHT }}
           role="img"
           aria-label={summaryText}
         />
         <canvas
           ref={overlayRef}
-          className={`${styles.chartCanvas} ${styles.overlayCanvas} ${styles.timeCanvas}`}
+          className={`${styles.chartCanvas} ${styles.overlayCanvas}`}
+          style={{ height: TIME_HEIGHT }}
           aria-hidden="true"
         />
       </div>
@@ -486,7 +482,8 @@ function HistogramChart({ buckets }: { buckets: readonly HistogramBucket[] }) {
       <div ref={wrapperRef} className={styles.canvasWrap}>
         <canvas
           ref={canvasRef}
-          className={`${styles.chartCanvas} ${styles.histogramCanvas}`}
+          className={styles.chartCanvas}
+          style={{ height: HISTOGRAM_HEIGHT }}
           role="img"
           aria-label={summaryText}
         />
@@ -498,46 +495,49 @@ function HistogramChart({ buckets }: { buckets: readonly HistogramBucket[] }) {
 export function HistoryTab() {
   const { t } = useTranslation("content");
   const [range, setRange] = useState<HistoryRange>("last100");
-  const visible = useMemo(
-    () => historyWindow(racesByDate, rollingAll, range),
-    [range],
-  );
-  const buckets = useMemo(
-    () => histogramBuckets(visible.races.map((race) => race.wpm)),
-    [visible],
-  );
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const visible = useMemo(() => historyWindow(racesByDate, rollingAll, range), [range]);
+  const buckets = useMemo(() => histogramBuckets(visible.races.map((race) => race.wpm)), [visible]);
 
   if (racesByDate.length === 0) {
     return <p className={styles.empty}>{t("keyboard.history.noRaces")}</p>;
   }
 
   return (
-    <div className={styles.historyTab}>
-      <div className={styles.historyToolbar}>
-        <span id="keyboard-range-label" className={styles.rangeLabel}>
-          {t("keyboard.history.rangeLabel")}
-        </span>
-        <div className={styles.rangeButtons} role="group" aria-labelledby="keyboard-range-label">
-          <AudioButton
-            size="sm"
-            active={range === "last100"}
-            aria-pressed={range === "last100"}
-            onClick={() => setRange("last100")}
-          >
-            {t("keyboard.history.last100")}
-          </AudioButton>
-          <AudioButton
-            size="sm"
-            active={range === "all"}
-            aria-pressed={range === "all"}
-            onClick={() => setRange("all")}
-          >
-            {t("keyboard.history.all")}
-          </AudioButton>
+    <ScrollArea target={scrollRef} className={styles.tabScrollArea}>
+      <div ref={scrollRef} className={styles.tabScroll}>
+        <div className={styles.historyTab}>
+          <div className={styles.historyToolbar}>
+            <span id="keyboard-range-label" className={styles.rangeLabel}>
+              {t("keyboard.history.rangeLabel")}
+            </span>
+            <div
+              className={styles.rangeButtons}
+              role="group"
+              aria-labelledby="keyboard-range-label"
+            >
+              <AudioButton
+                size="sm"
+                active={range === "last100"}
+                aria-pressed={range === "last100"}
+                onClick={() => setRange("last100")}
+              >
+                {t("keyboard.history.last100")}
+              </AudioButton>
+              <AudioButton
+                size="sm"
+                active={range === "all"}
+                aria-pressed={range === "all"}
+                onClick={() => setRange("all")}
+              >
+                {t("keyboard.history.all")}
+              </AudioButton>
+            </div>
+          </div>
+          <WpmTimeChart key={range} races={visible.races} rolling={visible.rolling} />
+          <HistogramChart key={`histogram-${range}`} buckets={buckets} />
         </div>
       </div>
-      <WpmTimeChart key={range} races={visible.races} rolling={visible.rolling} />
-      <HistogramChart key={`histogram-${range}`} buckets={buckets} />
-    </div>
+    </ScrollArea>
   );
 }

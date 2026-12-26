@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, GroupBox } from "react95-tailwind";
 import { useTranslation } from "react-i18next";
 
+import { ScrollArea } from "@/components/windows/ScrollArea";
 import { speedSummary } from "./data";
 import { formatNumber, formatSpeed } from "./format";
 import styles from "./KeyboardProperties.module.scss";
@@ -36,6 +37,7 @@ export function SpeedTab() {
   const [reducedInitially] = useState(prefersReducedMotion);
   const [typed, setTyped] = useState(() => (reducedInitially ? SAMPLE.length : 0));
   const [playToken, setPlayToken] = useState(reducedInitially ? 0 : 1);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const averageWpm = summary.averageWpm;
 
@@ -71,86 +73,91 @@ export function SpeedTab() {
   const bestText = bestWpm === null ? undefined : formatSpeed(language, bestWpm);
 
   return (
-    <div className={styles.speedTab}>
-      <dl className={styles.stats}>
-        <div>
-          <dt>{t("keyboard.speed.average")}</dt>
-          <dd>{t("keyboard.speed.wpm", { value: formatSpeed(language, averageWpm) })}</dd>
-        </div>
-        {summary.lastRacesAverage !== null && (
-          <div>
-            <dt>{t("keyboard.speed.lastRaces", { count: summary.lastRacesCount })}</dt>
-            <dd>
-              {t("keyboard.speed.wpm", {
-                value: formatSpeed(language, summary.lastRacesAverage),
-              })}
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>{t("keyboard.speed.races")}</dt>
-          <dd>{formatNumber(language, summary.raceCount)}</dd>
-        </div>
-      </dl>
-
-      {bestText !== undefined && (
-        <div className={styles.scaleBlock}>
-          <div
-            className={styles.scale}
-            role="img"
-            aria-label={t("keyboard.speed.scale", { best: bestText })}
-          >
-            <span className={styles.scaleWord} aria-hidden="true">
-              {t("keyboard.speed.slow")}
-            </span>
-            <div className={styles.scaleTrack} aria-hidden="true">
-              <span className={styles.scaleMarker} style={{ left: `${marker}%` }}>
-                #
-              </span>
+    <ScrollArea target={scrollRef} className={styles.tabScrollArea}>
+      <div ref={scrollRef} className={styles.tabScroll}>
+        <div className={styles.speedTab}>
+          <dl className={styles.stats}>
+            <div>
+              <dt>{t("keyboard.speed.average")}</dt>
+              <dd>{t("keyboard.speed.wpm", { value: formatSpeed(language, averageWpm) })}</dd>
             </div>
-            <span className={styles.scaleWord} aria-hidden="true">
-              {t("keyboard.speed.fast")}
-            </span>
-          </div>
-          <div className={styles.scaleBest}>
-            {t("keyboard.speed.bestValue", { value: bestText })}
-          </div>
-        </div>
-      )}
+            {summary.lastRacesAverage !== null && (
+              <div>
+                <dt>{t("keyboard.speed.lastRaces", { count: summary.lastRacesCount })}</dt>
+                <dd>
+                  {t("keyboard.speed.wpm", {
+                    value: formatSpeed(language, summary.lastRacesAverage),
+                  })}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>{t("keyboard.speed.races")}</dt>
+              <dd>{formatNumber(language, summary.raceCount)}</dd>
+            </div>
+          </dl>
 
-      <GroupBox label={t("keyboard.speed.seeThisSpeed")} className={styles.sampleGroup}>
-        <div className={styles.sampleRow}>
-          <p className={styles.sampleText} data-testid="keyboard-speed-sample">
-            {SAMPLE_WORDS.map((word, wordIndex) => (
-              <span className={styles.word} key={wordIndex} aria-hidden="true">
-                {word.map(({ char, index }) => {
-                  const typedClass = index < typed ? styles.typed : "";
-                  const caretClass =
-                    playToken > 0
-                      ? typed < SAMPLE.length
-                        ? index === typed
-                          ? styles.caretBefore
-                          : ""
-                        : index === SAMPLE.length - 1
-                          ? styles.caretAfter
-                          : ""
-                      : "";
-                  return (
-                    <span key={index} className={`${styles.letter} ${typedClass} ${caretClass}`}>
-                      {char}
-                    </span>
-                  );
-                })}
-              </span>
-            ))}
-            <span className={styles.srOnly}>{SAMPLE}</span>
-          </p>
-          <Button size="sm" onClick={replay} className={styles.replayButton}>
-            {t("keyboard.speed.replay")}
-          </Button>
+          {bestText !== undefined && (
+            <div className={styles.scaleBlock}>
+              <div
+                className={styles.scale}
+                role="img"
+                aria-label={t("keyboard.speed.scale", { best: bestText })}
+              >
+                <span className={styles.scaleWord} aria-hidden="true">
+                  {t("keyboard.speed.slow")}
+                </span>
+                <div className={styles.scaleTrack} aria-hidden="true">
+                  <span className={styles.scaleMarker} style={{ left: `${marker}%` }} />
+                </div>
+                <span className={styles.scaleWord} aria-hidden="true">
+                  {t("keyboard.speed.fast")}
+                </span>
+              </div>
+              <div className={styles.scaleBest}>
+                {t("keyboard.speed.bestValue", { value: bestText })}
+              </div>
+            </div>
+          )}
+
+          <GroupBox label={t("keyboard.speed.seeThisSpeed")} className={styles.sampleGroup}>
+            <div className={styles.sampleRow}>
+              <p className={styles.sampleText} data-testid="keyboard-speed-sample">
+                {SAMPLE_WORDS.map((word, wordIndex) => (
+                  <span className={styles.word} key={wordIndex} aria-hidden="true">
+                    {word.map(({ char, index }) => {
+                      const typedClass = index < typed ? styles.typed : "";
+                      const caretClass =
+                        playToken > 0
+                          ? typed < SAMPLE.length
+                            ? index === typed
+                              ? styles.caretBefore
+                              : ""
+                            : index === SAMPLE.length - 1
+                              ? styles.caretAfter
+                              : ""
+                          : "";
+                      return (
+                        <span
+                          key={index}
+                          className={`${styles.letter} ${typedClass} ${caretClass}`}
+                        >
+                          {char}
+                        </span>
+                      );
+                    })}
+                  </span>
+                ))}
+                <span className={styles.srOnly}>{SAMPLE}</span>
+              </p>
+              <Button size="sm" onClick={replay} className={styles.replayButton}>
+                {t("keyboard.speed.replay")}
+              </Button>
+            </div>
+            <p className={styles.sampleSource}>{t("keyboard.speed.sampleSource")}</p>
+          </GroupBox>
         </div>
-        <p className={styles.sampleSource}>{t("keyboard.speed.sampleSource")}</p>
-      </GroupBox>
-    </div>
+      </div>
+    </ScrollArea>
   );
 }
