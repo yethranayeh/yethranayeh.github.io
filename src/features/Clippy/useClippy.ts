@@ -25,9 +25,11 @@ import type { Action, ClippyEvent, Facts, StorageLike } from "./brain";
 import { createBrain } from "./brain";
 import { describeCopy } from "./copied";
 import { clippyData, clippyNames } from "./data";
+import { hoverSeconds, iconHoverReport } from "./hand";
 import { lookAt } from "./idle";
 import type { Rect } from "./idle";
 import { LINES } from "./lines";
+import type { Place } from "./place";
 import type { ClippyPlayer } from "./player";
 import { PRIORITY } from "./player";
 import { createWords, type ClippyTexts } from "./words";
@@ -130,6 +132,9 @@ export interface UseClippyOptions {
   playerRef: MutableRefObject<ClippyPlayer | null>;
   canvasRef: RefObject<HTMLCanvasElement | null>;
   onHereRef?: MutableRefObject<(() => void) | null>;
+  carryRef?: MutableRefObject<boolean>;
+  onPlaceRef?: MutableRefObject<((place: Place | null) => void) | null>;
+  onPeekRef?: MutableRefObject<((then: () => void) => boolean) | null>;
 }
 
 const TYPING_BUSY_MS = 1500;
@@ -141,7 +146,14 @@ function rectOf(r: { left: number; top: number; width: number; height: number })
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 }
 
-export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions) {
+export function useClippy({
+  playerRef,
+  canvasRef,
+  onHereRef,
+  carryRef,
+  onPlaceRef,
+  onPeekRef,
+}: UseClippyOptions) {
   const store = useStore();
   const [bubble, setBubble] = useState<ClippyBubbleState | null>(null);
   const tellRef = useRef<(event: ClippyEvent) => void>(() => {});
@@ -212,13 +224,13 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
             onDismiss: () => tell({ type: "dismiss" }),
             onRead: () => tell({ type: "read" }),
           });
-          if (player && x.animation) {
+          if (player && x.animation && !carryRef?.current) {
             player.play(x.animation, { cut: true, atMost: 4500 });
           }
         } else if (x.do === "hush") {
           hush();
         } else if (x.do === "gesture") {
-          if (!player) continue;
+          if (!player || carryRef?.current) continue;
           if (x.animation === "Hearing_1") {
             player.lookAside();
           } else {
@@ -270,7 +282,14 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
               });
             }
           };
-          comes();
+          if (x.peek && !player.still && onPeekRef?.current) {
+            const handled = onPeekRef.current(() => {
+              if (mine === ride) comes();
+            });
+            if (!handled) comes();
+          } else {
+            comes();
+          }
         } else if (x.do === "headphones") {
           if (!player) continue;
           if (x.on) player.play("Hearing_1", { hold: true });
@@ -290,6 +309,7 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
         !!player &&
         !player.away &&
         !player.still &&
+        !carryRef?.current &&
         (!player.current || player.current.priority === PRIORITY.idle) &&
         player.queue.length < 2
       );
@@ -370,6 +390,7 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
     }
 
     // --- Arrive, and the windows that were already there ---
+    onPlaceRef?.current?.(brain.place() as Place | null);
     act(brain.handle({ type: "arrive" }));
     for (const win of store.get(windowsAtom)) {
       const what = clippyWindowWhat(win);
@@ -382,6 +403,30 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
     if (darkQuery.matches) tell({ type: "scheme", dark: true });
 
     // --- Windows, top and stacking order ---
+    // A mouse resting on a desktop icon: which icon and since when.
+    let hoverIcon: { id: string; since: number } | null = null;
+    const iconIdFrom = (target: EventTarget | null): string | null => {
+      if (!(target instanceof Element)) return null;
+      return target.closest<HTMLElement>("[data-desktop-icon]")?.dataset.desktopIcon ?? null;
+    };
+    const onIconOver = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const id = iconIdFrom(event.target);
+      if (!id || hoverIcon?.id === id) return;
+      hoverIcon = { id, since: performance.now() };
+    };
+    const onIconOut = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !hoverIcon) return;
+      const id = iconIdFrom(event.target);
+      if (!id || id !== hoverIcon.id) return;
+      if (iconIdFrom(event.relatedTarget) === hoverIcon.id) return;
+      const seconds = iconHoverReport(hoverIcon.since, performance.now());
+      hoverIcon = null;
+      if (seconds !== null) tell({ type: "hover", icon: id, seconds });
+    };
+    document.addEventListener("pointerover", onIconOver);
+    document.addEventListener("pointerout", onIconOut);
+
     const syncWindows = () => {
       const windows = store.get(windowsAtom);
       const currentIds = new Set(windows.map((win) => win.id));
@@ -403,7 +448,18 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
           }
         }
         const byClippy = clippyOpened.delete(win.id);
-        tell({ type: "open", what, ...(byClippy ? { by: "clippy" } : {}) });
+        if (byClippy) {
+          tell({ type: "open", what, by: "clippy" });
+          continue;
+        }
+        let looked = 0;
+        if (hoverIcon && hoverIcon.id === what) {
+          const at = performance.now();
+          looked = hoverSeconds(hoverIcon.since, at);
+          // The pointer is still on the icon: leaving it later reports 0 seconds.
+          hoverIcon.since = at;
+        }
+        tell({ type: "open", what, looked });
       }
       syncTop();
     };
@@ -562,6 +618,8 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
       }
       window.removeEventListener("keydown", onKeyDownTyping);
       window.removeEventListener("pointerdown", onPointerDownTyping);
+      document.removeEventListener("pointerover", onIconOver);
+      document.removeEventListener("pointerout", onIconOut);
       tellRef.current = () => {};
       leave();
     };
@@ -572,11 +630,24 @@ export function useClippy({ playerRef, canvasRef, onHereRef }: UseClippyOptions)
       window.clearTimeout(timer);
       teardown?.();
     };
-  }, [store, playerRef, canvasRef, onHereRef, setBubble]);
+  }, [
+    store,
+    playerRef,
+    canvasRef,
+    onHereRef,
+    carryRef,
+    onPlaceRef,
+    onPeekRef,
+    setBubble,
+  ]);
 
   const click = useCallback(() => {
     tellRef.current({ type: "click" });
   }, []);
 
-  return { bubble, click };
+  const tell = useCallback((event: ClippyEvent) => {
+    tellRef.current(event);
+  }, []);
+
+  return { bubble, click, tell };
 }

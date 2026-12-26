@@ -1,14 +1,14 @@
 @use "../../styles/variables.module.scss";
 @use "../../styles/mixins.scss";
 
+// Left and top come from where he stands (inline style).
 .bubble {
-  box-sizing: content-box;
+  box-sizing: border-box;
   position: absolute;
-  bottom: 100%;
-  right: 0;
-  margin-bottom: variables.$spacing-4;
+  left: 0;
+  top: 0;
 
-  width: 260px;
+  width: 296px;
   padding: variables.$spacing-4;
 
   border: 2px solid var(--color-border-darkest);
@@ -38,25 +38,101 @@
   @include mixins.tip-button;
 }
 
-// Triangle tail at bottom-right
+// Tail: an outer triangle in the border color and an inner one in the bubble color, pointing
+// along the edge that faces him. `--tail` places it along that edge.
+.bubble::before,
 .bubble::after {
   content: "";
   position: absolute;
-  top: 100%;
-  right: 24px;
-
-  border: 8px solid transparent;
-  border-top-color: var(--color-tooltip);
+  width: 20px;
+  height: 10px;
+  background: var(--color-border-darkest);
+  left: var(--tail, 16px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
-.bubble::before {
-  content: "";
-  position: absolute;
-  top: calc(100% + 2px);
-  right: 22px;
+.bubble::after {
+  background: var(--color-tooltip);
+  margin: 0;
+}
 
-  border: 10px solid transparent;
-  border-top-color: var(--color-border-darkest);
+.bubble[data-side="above"]::before {
+  top: 100%;
+}
+
+.bubble[data-side="above"]::after {
+  top: calc(100% - 3px);
+}
+
+.bubble[data-side="below"]::before,
+.bubble[data-side="below"]::after {
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+
+.bubble[data-side="below"]::before {
+  bottom: 100%;
+}
+
+.bubble[data-side="below"]::after {
+  bottom: calc(100% - 3px);
+}
+
+.bubble[data-side="left"]::before,
+.bubble[data-side="left"]::after,
+.bubble[data-side="right"]::before,
+.bubble[data-side="right"]::after {
+  top: var(--tail, 16px);
+  width: 10px;
+  height: 20px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.bubble[data-side="left"]::before {
+  left: 100%;
+}
+
+.bubble[data-side="left"]::after {
+  left: calc(100% - 3px);
+}
+
+.bubble[data-side="right"]::before,
+.bubble[data-side="right"]::after {
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.bubble[data-side="right"]::before {
+  left: auto;
+  right: 100%;
+}
+
+.bubble[data-side="right"]::after {
+  left: auto;
+  right: calc(100% - 3px);
+}
+
+// Phones: wide and low, with the text scrolling beside a column of buttons.
+.bubble[data-small="true"] {
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.bubble[data-small="true"] .text {
+  margin: 0;
+  flex: 1;
+  align-self: stretch;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.bubble[data-small="true"] .actions {
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
 }
 
 @keyframes fadeIn {

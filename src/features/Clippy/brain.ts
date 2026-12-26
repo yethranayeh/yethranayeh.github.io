@@ -112,7 +112,7 @@ const BY_ITSELF = ["battery", "clock", "scheme", "connection", "here", "top", "l
 const COMPARED = ["resume", "projects"];
 
 export type Facts = Record<string, unknown>;
-export type Place = Record<string, unknown>;
+export type Place = { right: number; bottom: number };
 
 export type CopyInfo = { kind: string; chars: number; part: string | null; from: string | null };
 export type HoverInfo = { icon: string; duration: number };
@@ -407,7 +407,7 @@ const short = (facts: Facts): Facts =>
   );
 
 const newMemory = (): Memory => ({
-  version: 3,
+  version: 4,
   visits: 0,
   lastSeen: null,
   opens: {},
@@ -522,13 +522,26 @@ export function createBrain({
       return null;
     }
   }
+  // A place is kept only if it has finite right and bottom distances.
+  function validPlace(value: unknown): Place | null {
+    if (!value || typeof value !== "object") return null;
+    const p = value as { right?: unknown; bottom?: unknown };
+    return typeof p.right === "number" &&
+      Number.isFinite(p.right) &&
+      typeof p.bottom === "number" &&
+      Number.isFinite(p.bottom)
+      ? { ...(value as Place), right: p.right, bottom: p.bottom }
+      : null;
+  }
   function parse(text: string | null): Memory {
     if (text === null) return newMemory();
     try {
       const saved = JSON.parse(text) as (Partial<Memory> & { version?: number }) | null;
-      if (saved && saved.version === 3) {
+      if (saved && (saved.version === 4 || saved.version === 3)) {
         if (saved.session) saved.session = { ...newSession(now(), null), ...saved.session };
-        return { ...newMemory(), ...saved } as Memory;
+        // Version 3 never used place, so it only counts if it still has the right shape.
+        const place = saved.version === 3 ? validPlace(saved.place) : (saved.place ?? null);
+        return { ...newMemory(), ...saved, version: 4, place } as Memory;
       }
     } catch {
       /* unreadable: start fresh */

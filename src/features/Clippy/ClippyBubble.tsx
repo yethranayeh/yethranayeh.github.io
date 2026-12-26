@@ -1,8 +1,11 @@
+import type { CSSProperties, Ref } from "react";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AudioButton } from "@/components/AudioButton";
 
+import type { BubbleSide } from "./place";
 import { splitEmphasis } from "./words";
 import styles from "./ClippyBubble.module.scss";
 
@@ -14,6 +17,10 @@ interface ClippyBubbleProps {
   onDismiss: () => void;
   /** Called when the reading time is over, like the prototype's `read`. */
   onRead?: () => void;
+  boxRef?: Ref<HTMLDivElement>;
+  side?: BubbleSide;
+  small?: boolean;
+  style?: CSSProperties;
 }
 
 // The prototype's reading time: a base wait plus time per character.
@@ -26,6 +33,10 @@ export function ClippyBubble({
   onFollow,
   onDismiss,
   onRead,
+  boxRef,
+  side,
+  small,
+  style,
 }: ClippyBubbleProps) {
   const { t } = useTranslation("clippy");
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -53,7 +64,11 @@ export function ClippyBubble({
 
   return (
     <div
+      ref={boxRef}
       className={styles.bubble}
+      data-side={side}
+      data-small={small ? "true" : undefined}
+      style={style}
       onPointerEnter={pause}
       onPointerLeave={start}
     >

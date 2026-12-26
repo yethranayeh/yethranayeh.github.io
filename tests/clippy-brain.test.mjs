@@ -207,6 +207,117 @@ test("memory constants: key, limit and the one setting", () => {
   assert.equal(CHATTINESS, 0.5);
 });
 
+function seeded(value) {
+  const map = new Map([[KEY, JSON.stringify(value)]]);
+  return {
+    map,
+    storage: {
+      getItem: (k) => map.get(k) ?? null,
+      setItem: (k, v) => map.set(k, v),
+      removeItem: (k) => map.delete(k),
+    },
+  };
+}
+
+test("memory version 4: a version 3 memory keeps its data and place, and saves as v4", () => {
+  const place = { right: 10, bottom: 20 };
+  const store = seeded({
+    version: 3,
+    visits: 4,
+    lastSeen: 1000,
+    opens: { resume: 2 },
+    clicks: 7,
+    place,
+    notes: [[1000, "visit.back", {}]],
+    firsts: ["resume"],
+    resumeVisits: 1,
+    session: { arrivedAt: 1000, opened: 1, order: ["resume"] },
+  });
+  const c = setup({ storage: store.storage });
+  const state = c.brain.state();
+  assert.equal(state.version, 4);
+  assert.equal(state.visits, 4);
+  assert.equal(state.clicks, 7);
+  assert.deepEqual(state.opens, { resume: 2 });
+  assert.deepEqual(state.place, place);
+  assert.equal(state.notes.length, 1);
+  assert.equal(state.notes[0][1], "visit.back");
+  // The v3 session is merged with a fresh session.
+  assert.equal(state.session.arrivedAt, 1000);
+  assert.equal(state.session.opened, 1);
+  assert.deepEqual(state.session.order, ["resume"]);
+  assert.ok(Array.isArray(state.session.trail));
+  assert.equal(state.session.greeted, false);
+  assert.deepEqual(c.brain.place(), place);
+
+  // The next save writes version 4.
+  c.brain.handle({ type: "moved" });
+  const saved = JSON.parse(store.map.get(KEY));
+  assert.equal(saved.version, 4);
+  assert.deepEqual(saved.place, place);
+  assert.equal(saved.visits, 4);
+  assert.equal(saved.notes.length, 1);
+});
+
+test("memory version 3 with a malformed place drops only the place", () => {
+  const bad = [
+    null,
+    "corner",
+    [10, 20],
+    {},
+    { right: 10 },
+    { bottom: 20 },
+    { right: "10", bottom: 20 },
+    { right: 10, bottom: null },
+  ];
+  for (const place of bad) {
+    const store = seeded({
+      version: 3,
+      visits: 2,
+      place,
+      notes: [[1000, "visit.firstTime", {}]],
+      session: { arrivedAt: 500, opened: 3 },
+    });
+    const c = setup({ storage: store.storage });
+    const state = c.brain.state();
+    assert.equal(state.version, 4, JSON.stringify(place));
+    assert.equal(state.place, null, JSON.stringify(place));
+    assert.equal(state.visits, 2);
+    assert.equal(state.notes.length, 1);
+    assert.equal(state.session.arrivedAt, 500);
+    assert.equal(state.session.opened, 3);
+  }
+});
+
+test("memory version 2 and other versions still start fresh", () => {
+  for (const version of [1, 2, 5, undefined]) {
+    const store = seeded({
+      version,
+      visits: 9,
+      place: { right: 10, bottom: 20 },
+      notes: [[1000, "visit.back", {}]],
+      session: { arrivedAt: 1000 },
+    });
+    const c = setup({ storage: store.storage });
+    const state = c.brain.state();
+    assert.equal(state.version, 4, String(version));
+    assert.equal(state.visits, 0, String(version));
+    assert.equal(state.place, null, String(version));
+    assert.deepEqual(state.notes, [], String(version));
+    assert.equal(state.session, null, String(version));
+  }
+});
+
+test("icon names include the love-letter file from the menu texts", () => {
+  for (const l of LANGS) {
+    assert.equal(
+      clippyNames[l].loveletter,
+      readJson(`src/i18n/${l}/menu.json`).window.loveLetter,
+      l,
+    );
+  }
+});
+
 test("day and night change the logo line, and the facts come from the data", () => {
   // The count and the glowing number come from the Logo folder on drive C:, not from literals.
   const logoFiles = logoFilesFromCDrive();

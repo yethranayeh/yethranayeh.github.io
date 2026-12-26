@@ -1,15 +1,26 @@
 @use "../../styles/variables.module.scss";
 @use "../../styles/mixins.scss";
 
+// Right and bottom come from the place he stands (inline style).
 .container {
   position: absolute;
   top: unset;
-  bottom: variables.$spacing-4;
-  right: variables.$spacing-4;
 
   width: max-content;
 
   @include mixins.no-select;
+}
+
+.walks {
+  transition:
+    right 0.45s ease-in-out,
+    bottom 0.45s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walks {
+    transition: none;
+  }
 }
 
 .clippy {
@@ -17,15 +28,31 @@
   width: 124px;
   height: 93px;
   cursor: pointer;
+  touch-action: none;
 
   border: 0;
   padding: 0;
   background: none;
   image-rendering: pixelated;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 
   -webkit-user-select: none;
   user-select: none;
+}
+
+.carried .clippy {
+  cursor: grabbing;
+}
+
+/* Shown briefly at the edge before he rides back in. */
+.peek {
+  position: absolute;
+  z-index: 2;
+  width: 124px;
+  height: 93px;
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 .tooltip {

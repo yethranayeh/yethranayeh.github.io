@@ -141,33 +141,45 @@ Clippy lives in `src/features/Clippy`. `Clippy.tsx` shows him, `ClippyBubble.tsx
 becomes an italic `em` and `**WORD**` a bold `strong` (never HTML injection), screen readers get the text without asterisks, the bubble is
 `role="status"` with `aria-live="polite"` and never takes focus, hovering pauses its reading-time timeout (which
 counts as read), and its follow and dismiss buttons are labelled from the `clippy` namespace's `actions` group.
-`player.ts` is a typed port of the tested prototype player and `frameData.ts` holds the frame data from
-clippy.js. The 39 animation sheets are in `public/clippy/` (124x93 canvas, hard pixels), loaded only when needed
-and used only by `Clippy.tsx`. The rest pose shows from the start, and animations start and end in it. With
-`prefers-reduced-motion` it shows still poses only (no idle, no ride). The container keeps
-`data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect leave him alone. License:
-`src/features/Clippy/LICENSE.clippy-js`.
+He stands by a right/bottom place inside `<main>` (his saved place from `brain.place()`, clamped to the stage; home
+is 16 px from the corner), can be carried with mouse, pen or touch (a press moves him only after 5 px, `touch-action:
+none` keeps a phone from scrolling), and the bubble goes above, below or beside him depending on room; on phones it
+is wide and low (at most a third of the stage) with scrolling text. When a window covers his corner he walks aside
+and back, but a place the visitor chose is kept (only clamped, checked every 250 ms along with the stage size).
+Before riding back in he peeks around the nearest edge for 2.2 s. `player.ts` is a typed port of the tested
+prototype player and `frameData.ts` holds the frame data from clippy.js. The 39 animation sheets are in
+`public/clippy/` (124x93 canvas, hard pixels), loaded only when needed and used only by `Clippy.tsx`. The rest pose
+shows from the start, and animations start and end in it. With `prefers-reduced-motion` it shows still poses only
+(no idle, no ride, no peek animation). The container keeps `data-desktop-dance-protect` so DesktopDance and the
+ILOVEYOU effect leave him alone. License: `src/features/Clippy/LICENSE.clippy-js`.
 
 `useClippy.ts` is the one connector between the site and his brain: it tells the brain about windows opened,
 closed and on top (`src/stores/window.atom.ts`; the Internet Explorer window that opens by itself on a first visit
 counts as automatic, not as the visitor's doing), pictures from `C:\My Documents\Pictures\Logo` and
 `Old websites` (`logos`, `website`), read-only D: source files in Notepad (`source`), clicks on him, typing
 (which keeps him quiet), visibility, pointer movement and time, language, dark mode, the screensaver, a playing
-video, ILOVEYOU and shut down. He is silent while a video, the screensaver or ILOVEYOU run and on the login
-screen. It answers the brain's actions on `player.ts`: say, hush, gesture, glance, write, sleep, wake, ride-in,
-ride-out and headphones.
+video, ILOVEYOU and shut down. It also tells him what happens to him (mouse resting on him or petting him, lift,
+drop with place, still carried, icon hover with time, seconds on a desktop icon before opening it; touch never
+fires these) and hands `Clippy.tsx` his saved place and the peek before a ride-in. He is silent while a video, the
+screensaver or ILOVEYOU run, on the login screen, and while carried (no speech animations or gestures). It answers
+the brain's actions on `player.ts`: say, hush, gesture, glance, write, sleep, wake, ride-in, ride-out and
+headphones. Reactions reuse these paths: glances at the top, sleep/wake and looking aside with headphones.
 
 The pure-TypeScript modules take no page code and are testable without the DOM:
 
 - `brain.ts`: a port of the tested prototype's brain.js. It decides which line he says when, with a memory model
   that keeps a visitor belief; `CHATTINESS = 0.5` at the top is the one setting to change. Memory lives in
-  localStorage under `portfolio-clippy`, capped at 50 KB and re-read before every change so several tabs share
-  it; nothing is sent anywhere, and if storage is blocked or full he works without memory.
+  localStorage under `portfolio-clippy` (version 4: his place is saved as right/bottom distances; version 3 is
+  migrated and keeps its place only if well formed), capped at 50 KB and re-read before every change so several
+  tabs share it; nothing is sent anywhere, and if storage is blocked or full he works without memory.
 - `lines.ts`: all lines, with when each may be said, what it is worth, its animation and its follow buttons.
 - `words.ts`: turns a line key and facts into text, formatting numbers, durations and dates with `Intl`, and
   `splitEmphasis` for `*word*` and `**WORD**`.
 - `copied.ts`: classifies copied text (email, link, code...) and keeps nothing.
-- `place.ts`: a free place for him and where to look.
+- `place.ts`: placement, bubble and peek maths (clamp, drag, drop near home, step aside, bubble side and
+  beside width, small phone bubble) and where to look.
+- `hand.ts`: the pointer on him, carry and peek timing as pure numbers (rest, stroke/pet, icon hover, lift,
+  long carry).
 - `data.ts`: facts from drive C: (the logo count and the "08-depth" position), with names from the i18n title keys.
 - `idle.ts`: the signs-of-life timing settings and choices, not the prototype's timings.
 

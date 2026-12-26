@@ -48,6 +48,7 @@ function namesFor(lang: Lang): Record<string, string> {
     computer: menu.myComputer,
     fileMenu: content.computer.fileMenu,
     copyDisk: content.computer.copyDisk,
+    loveletter: menu.loveLetter,
   };
 }
 
