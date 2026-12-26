@@ -19,7 +19,7 @@ export const Navbar = () => {
   const biggerThanSm = useMediaQuery("sm");
 
   return (
-    <AppBar as="nav" className={styles.container}>
+    <AppBar as="nav" className={styles.container} data-desktop-taskbar="">
       <Toolbar className={styles.toolbar}>
         <Flex gap={4} style={{ marginRight: 4, flexShrink: 0 }}>
           <StartButton />

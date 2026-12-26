@@ -111,6 +111,13 @@
     },
     "bikeRide": {
       "promise": "Gerçekten gitmemi istemiyorsundur, değil mi? Burada sessizce duracağım, söz!"
+    },
+    "rain": {
+      "start": "Yağmur istedin. Ben açık havada çalışıyorum, biliyorsun.",
+      "startAgain": "Yine yağmur. Kağıdım neredeyse kurumuştu.",
+      "roof": "Kağıdımın bugün ikinci bir işi var. O bir çatı.",
+      "soak": "Birinci sayfa ağırlaşıyor. İkinci sayfa yok.",
+      "dry": "Silkeledim. Yine bir zemin oldu, biraz yumuşak bir zemin."
     }
   },
   "notes": {

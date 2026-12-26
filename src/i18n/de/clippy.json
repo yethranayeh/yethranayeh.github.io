@@ -111,6 +111,13 @@
     },
     "bikeRide": {
       "promise": "Du willst mich doch nicht wirklich loswerden, oder? Ich bleibe einfach hier und bin still, versprochen!"
+    },
+    "rain": {
+      "start": "Du hast um Regen gebeten. Ich arbeite draußen, weißt du.",
+      "startAgain": "Schon wieder Regen. Mein Papier war fast trocken.",
+      "roof": "Mein Papier hat heute einen zweiten Job. Es ist ein Dach.",
+      "soak": "Seite eins wird schwer. Seite zwei gibt es nicht.",
+      "dry": "Ausgeschüttelt. Es ist wieder ein Fußboden, ein etwas weicher."
     }
   },
   "notes": {

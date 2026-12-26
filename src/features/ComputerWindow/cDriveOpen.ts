@@ -4,6 +4,7 @@ import {
   type OpenWindowRequest,
 } from "@/config/windows";
 import { formatExplorerPath } from "@/utils/explorerPaths";
+import { requestRain } from "@/features/Rain/request";
 import type { CDriveFile, CDriveLookupEntry } from "./cDrive";
 
 /** The `addWindowAtom` setter, narrowed to what opening a C: file needs. */
@@ -60,6 +61,9 @@ export function openCDriveFile(
       return;
     case "batch":
       addWindow({ window: "terminal", props: { initialCommand: "splash" } });
+      return;
+    case "rain":
+      requestRain();
       return;
     case "text":
       addWindow(

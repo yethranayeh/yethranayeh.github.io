@@ -617,4 +617,45 @@ export const LINES: Line[] = [
     label: "Put back into his corner",
     when: () => true,
   },
+
+  {
+    id: "rain.start",
+    topic: "rain",
+    worth: 1,
+    special: 0.5,
+    label: "Rain started",
+    when: () => false,
+  }, // said by the rain rule only
+  {
+    id: "rain.startAgain",
+    topic: "rain",
+    worth: 1,
+    special: 0.5,
+    label: "Rain started again",
+    when: () => false,
+  },
+  {
+    id: "rain.roof",
+    topic: "rain",
+    worth: 1,
+    special: 0.5,
+    label: "Clippy shelters under his sheet",
+    when: () => false,
+  },
+  {
+    id: "rain.soak",
+    topic: "rain",
+    worth: 1,
+    special: 0.5,
+    label: "The sheet soaks through",
+    when: () => false,
+  },
+  {
+    id: "rain.dry",
+    topic: "rain",
+    worth: 1,
+    special: 0.5,
+    label: "He shakes the sheet out",
+    when: () => false,
+  },
 ];

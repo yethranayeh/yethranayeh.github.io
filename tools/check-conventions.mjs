@@ -30,6 +30,8 @@ const EXEMPTIONS = [
   { path: "src/features/Winamp/skin/", reason: "Adapted Winamp UI SDK skins." },
   { path: "src/features/Winamp/modern-skin.scss", reason: "Adapted Winamp UI SDK skins." },
   { path: "src/features/Malware/", reason: "The malware effect keeps its own animated look." },
+  { path: "src/components/PromptWindow/", reason: "The MS-DOS prompt keeps its terminal palette." },
+  { path: "src/features/Rain/", reason: "The rain drawing keeps the few pixel colours of the sketch." },
   { path: "src/features/WhiteRoom/", reason: "The white room scene keeps its own look." },
   { path: "src/features/ScreenSaver/", reason: "The screensavers keep their own look." },
   { path: "src/styles/tokens.scss", reason: "Defines the colour tokens." },

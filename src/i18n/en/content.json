@@ -669,5 +669,14 @@
       "disclaimer": "For entertainment only. This is not a scientific personality assessment.",
       "footer": "Best viewed at 800 × 600 · Web Surfer Test"
     }
+  },
+  "rainPrompt": {
+    "command": "C:\\>rain.bat",
+    "checking": "Checking the sky ............ OK",
+    "clouds": "Loading CLOUDS.SYS .......... OK",
+    "windows": "Looking for open windows .... {{count}} found",
+    "registry": "Reading HKEY_LOCAL_MACHINE\\System\\Weather",
+    "rainPolicy": "  RainPolicy ................ Allow",
+    "wind": "  Wind ...................... ERROR: value not found, guessing"
   }
 }

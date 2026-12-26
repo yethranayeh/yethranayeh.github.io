@@ -18,3 +18,5 @@ Artwork, music and code made by others belong to their owners and keep their own
 
 - [React logo](https://skfb.ly/oERzY) by [xenadus](https://sketchfab.com/xenadus) is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
 - Clippy animation frame data comes from clippy.js by Smore (MIT, copyright 2012 Fireplace, Inc; license text in `src/features/Clippy/LICENSE.clippy-js`). The Clippy character and pictures belong to Microsoft.
+- "Medium rain" by Ryding, https://freesound.org/s/718518/, CC BY 4.0, shortened.
+- rain-on-paper: CC0 (T.I.B, https://freesound.org/s/788719/).

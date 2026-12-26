@@ -47,6 +47,7 @@ import {
 import type { BubbleSide, Place } from "./place";
 import type { ClippySet } from "./player";
 import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
+import { clippyRoofAtom, setRainClippyControl } from "./rainControl";
 import { useClippy } from "./useClippy";
 import styles from "./Clippy.module.scss";
 
@@ -115,6 +116,7 @@ export function Clippy() {
   const { t } = useTranslation("content");
   const openWindows = useAtomValue(windowsAtom);
   const openWindowIds = useMemo(() => openWindows.map((w) => w.id), [openWindows]);
+  const roof = useAtomValue(clippyRoofAtom);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playerRef = useRef<ClippyPlayer | null>(null);
@@ -162,6 +164,21 @@ export function Clippy() {
     onPlaceRef,
     onPeekRef,
   });
+
+  useEffect(() => {
+    setRainClippyControl({
+      play(name, options) {
+        playerRef.current?.play(name, options);
+      },
+      say(moment) {
+        tell({ type: "rain", moment });
+      },
+      said() {
+        return bubbleRef.current?.querySelector('[role="status"]')?.textContent ?? "";
+      },
+    });
+    return () => setRainClippyControl(null);
+  }, [tell]);
 
   useEffect(() => {
     if (previousWindowIdsRef.current === null) {
@@ -612,7 +629,7 @@ export function Clippy() {
   const bubbleStyle: CSSProperties | undefined = bubbleLayout
     ? ({
         left: bubbleLayout.left,
-        top: bubbleLayout.top,
+        top: bubbleLayout.top - roof,
         width: bubbleLayout.width,
         maxHeight: bubbleLayout.maxHeight ?? undefined,
         "--tail": `${bubbleLayout.tail}px`,

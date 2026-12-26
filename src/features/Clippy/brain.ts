@@ -236,7 +236,8 @@ export type ClippyEvent =
   | { type: "notes-saved"; text: string; shown: string }
   | { type: "leave" }
   | { type: "click" }
-  | { type: "moved" };
+  | { type: "moved" }
+  | { type: "rain"; moment: "start" | "startAgain" | "roof" | "soak" | "dry" };
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -1386,6 +1387,16 @@ export function createBrain({
     click() {
       return undefined;
     },
+    // Said at once when the rain reaches that moment.
+    rain({ moment }) {
+      if (!isHere()) return undefined;
+      const line = lines.find((l) => l.id === "rain." + moment);
+      if (!line) return undefined;
+      const c = context(null, false);
+      const { key, facts } = wording(line, c);
+      tab.speaking = null;
+      return [{ do: "hush" }, speak(line, { key, facts, text: words.line(key, facts) }, "rain")];
+    },
   };
 
   const SETTLED = [
@@ -1402,6 +1413,7 @@ export function createBrain({
     "lift",
     "still-carried",
     "drop",
+    "rain",
   ];
   function handle(event: ClippyEvent): Action[] {
     if (event.type === "moved") {

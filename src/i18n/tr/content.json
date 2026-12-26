@@ -669,5 +669,14 @@
       "disclaimer": "Eğlence amaçlıdır. Bu bilimsel bir kişilik değerlendirmesi değildir.",
       "footer": "En iyi 800 × 600 çözünürlükte görüntülenir · Web Surfer Test"
     }
+  },
+  "rainPrompt": {
+    "command": "C:\\>rain.bat",
+    "checking": "Gökyüzü kontrol ediliyor ............ TAMAM",
+    "clouds": "CLOUDS.SYS yükleniyor .......... TAMAM",
+    "windows": "Açık pencereler aranıyor .... {{count}} bulundu",
+    "registry": "HKEY_LOCAL_MACHINE\\System\\Weather okunuyor",
+    "rainPolicy": "  RainPolicy ................ İzin ver",
+    "wind": "  Wind ...................... HATA: değer bulunamadı, tahmin ediliyor"
   }
 }

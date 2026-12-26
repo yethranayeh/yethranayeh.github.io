@@ -674,5 +674,14 @@
       "disclaimer": "Nur zur Unterhaltung. Dies ist kein wissenschaftlicher Persönlichkeitstest.",
       "footer": "Am besten bei 800 × 600 · Web Surfer Test"
     }
+  },
+  "rainPrompt": {
+    "command": "C:\\>rain.bat",
+    "checking": "Himmel wird geprüft ............ OK",
+    "clouds": "CLOUDS.SYS wird geladen .......... OK",
+    "windows": "Offene Fenster werden gesucht .... {{count}} gefunden",
+    "registry": "HKEY_LOCAL_MACHINE\\System\\Weather wird gelesen",
+    "rainPolicy": "  RainPolicy ................ Erlaubt",
+    "wind": "  Wind ...................... FEHLER: Wert nicht gefunden, geraten"
   }
 }

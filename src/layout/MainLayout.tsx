@@ -25,6 +25,7 @@ import { MalwareHost } from "@/features/Malware/MalwareHost";
 import { DesktopDance } from "@/features/DesktopDance/DesktopDance";
 import { DesktopWebMcpTools } from "@/features/WebMcp/DesktopWebMcpTools";
 import { WindowSwitcher } from "@/features/WindowSwitcher/WindowSwitcher";
+import { RainHost } from "@/features/Rain/RainHost";
 
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
@@ -178,6 +179,7 @@ export default function MainLayout() {
         </MalwareBoundary>
 
         <WindowSwitcher />
+        <RainHost />
       </AuthContext.Provider>
 
       <DesktopDance desktopRef={desktopRef} screensaverActive={!isDevMode && isScreensaverActive} />

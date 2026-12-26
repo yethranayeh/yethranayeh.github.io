@@ -111,6 +111,13 @@
     },
     "bikeRide": {
       "promise": "I don't assume you would really want me gone, would you? I will just stay here and be quiet, I promise!"
+    },
+    "rain": {
+      "start": "You asked for rain. I work outdoors, you know.",
+      "startAgain": "Rain again. My paper was nearly dry.",
+      "roof": "My paper has a second job today. It is a roof.",
+      "soak": "Page one is getting heavy. There is no page two.",
+      "dry": "Shaken out. It is a floor again, a slightly soft one."
     }
   },
   "notes": {

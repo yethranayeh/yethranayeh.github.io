@@ -67,6 +67,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
 
   const expected = [
     { file: "ATOM.BAT", open: { type: "batch" } },
+    { file: "RAIN.BAT", open: { type: "rain" } },
     {
       folder: "My Documents",
       children: [
@@ -169,10 +170,10 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
   ];
 
   assert.deepEqual(layout(cDriveChildren), expected);
-  const favorites = layout(cDriveChildren)[3].children[1];
+  const favorites = layout(cDriveChildren)[4].children[1];
   assert.equal(favorites.icon, "favorites");
   assert.equal(favorites.children.length, browserBookmarks.length);
-  const pictures = layout(cDriveChildren)[1].children[2];
+  const pictures = layout(cDriveChildren)[2].children[2];
   assert.equal(pictures.folder, "Pictures");
   assert.deepEqual(
     pictures.children.map((child) => [child.folder ?? child.file, child.icon]),
@@ -208,7 +209,7 @@ test("C: files with a publicPath exist under public/ and virtual files have none
       );
       continue;
     }
-    assert.ok(["url", "program", "batch", "log"].includes(entry.open.type), entryPath);
+    assert.ok(["url", "program", "batch", "log", "rain"].includes(entry.open.type), entryPath);
     assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
   }
   const readme = findCDriveEntry("/My Documents/Pictures/Old websites/readme.txt");

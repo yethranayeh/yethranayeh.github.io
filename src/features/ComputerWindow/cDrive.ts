@@ -14,7 +14,8 @@ export type CDriveOpen =
   | { type: "url"; url: string }
   | { type: "program"; window: CDriveProgramWindow }
   | { type: "batch" }
-  | { type: "log" };
+  | { type: "log" }
+  | { type: "rain" };
 
 export type CDriveFolder = {
   kind: "folder";
@@ -49,6 +50,7 @@ function favoriteEntries(): CDriveFile[] {
 
 const children: CDriveEntry[] = [
   { kind: "file", name: "ATOM.BAT", open: { type: "batch" } },
+  { kind: "file", name: "RAIN.BAT", open: { type: "rain" } },
   {
     kind: "folder",
     name: "My Documents",
