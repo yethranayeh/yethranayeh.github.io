@@ -1,7 +1,7 @@
 // When Clippy may say something, how he moves and how much it is worth. What he says is in
-// clippy.json, at the line's key. Data only, no page code.
-//   key      where the text is in clippy.json, under "lines": a path such as "greeting.night", or a
-//            function of what is known now
+// clippy.json, at the path that is the line's id. Data only, no page code.
+//   id       where the text is in clippy.json, under "lines": a path such as "greeting.night"
+//   key      only for a line with two texts: which path, a function of what is known now
 //   when     may this line be said now, a function of what is known now
 //   about    the window this line is about: it must be on top
 //   needs    must stay true for as long as the line stands there
@@ -69,8 +69,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("open:logos") && (c.opensNow.logos ?? 0) >= 2,
   },
   {
-    id: "file",
-    key: "floppy.changedFile",
+    id: "floppy.changedFile",
     topic: "floppy",
     animation: "Save",
     worth: 1,
@@ -80,8 +79,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("change-file"),
   },
   {
-    id: "resume",
-    key: "resume.thirdVisit",
+    id: "resume.thirdVisit",
     topic: "resume",
     animation: "Congratulate",
     worth: 1,
@@ -92,8 +90,7 @@ export const LINES: Line[] = [
       c.on("open:resume") && c.opensNow.resume === 1 && c.resumeVisits >= 3,
   },
   {
-    id: "compare",
-    key: "windows.comparing",
+    id: "windows.comparing",
     topic: "resume",
     animation: "Explain",
     worth: 0.95,
@@ -104,8 +101,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("compare") && c.visits >= 2,
   },
   {
-    id: "first-again",
-    key: "windows.sameFirstWindow",
+    id: "windows.sameFirstWindow",
     topic: "habits",
     animation: "CheckingSomething",
     worth: 0.95,
@@ -116,8 +112,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("first-again"),
   },
   {
-    id: "quick-close",
-    key: "windows.closedQuickly",
+    id: "windows.closedQuickly",
     topic: "habits",
     animation: "IdleEyeBrowRaise",
     worth: 0.85,
@@ -130,8 +125,7 @@ export const LINES: Line[] = [
       c.on("quick-close") && c.visits >= 2 && (c.quick ? c.quick.window !== "resume" : false),
   },
   {
-    id: "promise",
-    key: "bikeRide.promise",
+    id: "bikeRide.promise",
     topic: "manners",
     animation: "GestureUp",
     worth: 1,
@@ -140,8 +134,7 @@ export const LINES: Line[] = [
   }, // said by the bike rule only
 
   {
-    id: "battery",
-    key: "device.batteryLow",
+    id: "device.batteryLow",
     topic: "help",
     animation: "GetAttention",
     worth: 1,
@@ -151,8 +144,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("battery", 10 * MINUTE) && (c.battery ?? 0) <= 20,
   },
   {
-    id: "charging",
-    key: "device.chargerPluggedIn",
+    id: "device.chargerPluggedIn",
     topic: "help",
     animation: "IdleSideToSide",
     worth: 0.95,
@@ -162,8 +154,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("charging") && c.warned,
   },
   {
-    id: "offline",
-    key: "device.offline",
+    id: "device.offline",
     topic: "help",
     animation: "IdleSideToSide",
     worth: 0.95,
@@ -174,8 +165,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("offline"),
   },
   {
-    id: "dark",
-    key: "device.darkMode",
+    id: "device.darkMode",
     topic: "world",
     animation: "IdleSideToSide",
     worth: 0.65,
@@ -186,8 +176,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("scheme"),
   },
   {
-    id: "midnight",
-    key: "device.midnight",
+    id: "device.midnight",
     topic: "world",
     animation: "LookUp",
     worth: 1,
@@ -197,8 +186,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("midnight"),
   },
   {
-    id: "language",
-    key: "device.languageSwitched",
+    id: "device.languageSwitched",
     topic: "world",
     animation: "GetTechy",
     worth: 0.95,
@@ -208,7 +196,7 @@ export const LINES: Line[] = [
   },
 
   {
-    id: "log-found",
+    id: "clippyLog.found",
     topic: "notes",
     animation: "IdleHeadScratch",
     worth: 1,
@@ -219,8 +207,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("open:log") && c.opens.log === 1,
   },
   {
-    id: "log-again",
-    key: "clippyLog.openedAgain",
+    id: "clippyLog.openedAgain",
     topic: "notes",
     animation: "Writing",
     worth: 0.95,
@@ -230,8 +217,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("open:log") && (c.opensNow.log ?? 0) >= 2,
   },
   {
-    id: "log",
-    key: "clippyLog.mentioned",
+    id: "clippyLog.mentioned",
     topic: "asked",
     asked: "click",
     animation: "Writing",
@@ -242,8 +228,7 @@ export const LINES: Line[] = [
   },
 
   {
-    id: "see-resume",
-    key: "suggestion.resume",
+    id: "suggestion.resume",
     topic: "suggestions",
     animation: "GestureLeft",
     worth: 1,
@@ -254,8 +239,7 @@ export const LINES: Line[] = [
     when: lost,
   },
   {
-    id: "see-projects",
-    key: "suggestion.projects",
+    id: "suggestion.projects",
     topic: "suggestions",
     animation: "GestureLeft",
     worth: 1,
@@ -266,8 +250,7 @@ export const LINES: Line[] = [
     when: lost,
   },
   {
-    id: "hear-music",
-    key: "suggestion.music",
+    id: "suggestion.music",
     topic: "suggestions",
     animation: "GestureLeft",
     worth: 1,
@@ -279,8 +262,7 @@ export const LINES: Line[] = [
   },
 
   {
-    id: "third",
-    key: "greeting.sameOrderAsLastTime",
+    id: "greeting.sameOrderAsLastTime",
     topic: "hello",
     specific: 7,
     animation: "Wave",
@@ -290,8 +272,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("same-order") && c.visits >= 3,
   },
   {
-    id: "month",
-    key: "greeting.weeksLater",
+    id: "greeting.weeksLater",
     topic: "hello",
     specific: 6,
     animation: "Wave",
@@ -301,8 +282,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("arrive") && (c.days ?? 0) >= 21,
   },
   {
-    id: "floppy",
-    key: "greeting.floppy",
+    id: "greeting.floppy",
     topic: "hello",
     specific: 5,
     animation: "IdleEyeBrowRaise",
@@ -312,8 +292,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("arrive") && (c.days ?? 0) >= 1 && !!c.changedFile,
   },
   {
-    id: "yesterday",
-    key: "greeting.yesterday",
+    id: "greeting.yesterday",
     topic: "hello",
     specific: 4,
     animation: "Wave",
@@ -324,8 +303,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("arrive") && c.days === 1,
   },
   {
-    id: "left-there",
-    key: "greeting.leftOutsideHisCorner",
+    id: "greeting.leftOutsideHisCorner",
     topic: "hello",
     specific: 3,
     animation: "LookLeft",
@@ -336,8 +314,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("arrive") && c.visits >= 2,
   },
   {
-    id: "night",
-    key: "greeting.night",
+    id: "greeting.night",
     topic: "hello",
     specific: 1,
     animation: "IdleSideToSide",
@@ -349,8 +326,7 @@ export const LINES: Line[] = [
   },
 
   {
-    id: "source",
-    key: "sourceCode.day",
+    id: "sourceCode.day",
     topic: "code",
     animation: "GetTechy",
     worth: 0.85,
@@ -361,8 +337,7 @@ export const LINES: Line[] = [
     when: (c) => !c.night && c.on("open:source"),
   },
   {
-    id: "source-night",
-    key: "sourceCode.night",
+    id: "sourceCode.night",
     topic: "code",
     animation: "GetTechy",
     worth: 0.95,
@@ -374,8 +349,7 @@ export const LINES: Line[] = [
   },
   // Said when they turned away from the Terminal, so the Terminal need not be on top.
   {
-    id: "typed",
-    key: "noticed.typedInTerminal",
+    id: "noticed.typedInTerminal",
     topic: "manners",
     animation: "Writing",
     worth: 0.75,
@@ -385,8 +359,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("typed"),
   },
   {
-    id: "hover",
-    key: "noticed.lookedAtIcon",
+    id: "noticed.lookedAtIcon",
     topic: "watching",
     animation: "LookUpLeft",
     worth: 0.8,
@@ -397,8 +370,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("hover"),
   },
   {
-    id: "tab",
-    key: "noticed.backFromOtherTab",
+    id: "noticed.backFromOtherTab",
     topic: "watching",
     animation: "Searching",
     worth: 0.8,
@@ -408,8 +380,7 @@ export const LINES: Line[] = [
     when: (c) => c.on("tab"),
   },
   {
-    id: "music-end",
-    key: "noticed.musicStopped",
+    id: "noticed.musicStopped",
     topic: "music",
     animation: "IdleSideToSide",
     worth: 0.9,
@@ -422,8 +393,7 @@ export const LINES: Line[] = [
 
   ...Object.entries(PARTS).map(
     ([part, [label, animation]]): Line => ({
-      id: "part-" + part,
-      key: "resume.copied." + part,
+      id: "resume.copied." + part,
       topic: "copying",
       animation,
       worth: 0.95,
@@ -435,8 +405,7 @@ export const LINES: Line[] = [
     }),
   ),
   {
-    id: "copy-link",
-    key: "copying.link",
+    id: "copying.link",
     animation: "Searching",
     worth: 0.8,
     special: 0.4,
@@ -445,8 +414,7 @@ export const LINES: Line[] = [
     ...copied("link"),
   },
   {
-    id: "copy-email",
-    key: "copying.email",
+    id: "copying.email",
     animation: "SendMail",
     worth: 0.85,
     special: 0.4,
@@ -455,8 +423,7 @@ export const LINES: Line[] = [
     ...copied("email"),
   },
   {
-    id: "copy-code",
-    key: "copying.code",
+    id: "copying.code",
     animation: "GetTechy",
     worth: 0.85,
     special: 0.5,
@@ -465,8 +432,7 @@ export const LINES: Line[] = [
     ...copied("code"),
   },
   {
-    id: "copy-single",
-    key: "copying.singleWord",
+    id: "copying.singleWord",
     animation: "IdleEyeBrowRaise",
     worth: 0.85,
     special: 0.6,
@@ -475,8 +441,7 @@ export const LINES: Line[] = [
     ...copied("single"),
   },
   {
-    id: "copy-long",
-    key: "copying.longText",
+    id: "copying.longText",
     animation: "Print",
     worth: 0.85,
     special: 0.5,
@@ -485,8 +450,7 @@ export const LINES: Line[] = [
     ...copied("long"),
   },
   {
-    id: "copy-same",
-    key: "copying.sameTextAgain",
+    id: "copying.sameTextAgain",
     animation: "CheckingSomething",
     worth: 0.85,
     special: 0.7,
@@ -495,14 +459,9 @@ export const LINES: Line[] = [
     ...copied("same"),
   },
   // Three jokes, each once per visit. The number in the text is today's; the visit needs as many of its own.
-  ...[
-    ["copy-often", 4],
-    ["copy-often-2", 8],
-    ["copy-often-3", 12],
-  ].map(
-    ([id, times], index): Line => ({
-      id: id as string,
-      key: "copying.often." + (index + 1),
+  ...[4, 8, 12].map(
+    (times, index): Line => ({
+      id: "copying.often." + (index + 1),
       animation: "Explain",
       worth: 1,
       special: 0.9,
@@ -511,12 +470,11 @@ export const LINES: Line[] = [
       topic: "copying",
       about: (c) => c.copied && c.copied.from,
       when: (c) =>
-        c.on("copy") && c.copies >= (times as number) && c.copiesToday >= (times as number),
+        c.on("copy") && c.copies >= times && c.copiesToday >= times,
     }),
   ),
   {
-    id: "copy",
-    key: "copying.anythingElse",
+    id: "copying.anythingElse",
     animation: "CheckingSomething",
     worth: 0.8,
     special: 0.2,
@@ -526,8 +484,7 @@ export const LINES: Line[] = [
   },
 
   {
-    id: "clicked",
-    key: "clicked.answer",
+    id: "clicked.answer",
     topic: "asked",
     asked: "click",
     animation: "GetAttention",
@@ -537,10 +494,9 @@ export const LINES: Line[] = [
     when: () => true,
   },
   // Made up, about this Windows. All worth the same, so chance decides which one comes next.
-  ...["drive-b", "clock", "minimise", "updates", "screensaver", "taskbar", "icons"].map(
+  ...["driveB", "clock", "minimise", "updates", "screensaver", "taskbar", "icons"].map(
     (id): Line => ({
-      id: "os-" + id,
-      key: "clicked.aboutWindows." + (id === "drive-b" ? "driveB" : id),
+      id: "clicked.aboutWindows." + id,
       topic: "asked",
       asked: "click",
       animation: id === "clock" || id === "taskbar" ? "LookUp" : "Explain",
@@ -551,8 +507,7 @@ export const LINES: Line[] = [
     }),
   ),
   {
-    id: "unquiet",
-    key: "clicked.duringPromise",
+    id: "clicked.duringPromise",
     topic: "asked",
     asked: "click",
     animation: "IdleEyeBrowRaise",
@@ -563,8 +518,7 @@ export const LINES: Line[] = [
     when: (c) => c.wasQuiet,
   },
   {
-    id: "stare",
-    key: "touched.staredAt.1",
+    id: "touched.staredAt.1",
     topic: "stare",
     asked: "stare",
     animation: "IdleEyeBrowRaise",
@@ -574,8 +528,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "stare-2",
-    key: "touched.staredAt.2",
+    id: "touched.staredAt.2",
     topic: "stare",
     asked: "stare",
     animation: "LookLeft",
@@ -585,8 +538,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "stare-3",
-    key: "touched.staredAt.3",
+    id: "touched.staredAt.3",
     topic: "stare",
     asked: "stare",
     animation: "IdleSideToSide",
@@ -596,8 +548,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "stare-4",
-    key: "touched.staredAt.4",
+    id: "touched.staredAt.4",
     topic: "stare",
     asked: "stare",
     animation: "Congratulate",
@@ -607,8 +558,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "pet",
-    key: "touched.petted.1",
+    id: "touched.petted.1",
     topic: "pet",
     asked: "pet",
     animation: "IdleFingerTap",
@@ -618,8 +568,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "pet-2",
-    key: "touched.petted.2",
+    id: "touched.petted.2",
     topic: "pet",
     asked: "pet",
     animation: "IdleSideToSide",
@@ -629,8 +578,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "whoa",
-    key: "touched.pickedUp",
+    id: "touched.pickedUp",
     topic: "carried",
     asked: "lift",
     animation: "GetAttention",
@@ -640,8 +588,7 @@ export const LINES: Line[] = [
     when: (c) => c.carries === 1,
   },
   {
-    id: "carried-again",
-    key: "touched.pickedUpAgain",
+    id: "touched.pickedUpAgain",
     topic: "carried",
     asked: "lift",
     animation: "GetAttention",
@@ -651,8 +598,7 @@ export const LINES: Line[] = [
     when: (c) => c.carries >= 2,
   },
   {
-    id: "carried-long",
-    key: "touched.carriedForLong",
+    id: "touched.carriedForLong",
     topic: "carried",
     asked: "still-carried",
     animation: "GetAttention",
@@ -662,8 +608,7 @@ export const LINES: Line[] = [
     when: () => true,
   },
   {
-    id: "home",
-    key: "touched.backInHisCorner",
+    id: "touched.backInHisCorner",
     topic: "carried",
     asked: "home",
     animation: "Congratulate",

@@ -161,7 +161,7 @@ The pure-TypeScript modules take no page code and are testable without the DOM:
 
 Everything Clippy says (`lines`) or writes (`notes`) and his buttons (`actions`) are in the `clippy` namespace
 (`src/i18n/{en,de,tr}/clippy.json`), nested by subject, so that the path tells when a text is used:
-`resume.thirdVisit`, `copying.singleWord`, `touched.staredAt.2`. A line in `lines.ts` names its path in `key`; put a new
+`resume.thirdVisit`, `copying.singleWord`, `touched.staredAt.2`. A line's `id` in `lines.ts` is that path; put a new
 text into the group it belongs to. The owner writes the wording: never reword a text, add variants beside it and
 name them in the report. The texts under `lines.resume.copied` joke about what the resume says (sibling checkout
 `../resume`), so they go stale when its content changes. Texts may stress a word as `*word*` or shout it as

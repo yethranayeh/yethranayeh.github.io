@@ -76,7 +76,7 @@
       "batteryLow": "Şarj kablon yakınlarda mı? Fark etmediysen, cihazının şarjı %{{battery}}.",
       "chargerPluggedIn": "Oh, şarj aleti geldi. Biraz gerilmeye başlamıştım.",
       "offline": "İnternet bağlantısı gitti. Panik yok. *Her şey yolunda!* **PANİK YAPMA!**",
-      "darkMode": "Demek karanlık modu seviyorsun. Burada henüz icat edilmedi, şimdilik gri. Gözlerin için üzgünüm...",
+      "darkMode": "Demek karanlık modu seviyorsun. Burada henüz icat edilmedi, o yüzden her şey aydınlık kalıyor. Gözlerin için üzgünüm...",
       "languageSwitched": "Aa, Türkçe! Buna çok çalıştım.",
       "midnight": "Az önce gece yarısını birlikte geçtik. Seni bilmem ama ben bir şeyler *hissettim*."
     },

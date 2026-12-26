@@ -230,13 +230,11 @@ test("i18next finds every nested text by its path, and keeps menu keys", async (
 });
 
 test("lines.ts: every line has a text key and every follow label exists in actions", () => {
-  const promises = LINES.filter((l) => l.id === "promise");
+  const promises = LINES.filter((l) => l.id === "bikeRide.promise");
   assert.equal(promises.length, 1, "the promise line exists");
   // A line with several texts picks its key from what is known now.
   const keysOf = (line) =>
-    typeof line.key === "function"
-      ? [true, false].map((yes) => line.key({ night: yes, early: yes }))
-      : [line.key];
+    line.key ? [true, false].map((yes) => line.key({ night: yes, early: yes })) : [line.id];
   const used = LINES.flatMap(keysOf);
   assert.equal(new Set(used).size, used.length, "no text belongs to two lines");
   for (const l of LANGS) {
@@ -250,7 +248,7 @@ test("lines.ts: every line has a text key and every follow label exists in actio
         );
     assert.ok(Object.hasOwn(TEXTS[l].actions, "dismiss"), `${l}.actions.dismiss`);
   }
-  const partIds = LINES.filter((l) => l.id.startsWith("part-")).map((l) => l.id.slice(5));
+  const partIds = LINES.map((l) => l.id.match(/^resume\.copied\.(\w+)$/)?.[1]).filter(Boolean);
   assert.equal(partIds.length, 12, "twelve resume passages");
   assert.deepEqual(Object.keys(PARTS).sort(), [...partIds].sort());
   for (const l of LANGS)

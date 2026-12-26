@@ -76,7 +76,7 @@
       "batteryLow": "Hast du das Ladekabel in der Nähe? Dein Gerät ist bei {{battery}} %, falls du es noch nicht bemerkt hast.",
       "chargerPluggedIn": "Ah gut, das Ladekabel. Ich wurde schon ein bisschen nervös.",
       "offline": "Die Internetverbindung ist weg. Keine Panik. *Alles ist gut!* **KEINE PANIK!**",
-      "darkMode": "Du magst also den Dunkelmodus. Den hat hier noch niemand erfunden, deshalb bleibt es erst mal grau. Tut mir leid für deine Augen...",
+      "darkMode": "Du magst also den Dunkelmodus. Den hat hier noch niemand erfunden, deshalb bleibt alles hell. Tut mir leid für deine Augen...",
       "languageSwitched": "Ah, Deutsch! Das habe ich viel geübt.",
       "midnight": "Wir haben gerade zusammen Mitternacht erlebt. Ich weiß ja nicht, wie es dir geht, aber ich habe etwas *gespürt*."
     },

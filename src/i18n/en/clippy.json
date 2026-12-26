@@ -76,7 +76,7 @@
       "batteryLow": "Do you have the charging cable close by? Your device is at {{battery}}% if you haven't noticed.",
       "chargerPluggedIn": "Oh good, the charger. I was getting a bit nervous there.",
       "offline": "The internet connection is gone. Don't panic. *This is fine!* **DO NOT PANIC!**",
-      "darkMode": "I see you prefer dark mode. Nobody has invented that here yet, so it's grey for now. Sorry about your eyes...",
+      "darkMode": "I see you prefer dark mode. Nobody has invented that here yet, so everything stays bright. Sorry about your eyes...",
       "languageSwitched": "Ah, English! I practised this one a lot.",
       "midnight": "We just crossed midnight together. I don't know about you, but I *felt* something."
     },

@@ -101,7 +101,7 @@ export const EVIDENCE: Record<string, Record<Kind, number>> = {
 };
 
 const READS = ["resume", "projects", "website", "source", "log"];
-const PROMISE = "promise",
+const PROMISE = "bikeRide.promise",
   GREETING = "hello";
 // Dismissing one line of these topics silences the topic for the visit.
 const SIBLINGS = ["stare", "pet", "copying", GREETING];
@@ -138,7 +138,7 @@ export interface Line {
   label?: string;
   about?: string | ((c: Context) => string | null | undefined | false);
   needs?: (c: Context) => unknown;
-  key: string | ((c: Context) => string);
+  key?: (c: Context) => string;
   when: (c: Context) => unknown;
   facts?: (c: Context) => Facts;
   follow?: LineFollow;
@@ -735,7 +735,7 @@ export function createBrain({
   }
   // Which text, and what goes into it.
   const wording = (line: Line, c: Context) => ({
-    key: typeof line.key === "function" ? line.key(c) : line.key,
+    key: line.key ? line.key(c) : line.id,
     facts: { ...c.facts, ...(line.facts ? line.facts(c) : {}) },
   });
 
@@ -817,8 +817,8 @@ export function createBrain({
     s.said[line.id] = true;
     if (line.topic === GREETING) s.greeted = true;
     if (line.topic === "suggestions") s.suggested = true;
-    if (line.id === "battery") s.warned = true;
-    if (line.id === "charging") s.warned = false;
+    if (line.id === "device.batteryLow") s.warned = true;
+    if (line.id === "device.chargerPluggedIn") s.warned = false;
     const open =
       line.follow &&
       (typeof line.follow.open === "function" ? line.follow.open(facts) : line.follow.open);
@@ -1197,7 +1197,7 @@ export function createBrain({
       if (text === lastCopy) kind = "same";
       else if (
         part &&
-        lines.some((l) => l.id === "part-" + part) &&
+        lines.some((l) => l.id === "resume.copied." + part) &&
         (kind === "plain" || kind === "email")
       )
         kind = "part";

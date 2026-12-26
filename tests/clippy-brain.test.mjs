@@ -266,14 +266,14 @@ test("two dismissals: he leaves, returns once after a minute, then stays quiet u
   assert.ok(!has(c.wait(55 * SECOND), "ride-in"));
   assert.ok(has(c.wait(10 * SECOND), "ride-in"));
   const returned = say(c.here());
-  assert.equal(returned.id, "promise");
+  assert.equal(returned.id, "bikeRide.promise");
   assert.equal(returned.text, render("lines", "bikeRide.promise"));
   c.go("read");
   c.wait(5 * MINUTE);
   assert.equal(say(c.go("battery", { percent: 9 })), undefined);
   assert.equal(say(c.go("stare", { seconds: 5 })), undefined);
   assert.deepEqual(c.wait(3 * SECOND), [], "touching him does not break the promise, only a click does");
-  assert.equal(say(c.go("click")).id, "unquiet");
+  assert.equal(say(c.go("click")).id, "clicked.duringPromise");
   c.go("dismiss");
   c.jump(3 * HOUR);
   c.go("lift");
@@ -296,7 +296,7 @@ test("rule 11: the promise is spoken the first time ever, later he returns witho
   c.go("dismiss");
   const back = c.wait(61 * SECOND).find((x) => x.do === "ride-in");
   assert.ok(back.peek, "he peeks around the edge first");
-  assert.equal(say(c.here()).id, "promise");
+  assert.equal(say(c.here()).id, "bikeRide.promise");
   c.go("read");
   c.again(48 * HOUR);
   c.go("read");
@@ -309,7 +309,7 @@ test("rule 11: the promise is spoken the first time ever, later he returns witho
   assert.ok(has(c.wait(61 * SECOND), "ride-in"));
   assert.deepEqual(c.here().filter((x) => x.do === "say"), []);
   assert.deepEqual(c.wait(2 * MINUTE).filter((x) => x.do === "say"), []);
-  assert.equal(c.said.filter((id) => id === "promise").length, 1);
+  assert.equal(c.said.filter((id) => id === "bikeRide.promise").length, 1);
 });
 
 test("he rides in on time, but does not talk to somebody who types", () => {
@@ -323,7 +323,7 @@ test("he rides in on time, but does not talk to somebody who types", () => {
   c.go("typing", { where: "terminal" });
   assert.ok(has(c.wait(4 * SECOND), "ride-in"));
   assert.equal(say(c.here()), undefined);
-  assert.equal(say(c.wait(8 * SECOND)).id, "promise");
+  assert.equal(say(c.wait(8 * SECOND)).id, "bikeRide.promise");
 });
 
 test("reading a line between two dismissals keeps him here", () => {
@@ -360,15 +360,15 @@ test("no line while they type, play, watch, listen or read, or while he rides in
   const early = setup();
   early.brain.handle({ type: "arrive" });
   assert.equal(say(early.go("battery", { percent: 9 })), undefined);
-  assert.equal(say(early.here()).id, "battery");
+  assert.equal(say(early.here()).id, "device.batteryLow");
 });
 
 // ---- Round 2
 test("a line about a window needs that window on top, when it is chosen and while it stands there", () => {
   const cases = [
-    ["source", (c) => c.go("open", { what: "source" })],
+    ["sourceCode.day", (c) => c.go("open", { what: "source" })],
     [
-      "part-agents",
+      "resume.copied.agents",
       (c) => {
         c.go("open", { what: "resume" });
         c.go("copy", { text: "I direct AI coding agents every day", from: "resume", part: "agents" });
@@ -376,20 +376,20 @@ test("a line about a window needs that window on top, when it is chosen and whil
     ],
     ["logos", twoLogos],
     [
-      "file",
+      "floppy.changedFile",
       (c) => {
         c.go("top", { what: "floppy" });
         c.go("change-file", { name: "readme.txt" });
       },
     ],
     [
-      "copy",
+      "copying.anythingElse",
       (c) => {
         c.go("top", { what: "projects" });
         c.go("copy", { text: "a curious workshop", from: "projects" });
       },
     ],
-    ["log-found", (c) => c.go("open", { what: "log" })],
+    ["clippyLog.found", (c) => c.go("open", { what: "log" })],
   ];
   for (const [id, act] of cases) {
     const c = setup();
@@ -565,9 +565,9 @@ test("rule 6: first visit, one suggestion after two minutes on a bare desktop, w
     code = suggestion(new Date(2026, 5, 10, 1, 0)),
     look = suggestion(new Date(2026, 5, 10, 19, 0));
   const cases = [
-    ["work", work, "see-resume"],
-    ["code", code, "see-projects"],
-    ["look", look, "hear-music"],
+    ["work", work, "suggestion.resume"],
+    ["code", code, "suggestion.projects"],
+    ["look", look, "suggestion.music"],
   ];
   for (const [name, got, want] of cases) {
     assert.deepEqual(got.all.map((x) => x.id), [want], name);
@@ -592,15 +592,15 @@ test("rule 6: first visit, one suggestion after two minutes on a bare desktop, w
   auto.go("moved");
   auto.wait(3 * MINUTE);
   assert.equal(auto.said.length, 1, "a start page that opened by itself is not opened by them");
-  assert.match(auto.said[0], /^(see|hear)-/);
+  assert.match(auto.said[0], /^suggestion\./);
   assert.equal(auto.brain.state().opens.website, undefined);
   assert.deepEqual(auto.brain.state().firsts, [null]);
   for (const l of LINES) {
     if (l.follow && typeof l.follow.open === "string")
       assert.ok(["resume", "projects", "winamp"].includes(l.follow.open), l.id);
-    if (l.about || ["floppy"].includes(l.id)) continue;
-    if (typeof l.key === "string")
-      assert.doesNotMatch(render("lines", l.key), /logo|sketch|2021|clippy\.log|logPath/i, l.id);
+    if (l.about || ["greeting.floppy"].includes(l.id)) continue;
+    if (!l.key)
+      assert.doesNotMatch(render("lines", l.id), /logo|sketch|2021|clippy\.log|logPath/i, l.id);
   }
 });
 
@@ -618,8 +618,8 @@ test("battery: only when it is low and not charging", () => {
 
 test("pointer on him: a look first, then a line, and no repeats", () => {
   for (const [kind, ids] of [
-    ["stare", ["stare", "stare-2", "stare-3", "stare-4"]],
-    ["pet", ["pet", "pet-2"]],
+    ["stare", ["touched.staredAt.1", "touched.staredAt.2", "touched.staredAt.3", "touched.staredAt.4"]],
+    ["pet", ["touched.petted.1", "touched.petted.2"]],
   ]) {
     const c = setup();
     c.go("arrive");
@@ -646,19 +646,19 @@ test("carried: first, again, for long, and back into his corner; the place is re
   c.go("arrive");
   twoLogos(c);
   const lift = c.go("lift");
-  assert.equal(say(lift).id, "whoa");
+  assert.equal(say(lift).id, "touched.pickedUp");
   assert.equal(say(lift).text, render("lines", "touched.pickedUp"));
   c.go("read");
   c.go("drop", { place: { right: 300, bottom: 200 }, seconds: 4, home: false });
   assert.deepEqual(c.brain.place(), { right: 300, bottom: 200 });
-  assert.equal(say(c.go("lift")).id, "carried-again");
+  assert.equal(say(c.go("lift")).id, "touched.pickedUpAgain");
   c.go("still-carried");
   assert.equal(say(c.wait(3 * SECOND)), undefined, "waits until the first line is over");
   c.go("read");
-  assert.equal(say(c.wait(3 * SECOND)).id, "carried-long");
+  assert.equal(say(c.wait(3 * SECOND)).id, "touched.carriedForLong");
   c.go("read");
   c.go("drop", { place: { right: 6, bottom: 4 }, seconds: 12, home: true });
-  assert.equal(say(c.wait(2 * SECOND)).id, "home");
+  assert.equal(say(c.wait(2 * SECOND)).id, "touched.backInHisCorner");
   const notes = c.brain.notesText();
   const carried = render("notes", "touched.carried", { duration: 4000 });
   const home = render("notes", "touched.backInHisCorner");
@@ -689,12 +689,12 @@ test("what kind of text was copied", () => {
 
 test("rule 3: a line for every kind of copy, and the text itself is never kept", () => {
   const texts = {
-    "copy-link": "https://example.com/secretpath",
-    "copy-email": "secret@example.com",
-    "copy-code": "const secret = 1;\nrun(secret);",
-    "copy-single": "secretly",
-    "copy-long": "secretly ".repeat(100),
-    copy: "Secret 1997",
+    "copying.link": "https://example.com/secretpath",
+    "copying.email": "secret@example.com",
+    "copying.code": "const secret = 1;\nrun(secret);",
+    "copying.singleWord": "secretly",
+    "copying.longText": "secretly ".repeat(100),
+    "copying.anythingElse": "Secret 1997",
   };
   for (const [id, text] of Object.entries(texts)) {
     const c = setup({ chattiness: () => 0.8 });
@@ -711,7 +711,7 @@ test("rule 3: a line for every kind of copy, and the text itself is never kept",
     c.go("read");
     c.wait(3 * MINUTE);
     const again = say(c.go("copy", { text }));
-    assert.equal(again && again.id, "copy-same");
+    assert.equal(again && again.id, "copying.sameTextAgain");
   }
   const c = setup();
   c.go("arrive");
@@ -741,12 +741,12 @@ test("rule 3: several remarks about copying, each one different; the fourth copy
     c.wait(3 * MINUTE);
   }
   assert.equal(new Set(c.said).size, c.said.length, c.said.join());
-  assert.equal(c.said.indexOf("copy-often"), 3, c.said.join());
+  assert.equal(c.said.indexOf("copying.often.1"), 3, c.said.join());
   assert.ok(c.said.length >= 5, c.said.join());
   c.again(24 * HOUR);
   c.go("read");
   c.go("copy", { text: "5, 6" });
-  assert.notEqual(c.said.at(-1), "copy-often");
+  assert.notEqual(c.said.at(-1), "copying.often.1");
 });
 
 test("many copies: three jokes, each once, after four, eight and twelve copies of a visit", () => {
@@ -755,12 +755,12 @@ test("many copies: three jokes, each once, after four, eight and twelve copies o
   const at = {};
   for (let i = 1; i <= 16; i++) {
     const line = say(c.go("copy", { text: `plain words number ${i}` }));
-    if (line?.id.startsWith("copy-often")) at[line.id] = i;
+    if (line?.id.startsWith("copying.often.")) at[line.id] = i;
     c.go("read");
     c.go("moved");
     c.wait(3 * MINUTE);
   }
-  assert.deepEqual(at, { "copy-often": 4, "copy-often-2": 8, "copy-often-3": 12 });
+  assert.deepEqual(at, { "copying.often.1": 4, "copying.often.2": 8, "copying.often.3": 12 });
 });
 
 test("rule 1: dismissing a line silences its siblings for this visit, and the line for ever", () => {
@@ -774,12 +774,13 @@ test("rule 1: dismissing a line silences its siblings for this visit, and the li
     touch();
     c.go("dismiss");
     touch();
-    assert.deepEqual(c.said, [kind]);
+    const id = { stare: "touched.staredAt.", pet: "touched.petted." }[kind];
+    assert.deepEqual(c.said, [id + 1]);
     c.again(24 * HOUR);
     c.go("read");
     c.said.length = 0;
     touch();
-    assert.deepEqual(c.said, [kind + "-2"]);
+    assert.deepEqual(c.said, [id + 2]);
   }
   const c = setup({ chattiness: () => 1 });
   c.go("arrive");
@@ -789,7 +790,7 @@ test("rule 1: dismissing a line silences its siblings for this visit, and the li
   c.wait(3 * MINUTE);
   c.go("copy", { text: "hello@example.com" });
   c.wait(MINUTE);
-  assert.deepEqual(c.said, ["copy-link"]);
+  assert.deepEqual(c.said, ["copying.link"]);
 });
 
 test("rule 2: one greeting per visit, the most specific one that is true", () => {
@@ -803,26 +804,26 @@ test("rule 2: one greeting per visit, the most specific one that is true", () =>
   c.go("read");
   c.said.length = 0;
   c.again(24 * HOUR);
-  assert.deepEqual(c.said, ["floppy"]); // also true: yesterday, left-there
+  assert.deepEqual(c.said, ["greeting.floppy"]); // also true: yesterday, left-there
   c.go("read");
   c.wait(20 * MINUTE);
-  assert.deepEqual(c.said, ["floppy"]);
+  assert.deepEqual(c.said, ["greeting.floppy"]);
   c.said.length = 0;
   c.go("open", { what: "projects" });
   c.again(24 * HOUR);
-  assert.deepEqual(c.said, ["yesterday"], "floppy was just used");
+  assert.deepEqual(c.said, ["greeting.yesterday"], "floppy was just used");
   c.go("dismiss");
   c.said.length = 0;
   c.again(24 * HOUR);
-  assert.deepEqual(c.said, ["floppy"], "rested for two days");
+  assert.deepEqual(c.said, ["greeting.floppy"], "rested for two days");
   c.go("read");
   c.said.length = 0;
   c.again(24 * HOUR);
-  assert.deepEqual(c.said, ["left-there"], "yesterday was dismissed for ever");
+  assert.deepEqual(c.said, ["greeting.leftOutsideHisCorner"], "yesterday was dismissed for ever");
   c.go("read");
   c.said.length = 0;
   c.again(30 * 24 * HOUR);
-  assert.deepEqual(c.said, ["month"]);
+  assert.deepEqual(c.said, ["greeting.weeksLater"]);
 });
 
 test("rule 5: yesterday needs six hours, and the window that was still open", () => {
@@ -837,7 +838,7 @@ test("rule 5: yesterday needs six hours, and the window that was still open", ()
     const todo = c.again(hours * HOUR);
     return { c, say: say(todo) };
   };
-  assert.notEqual(visit(new Date(2026, 5, 10, 23, 0), 2, "projects").say?.id, "yesterday");
+  assert.notEqual(visit(new Date(2026, 5, 10, 23, 0), 2, "projects").say?.id, "greeting.yesterday");
   const { c, say: line } = visit(new Date(2026, 5, 10, 22, 0), 10, "projects");
   const leftAt = new Date(2026, 5, 10, 22, 2).getTime();
   assert.equal(line.text, render("lines", "greeting.yesterday", { lastTime: leftAt, lastWindow: "projects" }));
@@ -988,7 +989,7 @@ test("his notes: found early or later, and again in the same visit; clicking him
   c.wait(MINUTE);
   c.go("click");
   c.go("read");
-  assert.ok(!c.said.includes("log"));
+  assert.ok(!c.said.includes("clippyLog.mentioned"));
   c.go("open", { what: "log" });
   assert.equal(c.brain.speaking().key, "clippyLog.found");
   c.go("read");
@@ -998,18 +999,18 @@ test("his notes: found early or later, and again in the same visit; clicking him
   c.go("moved");
   c.wait(3 * MINUTE);
   c.go("open", { what: "log" });
-  assert.equal(c.said.at(-1), "log-again");
+  assert.equal(c.said.at(-1), "clippyLog.openedAgain");
   c.go("read");
   c.jump(2 * HOUR);
   for (let i = 0; i < 3; i++) {
     c.go("click");
     c.go("read");
   }
-  assert.ok(c.said.includes("log"));
+  assert.ok(c.said.includes("clippyLog.mentioned"));
 });
 
 test("a known passage of the resume gets its own remark, in every language", () => {
-  const parts = LINES.filter((l) => l.id.startsWith("part-")).map((l) => l.id.slice(5));
+  const parts = LINES.map((l) => l.id.match(/^resume\.copied\.(\w+)$/)?.[1]).filter(Boolean);
   assert.equal(parts.length, 12);
   assert.deepEqual(Object.keys(PARTS).sort(), [...parts].sort());
   for (const l of LANGS) {
@@ -1020,7 +1021,7 @@ test("a known passage of the resume gets its own remark, in every language", () 
         c.go("open", { what: "resume" });
         c.wait(20 * SECOND);
         const x = say(c.go("copy", { text: "Some plain words from the resume", from: "resume", part }));
-        assert.equal(x && x.id, "part-" + part, l);
+        assert.equal(x && x.id, "resume.copied." + part, l);
         assert.equal(x.text, render("lines", "resume.copied." + part, x.facts, l), l);
         assert.equal(c.count("copying.fromResume"), 1, l);
       });
@@ -1061,11 +1062,11 @@ test("first visit: he does not count, compare or mention what was closed quickly
       c.go("close", { what: "resume" });
       c.go("top", { what: null });
     }
-    return c.said.filter((id) => id === "resume").length;
+    return c.said.filter((id) => id === "resume.thirdVisit").length;
   };
   assert.equal(later(), 0);
   assert.equal(later(), 1);
-  assert.ok(!c.said.includes("quick-close"));
+  assert.ok(!c.said.includes("windows.closedQuickly"));
 });
 
 test("clicking him again brings up something about this Windows, each once", () => {
@@ -1075,8 +1076,8 @@ test("clicking him again brings up something about this Windows, each once", () 
     c.go("click");
     c.go("read");
   }
-  assert.equal(c.said[0], "clicked");
-  const os = c.said.filter((id) => id.startsWith("os-"));
+  assert.equal(c.said[0], "clicked.answer");
+  const os = c.said.filter((id) => id.startsWith("clicked.aboutWindows."));
   assert.equal(os.length, 7);
   assert.equal(new Set(os).size, 7);
 });
@@ -1099,9 +1100,9 @@ test("habits: same first window, same order, comparing, closing quickly", () => 
     return c.said;
   };
   visit("projects", "website", "source");
-  assert.ok(!c.said.includes("third"));
+  assert.ok(!c.said.includes("greeting.sameOrderAsLastTime"));
   visit("projects", "website", "source");
-  assert.ok(!c.said.includes("first-again"));
+  assert.ok(!c.said.includes("windows.sameFirstWindow"));
   c.said.length = 0;
   c.go("leave");
   c.jump(24 * HOUR);
@@ -1111,7 +1112,7 @@ test("habits: same first window, same order, comparing, closing quickly", () => 
   const greeted = c.brain.state().session.greeted;
   assert.equal(greeted, false, "nothing was open, so no greeting yet");
   c.go("open", { what: "projects" });
-  assert.equal(c.said.at(-1), "first-again");
+  assert.equal(c.said.at(-1), "windows.sameFirstWindow");
   c.go("read");
   c.wait(MINUTE);
   c.go("open", { what: "website" });
@@ -1119,7 +1120,7 @@ test("habits: same first window, same order, comparing, closing quickly", () => 
   c.wait(MINUTE);
   c.go("open", { what: "source" });
   c.wait(5 * SECOND);
-  assert.equal(c.said.at(-1), "third", c.said.join());
+  assert.equal(c.said.at(-1), "greeting.sameOrderAsLastTime", c.said.join());
   const d = setup();
   d.go("arrive");
   d.again(24 * HOUR);
@@ -1132,7 +1133,7 @@ test("habits: same first window, same order, comparing, closing quickly", () => 
     d.go("read");
     d.wait(30 * SECOND);
   }
-  assert.deepEqual(d.said, ["compare"]);
+  assert.deepEqual(d.said, ["windows.comparing"]);
   const e = setup();
   e.go("arrive");
   e.again(24 * HOUR);
@@ -1146,7 +1147,7 @@ test("habits: same first window, same order, comparing, closing quickly", () => 
   e.go("close", { what: "projects" });
   e.go("top", { what: null });
   e.wait(2 * SECOND);
-  assert.deepEqual(e.said, ["quick-close"]);
+  assert.deepEqual(e.said, ["windows.closedQuickly"]);
   assert.ok(
     e.brain
       .notesText()
@@ -1175,17 +1176,17 @@ test("the letter: only when they turn away from the Terminal, or after 45 second
   assert.deepEqual(c.said, []);
   assert.equal(c.count("noticed.typed"), 1);
   c.wait(7 * SECOND);
-  assert.deepEqual(c.said, ["typed"]);
+  assert.deepEqual(c.said, ["noticed.typedInTerminal"]);
   c = make();
   c.wait(3 * SECOND);
   c.go("top", { what: "projects" });
   c.wait(2 * SECOND);
-  assert.deepEqual(c.said, ["typed"]);
+  assert.deepEqual(c.said, ["noticed.typedInTerminal"]);
   c = make();
   c.wait(5 * SECOND);
   c.go("close", { what: "terminal" });
   c.wait(2 * SECOND);
-  assert.deepEqual(c.said, ["typed"]);
+  assert.deepEqual(c.said, ["noticed.typedInTerminal"]);
 });
 
 test("the world: midnight, offline, charger after his warning, dark, language, the end of the music", () => {
@@ -1195,7 +1196,7 @@ test("the world: midnight, offline, charger after his warning, dark, language, t
   c.go("moved");
   c.wait(3 * MINUTE);
   assert.equal(c.count("visit.midnight"), 1);
-  assert.ok(c.said.includes("midnight"));
+  assert.ok(c.said.includes("device.midnight"));
   c = setup({ at: new Date(2026, 5, 10, 23, 0) });
   c.go("arrive");
   c.wait(2 * SECOND);
@@ -1209,7 +1210,7 @@ test("the world: midnight, offline, charger after his warning, dark, language, t
   c.wait(9 * SECOND);
   assert.deepEqual(c.said, []);
   c.wait(3 * SECOND);
-  assert.deepEqual(c.said, ["offline"]);
+  assert.deepEqual(c.said, ["device.offline"]);
   assert.ok(has(c.go("connection", { online: true }), "hush"), "back again while he says it");
   c = setup();
   c.go("arrive");
@@ -1218,7 +1219,7 @@ test("the world: midnight, offline, charger after his warning, dark, language, t
   c.go("moved");
   c.wait(MINUTE);
   c.go("battery", { percent: 9, charging: true });
-  assert.deepEqual(c.said, ["battery", "charging"]);
+  assert.deepEqual(c.said, ["device.batteryLow", "device.chargerPluggedIn"]);
   c = setup();
   c.go("arrive");
   c.go("battery", { percent: 50, charging: false });
@@ -1229,11 +1230,11 @@ test("the world: midnight, offline, charger after his warning, dark, language, t
   c.go("scheme", { dark: false });
   assert.deepEqual(c.said, []);
   c.go("scheme", { dark: true });
-  assert.deepEqual(c.said, ["dark"]);
+  assert.deepEqual(c.said, ["device.darkMode"]);
   c = setup();
   c.go("arrive");
   const switched = inLanguage("tr", () => say(c.go("language", { lang: "tr" })));
-  assert.equal(switched.id, "language");
+  assert.equal(switched.id, "device.languageSwitched");
   assert.equal(switched.text, render("lines", "device.languageSwitched", {}, "tr"));
   c = setup();
   c.go("arrive");
@@ -1307,10 +1308,10 @@ test("without words: glances, writes, falls asleep and wakes up", () => {
 test("the list shows {braces} for facts he does not have", () => {
   const c = setup(),
     text = (id) => c.brain.preview(LINES.find((l) => l.id === id), true);
-  assert.equal(text("third"), render("lines", "greeting.sameOrderAsLastTime"));
+  assert.equal(text("greeting.sameOrderAsLastTime"), render("lines", "greeting.sameOrderAsLastTime"));
   assert.equal(text("logos"), render("lines", "logos.day", DATA));
-  assert.match(text("battery"), /\{battery\}%/);
-  assert.match(text("quick-close"), /\{window\}/);
+  assert.match(text("device.batteryLow"), /\{battery\}%/);
+  assert.match(text("windows.closedQuickly"), /\{window\}/);
 });
 
 test("the same seed gives the same result", () => {
