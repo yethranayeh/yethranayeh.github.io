@@ -19,6 +19,8 @@
 //   Duolingo, "A Sleeping, Recovering Bandit" (KDD 2020): a line can be asleep (its condition
 //   does not hold), and a line that was just used is worth less until it has recovered.
 
+import { CLIPPY_KEY } from "./clippyMemory";
+
 // How talkative Clippy is. THE setting to change: 0 = shy, 1 = chatty.
 // Everything else follows from it: what silence is worth, how long a remark keeps him quiet, the
 // pause between two remarks and how many he may make in five minutes (see "temper" below).
@@ -27,7 +29,7 @@
 //   1     5 seconds, 5 in five minutes
 export const CHATTINESS = 0.5;
 
-export const KEY = "portfolio-clippy";
+export const KEY = CLIPPY_KEY;
 export const LIMIT = 50 * 1024;
 
 const SECOND = 1000,

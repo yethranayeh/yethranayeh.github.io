@@ -34,6 +34,7 @@ import {
   type ExplorerPlace,
 } from "@/utils/explorerPaths";
 import { playButtonSound, playMessageBoxButtonSound } from "@/utils/interactionSounds";
+import { useClippyNotesSnapshot } from "../Clippy/useClippyLog";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { sourceTextLoadingAtom } from "../Notepad/sourceText";
 import { downloadFile, workspaceZip } from "../VisitorWorkspace/export";
@@ -56,6 +57,7 @@ import {
 } from "./explorerFiles";
 import {
   cDriveEntryPath,
+  cDriveEntryVisible,
   cDriveRoot,
   findCDriveEntry,
   type CDriveEntry,
@@ -240,6 +242,8 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const addWindow = useSetAtom(addWindowAtom);
   const { close, isMinimized } = useWindowContext();
   const workspace = useWorkspace();
+  // Re-render when Clippy's notes change, so the log appears or goes away in the C: listing.
+  useClippyNotesSnapshot();
   const isMobile = useIsMobile();
   const treeRef = useRef<HTMLUListElement>(null);
   const treePaneRef = useRef<HTMLElement>(null);
@@ -430,6 +434,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   } else if (place.drive === "C") {
     const folder = cFolder?.kind === "folder" ? cFolder : undefined;
     items = (folder?.children ?? []).flatMap((entry) => {
+      if (!cDriveEntryVisible(entry)) return [];
       const entryPath = cDriveEntryPath(entry);
       return entryPath === undefined ? [] : [cDriveItem(entry, entryPath)];
     });
@@ -877,7 +882,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
           <StatusBar.Cell grow>
             {items.length} {items.length === 1 ? t("computer.object") : t("computer.objects")}
           </StatusBar.Cell>
-          {(placeDrive?.drive === "C" || placeDrive?.drive === "D") && (
+          {placeDrive?.drive === "D" && (
             <StatusBar.Cell>{t("computer.readOnlyStatus")}</StatusBar.Cell>
           )}
           {placeDrive?.drive === "A" && (

@@ -6,7 +6,7 @@ export interface ShellContext {
   openFolder?: (path: string) => void;
   /** Opens a path on drive D: (the read-only source tree). Throws when it is missing or cannot be opened. */
   openSource?: (path: string) => void;
-  /** Opens a path on drive C: (the site's own read-only files). Throws when it is missing or cannot be opened. */
+  /** Opens a path on drive C: (the site's own files). Throws when it is missing or cannot be opened. */
   openCDrive?: (path: string) => void;
   columns?: number | (() => number);
   zinn: (

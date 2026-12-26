@@ -1493,6 +1493,71 @@ test("the notes: always the logos, deleting them, and the size limit", () => {
   assert.doesNotMatch(c.brain.notesText(), /note0\.txt/);
 });
 
+test("the notes: corrected text adds the correction and marks the session edited", () => {
+  const c = setup();
+  c.go("arrive");
+  c.here();
+  c.go("open", { what: "logos" });
+  c.wait(2 * SECOND);
+  const shown = c.brain.notesText();
+  assert.ok(shown.length > 0);
+  const todo = c.go("notes-saved", { text: shown + "\nSomething added", shown });
+  assert.ok(has(todo, "write"), "he writes the correction down when he is here");
+  assert.equal(c.count("clippyLog.corrected"), 1);
+  assert.equal(c.brain.state().session.edited, true);
+  assert.ok(
+    c.brain.notesText().endsWith(
+      fmtClock("en", c.now()) + "  " + render("notes", "clippyLog.corrected"),
+    ),
+  );
+  assert.ok(c.brain.notesText().includes(render("notes", "visit.firstTime")));
+});
+
+test("the notes: empty or whitespace text forgets everything and he writes it down", () => {
+  for (const blank of ["", "   \n\t "]) {
+    const c = setup();
+    c.go("arrive");
+    c.here();
+    c.go("open", { what: "resume" });
+    c.go("change-file", { name: "notes.txt" });
+    c.wait(2 * SECOND);
+    const shown = c.brain.notesText();
+    assert.ok(c.brain.state().notes.length > 0);
+    const todo = c.go("notes-saved", { text: blank, shown });
+    assert.ok(has(todo, "write"), JSON.stringify(blank));
+    assert.equal(c.brain.state().session.edited, true);
+    assert.equal(c.brain.state().opens.resume, undefined);
+    assert.equal(c.brain.state().changedFile, null);
+    assert.equal(c.brain.state().notes.length, 1);
+    assert.equal(c.brain.state().notes[0][1], "clippyLog.deleted");
+    assert.equal(
+      c.brain.notesText(),
+      fmtClock("en", c.now()) + "  " + render("notes", "clippyLog.deleted"),
+    );
+  }
+});
+
+test("the notes: a new brain on the same storage keeps the notes and their facts", () => {
+  const a = setup();
+  a.go("arrive");
+  a.go("open", { what: "resume" });
+  a.go("hover", { icon: "resume", seconds: 6 });
+  a.go("change-file", { name: "notes.txt" });
+  const notes = a.brain.state().notes;
+  assert.ok(
+    notes.some(
+      (n) => n[1] === "noticed.lookedAtIcon" && n[2].icon === "resume" && n[2].duration === 6000,
+    ),
+  );
+  assert.ok(notes.some((n) => n[1] === "floppy.changedFile" && n[2].name === "notes.txt"));
+  assert.ok(a.storage.getItem(KEY));
+  const text = a.brain.notesText();
+  const b = setup({ storage: a.storage });
+  assert.deepEqual(b.brain.state().notes, notes);
+  assert.equal(b.brain.notesText(), text);
+  assert.equal(b.brain.state().notes.find((n) => n[1] === "noticed.lookedAtIcon")[2].duration, 6000);
+});
+
 test("forget everything clears only his key", () => {
   const c = setup();
   c.map.set("other", "stays");

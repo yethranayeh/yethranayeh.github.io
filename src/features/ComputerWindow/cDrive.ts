@@ -1,3 +1,4 @@
+import { hasClippyNotes } from "@/features/Clippy/clippyMemory";
 import { projects } from "@/config/projects";
 import { browserBookmarks, pageUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
 
@@ -12,7 +13,8 @@ export type CDriveOpen =
   | { type: "text"; textKey?: string }
   | { type: "url"; url: string }
   | { type: "program"; window: CDriveProgramWindow }
-  | { type: "batch" };
+  | { type: "batch" }
+  | { type: "log" };
 
 export type CDriveFolder = {
   kind: "folder";
@@ -28,6 +30,8 @@ export type CDriveFile = {
   /** Public URL path of the real file, such as "/misc/todo.txt". Virtual files have none. */
   publicPath?: string;
   open: CDriveOpen;
+  /** Whether the file is present now; a file without it is always present. */
+  present?: () => boolean;
 };
 
 export type CDriveEntry = CDriveFolder | CDriveFile;
@@ -230,6 +234,12 @@ const children: CDriveEntry[] = [
           },
         ],
       },
+      {
+        kind: "file",
+        name: "clippy.log",
+        open: { type: "log" },
+        present: hasClippyNotes,
+      },
     ],
   },
 ];
@@ -254,6 +264,12 @@ function indexEntries(entry: CDriveEntry, path: string) {
 
 indexEntries(cDriveRoot, "/");
 
+/** Whether an entry is shown now: folders always are, a file follows its `present` check. */
+export function cDriveEntryVisible(entry: CDriveEntry): boolean {
+  if (entry.kind === "folder") return true;
+  return entry.present ? entry.present() : true;
+}
+
 /** Canonical backing-style path of an entry in the C: list, such as "/Windows/Media". */
 export function cDriveEntryPath(entry: CDriveEntry): string | undefined {
   return pathsByEntry.get(entry);
@@ -273,7 +289,7 @@ export function findCDriveEntry(path: string): CDriveLookupEntry | undefined {
     segments.push(segment);
   }
   const node = entriesByLowerPath.get(`/${segments.join("/")}`.toLowerCase());
-  if (!node) return undefined;
+  if (!node || !cDriveEntryVisible(node)) return undefined;
   const canonical = pathsByEntry.get(node);
   return canonical === undefined ? undefined : { node, path: canonical };
 }

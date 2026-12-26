@@ -210,7 +210,12 @@ export function mediaViewerWindow(
 /** Opens a text file in Notepad, one window per file: a visitor file, or a read-only source file. */
 export function openInNotepad(
   path: string,
-  { readOnly = false, url, textKey }: { readOnly?: boolean; url?: string; textKey?: string } = {},
+  {
+    readOnly = false,
+    url,
+    textKey,
+    clippyLog,
+  }: { readOnly?: boolean; url?: string; textKey?: string; clippyLog?: boolean } = {},
 ): OpenWindowRequest {
   return {
     window: {
@@ -234,6 +239,7 @@ export function openInNotepad(
       readOnly,
       ...(url === undefined ? {} : { url }),
       ...(textKey === undefined ? {} : { textKey }),
+      ...(clippyLog ? { clippyLog: true } : {}),
     },
   };
 }

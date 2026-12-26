@@ -13,6 +13,14 @@ import {
   playTypingEdit,
   prepareTypingSound,
 } from "@/utils/interactionSounds";
+import { requestClippyNotesSaved } from "../Clippy/clippyMemory";
+import {
+  clippyLanguage,
+  nextClippyLogUpdate,
+  renderClippyLog,
+  renderClippyLogFromRaw,
+} from "../Clippy/logText";
+import { useClippyNotesSnapshot } from "../Clippy/useClippyLog";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
 import { workspaceErrorMessage, type WorkspaceTranslator } from "../VisitorWorkspace/messages";
@@ -37,27 +45,46 @@ function loadedSource(path: string) {
   return text === undefined ? undefined : fromText(text);
 }
 
-export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["notepad"]) {
-  const { t } = useTranslation("content");
+type LogSelection = {
+  start: number;
+  end: number;
+  direction: "forward" | "backward" | "none" | undefined;
+  scrollTop: number;
+};
+
+export function Notepad({ path, readOnly, url, textKey, clippyLog }: WindowContentProps["notepad"]) {
+  const { t, i18n } = useTranslation("content");
   const { isActive, close } = useWindowContext();
   const workspace = useWorkspace();
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const notesSnapshot = useClippyNotesSnapshot();
+  const logText = clippyLog
+    ? renderClippyLogFromRaw(
+        notesSnapshot,
+        clippyLanguage(i18n.resolvedLanguage ?? i18n.language),
+      )
+    : undefined;
   const localText = readOnly && textKey ? t(textKey) : undefined;
-  const [file, setFile] = useState(() =>
-    readOnly && !url && !textKey ? loadedSource(path) : undefined,
-  );
+  const [file, setFile] = useState(() => {
+    if (clippyLog) return fromText(logText ?? "");
+    return readOnly && !url && !textKey ? loadedSource(path) : undefined;
+  });
   const [draft, setDraft] = useState(file?.text ?? "");
   const [downloadFailed, setDownloadFailed] = useState(false);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const [wordWrap, setWordWrap] = useState(true);
   const [question, setQuestion] = useState<"close" | "reload">();
+  const shownRef = useRef(clippyLog ? (logText ?? "") : "");
+  const draftRef = useRef(draft);
+  const pendingReplaceRef = useRef(false);
+  const pendingSelectionRef = useRef<LogSelection | null>(null);
 
   const name = path.split(/[\\/]/).pop()!;
-  const isLoaded = localText !== undefined || file !== undefined;
+  const isLoaded = clippyLog || localText !== undefined || file !== undefined;
   const text = localText ?? draft;
   const dirty = localText === undefined && isLoaded && file !== undefined && draft !== file.text;
-  const canEdit = isLoaded && !readOnly && !busy;
+  const canEdit = isLoaded && (clippyLog || !readOnly) && !busy;
 
   useWindowTitle(
     `${dirty ? "*" : ""}${name} - ${t("notepad.title")}${readOnly ? ` (${t("notepad.readOnly")})` : ""}`,
@@ -75,6 +102,56 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
     if (focusOnOpen && !matchMedia("(pointer: coarse)").matches) textRef.current?.focus();
   }, [focusOnOpen]);
 
+  // The log's live update compares against the newest draft, including one typed since the last commit.
+  useLayoutEffect(() => {
+    draftRef.current = draft;
+  });
+
+  // Clippy's log follows his notes while it is open: a new note appends, a save replaces.
+  useLayoutEffect(() => {
+    if (!clippyLog || logText === undefined) return;
+    if (logText === shownRef.current) return;
+    const area = textRef.current;
+    const selection: LogSelection | undefined = area
+      ? {
+          start: area.selectionStart,
+          end: area.selectionEnd,
+          direction: area.selectionDirection ?? undefined,
+          scrollTop: area.scrollTop,
+        }
+      : undefined;
+    const result = nextClippyLogUpdate({
+      shown: shownRef.current,
+      draft: draftRef.current,
+      next: logText,
+      replace: pendingReplaceRef.current,
+    });
+    shownRef.current = result.shown;
+    pendingReplaceRef.current = false;
+    setFile(fromText(logText));
+    if (result.draft !== draftRef.current) {
+      if (selection) pendingSelectionRef.current = selection;
+      setDraft(result.draft);
+    }
+  }, [clippyLog, logText]);
+
+  // Put the caret and scroll back where the visitor had them after the log text grew.
+  useLayoutEffect(() => {
+    if (!clippyLog) return;
+    const pending = pendingSelectionRef.current;
+    if (!pending) return;
+    pendingSelectionRef.current = null;
+    const area = textRef.current;
+    if (!area) return;
+    const length = area.value.length;
+    area.setSelectionRange(
+      Math.min(pending.start, length),
+      Math.min(pending.end, length),
+      pending.direction,
+    );
+    area.scrollTop = pending.scrollTop;
+  }, [clippyLog, draft]);
+
   useEffect(() => {
     // Filling the field leaves the caret at the end of the text.
     if (isLoaded && document.activeElement === textRef.current)
@@ -88,7 +165,7 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   }, [question]);
 
   useEffect(() => {
-    if (!readOnly || isLoaded || downloadFailed) return;
+    if (clippyLog || !readOnly || isLoaded || downloadFailed) return;
     let closed = false;
     const load = url
       ? fetch(url).then((response) => {
@@ -109,11 +186,11 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
     return () => {
       closed = true;
     };
-  }, [readOnly, isLoaded, downloadFailed, path, url]);
+  }, [clippyLog, readOnly, isLoaded, downloadFailed, path, url]);
 
   // Without unsaved text the window follows the file. A file that is gone leaves its last text.
   useEffect(() => {
-    if (readOnly || !workspace || dirty) return;
+    if (clippyLog || readOnly || !workspace || dirty) return;
     const follow = () => {
       if (isLoaded && !workspace.exists(path)) return;
       try {
@@ -127,7 +204,7 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
     };
     follow();
     return workspace.subscribe(follow);
-  }, [readOnly, workspace, dirty, isLoaded, path]);
+  }, [clippyLog, readOnly, workspace, dirty, isLoaded, path]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -139,6 +216,13 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   }, [dirty]);
 
   async function save() {
+    if (clippyLog) {
+      if (!dirty || busy) return false;
+      setError(undefined);
+      pendingReplaceRef.current = true;
+      requestClippyNotesSaved(draft, file?.text ?? "");
+      return true;
+    }
     if (!workspace || !file) return false;
     setBusy(true);
     setError(undefined);
@@ -155,6 +239,15 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   }
 
   function reload() {
+    if (clippyLog) {
+      const next = renderClippyLog(clippyLanguage(i18n.resolvedLanguage ?? i18n.language));
+      shownRef.current = next;
+      setFile(fromText(next));
+      setDraft(next);
+      setError(undefined);
+      pendingReplaceRef.current = false;
+      return;
+    }
     if (!workspace) return;
     try {
       const next = readVisitorFile(workspace, path);
@@ -167,7 +260,7 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
   }
 
   function changeElsewhere() {
-    if (readOnly || !workspace || !isLoaded || busy) return undefined;
+    if (clippyLog || readOnly || !workspace || !isLoaded || busy) return undefined;
     if (!workspace.exists(path)) return "gone";
     if (!dirty) return undefined;
     try {
@@ -262,7 +355,9 @@ export function Notepad({ path, readOnly, url, textKey }: WindowContentProps["no
             wrap={wordWrap ? "soft" : "off"}
             onClick={canEdit ? () => void prepareTypingSound() : undefined}
             onChange={(event) => {
-              setDraft(event.currentTarget.value);
+              const value = event.currentTarget.value;
+              draftRef.current = value;
+              setDraft(value);
               playTypingEdit(event.nativeEvent);
             }}
           />

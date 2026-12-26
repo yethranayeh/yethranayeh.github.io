@@ -104,9 +104,12 @@ a window with props again, for example the Terminal with a second command, reach
 
 My Computer (`src/features/ComputerWindow`, window id `computer`) is an Explorer backed by one path model,
 `src/utils/explorerPaths.ts`. Drives come from `explorerDrives`, so do not hardcode backing paths: `A:` is the
-visitor files at `/home/guest`, `C:` is the read-only hand-made site files listed in
+visitor files at `/home/guest`, `C:` is the site's own hand-made files listed in
 `src/features/ComputerWindow/cDrive.ts` (My Documents, Program Files, Windows) whose files open as before, and
-`D:` is the read-only portfolio source tree at `/`. Pictures holds `Logo` and `Old websites` (the pictures are
+`D:` is the read-only portfolio source tree at `/`. C: is read-only except `C:\Windows\clippy.log`, the only
+savable file there: it is listed only when Clippy's memory has notes (`present: hasClippyNotes`, filtered by
+`cDriveEntryVisible`, with the Explorer rerendering on `useClippyNotesSnapshot()`) and opens in editable Notepad,
+rendered from those notes in the chosen language. Pictures holds `Logo` and `Old websites` (the pictures are
 lossless WebP in `public/pictures/` shown under their `.png` names; `Old websites\readme.txt` is an i18n textKey
 shown read-only in Notepad; tall images scroll in Image Viewer). Explorer paths such as `My Computer`, `A:\notes` and
 `D:\features` map to backing paths, the
@@ -121,7 +124,11 @@ While a source file on D: loads, the disc strips in `public/icon/disc-loader-{16
 status bar text, and a 32 px disc following the pointer on fine pointers only.
 
 Text files open in Notepad (`src/features/Notepad`), one window per file: `addWindow(openInNotepad(path))`, with
-`{ readOnly: true }` for a file of the portfolio source. Only git-tracked files are listed; a tracked file shows
+`{ readOnly: true }` for a file of the portfolio source and `{ clippyLog: true }` for Clippy's log. The log is
+rendered from Clippy's notes in the current language, appends new notes live while open without moving the caret
+or dropping unsaved typing (`nextClippyLogUpdate` in `src/features/Clippy/logText.ts`), replaces the draft on
+Save (Clippy corrects the note, or forgets all notes on an empty save) and on Reload, and Download saves its
+plain text. Its help text never mentions the file. Only git-tracked files are listed; a tracked file shows
 its working-tree text, and without git (such as a `git archive` copy) the build warns and scans `src` instead.
 `src/vendor` is left out except `NOTICE*`/`LICENSE*` files, and any `LICENSE*`/`NOTICE*` file opens as text whatever
 its extension. The listing and `source-text.json` share one file set; symlinks and files over 1 MB stay out.
@@ -156,7 +163,7 @@ ILOVEYOU effect leave him alone. License: `src/features/Clippy/LICENSE.clippy-js
 `useClippy.ts` is the one connector between the site and his brain: it tells the brain about windows opened,
 closed and on top (`src/stores/window.atom.ts`; the Internet Explorer window that opens by itself on a first visit
 counts as automatic, not as the visitor's doing), pictures from `C:\My Documents\Pictures\Logo` and
-`Old websites` (`logos`, `website`), read-only D: source files in Notepad (`source`), clicks on him, typing
+`Old websites` (`logos`, `website`), read-only D: source files in Notepad (`source`), his log in Notepad (`log`), clicks on him, typing
 (which keeps him quiet), visibility, pointer movement and time, language, dark mode, the screensaver, a playing
 video, ILOVEYOU and shut down. It also tells him what happens to him (mouse resting on him or petting him, lift,
 drop with place, still carried, icon hover with time, seconds on a desktop icon before opening it; touch never
@@ -164,6 +171,8 @@ fires these) and hands `Clippy.tsx` his saved place and the peek before a ride-i
 screensaver or ILOVEYOU run, on the login screen, and while carried (no speech animations or gestures). It answers
 the brain's actions on `player.ts`: say, hush, gesture, glance, write, sleep, wake, ride-in, ride-out and
 headphones. Reactions reuse these paths: glances at the top, sleep/wake and looking aside with headphones.
+Every `brain.handle` and `brain.tick` goes through wrappers that call `notifyClippyMemoryChanged()` when the
+stored memory changed, and a `clippy-notes-save` event from the log becomes `notes-saved`.
 
 The pure-TypeScript modules take no page code and are testable without the DOM:
 
@@ -182,6 +191,11 @@ The pure-TypeScript modules take no page code and are testable without the DOM:
   long carry).
 - `data.ts`: facts from drive C: (the logo count and the "08-depth" position), with names from the i18n title keys.
 - `idle.ts`: the signs-of-life timing settings and choices, not the prototype's timings.
+- `clippyMemory.ts`: the `portfolio-clippy` key, note parsing (`readClippyNotes`, `hasClippyNotes`), the same-tab
+  `clippy-memory-changed` event, the `clippy-notes-save` request and a cross-tab subscription.
+- `logText.ts`: `renderClippyLog` from saved notes in a language, and `nextClippyLogUpdate`, the merge helper
+  for live log updates (append the suffix to a dirty draft, replace when clean or on save).
+- `useClippyLog.ts`: `useClippyNotesSnapshot`, the React subscription to his memory.
 
 Everything Clippy says (`lines`) or writes (`notes`) and his buttons (`actions`) are in the `clippy` namespace
 (`src/i18n/{en,de,tr}/clippy.json`), nested by subject, so that the path tells when a text is used:
@@ -206,7 +220,7 @@ worker and visitor files from `src/features/VisitorWorkspace`. Read
 `C:` and `D:`, with drive `D:` reached through the shell context's `openSource` callback and drive `C:` through
 `openCDrive`; `/home/guest` stays unchanged in the Terminal. `open apps` and `open media` open My Computer at
 `C:\Program Files` and `C:\My Documents`; `open projects` opens the Projects folder at `C:\My Documents\Projects`,
-and the `projects` command ends with that folder path. Vendored code is in `src/vendor`; the release evidence and its checks
+and the `projects` command ends with that folder path. The Terminal has no C: listing; only `open` takes C: paths. Vendored code is in `src/vendor`; the release evidence and its checks
 are in `proofs/` and `tools/zinn-release/`.
 
 ### i18n

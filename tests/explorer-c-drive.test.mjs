@@ -29,6 +29,7 @@ const {
   cDriveRoot,
   cDriveChildren,
   cDriveEntryPath,
+  cDriveEntryVisible,
   findCDriveEntry,
   browserBookmarks,
   pageUrl,
@@ -162,6 +163,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
             open: { type: "audio" },
           })),
         },
+        { file: "clippy.log", open: { type: "log" } },
       ],
     },
   ];
@@ -206,7 +208,7 @@ test("C: files with a publicPath exist under public/ and virtual files have none
       );
       continue;
     }
-    assert.ok(["url", "program", "batch"].includes(entry.open.type), entryPath);
+    assert.ok(["url", "program", "batch", "log"].includes(entry.open.type), entryPath);
     assert.equal(entry.publicPath, undefined, `${entryPath} is virtual`);
   }
   const readme = findCDriveEntry("/My Documents/Pictures/Old websites/readme.txt");
@@ -265,4 +267,59 @@ test("C: lookup is case-insensitive, canonical and undefined when missing", () =
   ]) {
     assert.equal(findCDriveEntry(missing), undefined, missing);
   }
+});
+
+function withLocalStorage(value, run) {
+  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", {
+    value,
+    configurable: true,
+    writable: true,
+  });
+  try {
+    return run();
+  } finally {
+    if (before) Object.defineProperty(globalThis, "localStorage", before);
+    else delete globalThis.localStorage;
+  }
+}
+
+test("C: clippy.log is present only while Clippy has notes", () => {
+  const windows = cDriveChildren.find((entry) => entry.kind === "folder" && entry.name === "Windows");
+  const log = windows.children.find((entry) => entry.name === "clippy.log");
+  assert.ok(log && log.kind === "file");
+  assert.deepEqual(log.open, { type: "log" });
+  assert.equal(cDriveEntryPath(log), "/Windows/clippy.log");
+
+  for (const raw of [
+    null,
+    "",
+    "not json",
+    "[]",
+    "{}",
+    JSON.stringify({ version: 4 }),
+    JSON.stringify({ version: 4, notes: [] }),
+    JSON.stringify({ version: 4, notes: [["bad", "visit.firstTime", {}]] }),
+  ]) {
+    const storage = raw === null ? undefined : { getItem: () => raw };
+    withLocalStorage(storage, () => {
+      assert.equal(cDriveEntryVisible(log), false, String(raw));
+      assert.equal(cDriveEntryVisible(windows), true, String(raw));
+      assert.equal(findCDriveEntry("/Windows/clippy.log"), undefined, String(raw));
+      assert.equal(findCDriveEntry("/windows/CLIPPY.LOG"), undefined, String(raw));
+      assert.equal(cDriveEntryPath(log), "/Windows/clippy.log", String(raw));
+    });
+  }
+
+  const raw = JSON.stringify({ version: 4, notes: [[123, "visit.firstTime", {}]] });
+  withLocalStorage({ getItem: (key) => (key === "portfolio-clippy" ? raw : null) }, () => {
+    assert.equal(cDriveEntryVisible(log), true);
+    assert.equal(cDriveEntryVisible(windows), true);
+    const found = findCDriveEntry("/Windows/clippy.log");
+    assert.equal(found?.node, log);
+    assert.equal(found?.path, "/Windows/clippy.log");
+    assert.deepEqual(found?.node.open, { type: "log" });
+    assert.equal(findCDriveEntry("/windows/clippy.log")?.path, "/Windows/clippy.log");
+    assert.equal(cDriveEntryPath(log), "/Windows/clippy.log");
+  });
 });

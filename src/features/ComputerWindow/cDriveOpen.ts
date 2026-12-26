@@ -69,5 +69,12 @@ export function openCDriveFile(
         ),
       );
       return;
+    case "log":
+      addWindow(
+        openInNotepad(formatExplorerPath({ kind: "drive", drive: "C", path: entry.path }), {
+          clippyLog: true,
+        }),
+      );
+      return;
   }
 }

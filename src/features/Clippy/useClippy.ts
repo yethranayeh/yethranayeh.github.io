@@ -8,9 +8,6 @@ import i18next from "i18next";
 
 import { windows as windowDefinitions } from "@/config/windows";
 import type { WindowKey } from "@/config/windows";
-import deClippy from "@/i18n/de/clippy.json";
-import enClippy from "@/i18n/en/clippy.json";
-import trClippy from "@/i18n/tr/clippy.json";
 import { malwareAtom } from "@/features/Malware/state";
 import { poweredOffAtom } from "@/stores/power.atom";
 import { isScreensaverActiveAtom } from "@/stores/screensaver.atom";
@@ -23,20 +20,20 @@ import type { AppWindow } from "@/stores/window.atom";
 
 import type { Action, ClippyEvent, Facts, StorageLike } from "./brain";
 import { createBrain } from "./brain";
+import { CLIPPY_KEY, CLIPPY_SAVE_EVENT, notifyClippyMemoryChanged } from "./clippyMemory";
 import { describeCopy } from "./copied";
 import { clippyData, clippyNames } from "./data";
 import { hoverSeconds, iconHoverReport } from "./hand";
 import { lookAt } from "./idle";
 import type { Rect } from "./idle";
 import { LINES } from "./lines";
+import { CLIPPY_TEXTS } from "./logText";
 import type { Place } from "./place";
 import type { ClippyPlayer } from "./player";
 import { PRIORITY } from "./player";
-import { createWords, type ClippyTexts } from "./words";
+import { createWords } from "./words";
 
 type Lang = "en" | "de" | "tr";
-
-const CLIPPY_TEXTS: ClippyTexts = { en: enClippy, de: deClippy, tr: trClippy };
 
 function currentLanguage(): Lang {
   const raw = i18next.resolvedLanguage ?? i18next.language;
@@ -91,6 +88,10 @@ export function clippyWindowWhat(win: ClippyWindowInfo): string {
     if (src.startsWith("/pictures/logo/")) return "logos";
     if (src.startsWith("/pictures/old-websites/")) return "website";
     return win.id;
+  }
+  // Clippy's own log in Notepad is known as "log", before the read-only source check.
+  if (win.content === "notepad" && props?.clippyLog === true) {
+    return "log";
   }
   // A source file from drive D: opens read-only in Notepad, with the tree path ("/src/...").
   if (
@@ -174,10 +175,11 @@ export function useClippy({
       names: clippyNames,
       lang: currentLanguage,
     });
+    const storage = safeStorage();
     const brain = createBrain({
       now: () => Date.now(),
       random: Math.random,
-      storage: safeStorage(),
+      storage,
       data: clippyData,
       lines: LINES,
       words,
@@ -194,10 +196,32 @@ export function useClippy({
     let leaving = false;
     let stopped = false;
 
+    // The same-tab Notepad and Explorer listen to the memory event, so tell them when it changed.
+    function handleEvent(event: ClippyEvent): Action[] {
+      const before = storage.getItem(CLIPPY_KEY);
+      const todo = brain.handle(event);
+      if (storage.getItem(CLIPPY_KEY) !== before) notifyClippyMemoryChanged();
+      return todo;
+    }
+
+    function handleTick(): Action[] {
+      const before = storage.getItem(CLIPPY_KEY);
+      const todo = brain.tick();
+      if (storage.getItem(CLIPPY_KEY) !== before) notifyClippyMemoryChanged();
+      return todo;
+    }
+
     function tell(event: ClippyEvent) {
-      act(brain.handle(event));
+      act(handleEvent(event));
     }
     tellRef.current = tell;
+
+    const onNotesSaved = (event: Event) => {
+      const detail = (event as CustomEvent<{ text?: unknown; shown?: unknown }>).detail;
+      if (!detail || typeof detail.text !== "string" || typeof detail.shown !== "string") return;
+      tell({ type: "notes-saved", text: detail.text, shown: detail.shown });
+    };
+    window.addEventListener(CLIPPY_SAVE_EVENT, onNotesSaved);
 
     function act(todo: Action[]) {
       const player = playerRef.current;
@@ -259,7 +283,7 @@ export function useClippy({
           const mine = ++ride;
           const here = () => {
             if (mine !== ride) return;
-            const todoNow = brain.handle({ type: "here" });
+            const todoNow = handleEvent({ type: "here" });
             if (todoNow.length) act(todoNow);
             onHereRef?.current?.();
           };
@@ -386,12 +410,12 @@ export function useClippy({
     function leave() {
       if (left) return;
       left = true;
-      brain.handle({ type: "leave" });
+      handleEvent({ type: "leave" });
     }
 
     // --- Arrive, and the windows that were already there ---
     onPlaceRef?.current?.(brain.place() as Place | null);
-    act(brain.handle({ type: "arrive" }));
+    act(handleEvent({ type: "arrive" }));
     for (const win of store.get(windowsAtom)) {
       const what = clippyWindowWhat(win);
       tracked.set(win.id, what);
@@ -533,7 +557,7 @@ export function useClippy({
     document.addEventListener("visibilitychange", onVisibility);
 
     const onLanguage = () => {
-      const todo = brain.handle({ type: "language" });
+      const todo = handleEvent({ type: "language" });
       if (todo.length) act(todo);
       if (speaking) {
         const text = words.line(speaking.key, speaking.facts);
@@ -561,7 +585,7 @@ export function useClippy({
       const at = Date.now();
       if (at - lastMove < 1000) return;
       lastMove = at;
-      const todo = brain.handle({ type: "moved" });
+      const todo = handleEvent({ type: "moved" });
       if (todo.length) act(todo);
     };
     for (const type of MOVE_EVENTS) {
@@ -594,7 +618,7 @@ export function useClippy({
 
     const brainTimer = window.setInterval(() => {
       syncVideoBusy();
-      const todo = brain.tick();
+      const todo = handleTick();
       if (todo.length) act(todo);
     }, 250);
 
@@ -613,6 +637,7 @@ export function useClippy({
       i18next.off("languageChanged", onLanguage);
       darkQuery.removeEventListener("change", onSchemeChange);
       window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener(CLIPPY_SAVE_EVENT, onNotesSaved);
       for (const type of MOVE_EVENTS) {
         window.removeEventListener(type, onMove);
       }
