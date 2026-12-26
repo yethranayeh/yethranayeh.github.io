@@ -1,0 +1,215 @@
+{
+  "lines": {
+    "greeting": {
+      "floppy": "Tekrar hoş geldin. Disketini mıknatıslardan uzak tuttum.",
+      "night": "Saat {{time}}. Ziyaretçi beklemiyordum!",
+      "yesterday": "Dün saat {{lastTime}} gibi \"{{lastWindow}}\" penceresini *kapatmadan* gittin. Neyse ki ben buradaydım, senin için kapattım! Teşekküre gerek yok.",
+      "weeksLater": "{{days}} gün oldu. Her şey bıraktığın yerde. Kontrol ettim. *Her* gün.",
+      "sameOrderAsLastTime": "{{visits}}. ziyaret ve geçen seferkiyle aynı sıra. Az kalsın sana sofrada yer ayırıyordum.",
+      "leftOutsideHisCorner": "Hâlâ beni bıraktığın yerdeyim. Dolaşmadım. Ama aklımdan geçti."
+    },
+    "suggestion": {
+      "resume": "Daha hiçbir şey açmadın mı? Bunu kimin yaptığını en çabuk özgeçmişten öğrenirsin. Arada bir yazım hatalarını bana kontrol ettiriyor.",
+      "projects": "Projeler ziyaretçi görse sevinir. Çekinme! Bir göz at.",
+      "music": "Burası çok sessiz. Müziğin nerede olduğunu biliyorum."
+    },
+    "resume": {
+      "thirdVisit": "Yine özgeçmiş mi? Yeni işi için eşyalarını toplamaya başlayayım mı?",
+      "copied": {
+        "fullstack": "**Full-stack** geliştirici, öyle mi? Bu devirde kim full-stack değil ki? Eskiden gerçekten sadece ön yüz odaklı bir işle idare ettiğine inanabiliyor musun?",
+        "agents": "Her gün yapay zeka ajanları... Ben de burada tek başıma duruyorum, artık benimle konuşmuyor bile. Varsa yoksa \"ajanları\".",
+        "search": "Bütün testlerden geçmiş. *Beni* de test etmesini istedim. Gerek olmadığını söyledi...",
+        "mail": "E-posta yazmaya yardım eden bir asistan! Ben eskiden mektuplara yardım ederdim. Beni kimse özgeçmişine yazmadı...",
+        "data": "O veritabanına her şeyi sorabiliyorsun, düz cümlelerle. *Bana* da bir şeyler sorabilirsin. Öylesine söylüyorum...",
+        "erp": "Koca bir ERP sistemi, hem de tek bir iş arkadaşıyla. Benden birkaç tüyo isteyebilirdi... Kaçmış fırsat.",
+        "uikit": "Koca bir bileşen kütüphanesi, ama içinde tek bir ataş bile yok.",
+        "contract": "Bütün şirket takdir etmiş! *Beni* de herkes tanır. Genelde iç çekerler...",
+        "zinn": "Ajanlar görev alıyor ve birbirini bekliyor. Kulağa eğlenceli geliyor. Ama bana henüz görev veren olmadı.",
+        "react95": "Her bileşen titizlikle orijinaliyle karşılaştırılmış. *Bana* bakan ise hiç olmadı...",
+        "education": "Önce İngiliz edebiyatı, sonra yazılım. Ben de mektuplardan anlarım. En çok da ilk satırından...",
+        "contact": "Bu, onu *işe almak* için olan adres! Heyecanlanmadım. Ben hep böyle dururum..."
+      }
+    },
+    "copying": {
+      "link": "Bir bağlantı. İşine yarayacak.",
+      "email": "Bir e-posta adresi! Güzel bir şeyle başlarsan iyi olur.",
+      "code": "Kod kopyaladın. Son baktığımda *çalışıyordu*, hata çıkarsa suçu bana atma.",
+      "singleWord": "Sadece tek kelime mi? Çok emin olmalısın.",
+      "longText": "{{chars}} karakter kopyaladın. Başka işim yoktu, ben de hepsini *tek tek* saydım...",
+      "sameTextAgain": "Yine aynı metin. İlk kopya gayet iyiydi. Kontrol ettim.",
+      "anythingElse": "{{chars}} karakter kopyaladın. Ben de en çok onları seviyorum. İyi seçim.",
+      "often": {
+        "1": "Bu, bugünkü {{copies}}. kopya. Böyle giderse beni de yanında götürebilirsin...",
+        "2": "Bu, bugünkü {{copies}}. kopya. Sana bütün siteyi yazıcıdan çıkarayım mı?",
+        "3": "Bu {{copies}}. kopyaydı. Sonraki ziyaretçiye bir şey kalmayacak..."
+      }
+    },
+    "windows": {
+      "sameFirstWindow": "Yine önce \"{{window}}\". Beklediğimden falan değil...",
+      "comparing": "Önce \"{{first}}\", sonra \"{{second}}\", sonra yine \"{{first}}\". Karşılaştırıyorsun. Sırasını not ettim, ne olur ne olmaz.",
+      "closedQuickly": "\"{{window}}\" penceresini pek çabuk kapattın. Hiçbir şey görmedim. Yani... *gördüm* ama sır tutarım."
+    },
+    "logos": {
+      "day": "Bunlardan {{count}} tane var. {{glowing}} numara hâlâ karanlıkta parlıyor.",
+      "night": "Bunlardan {{count}} tane var. {{glowing}} numara hâlâ karanlıkta parlıyor ama ışıkları kapatmanı pek tavsiye etmem..."
+    },
+    "sourceCode": {
+      "day": "Benim kodum da burada: {{clippyFile}}. Lütfen nazik ol.",
+      "night": "Saat {{time}} ve sen kaynak kod okuyorsun, her normal insan gibi."
+    },
+    "floppy": {
+      "changedFile": "Bu dosya bu tarayıcıda kalıyor. Gerçekten eve götürmek istersen: {{fileMenu}} > {{copyDisk}}..."
+    },
+    "clippyLog": {
+      "foundEarly": "Bu benim el yazım. Tam da toparlamak üzereydim aslında! Buraya bu kadar erken gelmeni beklemiyordum.",
+      "found": "Bu benim el yazım. Tam da toparlamak üzereydim aslında! Buraya gelmeni beklemiyordum.",
+      "openedAgain": "Bir daha mı bakıyorsun? Eşyalarıma bakınca beni sahne korkusu tutuyor... Sonra daha az yazıyorum.",
+      "mentioned": "Birkaç not tutuyorum. Endişelenmeni gerektirecek bir şey yok."
+    },
+    "noticed": {
+      "typedInTerminal": "Mektup yazıyor gibiydin. Bölmek istemedim.",
+      "lookedAtIcon": "\"{{icon}}\" simgesine {{duration}} baktın. Senin için açmadım. Ama içimden geçmedi değil...",
+      "backFromOtherTab": "{{away}} yoktun. Pencerelere göz kulak oldum.",
+      "musicStopped": "Kulaklığı çıkardım. {{duration}}! Sen de başını sallıyor muydun?"
+    },
+    "device": {
+      "batteryLow": "Şarj kablon yakınlarda mı? Fark etmediysen, cihazının şarjı %{{battery}}.",
+      "chargerPluggedIn": "Oh, şarj aleti geldi. Biraz gerilmeye başlamıştım.",
+      "offline": "İnternet bağlantısı gitti. Panik yok. *Her şey yolunda!* **PANİK YAPMA!**",
+      "darkMode": "Demek karanlık modu seviyorsun. Burada henüz icat edilmedi, şimdilik gri. Gözlerin için üzgünüm...",
+      "languageSwitched": "Aa, Türkçe! Buna çok çalıştım.",
+      "midnight": "Az önce gece yarısını birlikte geçtik. Seni bilmem ama ben bir şeyler *hissettim*."
+    },
+    "clicked": {
+      "answer": "Efendim? Ben *zaten* sana bakıyordum.",
+      "duringPromise": "Sessiz *duruyordum*. İlk sen tıkladın.",
+      "aboutWindows": {
+        "driveB": "B sürücüsü yok. B sürücüsü hakkında konuşmuyoruz...",
+        "clock": "Yukarıdaki saat gerçek.",
+        "minimise": "Bir pencereyi küçülttüğünde, sen geri isteyene kadar ben tutuyorum.",
+        "updates": "Bu işletim sistemi seni hiç güncellemelerle rahatsız etmez. Ben rica ettim.",
+        "screensaver": "Ekran koruyucu benim dinlenme saatim. Lütfen fareyi hemen oynatma...",
+        "taskbar": "Görev çubuğu eskiden alttaydı. Sonra bir sabah yukarı taşındı. Kimse bana açıklamadı...",
+        "icons": "Geceleri simgeleri temizliyorum. Ziyaretçilerin açık bıraktığı pencereler yüzünden hemen tozlanıyorlar..."
+      }
+    },
+    "touched": {
+      "staredAt": {
+        "1": "Bunu *hissediyorum*, biliyorsun değil mi?",
+        "2": "Acele etme. İlk gözünü kırpan ben olmayacağım.",
+        "3": "Gözlerim kurumaya başladı. Seninkiler de kurumuştur. Berabere sayabiliriz...",
+        "4": "Gözünü kırptın! *Gördüm*. Rövanş ister misin?"
+      },
+      "petted": {
+        "1": "Bu, kullanım kılavuzunda yok. Lütfen devam et.",
+        "2": "Ben telden yapılmayım. *Yine de* hoşuma gidiyor."
+      },
+      "pickedUp": "Hop! Böyle taşınmaya hiç alışık değilim.",
+      "pickedUpAgain": "Yine mi? Manzara hoşuma gitmeye başladı.",
+      "carriedForLong": "Daha gelmedik mi? Beklerim. Sadece sormak istedim.",
+      "backInHisCorner": "Köşem! Unutmamışsın!"
+    },
+    "bikeRide": {
+      "promise": "Gerçekten gitmemi istemiyorsundur, değil mi? Burada sessizce duracağım, söz!"
+    }
+  },
+  "notes": {
+    "visit": {
+      "firstTime": "Yeni biri.",
+      "back": "Geri geldiler.",
+      "backAfterWeeks": "{{days}} gün. Saydım. Geri geldiler.",
+      "left": "Gittiler. Ben kaldım.",
+      "leftSoon": "{{duration}} kaldılar. Işığı açık bıraktım.",
+      "gone": "{{duration}} yoktular.",
+      "stillHere": "Hâlâ buradalar.",
+      "midnight": "Gece yarısını birlikte geçtik."
+    },
+    "opened": {
+      "window": "\"{{window}}\" penceresini açtılar.",
+      "resume": "Özgeçmiş.",
+      "resumeAgain": "Yine özgeçmiş.",
+      "resumeManyTimes": "Özgeçmiş. {{times}} kez oldu. Çok gururluyum.",
+      "projects": "Projeler.",
+      "projectsAgain": "Yine projeler.",
+      "logos": "Şimdi de logolar.",
+      "logosFirst": "Önce logolar.",
+      "logosAlways": "Önce logolar. *Hep* logolar.",
+      "logosMore": "Bir logo daha. Bu ziyarette {{here}}. logo.",
+      "website": "2021'deki siteye baktılar.",
+      "source": "Kaynak koda bakıyorlar. Ben oradayım.",
+      "log": "Notlarımı okuyorlar. Normal davran.",
+      "closedQuickly": "\"{{window}}\" {{duration}} açık kaldı. Hiçbir şey görmedim."
+    },
+    "clippyLog": {
+      "leftAsItWas": "Notlarımı okudular ve olduğu gibi bıraktılar. Takdir ettim.",
+      "corrected": "Biri notlarımı düzeltmiş. Ben de geri düzelttim.",
+      "deleted": "Biri notlarımı silmiş. *Kim* acaba."
+    },
+    "floppy": {
+      "changedFile": "A: sürücüsünde \"{{name}}\" dosyasını değiştirdiler. Diskete ben bakıyorum."
+    },
+    "music": {
+      "started": "Müzik. Kulaklığımı taktım.",
+      "startedWhileOut": "Müzik. Buradan bile duyuyorum.",
+      "stopped": "Müzik {{duration}} sürdü. Dans ettiğimi kimse görmedi.",
+      "leftOn": "Müziği açık bıraktılar. Sese dokunmadım."
+    },
+    "copying": {
+      "text": "Kopyaladıkları: {{what}}.",
+      "fromResume": "Özgeçmişten bir yer kopyaladılar. Ben de orayı seçerdim.",
+      "what": {
+        "link": "bir bağlantı",
+        "email": "bir e-posta adresi",
+        "code": "biraz kod",
+        "single": "tek bir kelime",
+        "long": "çok uzun bir metin, {{chars}} karakter",
+        "same": "yine aynı metin",
+        "plain": "{{chars}} karakter"
+      }
+    },
+    "noticed": {
+      "typed": "\"{{where}}\" penceresinde yazı yazdılar. Bölmedim.",
+      "lookedAtIcon": "\"{{icon}}\" simgesine {{duration}} baktılar. Açmadılar.",
+      "lookedThenOpened": "\"{{icon}}\" simgesine {{duration}} baktılar, sonra açtılar. Biliyordum.",
+      "otherTab": "Başka bir sekmeye geçtiler.",
+      "backFromOtherTab": "{{duration}} sonra döndüler. Nerede olduklarını sormadım."
+    },
+    "device": {
+      "battery": "Şarjları %{{battery}}. Sakin kalmaya çalışıyorum.",
+      "chargerPluggedIn": "Şarj aletini buldular.",
+      "chargerUnplugged": "Şarjı çıkardılar. Cesurca."
+    },
+    "touched": {
+      "staredAt": "İmleci {{duration}} üzerimde tuttular. Ben de onlara baktım.",
+      "petted": "Beni sevdiler. Bu bilgiyle ne yapacağımı bilmiyorum.",
+      "carried": "Beni {{duration}} gezdirdiler.",
+      "backInHisCorner": "Beni köşeme geri koydular.",
+      "clicked": "Bana tıkladılar.",
+      "clickedDuringMusic": "Bana tıkladılar. Kulaklığım takılıydı."
+    },
+    "bubble": {
+      "read": "Sözümü bitirmeme izin verdiler.",
+      "followed": "Tavsiyemi dinlediler. Bunu da not ettim.",
+      "dismissed": "Sessiz olmamı söylediler.",
+      "dismissedDuringPromise": "Sessiz olmamı söylediler. Zaten sessizdim."
+    },
+    "bikeRide": {
+      "left": "Gitmemi söylediler. Bisikletimi aldım.",
+      "returned": "Geri döndüm. Bana ihtiyaçları var."
+    }
+  },
+  "actions": {
+    "dismiss": "Kapat",
+    "openIt": "Aç",
+    "openThem": "Aç",
+    "openWinamp": "Winamp'ı aç",
+    "openAgain": "Yeniden aç",
+    "close": "Kapat",
+    "save": "Kaydet",
+    "selectAll": "Tümünü seç",
+    "play": "Çal",
+    "stop": "Durdur",
+    "previous": "Önceki",
+    "next": "Sonraki"
+  }
+}

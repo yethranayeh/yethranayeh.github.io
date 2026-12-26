@@ -16,7 +16,7 @@ npm run lint:fix            # oxlint with auto-fix
 npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs, tests/explorer-c-drive.test.mjs)
-npm run test:clippy         # Node tests for the Clippy player (tests/clippy-*.test.mjs)
+npm run test:clippy         # Node tests for Clippy: player, signs of life, brain and wording (tests/clippy-*.test.mjs)
 npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
@@ -121,17 +121,53 @@ and Facts live in `ProjectPageData`. Their pictures are in `public/projects/`; `
 Zinn's. The desktop's Projects icon opens the Explorer folder window (window id `projects`, content `computer`
 at `C:\My Documents\Projects`), and the terminal's `open projects` opens the same window.
 
-Window ids are matched in other places (Clippy tips, the terminal's `open` command), so do not rename them.
+Window ids are matched in other places (Clippy's lines, the terminal's `open` command), so do not rename them.
 
 ### Clippy
 
-Clippy lives in `src/features/Clippy`: `Clippy.tsx` and `ClippyBubble.tsx`; `player.ts` is a typed port of the
-tested prototype player and `frameData.ts` holds the frame data from clippy.js. The 39 animation sheets are in
-`public/clippy/` (124x93 canvas, hard pixels), loaded only when needed and used only by `Clippy.tsx`. The rest
-pose shows from the start, and animations start and end in it. With `prefers-reduced-motion` it shows still poses
-only (no idle, no ride). `idle.ts` holds the signs-of-life timing settings and choices, testable without the DOM.
-The container keeps `data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect
-leave him alone. License: `src/features/Clippy/LICENSE.clippy-js`.
+Clippy lives in `src/features/Clippy`. `Clippy.tsx` shows him, `ClippyBubble.tsx` his speech bubble: `*word*`
+becomes an italic `em` and `**WORD**` a bold `strong` (never HTML injection), screen readers get the text without asterisks, the bubble is
+`role="status"` with `aria-live="polite"` and never takes focus, hovering pauses its reading-time timeout (which
+counts as read), and its follow and dismiss buttons are labelled from the `clippy` namespace's `actions` group.
+`player.ts` is a typed port of the tested prototype player and `frameData.ts` holds the frame data from
+clippy.js. The 39 animation sheets are in `public/clippy/` (124x93 canvas, hard pixels), loaded only when needed
+and used only by `Clippy.tsx`. The rest pose shows from the start, and animations start and end in it. With
+`prefers-reduced-motion` it shows still poses only (no idle, no ride). The container keeps
+`data-desktop-dance-protect` so DesktopDance and the ILOVEYOU effect leave him alone. License:
+`src/features/Clippy/LICENSE.clippy-js`.
+
+`useClippy.ts` is the one connector between the site and his brain: it tells the brain about windows opened,
+closed and on top (`src/stores/window.atom.ts`; the Internet Explorer window that opens by itself on a first visit
+counts as automatic, not as the visitor's doing), pictures from `C:\My Documents\Pictures\Logo` and
+`Old websites` (`logos`, `website`), read-only D: source files in Notepad (`source`), clicks on him, typing
+(which keeps him quiet), visibility, pointer movement and time, language, dark mode, the screensaver, a playing
+video, ILOVEYOU and shut down. He is silent while a video, the screensaver or ILOVEYOU run and on the login
+screen. It answers the brain's actions on `player.ts`: say, hush, gesture, glance, write, sleep, wake, ride-in,
+ride-out and headphones.
+
+The pure-TypeScript modules take no page code and are testable without the DOM:
+
+- `brain.ts`: a port of the tested prototype's brain.js. It decides which line he says when, with a memory model
+  that keeps a visitor belief; `CHATTINESS = 0.5` at the top is the one setting to change. Memory lives in
+  localStorage under `portfolio-clippy`, capped at 50 KB and re-read before every change so several tabs share
+  it; nothing is sent anywhere, and if storage is blocked or full he works without memory.
+- `lines.ts`: all lines, with when each may be said, what it is worth, its animation and its follow buttons.
+- `words.ts`: turns a line key and facts into text, formatting numbers, durations and dates with `Intl`, and
+  `splitEmphasis` for `*word*` and `**WORD**`.
+- `copied.ts`: classifies copied text (email, link, code...) and keeps nothing.
+- `place.ts`: a free place for him and where to look.
+- `data.ts`: facts from drive C: (the logo count and the "08-depth" position), with names from the i18n title keys.
+- `idle.ts`: the signs-of-life timing settings and choices, not the prototype's timings.
+
+Everything Clippy says (`lines`) or writes (`notes`) and his buttons (`actions`) are in the `clippy` namespace
+(`src/i18n/{en,de,tr}/clippy.json`), nested by subject, so that the path tells when a text is used:
+`resume.thirdVisit`, `copying.singleWord`, `touched.staredAt.2`. A line in `lines.ts` names its path in `key`; put a new
+text into the group it belongs to. The owner writes the wording: never reword a text, add variants beside it and
+name them in the report. The texts under `lines.resume.copied` joke about what the resume says (sibling checkout
+`../resume`), so they go stale when its content changes. Texts may stress a word as `*word*` or shout it as
+`**WORD**`: the bubble shows italics and bold, `clippy.log` plain text keeps the asterisks, and a sentence ending in a text smiley takes no full
+stop after it. The files also hold lines for later Clippy tasks, so unused keys there are on purpose. Tests read
+expected wording from these files and never repeat a sentence of his.
 
 ### Routing
 
@@ -151,9 +187,9 @@ are in `proofs/` and `tools/zinn-release/`.
 
 ### i18n
 
-Languages `en`, `de`, `tr`; namespaces `general` (the default), `menu` and `content`, in
+Languages `en`, `de`, `tr`; namespaces `general` (the default), `menu`, `content` and `clippy`, in
 `src/i18n/{lang}/{namespace}.json` (setup in `src/i18n/config.ts`). A key outside `general` needs its
-namespace prefix, for example `menu:window.resume`. Add every new key to all three languages.
+namespace prefix, for example `menu:window.resume`. Keys are nested objects in every namespace. Add every new key to all three languages.
 
 ### Styling
 

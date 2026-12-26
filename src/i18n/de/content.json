@@ -158,41 +158,7 @@
     "trackCount_other": "{{count}} Titel"
   },
   "clippy": {
-    "action": {
-      "doubleClick": "Doppelklicken Sie",
-      "tap": "Tippen Sie"
-    },
-    "actions": {
-      "openResume": "Lebenslauf öffnen",
-      "showHelp": "Hilfe anzeigen",
-      "viewTechStack": "Tech-Stack ansehen"
-    },
-    "canvasLabel": "Microsoft Clippy Animation",
-    "dismiss": "Schließen",
-    "facts": [
-      "Wusstest du? Dieses Portfolio ist mit React, TypeScript und viel Nostalgie gebaut!",
-      "Ich bin nach Microsofts umstrittenster Büroklammer benannt.",
-      "Ich fahre seit dem ersten Tag mit meinem Fahrrad auf diesem Desktop herum.",
-      "Das Windows 95 Startmenü sollte fast 'Systemmenü' heißen.",
-      "Clippy wurde in Office 97 eingeführt und in Office 2007 entfernt. Er hatte einen guten Lauf.",
-      "Diese Seite nutzt Jotai für das State-Management — wie Reacts useState, aber auf Steroiden.",
-      "Das originale Windows 95 benötigte 4MB RAM. Dieses Portfolio verbraucht wahrscheinlich mehr nur für den Ladebildschirm.",
-      "Ich habe eigentlich keine Gefühle, aber ich habe 43 verschiedene Animationen."
-    ],
-    "greeting": "Hallo, ich bin Clippy!",
-    "milestones": {
-      "click5": "Wow, du klickst mich wirklich gerne!",
-      "click10": "Okay, du hast dir etwas Besonderes verdient...",
-      "click10Action": "Tech-Stack ansehen",
-      "click11Plus": "Immer noch dabei? Ich respektiere das."
-    },
-    "tips": {
-      "firstVisit": "Willkommen! {{action}} auf ein Symbol auf dem Desktop, um zu beginnen.",
-      "helpOpen": "Wenn Sie Feedback haben oder einen Fehler finden, lassen Sie es mich wissen! Ihr Input ist wertvoll.",
-      "idle": "Brauchen Sie Hilfe? Klicken Sie auf das Startmenü für Navigationstipps und Tastenkombinationen.",
-      "noWindows": "Nichts geöffnet? Schauen Sie sich meinen Lebenslauf oder meine Projekte an!",
-      "resumeOpen": "Sie lesen meinen Lebenslauf. Möchten Sie mehr über meine Erfahrung erfahren?"
-    }
+    "canvasLabel": "Microsoft Clippy Animation"
   },
   "shades-of-space": "Shades of Space ist eine Webseite, die Farbpaletten aus dem NASA Astronomy Picture of the Day mit node-vibrant generiert. Das Astronomiebild ändert sich täglich und jeden Tag wird eine neue Farbpalette aus dem bereitgestellten Bild erstellt. Ältere Daten können durchsucht und Paletten als CSS, Tailwind, JSON oder Figma exportiert werden.",
   "error": {

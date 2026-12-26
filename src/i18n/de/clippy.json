@@ -1,0 +1,215 @@
+{
+  "lines": {
+    "greeting": {
+      "floppy": "Willkommen zurück. Ich habe deine Diskette von Magneten ferngehalten.",
+      "night": "Es ist {{time}} Uhr. Mit Besuch habe ich nicht mehr gerechnet!",
+      "yesterday": "Gestern bist du um {{lastTime}} gegangen, *ohne* „{{lastWindow}}“ zu schließen. Gut, dass ich da war und es für dich zugemacht habe! Du musst mir nicht danken.",
+      "weeksLater": "Es sind {{days}} Tage vergangen. Alles ist noch da, wo du es gelassen hast. Ich habe nachgesehen. *Jeden* Tag.",
+      "sameOrderAsLastTime": "Besuch Nummer {{visits}}, und dieselbe Reihenfolge wie letztes Mal. Ich hätte fast schon für dich gedeckt.",
+      "leftOutsideHisCorner": "Immer noch da, wo du mich gelassen hast. Ich bin nicht weggelaufen. Überlegt habe ich es mir schon."
+    },
+    "suggestion": {
+      "resume": "Noch nichts geöffnet? Der Lebenslauf verrät am schnellsten, wer das hier gebaut hat. Ab und zu muss ich ihn Korrektur lesen.",
+      "projects": "Die Projekte würden sich über Besuch freuen. Nur keine Scheu! Sieh sie dir ruhig an.",
+      "music": "Ganz schön still hier. Ich weiß, wo die Musik ist."
+    },
+    "resume": {
+      "thirdVisit": "Wieder der Lebenslauf? Soll ich schon mal seine Sachen für den neuen Job packen?",
+      "copied": {
+        "fullstack": "**Full-Stack**-Entwickler, soso. Wer ist heutzutage nicht Full-Stack? Kannst du glauben, dass er früher tatsächlich mit einer reinen Frontend-Stelle ausgekommen ist?",
+        "agents": "Jeden Tag KI-Agenten... Und ich sitze hier ganz allein, mit mir redet er gar nicht mehr. Es geht nur noch um „seine Agenten“.",
+        "search": "Jeder einzelne Test bestanden. Ich wollte *auch* getestet werden. Er meinte, das sei nicht nötig...",
+        "mail": "Ein Assistent, der beim E-Mail-Schreiben hilft! Ich habe früher bei Briefen geholfen. In einem Lebenslauf stand ich nie...",
+        "data": "Diese Datenbank kann man einfach alles fragen. *Mich* kann man auch Sachen fragen. Ich sag ja nur...",
+        "erp": "Ein ganzes ERP-System, mit nur einem Kollegen. Er hätte mich ja um ein paar Tipps bitten können... Verpasste Chance.",
+        "uikit": "Eine ganze Komponentenbibliothek, und keine einzige Büroklammer darin.",
+        "contract": "Im ganzen Unternehmen anerkannt! *Mich* erkennt man auch überall. Meistens wird dabei geseufzt...",
+        "zinn": "Agenten übernehmen Aufgaben und warten aufeinander. Klingt nach Spaß. Mir hat allerdings noch niemand eine Aufgabe gegeben.",
+        "react95": "Jede Komponente wurde akribisch mit dem Original verglichen. Nach *mir* hat noch nie jemand geschaut...",
+        "education": "Erst Englische Literatur, dann Entwickler. Mit Briefen kenne ich mich auch aus. Vor allem mit dem Anfang...",
+        "contact": "Das ist die Adresse, um ihn *einzustellen*! Ich bin gar nicht aufgeregt. Ich stehe immer so da..."
+      }
+    },
+    "copying": {
+      "link": "Ein Link. Der wird sich noch als nützlich erweisen.",
+      "email": "Eine E-Mail-Adresse! Fang am besten mit etwas Nettem an.",
+      "code": "Du hast Code kopiert. Als ich zuletzt nachgesehen habe, *lief* er noch, also gib nicht mir die Schuld, wenn du Bugs hast.",
+      "singleWord": "Nur das eine Wort? Da musst du dir ja sehr sicher gewesen sein.",
+      "longText": "Das waren {{chars}} Zeichen. Ich hatte sonst nichts vor, also habe ich tatsächlich *jedes einzelne* gezählt...",
+      "sameTextAgain": "Noch mal derselbe Text. Die erste Kopie war in Ordnung. Ich habe nachgesehen.",
+      "anythingElse": "Du hast {{chars}} Zeichen kopiert. Genau die mag ich auch besonders. Gute Wahl.",
+      "often": {
+        "1": "Das war heute schon Nummer {{copies}}. Wenn das so weitergeht, kannst du mich auch gleich mitnehmen...",
+        "2": "Nummer {{copies}} heute. Soll ich dir gleich die ganze Website ausdrucken?",
+        "3": "Das war Nummer {{copies}}. Für den nächsten Besucher bleibt ja nichts mehr übrig..."
+      }
+    },
+    "windows": {
+      "sameFirstWindow": "Wieder „{{window}}“ zuerst. Nicht, dass ich darauf gewartet hätte oder so...",
+      "comparing": "„{{first}}“, dann „{{second}}“, dann wieder „{{first}}“. Du vergleichst. Ich habe mir die Reihenfolge gemerkt, nur für den Fall.",
+      "closedQuickly": "„{{window}}“ hast du aber schnell geschlossen. Ich habe nichts gesehen. Na ja... *gesehen* schon, aber ich kann schweigen."
+    },
+    "logos": {
+      "day": "Davon gibt es {{count}}. Nummer {{glowing}} leuchtet immer noch im Dunkeln.",
+      "night": "Davon gibt es {{count}}. Nummer {{glowing}} leuchtet immer noch im Dunkeln, aber ich würde dir davon abraten, das Licht auszumachen..."
+    },
+    "sourceCode": {
+      "day": "Mein eigener Code ist hier auch drin: {{clippyFile}}. Bitte sei vorsichtig mit mir.",
+      "night": "Es ist {{time}} Uhr und du liest Quellcode, wie man das eben so macht."
+    },
+    "floppy": {
+      "changedFile": "Das bleibt in diesem Browser. {{fileMenu}} > {{copyDisk}}..., falls du es wirklich mit nach Hause nehmen willst."
+    },
+    "clippyLog": {
+      "foundEarly": "Das ist meine Handschrift. Ich wollte gerade aufräumen, ehrlich! Ich habe dich hier noch gar nicht so früh erwartet.",
+      "found": "Das ist meine Handschrift. Ich wollte gerade aufräumen, ehrlich! Ich habe dich hier gar nicht erwartet.",
+      "openedAgain": "Noch ein Blick? Ich bekomme Lampenfieber, wenn du dir meine Sachen ansiehst... Dann schreibe ich weniger.",
+      "mentioned": "Ich mache mir ein paar Notizen. Nichts, worüber du dir Sorgen machen musst."
+    },
+    "noticed": {
+      "typedInTerminal": "Es sah aus, als würdest du einen Brief schreiben. Ich wollte nicht stören.",
+      "lookedAtIcon": "Du hast dir „{{icon}}“ angesehen: {{duration}}. Ich habe es nicht für dich geöffnet. Obwohl ich gern wollte...",
+      "backFromOtherTab": "Du warst {{away}} weg. Ich habe auf die Fenster aufgepasst.",
+      "musicStopped": "Kopfhörer ab. {{duration}}! Hast du auch mitgewippt?"
+    },
+    "device": {
+      "batteryLow": "Hast du das Ladekabel in der Nähe? Dein Gerät ist bei {{battery}} %, falls du es noch nicht bemerkt hast.",
+      "chargerPluggedIn": "Ah gut, das Ladekabel. Ich wurde schon ein bisschen nervös.",
+      "offline": "Die Internetverbindung ist weg. Keine Panik. *Alles ist gut!* **KEINE PANIK!**",
+      "darkMode": "Du magst also den Dunkelmodus. Den hat hier noch niemand erfunden, deshalb bleibt es erst mal grau. Tut mir leid für deine Augen...",
+      "languageSwitched": "Ah, Deutsch! Das habe ich viel geübt.",
+      "midnight": "Wir haben gerade zusammen Mitternacht erlebt. Ich weiß ja nicht, wie es dir geht, aber ich habe etwas *gespürt*."
+    },
+    "clicked": {
+      "answer": "Ja? Ich habe dich *schon* angesehen.",
+      "duringPromise": "Ich *war* ganz still. Du hast zuerst geklickt.",
+      "aboutWindows": {
+        "driveB": "Es gibt kein Laufwerk B. Über Laufwerk B reden wir hier nicht...",
+        "clock": "Die Uhr da oben ist echt.",
+        "minimise": "Wenn du ein Fenster minimierst, halte ich es fest, bis du es wieder brauchst.",
+        "updates": "Dieses Betriebssystem nervt dich nie mit Systemupdates. Ich habe es darum gebeten.",
+        "screensaver": "Der Bildschirmschoner ist mein Feierabend. Bitte beweg die Maus nicht zu früh...",
+        "taskbar": "Die Taskleiste war früher unten. Eines Morgens ist sie dann nach oben gezogen. Erklärt hat mir das nie jemand...",
+        "icons": "Nachts putze ich die Symbole. Bei all den Fenstern, die die Besucher offen lassen, setzen sie schnell Staub an..."
+      }
+    },
+    "touched": {
+      "staredAt": {
+        "1": "Das *spüre* ich, weißt du.",
+        "2": "Lass dir Zeit. Ich blinzle nicht zuerst.",
+        "3": "Meine Augen werden trocken. Deine bestimmt auch. Einigen wir uns auf Unentschieden...",
+        "4": "Du hast geblinzelt! Ich habe es *gesehen*. Revanche?"
+      },
+      "petted": {
+        "1": "Das steht nicht im Handbuch. Bitte weitermachen.",
+        "2": "Ich bin aus Draht. Schön ist es *trotzdem*."
+      },
+      "pickedUp": "Huch! Ich bin es gar nicht gewohnt, so herumgetragen zu werden.",
+      "pickedUpAgain": "Schon wieder? Langsam gefällt mir die Aussicht.",
+      "carriedForLong": "Sind wir bald da? Ich kann warten. Ich wollte nur fragen.",
+      "backInHisCorner": "Meine Ecke! Du hast daran gedacht!"
+    },
+    "bikeRide": {
+      "promise": "Du willst mich doch nicht wirklich loswerden, oder? Ich bleibe einfach hier und bin still, versprochen!"
+    }
+  },
+  "notes": {
+    "visit": {
+      "firstTime": "Besuch! Jemand Neues.",
+      "back": "Mein Besuch ist wieder da.",
+      "backAfterWeeks": "{{days}} Tage. Ich habe gezählt. Mein Besuch ist wieder da.",
+      "left": "Mein Besuch ist gegangen. Ich bin geblieben.",
+      "leftSoon": "Mein Besuch blieb nur kurz: {{duration}}. Ich habe das Licht angelassen.",
+      "gone": "Mein Besuch war weg: {{duration}}.",
+      "stillHere": "Mein Besuch ist immer noch da.",
+      "midnight": "Wir haben zusammen Mitternacht erlebt."
+    },
+    "opened": {
+      "window": "Mein Besuch hat „{{window}}“ geöffnet.",
+      "resume": "Der Lebenslauf.",
+      "resumeAgain": "Wieder der Lebenslauf.",
+      "resumeManyTimes": "Der Lebenslauf. Schon {{times}}-mal. Ich bin so stolz.",
+      "projects": "Die Projekte.",
+      "projectsAgain": "Wieder die Projekte.",
+      "logos": "Jetzt die Logos.",
+      "logosFirst": "Zuerst die Logos.",
+      "logosAlways": "Zuerst die Logos. *Immer* die Logos.",
+      "logosMore": "Noch ein Logo. Das ist Nummer {{here}} bei diesem Besuch.",
+      "website": "Mein Besuch hat die Website von 2021 angesehen.",
+      "source": "Mein Besuch sieht sich den Quellcode an. Da bin ich drin.",
+      "log": "Mein Besuch liest meine Notizen. Ganz normal verhalten.",
+      "closedQuickly": "„{{window}}“ war nach {{duration}} wieder zu. Ich habe nichts gesehen."
+    },
+    "clippyLog": {
+      "leftAsItWas": "Mein Besuch hat meine Notizen gelesen und alles so gelassen. Das weiß ich zu schätzen.",
+      "corrected": "Jemand hat meine Notizen korrigiert. Ich habe sie zurückkorrigiert.",
+      "deleted": "Jemand hat meine Notizen gelöscht. *Wer* das wohl war."
+    },
+    "floppy": {
+      "changedFile": "Mein Besuch hat „{{name}}“ auf A: geändert. Ich passe auf die Diskette auf."
+    },
+    "music": {
+      "started": "Musik. Ich habe die Kopfhörer aufgesetzt.",
+      "startedWhileOut": "Musik. Ich höre sie bis hier draußen.",
+      "stopped": "Die Musik war nach {{duration}} vorbei. Niemand hat mich tanzen sehen.",
+      "leftOn": "Die Musik läuft noch, aber mein Besuch ist weg. Ich habe nichts leiser gemacht."
+    },
+    "copying": {
+      "text": "Kopiert: {{what}}.",
+      "fromResume": "Mein Besuch hat etwas aus dem Lebenslauf kopiert. Die Stelle hätte ich auch genommen.",
+      "what": {
+        "link": "ein Link",
+        "email": "eine E-Mail-Adresse",
+        "code": "etwas Code",
+        "single": "ein einziges Wort",
+        "long": "ein sehr langer Text, {{chars}} Zeichen",
+        "same": "noch mal derselbe Text",
+        "plain": "{{chars}} Zeichen"
+      }
+    },
+    "noticed": {
+      "typed": "Mein Besuch hat in „{{where}}“ getippt. Ich habe nicht gestört.",
+      "lookedAtIcon": "Mein Besuch hat „{{icon}}“ angesehen, {{duration}} lang. Geöffnet hat er es nicht.",
+      "lookedThenOpened": "Mein Besuch hat „{{icon}}“ angesehen, {{duration}} lang, und dann geöffnet. Ich wusste es.",
+      "otherTab": "Mein Besuch ist in einen anderen Tab gegangen.",
+      "backFromOtherTab": "Nach {{duration}} war mein Besuch zurück. Ich habe nicht gefragt, wo er war."
+    },
+    "device": {
+      "battery": "Der Akku ist bei {{battery}} %. Ich versuche, ruhig zu bleiben.",
+      "chargerPluggedIn": "Mein Besuch hat das Ladekabel gefunden.",
+      "chargerUnplugged": "Mein Besuch hat das Ladekabel gezogen. Mutig."
+    },
+    "touched": {
+      "staredAt": "Der Mauszeiger lag auf mir, {{duration}} lang. Ich habe zurückgeschaut.",
+      "petted": "Mein Besuch hat mich gestreichelt. Ich weiß nicht, was ich mit dieser Information anfangen soll.",
+      "carried": "Mein Besuch hat mich herumgetragen, {{duration}} lang.",
+      "backInHisCorner": "Mein Besuch hat mich in meine Ecke zurückgebracht.",
+      "clicked": "Mein Besuch hat mich angeklickt.",
+      "clickedDuringMusic": "Mein Besuch hat mich angeklickt. Ich hatte Kopfhörer auf."
+    },
+    "bubble": {
+      "read": "Mein Besuch hat mich ausreden lassen.",
+      "followed": "Mein Besuch hat auf mich gehört. Das habe ich mir auch notiert.",
+      "dismissed": "Mein Besuch hat gesagt, ich soll still sein.",
+      "dismissedDuringPromise": "Mein Besuch hat gesagt, ich soll still sein. War ich doch schon."
+    },
+    "bikeRide": {
+      "left": "Mein Besuch hat mich weggeschickt. Ich habe das Rad genommen.",
+      "returned": "Ich bin zurück. Mein Besuch braucht mich."
+    }
+  },
+  "actions": {
+    "dismiss": "Schließen",
+    "openIt": "Öffnen",
+    "openThem": "Öffnen",
+    "openWinamp": "Winamp öffnen",
+    "openAgain": "Wieder öffnen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "selectAll": "Alles markieren",
+    "play": "Abspielen",
+    "stop": "Stopp",
+    "previous": "Zurück",
+    "next": "Weiter"
+  }
+}

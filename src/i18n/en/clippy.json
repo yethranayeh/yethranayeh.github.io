@@ -1,0 +1,215 @@
+{
+  "lines": {
+    "greeting": {
+      "floppy": "Welcome back. I kept your floppy away from magnets.",
+      "night": "It is {{time}}. I wasn't expecting any visitors!",
+      "yesterday": "Yesterday you left at {{lastTime}} *without* closing \"{{lastWindow}}\". Good thing I was here to close it for you! No need to thank me.",
+      "weeksLater": "It has been {{days}} days. Everything is where you left it. I checked. *Every* day.",
+      "sameOrderAsLastTime": "Visit number {{visits}}, and the same order as last time. I nearly set a place for you.",
+      "leftOutsideHisCorner": "Still where you left me. I did not wander. I thought about it, though."
+    },
+    "suggestion": {
+      "resume": "Nothing opened yet? The resume is the shortest way to find out who made this. He makes me proofread it now and then.",
+      "projects": "The projects would appreciate the company of visitors. Don't be shy! Have a look.",
+      "music": "It is very quiet in here. I know where the music is."
+    },
+    "resume": {
+      "thirdVisit": "The resume, again? Should I start packing his things for the new job?",
+      "copied": {
+        "fullstack": "**Full-stack** developer, huh? Who isn't fullstack these days? Can you believe he used to actually get by with a frontend focused role?",
+        "agents": "AI agents, every day... And here I am all by myself, he doesn't even talk to me anymore. It's all about \"his agents\" nowadays.",
+        "search": "Every single test passed. I asked him to test *me* too. He said that wouldn't be necessary...",
+        "mail": "An assistant that helps people write e-mails! I used to help with letters. Nobody ever put me on a resume...",
+        "data": "You can ask that database anything, in plain words. You can ask *me* things too. I'm just saying...",
+        "erp": "A whole ERP system, with just one colleague. He could have asked me for some tips... Missed opportunity.",
+        "uikit": "A whole component library, yet not a single paperclip in it.",
+        "contract": "Company-wide recognition! People recognise *me* too. Usually they sigh...",
+        "zinn": "Agents that claim tasks and wait for each other. Sounds fun. Nobody has given me a task yet, though.",
+        "react95": "Every component was meticulously checked against the original. Nobody has ever checked on *me*...",
+        "education": "English literature, and then he became a developer. I know a lot about letters too. Mostly how to start them...",
+        "contact": "That's the address for *hiring* him! I'm not getting excited. I always stand like this..."
+      }
+    },
+    "copying": {
+      "link": "A link. That will come in handy.",
+      "email": "An e-mail address! It helps if you start with something nice.",
+      "code": "You copied code. It *worked* when I last looked, so don't blame me if you get any bugs.",
+      "singleWord": "Just the one word? You must have been very sure about it.",
+      "longText": "That was {{chars}} characters. I had nothing else to do, so I actually counted *every single one*...",
+      "sameTextAgain": "The same text again. The first copy was fine. I checked.",
+      "anythingElse": "You copied {{chars}} characters. I like those in particular too. Good choice.",
+      "often": {
+        "1": "That was number {{copies}} today. At this rate, you could just take me with you too...",
+        "2": "Number {{copies}} today. Should I just print you the whole website?",
+        "3": "That was number {{copies}}. There will be nothing left for the next visitor..."
+      }
+    },
+    "windows": {
+      "sameFirstWindow": "\"{{window}}\" first, again. Not that I was waiting for it or anything...",
+      "comparing": "\"{{first}}\", then \"{{second}}\", then \"{{first}}\" again. You are comparing. I kept the order, just in case.",
+      "closedQuickly": "You closed \"{{window}}\" rather quickly. I saw nothing. Well... I *saw* it, but I can keep a secret."
+    },
+    "logos": {
+      "day": "There are {{count}} of these. Number {{glowing}} still glows in the dark.",
+      "night": "There are {{count}} of these. Number {{glowing}} still glows in the dark, but I would advise against turning off your lights..."
+    },
+    "sourceCode": {
+      "day": "My own code is in here too: {{clippyFile}}. Please be gentle.",
+      "night": "It is {{time}} and you are reading source code, as one does."
+    },
+    "floppy": {
+      "changedFile": "It stays in this browser. {{fileMenu}} > {{copyDisk}}... if you really want to take it home."
+    },
+    "clippyLog": {
+      "foundEarly": "That is my handwriting. I was just about to tidy it up, actually! Did not expect you to be here this early.",
+      "found": "That is my handwriting. I was just about to tidy it up, actually! Did not expect you to be here.",
+      "openedAgain": "Another look? I get stage anxiety when you look at my things... I end up writing less.",
+      "mentioned": "I keep a few notes. Nothing you need to worry about."
+    },
+    "noticed": {
+      "typedInTerminal": "It looked like you were writing a letter. I did not want to interrupt.",
+      "lookedAtIcon": "You looked at \"{{icon}}\" for {{duration}}. I did not open it for you. I wanted to, though...",
+      "backFromOtherTab": "You were gone for {{away}}. I watched the windows.",
+      "musicStopped": "Headphones off. {{duration}}! Were you nodding along too?"
+    },
+    "device": {
+      "batteryLow": "Do you have the charging cable close by? Your device is at {{battery}}% if you haven't noticed.",
+      "chargerPluggedIn": "Oh good, the charger. I was getting a bit nervous there.",
+      "offline": "The internet connection is gone. Don't panic. *This is fine!* **DO NOT PANIC!**",
+      "darkMode": "I see you prefer dark mode. Nobody has invented that here yet, so it's grey for now. Sorry about your eyes...",
+      "languageSwitched": "Ah, English! I practised this one a lot.",
+      "midnight": "We just crossed midnight together. I don't know about you, but I *felt* something."
+    },
+    "clicked": {
+      "answer": "Yes? I was *already* looking at you.",
+      "duringPromise": "I *was* being quiet. You clicked first.",
+      "aboutWindows": {
+        "driveB": "There is no drive B. We don't talk about drive B...",
+        "clock": "The clock up there is real.",
+        "minimise": "When you minimise a window, I hold it until you want it back.",
+        "updates": "This OS never bothers you with system updates. I asked it not to.",
+        "screensaver": "The screensaver is my evening off. Please don't move the mouse too early...",
+        "taskbar": "The taskbar used to be at the bottom. Then, one morning it moved up there. Nobody has ever explained it to me...",
+        "icons": "At night I clean up the icons. They tend to catch dust from all the windows the visitors leave open..."
+      }
+    },
+    "touched": {
+      "staredAt": {
+        "1": "I can *feel* that, you know.",
+        "2": "Take your time. I am not going to blink first.",
+        "3": "My eyes are getting dry. Yours must be too. We could call it a draw...",
+        "4": "You blinked! I *saw* it. Best of three?"
+      },
+      "petted": {
+        "1": "That is not in the manual. Please carry on.",
+        "2": "I am made of wire. It is *still* nice."
+      },
+      "pickedUp": "Whoa! I am not used to being carried around like that.",
+      "pickedUpAgain": "Again? I am beginning to enjoy the view.",
+      "carriedForLong": "Are we there yet? I can wait. I only wanted to ask.",
+      "backInHisCorner": "My corner! You remembered!"
+    },
+    "bikeRide": {
+      "promise": "I don't assume you would really want me gone, would you? I will just stay here and be quiet, I promise!"
+    }
+  },
+  "notes": {
+    "visit": {
+      "firstTime": "Somebody new.",
+      "back": "They came back.",
+      "backAfterWeeks": "{{days}} days. I counted. They came back.",
+      "left": "They left. I stayed.",
+      "leftSoon": "They stayed for {{duration}}. I left the light on.",
+      "gone": "They were gone for {{duration}}.",
+      "stillHere": "They are still here.",
+      "midnight": "We crossed midnight together."
+    },
+    "opened": {
+      "window": "They opened \"{{window}}\".",
+      "resume": "The resume.",
+      "resumeAgain": "The resume, again.",
+      "resumeManyTimes": "The resume. {{times}} times now. I am so proud.",
+      "projects": "The projects.",
+      "projectsAgain": "The projects, again.",
+      "logos": "Now the logos.",
+      "logosFirst": "Logos first.",
+      "logosAlways": "Logos first. *Always* the logos.",
+      "logosMore": "Another logo. That is {{here}} this visit.",
+      "website": "They looked at the 2021 website.",
+      "source": "They are looking at the source. I am in there.",
+      "log": "They are reading my notes. Act normal.",
+      "closedQuickly": "They closed \"{{window}}\" after {{duration}}. I saw nothing."
+    },
+    "clippyLog": {
+      "leftAsItWas": "They read my notes and left them as they were. I appreciate that.",
+      "corrected": "Somebody corrected my notes. I corrected them back.",
+      "deleted": "Somebody deleted my notes. I wonder *who*."
+    },
+    "floppy": {
+      "changedFile": "They changed \"{{name}}\" on A:. I am looking after the floppy."
+    },
+    "music": {
+      "started": "Music. I put my headphones on.",
+      "startedWhileOut": "Music. I can hear it from out here.",
+      "stopped": "The music stopped after {{duration}}. Nobody saw me dance.",
+      "leftOn": "They left the music on. I did not touch the volume."
+    },
+    "copying": {
+      "text": "They copied {{what}}.",
+      "fromResume": "They copied something from the resume. I would have picked that part too.",
+      "what": {
+        "link": "a link",
+        "email": "an e-mail address",
+        "code": "some code",
+        "single": "one single word",
+        "long": "a very long text, {{chars}} characters",
+        "same": "the same text again",
+        "plain": "{{chars}} characters"
+      }
+    },
+    "noticed": {
+      "typed": "They typed in \"{{where}}\". I did not interrupt.",
+      "lookedAtIcon": "They looked at \"{{icon}}\" for {{duration}}. They did not open it.",
+      "lookedThenOpened": "They looked at \"{{icon}}\" for {{duration}}, then opened it. I knew it.",
+      "otherTab": "They went to another tab.",
+      "backFromOtherTab": "They returned after {{duration}}. I did not ask where they were."
+    },
+    "device": {
+      "battery": "Their battery is at {{battery}}%. I am trying to stay calm.",
+      "chargerPluggedIn": "They found the charger.",
+      "chargerUnplugged": "They unplugged the charger. Brave."
+    },
+    "touched": {
+      "staredAt": "They rested the pointer on me for {{duration}}. I looked back.",
+      "petted": "They petted me. I don't know what to do with this information.",
+      "carried": "They carried me around for {{duration}}.",
+      "backInHisCorner": "They put me back into my corner.",
+      "clicked": "They clicked me.",
+      "clickedDuringMusic": "They clicked me. I had my headphones on."
+    },
+    "bubble": {
+      "read": "They let me finish.",
+      "followed": "They took my advice. I made a note of that, too.",
+      "dismissed": "They told me to be quiet.",
+      "dismissedDuringPromise": "They told me to be quiet. I already was."
+    },
+    "bikeRide": {
+      "left": "They told me to leave. I took the bike.",
+      "returned": "I came back. They need me."
+    }
+  },
+  "actions": {
+    "dismiss": "Dismiss",
+    "openIt": "Open it",
+    "openThem": "Open them",
+    "openWinamp": "Open Winamp",
+    "openAgain": "Open it again",
+    "close": "Close",
+    "save": "Save",
+    "selectAll": "Select All",
+    "play": "Play",
+    "stop": "Stop",
+    "previous": "Previous",
+    "next": "Next"
+  }
+}
