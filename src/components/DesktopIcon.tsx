@@ -29,6 +29,11 @@ export default function DesktopIcon({ id, title, iconSrc, onOpen, className }: D
     onOpen();
   };
 
+  const select = () => {
+    playButtonSound();
+    onSelect();
+  };
+
   return (
     <ClickAwayListener onClickAway={onDeselect}>
       <Flex
@@ -44,8 +49,8 @@ export default function DesktopIcon({ id, title, iconSrc, onOpen, className }: D
             open();
           }
         }}
-        onDoubleClick={!isTouchDevice ? open : undefined}
-        onClick={isTouchDevice ? open : onSelect}
+        onDoubleClick={!isTouchDevice ? onOpen : undefined}
+        onClick={isTouchDevice ? open : select}
         align="center"
         gap={4}
         className={clsx("no-select", styles.icon, isSelected && styles.selected, className)}

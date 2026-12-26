@@ -492,8 +492,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
     }
   }
 
-  function openItem(item: ExplorerItem, sound: boolean) {
-    if (sound) playButtonSound();
+  function openItem(item: ExplorerItem) {
     if (item.kind === "drive") {
       navigate({ kind: "drive", drive: item.drive, path: explorerDrives[item.drive].root });
     } else if (item.kind === "folder") {
@@ -504,12 +503,13 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   }
 
   function handleItemClick(item: ExplorerItem, detail: number) {
+    playButtonSound();
     setSelectedKey(item.key);
-    if (detail === 0 || (isCoarsePointer() && detail <= 1)) openItem(item, true);
+    if (detail === 0 || (isCoarsePointer() && detail <= 1)) openItem(item);
   }
 
   function handleItemDoubleClick(item: ExplorerItem) {
-    if (!isCoarsePointer()) openItem(item, true);
+    if (!isCoarsePointer()) openItem(item);
   }
 
   function typeLabel(item: ExplorerItem): string {
@@ -667,7 +667,7 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
       label: t("computer.open"),
       disabled: !selectedItem,
       onSelect: () => {
-        if (selectedItem) openItem(selectedItem, false);
+        if (selectedItem) openItem(selectedItem);
       },
     },
     { separator: true },
