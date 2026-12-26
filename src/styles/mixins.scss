@@ -71,6 +71,13 @@
   cursor: auto;
 }
 
+@mixin readable {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
 @mixin selectable-item {
   transition: background-color 100ms ease;
   cursor: pointer;

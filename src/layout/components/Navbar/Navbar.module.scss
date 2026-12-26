@@ -1,6 +1,8 @@
 @use "../../../styles/variables.module.scss";
+@use "../../../styles/mixins.scss";
 
 .container {
+  @include mixins.no-select;
   padding: variables.$spacing;
   z-index: 999;
 

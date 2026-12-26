@@ -51,7 +51,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
 
   return (
     <ScrollArea target={pageRef} className={styles.pageArea}>
-      <article ref={pageRef} className={styles.page}>
+      <article ref={pageRef} className={`${styles.page} readable`}>
         <div className={styles.inner}>
           <h1>{t("explorer.home.title")}</h1>
           <p className={styles.tagline}>{t("explorer.home.tagline")}</p>

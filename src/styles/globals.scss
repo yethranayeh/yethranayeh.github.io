@@ -58,3 +58,26 @@ a {
 .no-select {
   @include mixins.no-select;
 }
+
+.readable {
+  @include mixins.readable;
+
+  :where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    [role="tab"]
+  ) {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]),
+textarea {
+  @include mixins.readable;
+}

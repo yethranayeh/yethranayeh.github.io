@@ -18,6 +18,7 @@
 }
 
 .main {
+  @include mixins.no-select;
   box-sizing: content-box;
   min-height: calc(100svh - variables.$navbar-height);
   padding-top: variables.$navbar-height;

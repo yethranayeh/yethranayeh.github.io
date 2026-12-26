@@ -146,7 +146,7 @@ export function ProjectPage({ project, onNavigate }: ProjectPageProps) {
   if (page.layout === "side") {
     return (
       <ScrollArea target={pageRef} className={styles.pageArea}>
-        <article ref={pageRef} className={styles.page} style={style}>
+        <article ref={pageRef} className={`${styles.page} readable`} style={style}>
           <div className={styles.layoutSide}>
             <aside className={styles.side}>
               <b>{t("project-pages.more")}</b>
@@ -170,7 +170,7 @@ export function ProjectPage({ project, onNavigate }: ProjectPageProps) {
 
   return (
     <ScrollArea target={pageRef} className={styles.pageArea}>
-      <article ref={pageRef} className={`${styles.page} ${styles.top}`} style={style}>
+      <article ref={pageRef} className={`${styles.page} readable ${styles.top}`} style={style}>
         <div className={styles.topCol}>
           <h1 className={styles.head}>{project.name}</h1>
         </div>

@@ -29,7 +29,7 @@ export function ClassicQuizSite({
   const pageRef = useRef<HTMLElement>(null);
   return (
     <ScrollArea target={pageRef} className={styles.pageArea}>
-      <main ref={pageRef} className={`${styles.page} ${theme ? styles[theme] : ""}`}>
+      <main ref={pageRef} className={`${styles.page} readable ${theme ? styles[theme] : ""}`}>
         <article className={styles.site}>
           <div className={styles.topLine}>{topLine}</div>
 

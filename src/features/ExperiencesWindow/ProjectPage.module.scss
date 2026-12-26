@@ -71,6 +71,7 @@
 }
 
 .page .bev {
+  @include mixins.no-select;
   display: inline-flex;
   gap: 8px;
   align-items: center;

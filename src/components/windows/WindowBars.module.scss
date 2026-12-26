@@ -128,7 +128,7 @@
   min-width: 0;
   padding: 3px 0;
   overflow-wrap: anywhere;
-  user-select: text;
+  @include mixins.readable;
 }
 
 /* ── Status bar ───────────────────────────────────────────────────────────── */
