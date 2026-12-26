@@ -4,10 +4,20 @@ import type { WindowContentKey, WindowContentProps } from "@/config/windowConten
 /** An i18n key with its namespace, so every caller resolves it to the same text. */
 export type TextKey = `${"general" | "menu" | "content"}:${string}`;
 
-/** Sizes are CSS lengths. No window opens larger than the desktop area less a 32 px margin. */
+/**
+ * Sizes are CSS lengths. No window opens larger than the desktop area less a 32 px margin, and the
+ * CSS max caps in Window.module.scss still cap a resized window when the browser is smaller.
+ * `resizable` gives a window eight frame handles; `minWidth` and `minHeight` are in px.
+ */
 export type WindowLayout =
   /** As wide as its content between 340 and 450 px, or at least `width`, and as tall as its content. */
-  | { kind: "auto"; width?: string }
+  | {
+      kind: "auto";
+      width?: string;
+      minWidth?: number;
+      minHeight?: number;
+      resizable?: boolean;
+    }
   /** A preferred size that the content fills. */
   | {
       kind: "sized";
@@ -53,7 +63,7 @@ const definitions = {
     icon: "/icon/program.ico",
     content: "computer",
     help: "content:windowHelp.computer",
-    layout: { kind: "sized", width: "620px", height: "520px" },
+    layout: { kind: "sized", width: "620px", height: "520px", minWidth: 340, minHeight: 240, resizable: true },
   },
   projects: {
     id: "projects",
@@ -62,7 +72,7 @@ const definitions = {
     openIcon: "/icon/folder_open.ico",
     content: "computer",
     help: "content:windowHelp.computer",
-    layout: { kind: "sized", width: "620px", height: "520px" },
+    layout: { kind: "sized", width: "620px", height: "520px", minWidth: 340, minHeight: 240, resizable: true },
     contentProps: { initialPath: projectsFolderPath },
   },
   resume: {
@@ -71,7 +81,7 @@ const definitions = {
     icon: "/icon/user_card.ico",
     content: "resume",
     help: "content:windowHelp.resume",
-    layout: { kind: "auto", width: "23.4cm" },
+    layout: { kind: "auto", width: "23.4cm", minWidth: 842, minHeight: 240, resizable: true },
     fillHeightOnMobile: true,
   },
   terminal: {
@@ -80,7 +90,14 @@ const definitions = {
     icon: "/icon/terminal.svg",
     content: "terminal",
     help: "content:windowHelp.terminal",
-    layout: { kind: "sized", width: "760px", height: "550px", minHeight: 300, resizable: true },
+    layout: {
+      kind: "sized",
+      width: "760px",
+      height: "550px",
+      minWidth: 340,
+      minHeight: 300,
+      resizable: true,
+    },
     fillHeightOnMobile: true,
   },
   experiences: {
@@ -89,7 +106,14 @@ const definitions = {
     icon: "/icon/internet_explorer.ico",
     content: "experiences",
     help: "content:windowHelp.experiences",
-    layout: { kind: "sized", width: "1000px", height: "720px", minWidth: 520, resizable: true },
+    layout: {
+      kind: "sized",
+      width: "1000px",
+      height: "720px",
+      minWidth: 520,
+      minHeight: 240,
+      resizable: true,
+    },
     fillHeightOnMobile: true,
   },
   winamp: {
@@ -105,7 +129,14 @@ const definitions = {
     title: "content:winamp.visualizer.windowTitle",
     icon: "/icon/winamp.svg",
     content: "winampVisualizer",
-    layout: { kind: "sized", width: "960px", height: "520px", minHeight: 180, resizable: true },
+    layout: {
+      kind: "sized",
+      width: "960px",
+      height: "520px",
+      minWidth: 340,
+      minHeight: 180,
+      resizable: true,
+    },
     fillHeightOnMobile: true,
   },
   help: {
@@ -170,7 +201,9 @@ export function mediaViewerWindow(
     icon: "/icon/media-player.svg",
     content: isImage ? "imageViewer" : "videoPlayer",
     help: isImage ? "content:windowHelp.imageViewer" : "content:windowHelp.videoPlayer",
-    layout: { kind: fullscreen ? "fullscreen" : "auto" },
+    layout: fullscreen
+      ? { kind: "fullscreen" }
+      : { kind: "auto", minWidth: 340, minHeight: 240, resizable: true },
   };
 }
 
@@ -186,7 +219,14 @@ export function openInNotepad(
       icon: "/icon/notepad.ico",
       content: "notepad",
       help: "content:windowHelp.notepad",
-      layout: { kind: "sized", width: "640px", height: "480px", minHeight: 260, resizable: true },
+      layout: {
+        kind: "sized",
+        width: "640px",
+        height: "480px",
+        minWidth: 340,
+        minHeight: 260,
+        resizable: true,
+      },
       fillHeightOnMobile: true,
     },
     props: {

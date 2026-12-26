@@ -17,7 +17,7 @@ npm run format              # oxfmt
 npm run fix                 # format, then lint:fix
 npm run test:terminal       # Node tests for the Terminal and Explorer paths (tests/terminal-*.test.mjs, tests/explorer-paths.test.mjs, tests/explorer-c-drive.test.mjs)
 npm run test:clippy         # Node tests for Clippy: player, signs of life, brain and wording (tests/clippy-*.test.mjs)
-npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs)
+npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs, tests/window-resize.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
@@ -81,6 +81,18 @@ scrolling region for content that is a plain column of controls. Scrolling conte
 `ScrollArea` (`src/components/windows/ScrollArea.tsx`) wraps a scrollable element with `Scrollbars`, and
 `ScrollView` opts in with `scrollbars="drawn"`. Build menus, toolbars, address bars, status bars
 and link footers from `MenuBar`, `Toolbar`, `AddressBar`, `StatusBar` and `WindowFooter` in the same folder.
+
+Resizable windows (`resizable: true` in `layout`, with `minWidth`/`minHeight` in px) have no native
+`resize: both`. Eight decorative frame handles (`data-resize-handle`, with L-shaped corners so content and
+drawn scrollbars stay clear) sit on the frame band and pull the edges and corners; the arithmetic is pure in
+`windowResize.ts` on the `windowBounds.ts` rules. A pull captures the pointer on the handle, activates the
+window, keeps text unselected and applies the live rect to the window's size and `useWindowPlacement`
+position. Escape restores the place and size from before the pull; `pointercancel` or unexpected capture loss
+keeps the current rect; a click without movement only activates. Auto windows (Resume, the media viewers) open
+auto-sized and freeze their measured rect into explicit pixels from their first pull. Fixed windows, fullscreen,
+mobile and app-chrome windows (Winamp) have no handles. `useWindowPlacement` does not clamp the position while
+pulling and marks a resized window as moved; the CSS max caps (`--window-cap-width`, `--window-cap-height`) still
+cap the rendered size when the browser is smaller, and the stored size returns when it grows.
 
 Window content reads its window from `useWindowContext` (`src/components/windows/WindowContext.ts`): state, `close`,
 `minimize`. Content that can hold unsaved work decides with `useCloseCheck` (same file) whether its window may close,

@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { malwareIcon } from "@/config/desktop";
 import type { WindowPlacement } from "@/config/windows";
@@ -28,7 +28,7 @@ function findTitleBar(root: HTMLElement, isAppChrome: boolean) {
   );
 }
 
-function measureLimits(root: HTMLElement, isAppChrome: boolean): WindowLimits | undefined {
+export function measureLimits(root: HTMLElement, isAppChrome: boolean): WindowLimits | undefined {
   const grid = findIconGrid(root);
   if (!grid) {
     return undefined;
@@ -127,6 +127,8 @@ export function useWindowPlacement(
   const [bounds, setBounds] = useState<WindowBounds>();
   const [moved, setMoved] = useState(false);
   const draggingRef = useRef(false);
+  const resizingRef = useRef(false);
+  const movedRef = useRef(false);
   const draggedToRef = useRef<Point | undefined>(undefined);
   const placed = position !== undefined;
   const keepsWhole = keepInside === "always" || (keepInside === "until-moved" && !moved);
@@ -156,14 +158,17 @@ export function useWindowPlacement(
       }
       const nextBounds = windowBounds(limits);
       setBounds((current) => (sameBounds(current, nextBounds) ? current : nextBounds));
-      if (draggingRef.current) {
+      if (draggingRef.current || resizingRef.current) {
         return;
       }
+      // Resizing marks the window moved as well; the ref covers the render before state catches up.
+      const staysInside =
+        keepInside === "always" || (keepInside === "until-moved" && !movedRef.current);
       setPosition((current) => {
         if (!current) {
           return current;
         }
-        const next = clampWindowPlace(current, { ...limits, staysInside: keepsWhole });
+        const next = clampWindowPlace(current, { ...limits, staysInside });
         return next.x === current.x && next.y === current.y ? current : next;
       });
     };
@@ -177,7 +182,7 @@ export function useWindowPlacement(
     }
     refresh();
     return () => observer.disconnect();
-  }, [enabled, placed, keepsWhole, isAppChrome, windowRef]);
+  }, [enabled, placed, keepsWhole, keepInside, isAppChrome, windowRef]);
 
   const startDrag = () => {
     draggingRef.current = true;
@@ -196,9 +201,31 @@ export function useWindowPlacement(
     if (!draggedTo || (position && position.x === draggedTo.x && position.y === draggedTo.y)) {
       return;
     }
+    movedRef.current = true;
     setPosition(draggedTo);
     setMoved(true);
   };
 
-  return { position, bounds, startDrag, drag, endDrag };
+  /** A frame resize pull is in progress: the ResizeObserver must not clamp the live position. */
+  const startResize = useCallback(() => {
+    resizingRef.current = true;
+  }, []);
+
+  /** Moves the window while pulling a frame handle, without clamping. */
+  const resizeTo = useCallback((point: Point) => {
+    setPosition((current) =>
+      current && current.x === point.x && current.y === point.y ? current : point,
+    );
+  }, []);
+
+  /** Ends a pull. A committed resize marks the window moved so it keeps its new place and size. */
+  const endResize = useCallback((committed: boolean) => {
+    resizingRef.current = false;
+    if (committed) {
+      movedRef.current = true;
+      setMoved(true);
+    }
+  }, []);
+
+  return { position, bounds, startDrag, drag, endDrag, startResize, resizeTo, endResize };
 }

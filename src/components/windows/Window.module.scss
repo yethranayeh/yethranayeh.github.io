@@ -10,6 +10,12 @@
   left: 0;
 }
 
+// Frame handles sit on the library Window's frame band: 2 px border + 4 px padding.
+// Absolute children are placed from the padding box, so the border width is offset outwards.
+$handle-border: 2px;
+$handle-band: $handle-border + 4px;
+$handle-corner: 16px;
+
 // ── Layout presets (WindowLayout in config/windows.ts) ───────────────────────
 .auto,
 .sized {
@@ -37,9 +43,130 @@
   min-height: var(--window-min-height, 0);
 }
 
-.resizable {
+// Clip the content, not the window root: overflow on the root would cut the border side of handles.
+.resizable .body {
   overflow: hidden;
-  resize: both;
+}
+
+// ── Frame resize handles ────────────────────────────────────────────────────
+.handle {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.handleN,
+.handleS {
+  right: $handle-corner - $handle-border;
+  left: $handle-corner - $handle-border;
+  height: $handle-band;
+  cursor: ns-resize;
+}
+
+.handleN {
+  top: -$handle-border;
+}
+
+.handleS {
+  bottom: -$handle-border;
+}
+
+.handleE,
+.handleW {
+  top: $handle-corner - $handle-border;
+  bottom: $handle-corner - $handle-border;
+  width: $handle-band;
+  cursor: ew-resize;
+}
+
+.handleE {
+  right: -$handle-border;
+}
+
+.handleW {
+  left: -$handle-border;
+}
+
+.handleNw,
+.handleNe,
+.handleSe,
+.handleSw {
+  width: $handle-corner;
+  height: $handle-corner;
+}
+
+// L-shaped corners cover only the frame band, so content (and the drawn scrollbar) stays usable.
+.handleNw {
+  top: -$handle-border;
+  left: -$handle-border;
+  cursor: nwse-resize;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% #{$handle-band},
+    #{$handle-band} #{$handle-band},
+    #{$handle-band} 100%,
+    0 100%
+  );
+}
+
+.handleNe {
+  top: -$handle-border;
+  right: -$handle-border;
+  cursor: nesw-resize;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    calc(100% - #{$handle-band}) 100%,
+    calc(100% - #{$handle-band}) #{$handle-band},
+    0 #{$handle-band}
+  );
+}
+
+.handleSe {
+  right: -$handle-border;
+  bottom: -$handle-border;
+  cursor: nwse-resize;
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - #{$handle-band}),
+    calc(100% - #{$handle-band}) calc(100% - #{$handle-band}),
+    calc(100% - #{$handle-band}) 0
+  );
+}
+
+.handleSw {
+  bottom: -$handle-border;
+  left: -$handle-border;
+  cursor: nesw-resize;
+  clip-path: polygon(
+    0 0,
+    #{$handle-band} 0,
+    #{$handle-band} calc(100% - #{$handle-band}),
+    100% calc(100% - #{$handle-band}),
+    100% 100%,
+    0 100%
+  );
+}
+
+.pulling {
+  @include mixins.no-select;
+
+  // Readable content inside would otherwise override the inherited none and select on pull.
+  :where(*) {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  // Cross-origin iframes (the Resume and project pages) do not honour pointer capture.
+  iframe {
+    pointer-events: none;
+  }
 }
 
 .appWindow {
@@ -122,5 +249,9 @@
   .fillHeight,
   .appWindow {
     height: calc(100svh - variables.$navbar-height) !important;
+  }
+
+  .handle {
+    display: none;
   }
 }
