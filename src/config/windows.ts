@@ -81,7 +81,7 @@ const definitions = {
     icon: "/icon/user_card.ico",
     content: "resume",
     help: "content:windowHelp.resume",
-    layout: { kind: "auto", width: "23.4cm", minWidth: 842, minHeight: 240, resizable: true },
+    layout: { kind: "auto", width: "23.4cm", minWidth: 868, minHeight: 240, resizable: true },
     fillHeightOnMobile: true,
   },
   terminal: {
