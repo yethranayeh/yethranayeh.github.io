@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import { useSetAtom } from "jotai";
 import { Button, Slider } from "react95-tailwind";
 import PauseIcon from "pixelarticons/svg/pause.svg?react";
 import PlayIcon from "pixelarticons/svg/play.svg?react";
@@ -9,6 +10,7 @@ import { SVGIcon } from "@/components/SVGIcon";
 import { WindowBody } from "@/components/windows/WindowBody";
 import { useWindowContext } from "@/components/windows/WindowContext";
 import type { WindowContentProps } from "@/config/windowContent";
+import { setVideoPlayingAtom } from "@/stores/videoPlayback.atom";
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 
 import styles from "./VideoPlayer.module.scss";
@@ -26,6 +28,14 @@ export function VideoPlayer({ src }: WindowContentProps["videoPlayer"]) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const setVideoPlaying = useSetAtom(setVideoPlayingAtom);
+
+  // Keeps the automatic screensaver away while the video plays, and restores it on pause or unmount.
+  useEffect(() => {
+    if (!playing) return;
+    setVideoPlaying(true);
+    return () => setVideoPlaying(false);
+  }, [playing, setVideoPlaying]);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
 

@@ -13,6 +13,7 @@
     "test:typeracer": "node --test tests/typeracer-sync.test.mjs",
     "test:clippy": "node --test tests/clippy-*.test.mjs",
     "test:rain": "node --test tests/rain-*.test.mjs",
+    "test:screensaver": "node --test tests/screensaver-idle.test.mjs",
     "test:window-bounds": "node --test tests/window-bounds.test.mjs tests/window-resize.test.mjs",
     "test:window-switcher": "node --test tests/window-switcher.test.mjs",
     "test:conventions": "node --test tests/conventions.test.mjs",

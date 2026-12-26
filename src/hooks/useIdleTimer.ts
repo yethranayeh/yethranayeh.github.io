@@ -1,15 +1,25 @@
 import { useEffect, useRef } from "react";
+import { useStore } from "jotai";
 
-const EVENTS: Array<keyof WindowEventMap> = [
-  "mousemove",
-  "keydown",
-  "mousedown",
-  "touchstart",
-  "scroll",
-];
+import {
+  createIdleScheduler,
+  isReadingResume,
+  isResumeActivityMessage,
+  listenForActivity,
+} from "@/features/ScreenSaver/idle";
+import { RESUME_ORIGIN } from "@/features/Clippy/resumeCopy";
+import { automaticScreensaverInhibitedAtom } from "@/stores/screensaver.atom";
+import { activeWindowIdAtom } from "@/stores/window.atom";
 
-export function useIdleTimer(timeoutMs: number, onIdle: () => void, enabled = true) {
+function resumeIframe(): HTMLIFrameElement | undefined {
+  return [
+    ...document.querySelectorAll<HTMLIFrameElement>('[data-desktop-window="resume"] iframe'),
+  ].find((frame) => frame.src.startsWith(RESUME_ORIGIN));
+}
+
+export function useIdleTimer(enabled: boolean, onIdle: () => void) {
   const onIdleRef = useRef(onIdle);
+  const store = useStore();
 
   useEffect(() => {
     onIdleRef.current = onIdle;
@@ -20,23 +30,39 @@ export function useIdleTimer(timeoutMs: number, onIdle: () => void, enabled = tr
       return;
     }
 
-    let timer: ReturnType<typeof setTimeout>;
-    function reset() {
-      clearTimeout(timer);
-      timer = setTimeout(() => onIdleRef.current(), timeoutMs);
-    }
+    const scheduler = createIdleScheduler({
+      start: () => onIdleRef.current(),
+      isHidden: () => document.hidden,
+      isReadingInhibited: () =>
+        isReadingResume({
+          iframeFocused: document.activeElement?.tagName === "IFRAME",
+          activeWindowId: store.get(activeWindowIdAtom),
+        }),
+      isPlaybackInhibited: () => store.get(automaticScreensaverInhibitedAtom),
+      schedule: (callback, delayMs) => setTimeout(callback, delayMs),
+      cancel: (handle) => clearTimeout(handle),
+    });
 
-    reset();
-    for (const event of EVENTS) {
-      window.addEventListener(event, reset, { passive: true });
-    }
+    const stopActivity = listenForActivity(window, scheduler.activity);
+    const onVisibilityChange = () => scheduler.visibilityChanged();
+    const onMessage = (event: MessageEvent) => {
+      const iframe = resumeIframe();
+      const accepted = isResumeActivityMessage({
+        origin: event.origin,
+        sourceMatches: !!iframe && event.source === iframe.contentWindow,
+        data: event.data,
+      });
+      if (accepted) scheduler.activity();
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("message", onMessage);
 
     return () => {
-      clearTimeout(timer);
-
-      for (const event of EVENTS) {
-        window.removeEventListener(event, reset);
-      }
+      scheduler.dispose();
+      stopActivity();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("message", onMessage);
     };
-  }, [enabled, timeoutMs]);
+  }, [enabled, store]);
 }

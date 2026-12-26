@@ -73,25 +73,7 @@ export default function MainLayout() {
 
   useAssetPreload(Object.values(startMenuIcons));
 
-  useIdleTimer(
-    30_000,
-    startAutomaticScreensaver,
-    screensaverEnabled && !automaticScreensaverInhibited,
-  );
-
-  useEffect(() => {
-    if (!screensaverEnabled) {
-      return;
-    }
-    const handleVisibility = () => {
-      if (document.hidden) {
-        startAutomaticScreensaver();
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, [screensaverEnabled, startAutomaticScreensaver]);
+  useIdleTimer(screensaverEnabled && !automaticScreensaverInhibited, startAutomaticScreensaver);
 
   // Warm the light window chunks while the loading screen holds the visitor.
   // Everything else on the open path is render work, which no prefetch can move.
