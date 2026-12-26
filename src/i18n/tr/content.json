@@ -18,6 +18,11 @@
     "winamp": "Parça eklemek için Çıkar veya Dosya → Dosya Ekle’yi kullanın. CONFIG seçenekleri, PL çalma listesini açar. Z/X/C/V/B önceki/oynat/duraklat/durdur/sonraki; R tekrarla, S karıştır, M sessiz.",
     "keyboard": "Klavye Özellikleri, kaydedilmiş TypeRacer verilerinden yazma hızını, geçmişi ve yarışları gösterir. Hız, ortalamaları, en iyi yarışı ve ortalama hızda bir yazma örneğini gösterir; Tekrar oynat onu yeniden yazar. Geçmiş, WPM'in zaman içindeki grafiğini ve bir histogramı çizer; bir yarışın değerlerini grafiğin altında okumak için üzerine gel veya dokun. Yarışlar tüm kaydedilmiş yarışları listeler ve bir sütun başlığına tıklayınca sıralar. Burada hiçbir şey canlı olarak alınmaz."
   },
+  "windowSwitcher": {
+    "instructions": "Açık pencereler arasında gezinmek için Alt tuşunu basılı tutup Q'ya basın. Geçiş yapmak için Alt tuşunu bırakın. Escape iptal eder.",
+    "label": "Pencereler arasında geçiş yap",
+    "listLabel": "Açık pencereler"
+  },
   "winamp": {
     "addYoutubeLink": "YouTube bağlantısı ekle…",
     "youtubeLink": "YouTube bağlantısı",
@@ -230,7 +235,7 @@
       "navigation-title": "Navigasyon:",
       "responsiveness-body": "Arayüz çeşitli ekran boyutlarında iyi çalışacak şekilde tasarlanmıştır, ancak en iyi deneyim için masaüstü veya dizüstü bilgisayar kullanın.",
       "responsiveness-title": "Arayüz:",
-      "shortcuts-body": "Daha hızlı gezinmek için klavye kısayolları mevcuttur. Menü öğelerinde altı çizili harflere dikkat edin.",
+      "shortcuts-body": "Daha hızlı gezinmek için klavye kısayolları mevcuttur. Menü öğelerinde altı çizili harflere dikkat edin. Açık pencereler arasında geçiş yapmak için Alt tuşunu basılı tutup Q'ya basın; geri gitmek için Shift ekleyin.",
       "shortcuts-title": "Kısayollar:"
     },
     "tips-title": "İpuçları"

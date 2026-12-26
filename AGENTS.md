@@ -19,6 +19,7 @@ npm run test:terminal       # Node tests for the Terminal and Explorer paths (te
 npm run test:typeracer      # Node tests for the TypeRacer sync merge and validation (tests/typeracer-sync.test.mjs)
 npm run test:clippy         # Node tests for Clippy: player, signs of life, brain and wording (tests/clippy-*.test.mjs)
 npm run test:window-bounds  # Node tests for the window drag and resize bounds (tests/window-bounds.test.mjs, tests/window-resize.test.mjs)
+npm run test:window-switcher # Node tests for window-switcher order and cycling (tests/window-switcher.test.mjs)
 npm run check:window-budget # Size budget for the window chunks warmed on load; needs a fresh build
 npm run deploy              # Check, build and publish to Cloudflare
 npm run experiences:sync    # Copy browser experiences (see Generated assets)
@@ -46,8 +47,8 @@ included, so deploy only when the owner asks. `dist/` is not committed. `npm run
 
 Run the three checks before handing off, plus `npm run test:terminal` when you change `src/features/TerminalWindow`,
 `src/features/VisitorWorkspace` or `src/vendor`, `npm run test:typeracer` when you change
-`tools/sync-typeracer.mjs` or `src/config/typeracer.json`, and `npm run test:clippy` when you change
-`src/features/Clippy`.
+`tools/sync-typeracer.mjs` or `src/config/typeracer.json`, `npm run test:clippy` when you change
+`src/features/Clippy`, and `npm run test:window-switcher` when you change `src/features/WindowSwitcher`.
 
 There are no UI tests. Check UI changes in a browser at a desktop width and a phone width; below 768 px every
 window is full width under the navbar and as tall as its content, or full height with `fillHeightOnMobile`.
@@ -105,7 +106,22 @@ and asks its question in the library's `MessageBox` (`placement="window"`, the r
 window from outside with `closeWindowAtom`, which runs that check;
 `removeWindowAtom` skips it. `WindowContentProps` in `windowContent.ts` lists the props each window accepts. Opening
 a window with props again, for example the Terminal with a second command, reaches the content through
-`useLaunchRequest`.
+`useLaunchRequest`. Minimizing (`minimizeWindowAtom`) also moves the window to the bottom of
+`windowStackingOrderAtom`, as Windows 95 does; the switcher and active-window selection keep relying on that order.
+
+The Windows 95-style window switcher (`src/features/WindowSwitcher`) is mounted for the whole desktop in `MainLayout`
+and portals its panel to `document.body` above fullscreen windows. A browser cannot claim the OS-owned Alt+Tab chord,
+so the only trigger is hold `Alt`, tap `Q` (`Shift+Q` goes back), release `Alt` to switch, `Esc` to cancel; there is
+no button or mobile trigger. While held, the switcher consumes all keyboard input so Terminal and editor shortcuts
+do not fire; window blur, a hidden tab, the screensaver or the malware sequence cancel it. Holding `Q` auto-repeats
+through the list. `switchOrder.ts` (tests in `tests/window-switcher.test.mjs`) freezes the order: Z-order top
+first, pinned windows ahead of ordinary ones, minimized windows after open ones; selection starts on the next (or
+previous) window and wraps. A single window skips the panel and is restored/focused; no windows does nothing.
+Committing calls `activateWindowAtom({ windowId, requestFocus: true })`. The panel shows the same 32 px taskbar icons
+(active window uses `openIcon`), 43 px cells (at most 7 columns on desktop, 6 below 700 px, 4 below 420 px, three
+rows before scrolling), a 2 px navy contour on the selected cell and one sunken caption strip with the title. Its
+copy and Help-tip sentence live under `windowSwitcher` in `src/i18n/{en,de,tr}/content.json` and
+`help-dialog.tips.shortcuts-body`.
 
 My Computer (`src/features/ComputerWindow`, window id `computer`) is an Explorer backed by one path model,
 `src/utils/explorerPaths.ts`. Drives come from `explorerDrives`, so do not hardcode backing paths: `A:` is the

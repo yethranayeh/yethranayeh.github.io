@@ -18,6 +18,11 @@
     "winamp": "Fügen Sie Titel über Auswerfen oder Datei → Dateien hinzufügen hinzu. CONFIG öffnet die Optionen, PL die Wiedergabeliste. Z/X/C/V/B steuern zurück/abspielen/pause/stop/weiter; R wiederholt, S mischt, M schaltet stumm.",
     "keyboard": "Tastatureigenschaften zeigt Tippgeschwindigkeit, Verlauf und Rennen aus den gespeicherten TypeRacer-Daten. Geschwindigkeit zeigt die Durchschnitte, das beste Rennen und ein Tippbeispiel im Durchschnittstempo; Wiederholen tippt es erneut. Verlauf stellt WPM im Zeitverlauf und ein Histogramm dar; zeige auf ein Rennen oder tippe darauf, um seine Werte unter dem Diagramm zu lesen. Rennen listet alle gespeicherten Rennen und sortiert beim Klick auf eine Spaltenüberschrift. Nichts wird live abgerufen."
   },
+  "windowSwitcher": {
+    "instructions": "Halten Sie Alt gedrückt und tippen Sie auf Q, um zwischen geöffneten Fenstern zu wechseln. Lassen Sie Alt los, um umzuschalten. Escape bricht ab.",
+    "label": "Fenster wechseln",
+    "listLabel": "Geöffnete Fenster"
+  },
   "winamp": {
     "addYoutubeLink": "YouTube-Link hinzufügen…",
     "youtubeLink": "YouTube-Link",
@@ -230,7 +235,7 @@
       "navigation-title": "Navigation:",
       "responsiveness-body": "Die Benutzeroberfläche ist so gestaltet, dass sie auf verschiedenen Bildschirmgrößen gut funktioniert. Für das beste Erlebnis verwenden Sie bitte einen Desktop oder Laptop.",
       "responsiveness-title": "Reaktionsfähigkeit:",
-      "shortcuts-body": "Tastenkombinationen sind für eine schnellere Navigation verfügbar. Achten Sie auf unterstrichene Buchstaben in den Menüpunkten.",
+      "shortcuts-body": "Tastenkombinationen sind für eine schnellere Navigation verfügbar. Achten Sie auf unterstrichene Buchstaben in den Menüpunkten. Halten Sie Alt gedrückt und tippen Sie auf Q, um zwischen geöffneten Fenstern zu wechseln; mit Umschalt geht es rückwärts.",
       "shortcuts-title": "Tastenkombinationen:"
     },
     "tips-title": "Tipps"

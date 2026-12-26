@@ -120,6 +120,13 @@ function minimizeWindow(get: Getter, set: Setter, windowId: string) {
   );
   set(windowsAtom, nextWindows);
 
+  // Windows sends a minimized window to the bottom of the Z-order. Keeping it at the front of the
+  // bottom-to-top stack also puts it after open windows in the switcher, even when minimized again.
+  const stackingOrder = get(windowStackingOrderAtom);
+  if (stackingOrder.includes(windowId) && stackingOrder[0] !== windowId) {
+    set(windowStackingOrderAtom, [windowId, ...stackingOrder.filter((id) => id !== windowId)]);
+  }
+
   if (get(activeWindowIdAtom) === windowId) {
     const nextWindowId = topmostOpenWindowId(nextWindows, get(visibleWindowStackingOrderAtom));
     if (nextWindowId) {

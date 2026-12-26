@@ -18,6 +18,11 @@
     "winamp": "Use Eject or File → Add Files to add tracks. CONFIG opens options; PL opens the playlist. Z/X/C/V/B control previous/play/pause/stop/next; R repeats, S shuffles, M mutes.",
     "keyboard": "Keyboard Properties shows typing speed, history and races from the saved TypeRacer data. Speed shows the averages, the best race and a typing sample at the average speed; Replay types it again. History plots WPM over time and a histogram; point at or tap a race to read its values below the chart. Races lists every saved race and sorts by clicking a column header. Nothing here is fetched live."
   },
+  "windowSwitcher": {
+    "instructions": "Hold Alt and tap Q to move between open windows. Release Alt to switch. Escape cancels.",
+    "label": "Switch windows",
+    "listLabel": "Open windows"
+  },
   "winamp": {
     "addYoutubeLink": "Add YouTube Link…",
     "youtubeLink": "YouTube link",
@@ -230,7 +235,7 @@
       "navigation-title": "Navigation:",
       "responsiveness-body": "The interface is designed to work well on various screen sizes, but for the best experience, use a desktop or laptop.",
       "responsiveness-title": "Responsiveness:",
-      "shortcuts-body": "Keyboard shortcuts are available for quicker navigation. Look for underlined letters in menu items.",
+      "shortcuts-body": "Keyboard shortcuts are available for quicker navigation. Look for underlined letters in menu items. Hold Alt and tap Q to switch between open windows; add Shift to go back.",
       "shortcuts-title": "Shortcuts:"
     },
     "tips-title": "Tips"

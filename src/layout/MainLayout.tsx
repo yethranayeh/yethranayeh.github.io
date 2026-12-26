@@ -24,6 +24,7 @@ import { MalwareBoundary } from "@/features/Malware/MalwareBoundary";
 import { MalwareHost } from "@/features/Malware/MalwareHost";
 import { DesktopDance } from "@/features/DesktopDance/DesktopDance";
 import { DesktopWebMcpTools } from "@/features/WebMcp/DesktopWebMcpTools";
+import { WindowSwitcher } from "@/features/WindowSwitcher/WindowSwitcher";
 
 import { AuthContext } from "@/context/AuthContext";
 import { isLoggedOutKey } from "@/config/storage";
@@ -175,6 +176,8 @@ export default function MainLayout() {
             <Clippy />
           </main>
         </MalwareBoundary>
+
+        <WindowSwitcher />
       </AuthContext.Provider>
 
       <DesktopDance desktopRef={desktopRef} screensaverActive={!isDevMode && isScreensaverActive} />
