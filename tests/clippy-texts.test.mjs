@@ -52,7 +52,7 @@ const TEXTS = Object.fromEntries(
 const MENU = Object.fromEntries(LANGS.map((l) => [l, readJson(`src/i18n/${l}/menu.json`)]));
 const CONTENT = Object.fromEntries(LANGS.map((l) => [l, readJson(`src/i18n/${l}/content.json`)]));
 
-// The owner's smileys, longest first so a longer smiley is not read as a shorter one.
+// Text smileys, longest first so a longer smiley is not read as a shorter one.
 // Text smileys: happy and sad faces, unsure and flat, tongues, winks, tears, wide eyes, hugs.
 const SMILEYS = [
   ":-)",
@@ -142,7 +142,7 @@ test("every key has the same set of {{placeholders}} in all three languages", ()
 });
 
 test("no sentence ends a text smiley with a full stop", () => {
-  // The detector itself works on synthetic strings, not on one of the owner's sentences.
+  // The detector itself is tried on synthetic strings, not on a text from clippy.json.
   assert.equal(smileyBeforeFullStop("x :/."), true);
   assert.equal(smileyBeforeFullStop("x :/"), false);
   assert.equal(smileyBeforeFullStop("x :-)."), true);

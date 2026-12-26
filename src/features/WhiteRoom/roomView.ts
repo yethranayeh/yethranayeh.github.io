@@ -1,6 +1,6 @@
-// The white room (PORT-79) in Three.js: the room file from ../white-room, with its light baked into pictures.
+// The white room in Three.js: the room model at /white-room/room.glb, with its light baked into its pictures.
 // Each frame draws the room and the screen's text separately, then a screen pass puts them together with the tube's
-// look (bow, bloom, scan lines, the lit raster), as on the shutdown test page the owner approved.
+// look (bow, bloom, scan lines, the lit raster).
 import {
   AnimationMixer,
   Box3,
@@ -33,7 +33,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 
 import { STAND_UP, startZoom, zoomAt, type Look, type Moment } from "./timeline";
 
-/** Horizontal view in degrees, kept whatever the screen's shape (owner's picks: 72 on desktop, 70 on phones). */
+/** Horizontal view in degrees, kept whatever the screen's shape: 72 on desktops, 70 on phones. */
 export const HFOV = { desktop: 72, phone: 70 };
 const EXPOSURE = 2 ** 0.5;
 /** The screen text is drawn on its own layer, so the screen pass can treat it as the tube's picture. */
@@ -61,7 +61,7 @@ out vec2 vUv;
 void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 // The room and the text arrive in linear light; toScreen() applies the renderer's own tone mapping and sRGB
-// encoding, so the flat page here matches the shutdown picture. The rest follows the test page's shader.
+// encoding, so the flat look matches the shutdown picture.
 const SCREEN_FRAGMENT = `
 precision highp float;
 uniform sampler2D uText, uRoom;
@@ -314,7 +314,7 @@ export async function createRoomView(
     u.uText.value = from.text.texture;
     u.uRoom.value = from.room.texture;
     (u.uCanvas.value as Vector2).set(size.pixels[0], size.pixels[1]);
-    // The test page's bloom spread was set in CSS pixels on a 960 x 540 (or 540 x 960) stage.
+    // The bloom spread is in CSS pixels of a 960 x 540 (or 540 x 960) stage.
     u.uPx.value = 1 / (size.width >= size.height ? 960 : 540);
     u.uExposure.value = EXPOSURE;
     u.uAlpha.value = alpha;

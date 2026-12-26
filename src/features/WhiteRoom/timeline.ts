@@ -1,6 +1,4 @@
-// The shutdown sequence (PORT-82) as a timeline: which moment of the stand-up shows, and how the screen looks.
-// Timings and the screen's traits come from the shutdown test page the owner approved (review/shutdown/ in
-// ../white-room): morph option 2, bloom 0.30, the screen on for good.
+// The shutdown sequence as a timeline: which moment of the stand-up shows, and how the screen looks.
 
 /** How the screen looks; each trait runs from 0 (the flat page) to its full value. */
 export type Look = {

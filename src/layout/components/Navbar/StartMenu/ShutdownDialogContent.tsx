@@ -18,7 +18,7 @@ export default function ShutdownDialogContent() {
 
   const { close } = useWindowContext();
 
-  // A shutdown may follow: fetch what it shows (PORT-82).
+  // A shutdown may follow from this dialog: fetch what it shows.
   useEffect(() => preloadWhiteRoom(), []);
 
   return (

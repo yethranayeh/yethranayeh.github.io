@@ -40,7 +40,7 @@ export function textContent(bytes: Uint8Array) {
   return text;
 }
 
-// Only visitor bytes enter this store. There is no host filesystem or owner database bridge.
+// Only visitor bytes enter this store. There is no host filesystem or native board database bridge.
 export class VisitorWorkspace implements HostFileSystem {
   private entries = this.seed();
   private database?: IDBDatabase;

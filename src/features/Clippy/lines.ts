@@ -12,7 +12,7 @@
 //   fit      how well it suits a kind of visitor, 1 if not listed
 //   specific greetings (topic "hello") only: one per visit, and the most specific one wins
 //   follow   a button that opens a window: the label's key, and which window
-//   label    for the owner's list
+//   label    a short label for the line
 //
 // First visit: nothing here may point to the logo sketches, the old websites or his notes file
 // before the visitor found them. Those are to be discovered.

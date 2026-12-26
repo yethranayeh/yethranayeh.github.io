@@ -12,7 +12,7 @@ export const IDLE_TIMES = {
   // Big movements: 20-35 s from one start to the next.
   bigMin: 20000,
   bigMax: 35000,
-  // The prototype's atMost for a big movement: leave politely after this long.
+  // Longest a big movement runs: leave politely after this long.
   bigAtMost: 14000,
   // Some big movements have frames that branch to themselves with high weight (IdleFingerTap,
   // IdleSideToSide, Idle1_1, IdleRopePile), so one unmoving picture stays until atMost. End those
@@ -56,7 +56,7 @@ export function bigAtMost(name: string): number {
   return STILL_HOLD_BIG.includes(name) ? IDLE_TIMES.stillHoldAtMost : IDLE_TIMES.bigAtMost;
 }
 
-// The look animation from him to the middle of a thing, as in the prototype's place.js.
+// The look animation from him to the middle of a thing.
 export function lookAt(him: Rect, thing: Rect): LookName {
   const dx = thing.x + thing.w / 2 - him.x - him.w / 2;
   const dy = thing.y + thing.h / 2 - him.y - him.h / 2;
@@ -115,7 +115,7 @@ export function movedEnough(distancePx: number): boolean {
   return distancePx >= IDLE_TIMES.pointerMovePx;
 }
 
-// The prototype's movement lists minus the looks and IdleEyeBrowRaise. The duplicate
+// Big movement lists without the looks and IdleEyeBrowRaise. The duplicate
 // IdleSnooze stays on purpose: it gives the night snooze twice the weight.
 export const BIG_DAY = [
   "IdleFingerTap",

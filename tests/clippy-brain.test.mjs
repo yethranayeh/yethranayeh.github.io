@@ -1,6 +1,6 @@
-// Clippy's brain, moved from the prototype's brain.test.cjs to the TypeScript modules.
+// Clippy's brain, tested through the TypeScript modules.
 // Every expected sentence is read from src/i18n/<lang>/clippy.json and filled here; only ids,
-// dates, numbers, keys and other data are fixed. The owner may change the wording freely.
+// dates, numbers, keys and other data are fixed. The wording can change freely.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -474,7 +474,6 @@ test("no line while they type, play, watch, listen or read, or while he rides in
   assert.equal(say(early.here()).id, "device.batteryLow");
 });
 
-// ---- Round 2
 test("a line about a window needs that window on top, when it is chosen and while it stands there", () => {
   const cases = [
     ["sourceCode.day", (c) => c.go("open", { what: "source" })],

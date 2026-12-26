@@ -11,7 +11,7 @@ import styles from "./ButtonTurnOff.module.scss";
 export function ButtonTurnOff() {
   const { t } = useTranslation("content");
 
-  // This button has no dialog before it: fetch what a shutdown shows while it is on screen (PORT-82).
+  // This button has no dialog before it: fetch what a shutdown shows while it is on screen.
   useEffect(() => preloadWhiteRoom(), []);
 
   return (

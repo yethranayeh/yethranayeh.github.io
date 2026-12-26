@@ -66,11 +66,11 @@ type Stage = "text" | "waking" | "desk" | "back";
 type Rect = { left: number; top: number; width: number; height: number };
 
 /**
- * What the visitor sees after Shut Down (PORT-82). The dot-matrix atom spins on black, then the shutdown text fades
+ * What the visitor sees after Shut Down. The dot-matrix atom spins on black, then the shutdown text fades
  * in, as a picture. Once the room has
  * loaded, the page becomes the tube's screen, the room's reflection comes up in the glass and the visitor stands up
  * from the desk. Clicking the computer plays it back and starts the site up again. Without the room the text stays:
- * a reload is the only way back, as with the old shutdown page.
+ * a reload is the only way back.
  */
 export function WhiteRoom() {
   const { t } = useTranslation("content");
@@ -100,7 +100,7 @@ export function WhiteRoom() {
     let cancelled = false;
     loadShutdownPicture().then(
       (loaded) => !cancelled && setPicture(loaded),
-      // Without the picture the screen stays black, like the old shutdown page.
+      // Without the picture the screen stays black.
       (error: unknown) => console.error("Shutdown picture failed to load", error),
     );
     return () => {

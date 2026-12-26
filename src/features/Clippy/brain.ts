@@ -515,7 +515,7 @@ export function createBrain({
   let stored = read();
   let memory = parse(stored);
   let tab = newTab(now());
-  let last: Thought | null = null; // the latest decision, for the owner's panel
+  let last: Thought | null = null; // the latest decision, returned by thoughts()
   let lastSpoke: Thought | null = null;
   let lastCopy: string | null = null; // only to notice the same text twice: never saved
   let written = 0; // notes written by this tab
@@ -1576,7 +1576,7 @@ export function createBrain({
     // May this line (still) stand there? The page asks once more when the bubble appears.
     fits,
     place: () => memory.place,
-    // For the owner's list: facts he does not have stay in {braces}.
+    // The line's text; with factsOnly only the page's data fills in, other facts stay in {braces}.
     preview: (line: Line, factsOnly?: boolean) => {
       const { key, facts } = wording(line, context(null, false));
       return words.line(key, factsOnly ? data : facts, true);

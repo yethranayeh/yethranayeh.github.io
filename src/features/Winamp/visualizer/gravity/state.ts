@@ -15,7 +15,7 @@ export function createInitialState(size: number, amplitude = seedAmplitude) {
       const y = ((row - middle) * 2 * Math.PI) / size;
       const offset = (col * size + row) * stateStride;
       const shear = amplitude * (Math.cos(y) - Math.cos(x));
-      // Spatial block from numga's `colliding_waves`. PORT-69 starts with unit lapse.
+      // The spatial block: a shear and its inverse, starting with unit lapse (the last entry is 1).
       state[offset] = Math.exp(shear);
       state[offset + 1] = 0.5 * amplitude * Math.sin(x + y);
       state[offset + 2] = Math.exp(-shear);

@@ -15,7 +15,7 @@ interface ClippyBubbleProps {
   followLabelKey?: string;
   onFollow?: () => void;
   onDismiss: () => void;
-  /** Called when the reading time is over, like the prototype's `read`. */
+  /** Called when the reading time is over. */
   onRead?: () => void;
   boxRef?: Ref<HTMLDivElement>;
   side?: BubbleSide;
@@ -23,7 +23,7 @@ interface ClippyBubbleProps {
   style?: CSSProperties;
 }
 
-// The prototype's reading time: a base wait plus time per character.
+// Reading time: a base wait plus time per character.
 const READ_BASE_MS = 3500;
 const READ_PER_CHAR_MS = 65;
 
