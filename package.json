@@ -14,6 +14,7 @@
     "test:clippy": "node --test tests/clippy-*.test.mjs",
     "test:rain": "node --test tests/rain-*.test.mjs",
     "test:screensaver": "node --test tests/screensaver-idle.test.mjs",
+    "test:pixel-drawing": "node --test tests/pixel-drawing.test.mjs",
     "test:window-bounds": "node --test tests/window-bounds.test.mjs tests/window-resize.test.mjs",
     "test:window-switcher": "node --test tests/window-switcher.test.mjs",
     "test:worker": "node --test tests/worker.test.mjs",

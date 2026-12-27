@@ -529,7 +529,9 @@
       "about": "Über",
       "aboutBody": "Das sind Skizzen, keine Produkte. Am besten stöbert man darin herum: Dinge ziehen, hineintippen, den Zeiger bewegen. Nichts wird gespeichert, nichts ist fertig.",
       "visitor": "Sie sind Besucher Nr.",
-      "bestViewed": "Am besten bei 800 × 600."
+      "bestViewed": "Am besten bei 800 × 600.",
+      "typeracerBadge": "TypeRacer: meine beste Geschwindigkeit ist {{wpm}} WPM, schneller als {{percentile}} der Racer, Fertigkeitsstufe {{level}}.",
+      "typeracerBadgeTooltip": "{{badge}} (sieh dir das Rennen an)"
     },
     "blogDescription": "Mein Blog mit Notizen zur Webentwicklung.",
     "blurbs": {

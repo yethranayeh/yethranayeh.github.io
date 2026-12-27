@@ -11,6 +11,7 @@ My portfolio
 - the logo sketches: `public/pictures/logo/`
 - my photos: `public/misc/portrait.png`, `public/misc/blinking.webp`
 - the white room: `public/white-room/`
+- the TypeRacer key racer badge: `src/features/ExperiencesWindow/keyRacer.ts`
 
 Artwork, music and code made by others belong to their owners and keep their own licenses.
 

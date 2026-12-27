@@ -529,7 +529,9 @@
       "about": "Hakkında",
       "aboutBody": "Bunlar ürün değil, eskiz. Kurcalamak için var: sürükleyin, yazın, imleci gezin. Hiçbir şey kaydedilmez, hiçbir şey bitmiş değildir.",
       "visitor": "Ziyaretçi numaranız",
-      "bestViewed": "En iyi 800 × 600'de görüntülenir."
+      "bestViewed": "En iyi 800 × 600'de görüntülenir.",
+      "typeracerBadge": "TypeRacer: en iyi hızım {{wpm}} WPM, yarışçıların {{percentile}} kadarından daha hızlıyım, beceri seviyem {{level}}.",
+      "typeracerBadgeTooltip": "{{badge}} (yarışı gör)"
     },
     "blogDescription": "Web geliştirme üzerine notlar yazdığım blogum.",
     "blurbs": {

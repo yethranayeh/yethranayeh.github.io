@@ -529,7 +529,9 @@
       "about": "About",
       "aboutBody": "These are sketches, not products. They are best poked at: drag things, type into them, move the pointer around. Nothing here is saved and nothing here is finished.",
       "visitor": "You are visitor no.",
-      "bestViewed": "Best viewed at 800 × 600."
+      "bestViewed": "Best viewed at 800 × 600.",
+      "typeracerBadge": "TypeRacer: my best speed is {{wpm}} WPM, faster than {{percentile}} of racers, skill level {{level}}.",
+      "typeracerBadgeTooltip": "{{badge}} (see the race)"
     },
     "blogDescription": "My blog, with notes on web development.",
     "blurbs": {

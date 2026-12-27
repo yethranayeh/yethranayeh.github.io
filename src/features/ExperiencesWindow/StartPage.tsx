@@ -4,13 +4,18 @@ import { useRef } from "react";
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
+import { PixelDrawing } from "@/components/PixelDrawing/PixelDrawing";
+import Flex from "@/components/Styled/Flex";
 import { ScrollArea } from "@/components/windows/ScrollArea";
 import { projects } from "@/config/projects";
+import { formatPercent, formatSpeed } from "@/features/Keyboard/format";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { experiences, experienceHref } from "./experiences";
+import { keyRacer } from "./keyRacer";
 import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
 import type { Page } from "./pages";
+import { typeracerBadge } from "./typeracerBadge";
 import { VisitorCounter } from "./VisitorCounter";
 
 import styles from "./StartPage.module.scss";
@@ -20,7 +25,7 @@ interface StartPageProps {
 }
 
 export function StartPage({ onNavigate }: StartPageProps) {
-  const { t } = useTranslation("content");
+  const { t, i18n } = useTranslation("content");
   const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
 
@@ -31,6 +36,14 @@ export function StartPage({ onNavigate }: StartPageProps) {
 
   const blurb = (slug: string) => t(`explorer.blurbs.${slug}`);
   const featured = experiences[0];
+
+  const badgeName = typeracerBadge
+    ? t("explorer.home.typeracerBadge", {
+        wpm: formatSpeed(i18n.language, typeracerBadge.bestWpm),
+        percentile: formatPercent(i18n.language, typeracerBadge.percentile),
+        level: typeracerBadge.skillLevel,
+      })
+    : "";
 
   const blogHref = pageUrl(blogPage);
   const resumeLink = (
@@ -146,10 +159,24 @@ export function StartPage({ onNavigate }: StartPageProps) {
           </p>
 
           <div className={styles.footer}>
-            <p className={styles.small}>
-              {t("explorer.home.visitor")} <VisitorCounter />
-            </p>
-            <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
+            <Flex wrap="wrap" justify="space-between" align="center" gap={12}>
+              <div>
+                <p className={styles.small}>
+                  {t("explorer.home.visitor")} <VisitorCounter />
+                </p>
+                <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
+              </div>
+              {typeracerBadge && (
+                <PixelDrawing
+                  drawing={keyRacer}
+                  data={typeracerBadge}
+                  scale={2}
+                  href={typeracerBadge.raceUrl}
+                  label={badgeName}
+                  title={t("explorer.home.typeracerBadgeTooltip", { badge: badgeName })}
+                />
+              )}
+            </Flex>
             <p className={styles.address}>~alper/</p>
           </div>
         </div>
