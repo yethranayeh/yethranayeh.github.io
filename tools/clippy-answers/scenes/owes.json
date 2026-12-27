@@ -1,0 +1,142 @@
+{
+ "part": 2,
+ "when": {
+  "groups": [
+   "owe"
+  ],
+  "any": [
+   "amount",
+   "person"
+  ]
+ },
+ "rank": 5,
+ "topic": "about_person",
+ "forks": {
+  "again": {
+   "if": {
+    "earlier": true
+   },
+   "gesture": "IdleFingerTap",
+   "say": [
+    "more",
+    "difference"
+   ],
+   "next": {
+    "since_when": "since_back",
+    "time": "interest"
+   }
+  },
+  "amount": {
+   "if": {
+    "form": "amount"
+   },
+   "gesture": "IdleFingerTap",
+   "next": {
+    "since_when": "since_back",
+    "time": "interest"
+   },
+   "note": true,
+   "say": [
+    {
+     "id": "cash",
+     "by": "owner"
+    },
+    {
+     "id": "agents",
+     "by": "owner"
+    },
+    {
+     "id": "llm",
+     "by": "owner",
+     "min": 2
+    },
+    {
+     "id": "double",
+     "by": "owner"
+    },
+    {
+     "id": "iban",
+     "by": "owner",
+     "then": {
+      "say": "joking",
+      "after": 4000,
+      "interrupted": "first",
+      "by": "owner"
+     }
+    },
+    {
+     "id": "since",
+     "by": "owner",
+     "next": {
+      "time": "interest"
+     }
+    },
+    {
+     "id": "ask",
+     "by": "owner",
+     "min": 2,
+     "next": {
+      "why": "interest"
+     }
+    },
+    "triple",
+    "half"
+   ]
+  },
+  "interest": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Processing",
+   "say": [
+    "seven",
+    "long"
+   ]
+  },
+  "since_back": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Thinking",
+   "say": [
+    "always",
+    "lost"
+   ],
+   "next": {
+    "time": "interest"
+   }
+  },
+  "thing": {
+   "gesture": "IdleFingerTap",
+   "next": {
+    "time": "long"
+   },
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    {
+     "id": "owes.amount.since",
+     "by": "owner",
+     "next": {
+      "time": "long"
+     }
+    },
+    "witness",
+    "mail"
+   ]
+  },
+  "long": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Thinking",
+   "say": [
+    {
+     "id": "owes.interest.long"
+    }
+   ]
+  }
+ }
+}

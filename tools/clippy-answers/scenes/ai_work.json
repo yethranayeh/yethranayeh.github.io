@@ -1,0 +1,20 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "ai_work"
+ },
+ "forks": {
+  "all": {
+   "gesture": "GetTechy",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "directs",
+    "tools"
+   ]
+  }
+ }
+}

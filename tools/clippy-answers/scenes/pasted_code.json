@@ -1,0 +1,16 @@
+{
+ "part": 2,
+ "when": {
+  "form": "code"
+ },
+ "rank": 1,
+ "topic": "general_task",
+ "forks": {
+  "all": {
+   "gesture": "GetTechy",
+   "say": [
+    "syntax"
+   ]
+  }
+ }
+}

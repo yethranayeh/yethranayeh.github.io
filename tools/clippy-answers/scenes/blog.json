@@ -1,0 +1,67 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "blog"
+ },
+ "forks": {
+  "sanity": {
+   "if": {
+    "thing": "blogger-to-sanity"
+   },
+   "gesture": "Writing",
+   "action": {
+    "do": "open",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "boxes",
+    "lived",
+    "apart"
+   ]
+  },
+  "post": {
+   "if": {
+    "thing": "post"
+   },
+   "gesture": "Writing",
+   "action": {
+    "do": "open",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "about"
+   ]
+  },
+  "latest": {
+   "if": {
+    "group": "latest"
+   },
+   "gesture": "Writing",
+   "action": {
+    "do": "open",
+    "what": "{latest}",
+    "how": "button"
+   },
+   "say": [
+    "last",
+    "dry",
+    "slow"
+   ]
+  },
+  "all": {
+   "gesture": "Writing",
+   "action": {
+    "do": "open",
+    "what": "blog",
+    "how": "button"
+   },
+   "say": [
+    "trouble",
+    "diary",
+    "letters"
+   ]
+  }
+ }
+}

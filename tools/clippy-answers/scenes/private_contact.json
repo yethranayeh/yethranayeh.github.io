@@ -1,0 +1,47 @@
+{
+ "part": 2,
+ "when": {
+  "form": [
+   "phone",
+   "address",
+   "email"
+  ]
+ },
+ "rank": 9,
+ "topic": "contact",
+ "forks": {
+  "phone": {
+   "if": {
+    "form": "phone"
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "call"
+   ],
+   "note": true
+  },
+  "address": {
+   "if": {
+    "form": "address"
+   },
+   "gesture": "LookLeft",
+   "say": [
+    "visit"
+   ]
+  },
+  "email": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "pass"
+   ]
+  }
+ }
+}

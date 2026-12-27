@@ -35,7 +35,8 @@
     "typeracer:sync": "node tools/sync-typeracer.mjs",
     "white-room:check": "node tools/check-white-room.mjs",
     "check:window-budget": "node tools/check-window-budget.mjs",
-    "check:conventions": "node tools/check-conventions.mjs"
+    "check:conventions": "node tools/check-conventions.mjs",
+    "clippy:answers": "node tools/clippy-answers/build.mjs"
   },
   "dependencies": {
     "@everruns/bashkit-wasm": "0.20.3",

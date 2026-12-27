@@ -12,6 +12,19 @@ export type ClippyNames = Record<string, Record<string, string>>;
 export type NoteEntry = [number, string, Facts];
 
 const LOCALES: Record<string, string> = { en: "en-GB", de: "de-DE", tr: "tr-TR" };
+const numberFormats = new Map<string, Intl.NumberFormat>();
+export function numberFormatter(
+  locale: string,
+  options?: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  const key = locale + JSON.stringify(options ?? {});
+  let format = numberFormats.get(key);
+  if (!format) {
+    format = new Intl.NumberFormat(locale, options);
+    numberFormats.set(key, format);
+  }
+  return format;
+}
 const SECOND = 1000,
   MINUTE = 60 * SECOND,
   HOUR = 60 * MINUTE;
@@ -40,7 +53,7 @@ export function createWords({ texts, names, lang }: CreateWordsOptions) {
     const id = lang() + "NumberFormat" + JSON.stringify(options);
     let format = madeNumbers.get(id);
     if (!format) {
-      format = new Intl.NumberFormat(lcid(), options);
+      format = numberFormatter(lcid(), options);
       madeNumbers.set(id, format);
     }
     return format;

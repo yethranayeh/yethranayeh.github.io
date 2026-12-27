@@ -1,0 +1,94 @@
+{
+ "part": 2,
+ "when": {
+  "thing": "window",
+  "groups": [
+   "~what_for"
+  ]
+ },
+ "rank": 3,
+ "topic": "use_site",
+ "forks": {
+  "computer": {
+   "if": {
+    "thing": "computer"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "drives"
+   ]
+  },
+  "terminal": {
+   "if": {
+    "thing": "terminal"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "terminal",
+    "how": "button"
+   },
+   "say": [
+    "type"
+   ]
+  },
+  "experiences": {
+   "if": {
+    "thing": "experiences"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "experiences",
+    "how": "button"
+   },
+   "say": [
+    "pages"
+   ]
+  },
+  "winamp": {
+   "if": {
+    "thing": "winamp"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "winamp",
+    "how": "button"
+   },
+   "say": [
+    "music"
+   ]
+  },
+  "vigenereCipher": {
+   "if": {
+    "thing": "vigenereCipher"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "vigenereCipher",
+    "how": "button"
+   },
+   "say": [
+    "nonsense"
+   ]
+  },
+  "notepad": {
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "notepad",
+    "how": "button"
+   },
+   "say": [
+    "plain"
+   ]
+  }
+ }
+}

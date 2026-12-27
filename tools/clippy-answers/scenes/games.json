@@ -1,0 +1,40 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "games"
+ },
+ "forks": {
+  "none": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Searching",
+   "action": {
+    "do": "open",
+    "what": "experiences",
+    "how": "button"
+   },
+   "say": [
+    "looked",
+    "cards"
+   ]
+  },
+  "all": {
+   "gesture": "IdleRopePile",
+   "action": {
+    "do": "open",
+    "what": "experiences",
+    "how": "button"
+   },
+   "say": [
+    "poke",
+    {
+     "id": "bored",
+     "if": {
+      "told": "games.all.poke"
+     }
+    }
+   ]
+  }
+ }
+}

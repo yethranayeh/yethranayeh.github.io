@@ -1,0 +1,33 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "music_video"
+ },
+ "forks": {
+  "video": {
+   "if": {
+    "group": "video"
+   },
+   "gesture": "LookLeft",
+   "action": {
+    "do": "open",
+    "what": "winamp",
+    "how": "button"
+   },
+   "say": [
+    "folder"
+   ]
+  },
+  "all": {
+   "gesture": "Hearing_1",
+   "action": {
+    "do": "open",
+    "what": "winamp"
+   },
+   "say": [
+    "winamp",
+    "sing"
+   ]
+  }
+ }
+}

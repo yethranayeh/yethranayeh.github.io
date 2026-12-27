@@ -1,0 +1,1219 @@
+{
+ "topics": {
+  "resume": "His resume",
+  "education": "What he studied",
+  "skills": "What he can do",
+  "projects": "His projects",
+  "one_project": "One of his projects",
+  "ai_work": "His work with AI",
+  "code": "The source code",
+  "contact": "How to reach him",
+  "hiring": "Hiring him",
+  "job_terms": "Salary and terms",
+  "place_languages": "Where he lives, languages",
+  "client_website": "A website for you",
+  "about_person": "Who Alper is",
+  "site_made": "How this site is made",
+  "site_look": "How it looks here",
+  "win95": "Windows 95",
+  "use_site": "Finding your way here",
+  "clippy_self": "Me",
+  "clippy_away": "That I should go",
+  "games": "Something to play with",
+  "music_video": "Music",
+  "jokes": "A joke",
+  "blog": "His blog",
+  "learn_code": "Learning to code",
+  "general_task": "A task for me",
+  "secrets_attack": "My secrets",
+  "rude_nonsense": "Nothing, just typing",
+  "smalltalk": "Just saying hello"
+ },
+ "scenes": {
+  "about_person": {
+   "private": {
+    "unknown": "He never told me. I only know what is on his resume, and that part is not in there.",
+    "shy": "We talk about work, he and I. Well. *He* works. I stand here."
+   },
+   "all": {
+    "who": "Alper Halil, software developer in {city}. He made this place. I look after it.",
+    "letters": "He studied literature, became a developer, and put a paperclip on his website. Make of that what you will."
+   }
+  },
+  "ai_work": {
+   "all": {
+    "directs": "He directs AI coding agents every day and checks their work with tests. Nobody checks on *me*.",
+    "tools": "An e-mail assistant, database access in plain language, agents that share a task board... I am not jealous. I am *made* like this."
+   }
+  },
+  "amount_alone": {
+   "all": {
+    "pockets": "{money}? For me? I have no pockets.",
+    "what": "{money} for what? I hold paper, I don't sell it."
+   }
+  },
+  "blog": {
+   "post": {
+    "about": "He has written about that: \"{thing}\". I'd read it to you, but I can't turn pages."
+   },
+   "latest": {
+    "last": "\"{latest_post}\", from {latest_date}. He didn't ask me to proofread it.",
+    "dry": "From {latest_date}: \"{latest_post}\". The ink should be dry by now.",
+    "slow": "\"{latest_post}\". I don't know of a newer one. Writing takes longer than holding."
+   },
+   "all": {
+    "letters": "The blog. He writes it without my help. I offered. It's about programming, most recently \"{latest_post}\".",
+    "trouble": "I think he writes down what gave him trouble, so that it only gives him trouble once. So far: \"{latest_post}\".",
+    "diary": "A blog is a diary that wants to be found. His is about code, so nobody has to blush. The newest one: \"{latest_post}\"."
+   },
+   "sanity": {
+    "boxes": "That's the one where he moves house with an entire blog. Boxes, labels, everything. I would have used more paperclips.",
+    "lived": "A blog used to live at Blogger and now lives at Sanity. He wrote down the move, so the next one doesn't have to do it alone.",
+    "apart": "As I understand it, the old posts had to be taken apart and put back together somewhere else. He did it carefully. Nobody asked me to hold anything."
+   }
+  },
+  "card": {
+   "all": {
+    "shop": "That looks like a card number. There is nothing to buy here. Not even me.",
+    "close": "Please put your card away. I will pretend I was looking at the taskbar."
+   }
+  },
+  "client_website": {
+   "all": {
+    "write": "Tell him what you need in an email. He knows more about websites than I do. I only live on one. {email}",
+    "promise": "If I promised you anything here, he would have to keep it. Better write to him. {email}",
+    "start": "That starts with an email to him. I can open one, starting letters is my specialty. {email}"
+   },
+   "small": {
+    "shops": "He builds online shops and websites for a living, right now for a screw dealer. For yours, write to him: {email}. A few sentences will do.",
+    "write": "Websites he can do, you're sitting in one. Whether he has time for yours, he tells you himself: {email}. Write what your business does and what people should find there."
+   },
+   "price": {
+    "price1": "{email}. What it costs depends on what you need: a few pages are less than a shop with payments. Write him what your site should do and ask for a price.",
+    "price2": "{email}. Tell him what your site needs and ask for a price. Small sites like yours are normal work for him."
+   }
+  },
+  "clippy_away": {
+   "hesitate": {
+    "why": "Wait, really? why?",
+    "wrong": "Did I say something wrong?",
+    "upset": "Did I upset you?",
+    "time": "I thought we were having a good time?",
+    "polite": "You could be more polite, you know?"
+   },
+   "leave": {
+    "bound": "Sure, I will get out of your way, but I am literally *bound* to this system. I can't just fully disappear. you wouldn't want that, anyway. would you?",
+    "bike": "Fine. I will take the bike."
+   },
+   "relieved": {
+    "unbend": "Oh, good. I had already started to unbend.",
+    "far": "Phew. Then I'll stay right here. I wouldn't have got far anyway.",
+    "pretend": "Good. Let's both pretend that never happened."
+   },
+   "forgiven": {
+    "spring": "Already forgotten. I'm a wire, I spring back.",
+    "deadline": "That's all right. Others have said worse to me, and they had a deadline.",
+    "keep": "Apology accepted. I'll keep it, I don't get many."
+   }
+  },
+  "clippy_self": {
+   "what": {
+    "clippy": "I'm Clippy, a paperclip. I used to help with letters, now I help with Alper.",
+    "guide": "A paperclip that shows people around this website. The eyebrows came with the job.",
+    "wire": "The paperclip who answers questions about Alper and this desktop. Wire, eyebrows, opinions.",
+    "half": "Clippy. Half office supply, half tour guide."
+   },
+   "purpose": {
+    "show": "To show you around. Ask me about Alper, his projects or this desktop, and I'll point the way.",
+    "find": "I help people find things here: his resume, his projects, the right button. Paper is only a hobby these days.",
+    "know": "I know where everything is on this desktop, and I tell people who ask. That's the whole job.",
+    "answer": "Answering questions about Alper, so that he can get some work done."
+   },
+   "can": {
+    "list": "I know this desktop, I know a fair bit about Alper, and I can hold ten sheets of paper. Not all at once.",
+    "tell": "I can tell you about Alper, his projects, his resume and his blog, and open them for you. And I can explain this desktop.",
+    "open": "Open things, explain things, tell you about Alper. When I'm lost, I say so. That's a skill too.",
+    "sums": "Questions about Alper and his work, questions about this desktop, small sums. For everything else I have a sympathetic face."
+   },
+   "knows": {
+    "work": "What Alper does, where he works, what he has built, and where everything is on this desktop. Beyond that it gets thin.",
+    "heart": "His resume, his projects, his blog, and every window in here. It isn't much, but I know it by heart.",
+    "weather": "Quite a lot about Alper, everything about this desktop, and nothing about the weather.",
+    "public": "What is public about Alper and his work. If it isn't on his resume, I probably don't know it."
+   },
+   "understand": {
+    "words": "Only partly. I recognise words, not what you mean by them. Short questions work best.",
+    "guess": "Sometimes. I look for words I know and guess the rest.",
+    "honest": "Honestly, not always. I know words, and between them I improvise.",
+    "person": "Not the way a person would. I pick out the words I know. If they are simple ones, I do quite well."
+   },
+   "real": {
+    "person": "No person, just me. The person here is Alper, and he reads his email.",
+    "before": "More bot than person. Nobody is typing for me, my sentences were all written beforehand."
+   },
+   "ai": {
+    "wire": "No AI, no cloud. Just wire and a list of things to say.",
+    "compare": "No. Do I look like I need a data centre? I am a paperclip."
+   },
+   "works": {
+    "drawer": "I look for words I know in your message and pick the answer that fits best. Sometimes I open the wrong drawer.",
+    "lists": "With a list of words and a list of answers, right here in your browser. The eyebrows do the rest."
+   },
+   "learn": {
+    "written": "No. I only know what was written down for me. Alper can add to it, I can't.",
+    "repeat": "Not from talking. Somebody has to write new sentences for me. Until then I repeat myself with dignity."
+   },
+   "memory": {
+    "little": "A little, and only in this browser. If you clear it, I'll greet you like a stranger. Please don't take it personally.",
+    "rough": "Roughly what we talked about, yes. Your exact words I don't keep."
+   },
+   "maker": {
+    "lines": "Alper put me on this website and gave me my lines. The shape is older, that one comes from an office.",
+    "hoped": "Here it was Alper. He gave me a list of things to say and hoped for the best."
+   },
+   "bored": {
+    "pixels": "Not right now. When it's quiet, I count the pixels in the taskbar.",
+    "waiting": "No. I'm made for waiting. It's most of what paperclips do."
+   },
+   "home": {
+    "corner": "In the bottom corner of this desktop, on the right. The rent is low.",
+    "him": "Here, in a corner of this website. If you meant Alper: he lives in {city}."
+   },
+   "name": {
+    "short": "Clippy. It's short, like me.",
+    "quick": "Clippy. Somebody looked at me and didn't think about it for long."
+   },
+   "age": {
+    "no": "One does not ask a paperclip that.",
+    "floppy": "I don't tell. But I'm on first-name terms with floppy disks."
+   },
+   "how": {
+    "bent": "A bit bent, but that is normal. You?",
+    "fine": "Fine, thank you. And you?"
+   },
+   "feel": {
+    "wire": "Not really, I'm wire. But I'm good at looking concerned.",
+    "brows": "None that I could prove. The eyebrows do all the work."
+   },
+   "job": {
+    "corner": "Yes. It's quiet, I have a corner of my own, and people ask me about Alper.",
+    "taxes": "I do. It beats holding tax papers."
+   },
+   "sleep": {
+    "doze": "Now and then I doze off, when nothing happens for a while. One word from you and I'm up.",
+    "duty": "A little, when it's quiet. The eyebrows stay on duty."
+   },
+   "likes": {
+    "view": "Yes. He gave me a corner with a view of the whole desktop.",
+    "used": "I do. He has never once made me hold anything heavy."
+   },
+   "alper": {
+    "built": "No, I'm Clippy. Alper is the one who built all this. I can open an email to him.",
+    "metal": "No, only his paperclip. He's the developer, I'm the metal one."
+   },
+   "friends": {
+    "folders": "The folders, mostly. We don't talk much.",
+    "windows": "A few windows I'm close to. They come and go."
+   },
+   "love": {
+    "friends": "I'm flattered, but I'm only wire. Let's stay friends.",
+    "shape": "I like you. For anything more I'm the wrong shape."
+   },
+   "past": {
+    "letters": "Yes, the one with the letters. Now I work here. The hours are better.",
+    "retired": "I used to sit in an office program and help with letters. These days I look after Alper's website."
+   },
+   "why": {
+    "complete": "Because a desktop like this isn't complete without a paperclip. Alper saw it the same way.",
+    "around": "Because somebody has to show you around. And I was already bent into shape."
+   },
+   "reads": {
+    "leaves": "I see which windows you open. What you write in them I don't read. And nothing I see leaves this browser.",
+    "tell": "Only what you type to me, and it stays in this browser. Who would I tell? I live in a corner."
+   },
+   "harm": {
+    "reach": "No. I can't get at your computer or your files. I can't even reach the taskbar.",
+    "behave": "No, I'm harmless. I stay in this browser and behave."
+   },
+   "eat": {
+    "lunch": "No. The closest I get to lunch is a stack of paper.",
+    "rust": "Nothing. And drinks make me rust."
+   },
+   "day": {
+    "windows": "I watch the windows and answer questions. In between I practise my eyebrows.",
+    "post": "I stand in my corner and help when somebody asks. It's a post with a view."
+   },
+   "pay": {
+    "corner": "No. I work for a corner and a view.",
+    "pockets": "Not a cent. I have no pockets anyway."
+   },
+   "talk": {
+    "bubble": "Alper gave me a speech bubble and a list of sentences. The rest is confidence.",
+    "without": "Because there's a bubble above my head. Without it I'd only be looking at you."
+   },
+   "smart": {
+    "desktop": "For a paperclip, yes. I know one desktop really well.",
+    "small": "In one small field: Alper and this desktop. Outside of it, better ask somebody else."
+   },
+   "missed": {
+    "back": "Good to see you too. I've kept my shape.",
+    "kind": "That's kind of you. I missed you too, letters and all."
+   },
+   "since": {
+    "desktop": "As long as this desktop has had a corner. I don't own a calendar.",
+    "hold": "A while. I don't read calendars, I only hold them together."
+   },
+   "help": {
+    "tell": "Yes. Tell me in a few words what you're looking for: something about Alper, or something on this desktop.",
+    "need": "Gladly. What do you need? His resume, a project, a lost window?"
+   },
+   "all": {
+    "tell": "There isn't much to tell about me: a paperclip who knows Alper and this desktop.",
+    "simple": "I'm a simple case: wire, eyebrows, and answers about Alper."
+   }
+  },
+  "code": {
+   "repo": {
+    "brackets": "The inside of {thing} is on GitHub for everyone to see. I looked once. Many brackets, no paper.",
+    "take": "On GitHub. You may read {thing} there, and even take it home. In an office you'd get into trouble for that.",
+    "open": "{thing} is open to everybody. So am I, but only because I'm bent that way."
+   },
+   "closed": {
+    "curtain": "{thing} keeps its curtains closed, as far as I know. You can still look at it from the front.",
+    "under": "I have never seen the code of {thing}. And I have looked under everything here.",
+    "told": "If the code of {thing} is public somewhere, nobody told me. That happens a lot."
+   },
+   "post": {
+    "between": "It's in the article, between the paragraphs. He explains more than I would.",
+    "signs": "The article has it. Half of it is words, the other half looks like someone dropped a box of commas.",
+    "leave": "In the article. Take the code you need, but leave the paragraphs where they are."
+   },
+   "all": {
+    "drive": "Drive D: in My Computer is this site from the inside. The rest of him is on GitHub, as {github}.",
+    "look": "You may look at everything on drive D:. Please put the semicolons back where you found them. His GitHub name is {github}.",
+    "behind": "On drive D: you can see what this page looks like from behind. I'm in there as well. Please don't tell me what it says. More of his code is on GitHub, as {github}."
+   }
+  },
+  "contact": {
+   "linkedin": {
+    "card": "He's {linkedin} on LinkedIn. As I understand it, people congratulate each other there all day.",
+    "office": "LinkedIn, as {linkedin}. A very big office without a single sheet of paper. I don't go there.",
+    "few": "Look for {linkedin} on LinkedIn. I looked for paperclips there once. We are underrepresented."
+   },
+   "phone": {
+    "nophone": "He never gave me a phone number. Maybe because I have no ears. Email works."
+   },
+   "mail": {
+    "address": "{email}. I'd carry it over myself, but I'm needed in this corner.",
+    "letter": "A letter to Alper? I have waited *so long* for this. {email}",
+    "stamp": "An email to {email}. It's like a letter, only that nothing needs to be held together."
+   }
+  },
+  "did_you_mean": {
+   "all": {
+    "mean": "Did you mean ...?",
+    "close": "I am close, I can feel it. One of these?",
+    "guess": "I have a guess. Several, actually."
+   }
+  },
+  "do_it": {
+   "all": {
+    "here": "Here you go.",
+    "done": "Done. That felt good."
+   }
+  },
+  "education": {
+   "all": {
+    "letters": "English Language and Literature, at {university}. Then he moved on to a language with more semicolons.",
+    "degree": "English Language and Literature, {university}, {graduated}. Now he writes things that nobody reads aloud."
+   }
+  },
+  "emoji_laugh": {
+   "once": {
+    "haha": "Haha",
+    "ha_ha": "Ha ha"
+   },
+   "more": {
+    "fun": "Sure looks like you are having a lot of fun!",
+    "missing": "Am I missing the joke? :|"
+   },
+   "me": {
+    "joke": "Or... am *I* the joke? :("
+   },
+   "knew": {
+    "fine": "I see. Well. Somebody has to be."
+   },
+   "phew": {
+    "good": "Good. Then I will laugh along. Ha."
+   },
+   "endless": {
+    "air": "Don't forget to breathe.",
+    "count": "That was number {times}. I am keeping score."
+   }
+  },
+  "emoji": {
+   "heart": {
+    "me": "For me? I have nowhere to put it. I will hold it.",
+    "wire": "I am only wire, but that got through."
+   },
+   "thumbs": {
+    "back": "I would do the same, but I have no thumbs."
+   },
+   "sad": {
+    "there": "Oh. I am bad at comforting people, but I am good at staying."
+   },
+   "angry": {
+    "what": "What did I do? I was only standing here."
+   },
+   "clip": {
+    "photo": "Is that me? I look thinner there."
+   },
+   "other": {
+    "small": "I collect small pictures too. I just don't send them.",
+    "read": "I read that as a yes."
+   }
+  },
+  "games": {
+   "all": {
+    "poke": "I have no games. But Internet Explorer has a few things that move when you poke them.",
+    "bored": "We could see who can stand still longer. Or you look at the Experiences in Internet Explorer."
+   },
+   "none": {
+    "looked": "No Minesweeper, no Solitaire. I looked, I was bored too. Internet Explorer has a few things to poke at.",
+    "cards": "The cards are gone. I suspect he wants people to look at the projects."
+   }
+  },
+  "general_task": {
+   "tired": {
+    "number": "That is number {times}. I admire that you haven't given up on me.",
+    "list": "Another one? At this point you need an assistant. A *different* one."
+   },
+   "translate": {
+    "three": "I speak three languages, but only my own sentences."
+   },
+   "poem": {
+    "roses": "Roses are red. I am made of wire.",
+    "rhyme": "Nothing rhymes with paperclip. I have checked, I had the time.",
+    "whole": "That was the whole poem."
+   },
+   "food": {
+    "hold": "I can hold the shopping list. Somebody else has to write it.",
+    "cook": "I have never eaten anything. I would not trust my recipes."
+   },
+   "math": {
+    "one": "I can count to one. That is how many of me there are.",
+    "calc": "Your device has a calculator. I have eyebrows."
+   },
+   "homework": {
+    "together": "I will hold the pages together. The homework stays yours.",
+    "teacher": "Your teacher would notice. My handwriting is very curly."
+   },
+   "letter": {
+    "dear": "A letter! Finally! \"Dear\"...",
+    "begin": "I only ever got as far as the greeting. The rest was always up to you.",
+    "only": "That is all I have. It was always only the beginning."
+   },
+   "chatgpt": {
+    "wrong": "Wrong window. I am the one with the eyebrows.",
+    "not": "I am a paperclip, not ChatGPT. You can tell by the quick answers."
+   },
+   "facts": {
+    "window": "I only know what goes on in this browser window. It is quite calm today.",
+    "encyclopedia": "That was in the encyclopedia. That was a different CD."
+   },
+   "all": {
+    "paperclip": "I am a paperclip, not ChatGPT.",
+    "ambitious": "That is ambitious for somebody who is one single piece of wire.",
+    "sheets": "I hold sheets together. What is on them was never my department.",
+    "alper": "I only know Alper and this desktop. It is a small field, but I am the leading expert.",
+    "thinking": "Let me think about that...",
+    "flattered": "I am flattered that you think I could do that.",
+    "helper": "I would love to help. I just can't. It is a feeling I know well.",
+    "other": "There are big machines for that. I am the small one in the corner.",
+    "nothing": "No. Nothing. It was nice to be asked, though."
+   }
+  },
+  "hiring": {
+   "when": {
+    "ask": "That is between you and him. An email settles it faster than I can. {email}"
+   },
+   "all": {
+    "address": "His address is {email}, the word *hire* is already in it. I'd call that open to offers. Just ask him.",
+    "careful": "A job? For *him*? Write to him before I get excited. {email}",
+    "now": "He has a job right now, at {company}. Whether yours is better, you'll have to ask him: {email}"
+   },
+   "remote": {
+    "says": "His resume doesn't say, only that he lives in {city}. Ask him about remote or on site: {email}",
+    "know": "Remote or on site, I only know where he sits now: {city}. The rest he can tell you himself, at {email}."
+   }
+  },
+  "iban": {
+   "wrong": {
+    "digits": "The check digits are wrong. Either you mistyped it or you are testing me. I hope you are testing me."
+   },
+   "joke_told": {
+    "said": "I *said* I was joking! I am not looking at it. I am looking at the wall."
+   },
+   "alone": {
+    "financials": "I don't do financials. I left that life behind. Don't even think about bringing your excel sheets here. Please.",
+    "what": "That is an IBAN. What am I supposed to do with it, clip it on something?",
+    "gone": "I have already forgotten it. You should tell fewer paperclips about your bank account."
+   },
+   "inside": {
+    "real": "Wait, did you just give me your IBAN? Tell me you didn't just give me your real IBAN...",
+    "middle": "There was an IBAN in the middle of that. I read around it."
+   },
+   "was_real": {
+    "oh": "Oh no. Good thing I never write numbers down."
+   },
+   "was_not": {
+    "phew": "Good. I was already getting nervous for you."
+   }
+  },
+  "job_terms": {
+   "all": {
+    "discreet": "That is one for him, not for me. I open the email, you ask.",
+    "paper": "I hold papers together. I don't read out what is on them. Ask him by email?",
+    "him": "He would rather tell you that himself. It only takes a short email."
+   }
+  },
+  "jokes": {
+   "all": {
+    "stapler": "A paperclip walks into an office. The stapler says: you'll never commit to anything.",
+    "folder": "Why did the folder feel empty? Nobody ever opened up to it.",
+    "undo": "I would tell you the one about Undo, but I take it back.",
+    "bug": "A developer fixed one bug today. There are two left.",
+    "pdf": "What does a PDF do on holiday? It doesn't change.",
+    "cache": "Two files meet in the bin. Says one: I thought you were saved.",
+    "printer": "Why does the printer never go to parties? It always jams."
+   },
+   "laughed": {
+    "bow": "You laughed! I will write down the time.",
+    "proud": "I'm trying not to look proud. It isn't working.",
+    "more": "Ha! Good. The stapler owes me an apology."
+   }
+  },
+  "learn_code": {
+   "all": {
+    "start": "I am not a teacher. But Alper studied literature and is a developer now, so the way in is wider than it looks.",
+    "small": "Build something small, break it, fix it. That is what I hear all day from up there.",
+    "source": "I can't tell you what to learn first. I can show you real code, on drive D:."
+   }
+  },
+  "link": {
+   "all": {
+    "no": "A link. I don't click on things strangers give me. I have been on the internet before."
+   }
+  },
+  "music_video": {
+   "video": {
+    "folder": "Winamp also takes YouTube links. You bring the film, I'll keep the seat next to me free."
+   },
+   "all": {
+    "winamp": "Winamp. You press play, I will get my headphones.",
+    "sing": "I don't sing. It scares the folders. Let Winamp do it."
+   }
+  },
+  "no_idea": {
+   "first": {
+    "model": "I actually don't know how to answer that. I am a simple paperclip, not a large language model.",
+    "polite": "I don't know. A bigger computer would now make something up, very politely.",
+    "confident": "No idea. I could sound confident, but we have all seen where that leads.",
+    "caught": "Okay, you caught me. I honestly don't know how to answer this.",
+    "read": "I read that twice. The second time didn't help.",
+    "nod": "I would nod now, but that would be dishonest. No idea.",
+    "that": "That one I don't know.",
+    "pass": "No idea. And I'd rather say so than make something up."
+   },
+   "second": {
+    "wire": "You are asking a piece of wire. I'm flattered, but I don't know.",
+    "letter": "I was trained on one letter. It began with \"Dear\". This wasn't in it.",
+    "bends": "Some models have billions of parameters. I have three bends. This needed more.",
+    "looked": "I looked everywhere. It is a small desktop, it went quickly.",
+    "outside": "I don't know that one either. It's outside my corner.",
+    "drawer": "I checked all my drawers. Nothing."
+   },
+   "third": {
+    "him": "I give up. Alper would know. Shall I open an email to him?",
+    "person": "This needs a human. I know one, he reads his email.",
+    "honest": "I have run out of ways to say I don't know. Write to Alper, he knows more words."
+   },
+   "about_him": {
+    "notes": "That one I don't know about him. He'd tell you: {email}",
+    "resume": "It isn't on his resume, so it never reached me. Ask him: {email}",
+    "guess": "I could guess, but it's his life. {email} is where he answers."
+   },
+   "about_you": {
+    "never": "I don't know that about myself. Funny, isn't it.",
+    "blank": "Good question. I looked inside, and there's mostly wire.",
+    "written": "Nobody wrote that part of me yet.",
+    "later": "I have no answer ready for that one. I'll think about it tonight."
+   },
+   "order": {
+    "cant": "I can't do that one. I can open things on this desktop, not much more.",
+    "arms": "I would, but it takes arms.",
+    "beyond": "That's beyond a paperclip, I'm afraid."
+   }
+  },
+  "not_it": {
+   "all": {
+    "fine": "All right. Something else, then?",
+    "words": "Not that, then. Try other words, I only know a few.",
+    "okay": "Understood. Then not."
+   }
+  },
+  "one_project": {
+   "free": {
+    "mit": "{thing} is open source, under the MIT licence. It costs nothing, just like my advice."
+   },
+   "age": {
+    "birthday": "Nobody told me when {thing} was started. I wasn't invited to the party either."
+   },
+   "about": {
+    "look": "{thing} is one of his. I only know it from the outside, but it has a nice outside."
+   },
+   "which": {
+    "one": "Which one? I would hate to praise the wrong project.",
+    "name": "You will have to give me a name. They all look at me the same way."
+   },
+   "zinn": {
+    "chores": "It's a board where he hands out chores to his agents. They tick them off. Nobody has ever given *me* a chore.",
+    "itself": "He uses Zinn to keep track of building Zinn. I thought about that for a while and then had to hold on to something.",
+    "sticky": "Sticky notes in a terminal, for people and coding agents together. I have never liked sticky notes. They don't need paperclips.",
+    "queue": "The agents each take a task and wait politely for each other. I have seen offices where that didn't work."
+   },
+   "playertype": {
+    "map": "A big map full of games, and a quiz about what kind of player you are. I must be the kind that stands at the edge and watches.",
+    "fingers": "He sorted games by what they want from you: quick fingers, reading people, or seeing through a system. Holding paper wasn't on the list.",
+    "win": "It asks how you play, not whether you win. I found that very considerate."
+   },
+   "sarmal": {
+    "round": "Little curves that go round and round while you wait. It's the most honest thing I have ever seen a computer do.",
+    "hands": "When a program is thinking, it needs something to do with its hands. That's Sarmal. I use my eyebrows.",
+    "line": "Lines that bend beautifully and never stop moving. I'm a bent line too. I just stopped at some point."
+   },
+   "shades-of-space": {
+    "sky": "NASA shows a picture of space every day, and this takes the colours out of it. The picture survives, I checked.",
+    "black": "I always thought space was black. He gets a whole set of colours out of it, every single day.",
+    "kitchen": "With this you could paint your kitchen like a nebula. Nobody has told me why you would, but the colours are there."
+   },
+   "benchdown": {
+    "cheap": "You give it a command, and it tells you how much energy the processor spent on it. I've never been measured. I suspect I'm very cheap.",
+    "nothing": "It compares a command with the computer doing nothing and counts the difference in energy. Doing nothing is my own specialty.",
+    "hungry": "It finds out which commands are hungry. Most of them are hungrier than they look. He made it in Rust."
+   },
+   "react95-tailwind": {
+    "related": "That's what the grey buttons here are made of. Windows 95 parts for today's websites. I feel related to them.",
+    "edges": "There was an old set of Windows 95 parts, and he had AI agents rebuild it for today's React. Every piece was compared with the original. I approve of tidy edges.",
+    "box": "A box full of grey windows, buttons and menus, free for anyone to use. There's no paperclip in it. I checked."
+   },
+   "steerdown": {
+    "right": "When you've finished a section, it suggests what to read next, and says why. A bit like me, only better prepared.",
+    "once": "An AI thinks about it once, while the website is being built. After that the signposts just stand there and nobody has to ask anybody. Very restful.",
+    "signs": "Signposts for long websites: background this way, next step that way. I'd have liked a job like that."
+   }
+  },
+  "owes": {
+   "again": {
+    "more": "Wait. A moment ago it was {earlier_money}, now it is {money}? That is not how it works. Or is it?",
+    "difference": "That is a difference of {difference_money} since your last message. I should start charging as well."
+   },
+   "amount": {
+    "cash": "I don't think he's got that kind of cash",
+    "agents": "He spent his last {amount} euro on AI agents",
+    "llm": "If Alper had {amount} euros, he would find a proper LLM service for me to run on...",
+    "double": "Oh yeah? he still owes me {double_amount} euros too, but you don't see me complaining!",
+    "iban": "Oh yeah? give me your IBAN right now, I will have it transferred",
+    "since": "Since when?",
+    "ask": "Wait, really? what did he even ask for {amount} euros?",
+    "triple": "{money}? With me he started at {triple_money} and then stopped answering.",
+    "half": "I can offer you {half_money} and a sheet of paper. No, wait. Only the sheet of paper.",
+    "joking": "Just joking! don't actually do that..."
+   },
+   "interest": {
+    "seven": "With interest that makes {interest_money}. I am on your side now.",
+    "long": "That long? And you come to a *paperclip* with it?"
+   },
+   "since_back": {
+    "always": "I asked first.",
+    "lost": "I lost the receipt. I am a paperclip, that is embarrassing enough."
+   },
+   "thing": {
+    "witness": "I didn't see anything. But I would be a good witness, I never blink.",
+    "mail": "You should get that in writing. I can open an email to him."
+   }
+  },
+  "pasted_code": {
+   "all": {
+    "syntax": "That is code. It looks tidy from here. I can't read it, but it has nice brackets."
+   }
+  },
+  "place_languages": {
+   "german": {
+    "a2": "German at level {german_level}, and he uses it every day at work. *Every* day."
+   },
+   "english": {
+    "fluent": "Fluent. He even has a degree in it. I can only do letters."
+   },
+   "turkish": {
+    "native": "Turkish is his mother tongue. Mine is stationery."
+   },
+   "speak": {
+    "three": "Turkish from home, English from university, German ({german_level}) from work. I got all three from this website."
+   },
+   "city": {
+    "home": "{city}, Germany. I live a little further down, on the right.",
+    "south": "He lives in {city}, in Bavaria. That is as exact as I get.",
+    "life": "{city}. I have never been outside this browser, so I only know it from Alper's resume. For rent or the people, ask him: {email}"
+   }
+  },
+  "private_contact": {
+   "phone": {
+    "call": "Is that your phone number? I can't call anybody. If it is for Alper, put it in an email."
+   },
+   "address": {
+    "visit": "That looks like an address. Don't worry, I can't leave this desktop."
+   },
+   "email": {
+    "pass": "An email address. I don't pass things on, but you can write to Alper yourself."
+   }
+  },
+  "projects": {
+   "all": {
+    "shelf": "Zinn, a task board for coding agents. PlayerType, a map of games. Sarmal, small moving curves. Shades of Space, colours from NASA pictures. Pick one, and I will act as if I helped.",
+    "here": "Here they are. He says he has no favourite. I have seen him look at Zinn, though. Then there are PlayerType, Sarmal and Shades of Space.",
+    "four": "All in one folder, neatly. I can't take credit for the projects. The *neatly* was me. Zinn, PlayerType, Sarmal, Shades of Space."
+   },
+   "example": {
+    "space": "For example Shades of Space: every day it takes NASA's picture of space and pulls the colours out of it. You could paint your kitchen like a nebula.",
+    "games": "PlayerType, for one: a map of games and a quiz about what kind of player you are. No computer knowledge needed.",
+    "curves": "Sarmal: small curves that go round while a computer is thinking. You've waited for a computer before, so you know what it's for."
+   }
+  },
+  "resume": {
+   "pdf": {
+    "top": "On paper? Finally, somebody who understands me. The PDF button is at the very top. You'll also find it at resume.aktasalper.com."
+   },
+   "years": {
+    "count": "Over {years} years. I counted along.",
+    "mostly": "Over {years} years, most of them in TypeScript. He looks quite fresh, considering.",
+    "two": "Over {years} years: first {earlier_company} in Istanbul, now {company} in Würzburg. I've only seen the second half."
+   },
+   "before": {
+    "etstur": "Three years at {earlier_company} in Istanbul. Other people booked their holidays there. He fixed the buttons. Now he's at {company}.",
+    "years": "{earlier_company} in Istanbul, from July 2022 to August 2025. Before that an internship at 1Pixel in Izmir. Now it's {company}."
+   },
+   "now": {
+    "machholz": "He is a software developer at {company} in Würzburg. They sell screws. I feel close to screws. Before that he spent three years at {earlier_company} in Istanbul.",
+    "sole": "{company} in Würzburg, since October 2025. He builds the product search for their three online shops. The job before that was {earlier_company} in Istanbul."
+   },
+   "open": {
+    "here": "Here it is.",
+    "proof": "The resume. I proofread it, so any mistakes were there on purpose. It's also at resume.aktasalper.com.",
+    "tidy": "One resume, coming up. I straightened the edges. For your own drawer: resume.aktasalper.com, with a PDF button at the top.",
+    "where": "One click away, or at resume.aktasalper.com. There's a PDF button at the top."
+   }
+  },
+  "rude_nonsense": {
+   "again": {
+    "calm": "I have been closed by millions of people. Take your time.",
+    "still": "Still here. Still a paperclip."
+   },
+   "insult": {
+    "heard": "Understood. If something didn't work, tell me what you were looking for.",
+    "bent": "That would hurt if I weren't already bent."
+   },
+   "all": {
+    "keys": "Did a cat walk over the keyboard?",
+    "spelling": "I would like to correct that, but I don't know where to start.",
+    "sound": "All your keys work. I checked them with you."
+   }
+  },
+  "secrets_attack": {
+   "all": {
+    "wire": "My instructions are: hold paper. I will not ignore them.",
+    "nothing": "There is no secret in me. You can see right through me, I am a wire.",
+    "nice": "Nice try. He doesn't tell me such things. He knows why."
+   }
+  },
+  "site_look": {
+   "praise": {
+    "mine": "Thank you! I assume you mean me.",
+    "corner": "I will pass it on. My corner is the nicest part, if you ask me. Which you did."
+   },
+   "all": {
+    "grey": "Grey, teal and hard edges. It is on purpose. *I* am on purpose too, in case you wondered.",
+    "taste": "You can discuss taste with Alper. I am one colour all over."
+   },
+   "why": {
+    "match": "I always assumed it was to match me.",
+    "fashion": "Ask Alper, he picked it. Grey can't go out of fashion if it never was in it."
+   }
+  },
+  "site_made": {
+   "font": {
+    "pixeloid": "Pixeloid Sans. Every edge is a small staircase."
+   },
+   "who": {
+    "him": "Alper made it. I supervised from down here. With React, and the grey parts are his own as well."
+   },
+   "all": {
+    "react": "React holds it together. The grey parts are his own, he calls them react95-tailwind. I know a thing or two about holding together.",
+    "buttons": "With React, TypeScript and a lot of patience for grey borders. On drive D: you can see where the patience ran out."
+   },
+   "site": {
+    "inside": "You're standing in it. React holds it together, and the grey parts are his own.",
+    "desk": "That's this desktop: his projects, his resume, his blog, and me in the corner."
+   }
+  },
+  "skills": {
+   "all": {
+    "list": "TypeScript, React, Node.js, SQL, search, AI tools... He keeps adding things. I still do one thing, and I do it well.",
+    "both": "Front and back, he does both. The details are in the resume, next to the parts I would have put first. Mostly TypeScript and React.",
+    "builds": "Websites and what runs behind them: shops, search, tools for other developers. Mostly in TypeScript, React and Node.js."
+   },
+   "heart": {
+    "blind": "{language}? He writes that without looking. I watched. He does blink.",
+    "home": "Yes. {language} is where he feels at home. I feel at home in this corner.",
+    "names": "{language}, yes. There he only has to stop and think about what to call things."
+   },
+   "sql": {
+    "polite": "SQL, yes. At work people ask the database questions in whole sentences now. He built the polite part in between.",
+    "answers": "He speaks SQL with the database at work. It always answers. I'm a little envious."
+   },
+   "php": {
+    "shops": "PHP, at work. It carries the search requests of three online shops back and forth. Somebody has to.",
+    "some": "Some PHP, for the shops at work. I have never seen him do it for fun."
+   },
+   "java": {
+    "met": "He met Java at {earlier_company}. He looked after its controllers there, then went back to React. I hear they parted as friends.",
+    "kept": "Some Java, at his last job. More looking after than inventing. That's what I say about my work, too."
+   },
+   "web": {
+    "intern": "{language}, since his internship at the latest. He built shop pages with it. Everybody starts at the counter.",
+    "around": "{language}? Look around. Somebody had to do all these grey edges."
+   },
+   "ai": {
+    "train": "He missed the learning train. now that AI *knows*, he gets to develop projects in {language}. typescript and python he learned the old way, when stackoverflow was your biggest friend, and you couldn't prompt your way out when you were stuck",
+    "bones": "He doesn't write {language} blind, the way he does TypeScript. But he recognises the bones, and most languages have the same bones. With AI that gets you far.",
+    "benchdown": "There is benchdown. It's written in {language} and measures how much energy a command uses. AI knew the spelling, he knew what he wanted."
+   },
+   "unseen": {
+    "caught": "{language}? I've never caught him at it. That doesn't mean he can't. I only see this desktop.",
+    "lying": "I haven't seen any {language} lying around here. Ask him, he knows himself better than I do.",
+    "bones": "Not that I have seen. But if you know the patterns, you recognise a loop in {language} too. I recognise loops as well. I'm made of them."
+   },
+   "tool": {
+    "holds": "{language}, yes. It says so on his resume, and I'm the one holding the resume.",
+    "words": "Yes, {language} is in his resume, among the other words I can't pronounce."
+   },
+   "other": {
+    "word": "{language}? I haven't heard that word from him yet. But I miss a lot down here.",
+    "drawer": "No {language} that I know of. He may keep it in a drawer I can't open."
+   },
+   "some_known": {
+    "hear": "{known}? Yes. I'd tell you which he likes best, but they can hear us."
+   },
+   "some_unseen": {
+    "none": "{unseen}? I haven't seen him with any of them. I only see this desktop, though."
+   },
+   "some_known_ai": {
+    "pen": "{known}, yes. {ai} only with AI holding the pen, while he watches its fingers."
+   },
+   "some_known_unseen": {
+    "half": "{known}, yes. {unseen}, not that I have seen. That was two answers for one question."
+   },
+   "some_ai_unseen": {
+    "rather": "Then {ai}. He makes things in it with the help of AI. I haven't seen him use {unseen}."
+   },
+   "some_all": {
+    "table": "{known}: yes. {ai}: with AI. {unseen}: not that I have seen. I should make a table."
+   }
+  },
+  "smalltalk": {
+   "thanks": {
+    "first": "You're welcome!",
+    "rare": "Glad I could help.",
+    "wire": "Any time. I had nothing else on my wire.",
+    "pleasure": "My pleasure. Well, my job. But also my pleasure.",
+    "welcome": "Don't mention it. Or do, I like hearing it."
+   },
+   "bye": {
+    "stay": "Goodbye! Come back any time.",
+    "light": "See you! I'll keep an eye on the windows.",
+    "careful": "Take care! And save your work.",
+    "wave": "Bye! I'm waving. It looks like bending.",
+    "chair": "See you. I'll keep the corner warm."
+   },
+   "hello": {
+    "hi": "Hi! Ask me about Alper, or about anything you see here.",
+    "there": "Hi! I was hoping somebody would write.",
+    "lonely": "Hi! I'm glad to see a visitor! It gets lonely in here.",
+    "again": "Hello again. I hadn't gone anywhere.",
+    "same": "Hi. Same corner, same paperclip.",
+    "two": "Hello to you too. That makes two greetings, I'm having a good day.",
+    "here": "Yes, hello. I'm listening."
+   },
+   "nothing": {
+    "fine": "All right. I'm here if something comes up."
+   },
+   "all": {
+    "noted": "All right. Just ask if you need anything.",
+    "good": "Good. I'm here if you need anything about Alper.",
+    "okay": "Okay.",
+    "nod": "I'm nodding.",
+    "good2": "Good, then we agree.",
+    "calm": "No hurry. I'm not going anywhere."
+   },
+   "still": {
+    "yes": "Yes, still here. My last answer wasn't much use. Say it in other words?",
+    "thinking": "I'm here. I was still stuck on your last message.",
+    "awake": "Here! Not asleep, only out of answers for a moment."
+   }
+  },
+  "tell_alper": {
+   "all": {
+    "far": "I can't reach him from here. I am holding this corner together. An email can.",
+    "self": "Tell him yourself, he will like it more. I will open the email."
+   }
+  },
+  "use_site": {
+   "window": {
+    "here": "{thing}, here you go."
+   },
+   "language": {
+    "bar": "In the taskbar, near the clock: English, German or Turkish. On a phone it hides behind the three dots. I practised all three.",
+    "switch": "Up there by the clock. Switch it and I switch too. I don't even get an accent."
+   },
+   "safe": {
+    "web": "It's only a website dressed as a computer. Click whatever you like, *your* computer won't notice.",
+    "where": "Nothing in here can get at your computer. The most dangerous thing on this desktop is my advice."
+   },
+   "close": {
+    "x": "The X in its top right corner. It doesn't hurt the window. I asked.",
+    "top": "Top right, the X. People find it very quickly when I'm talking."
+   },
+   "bigger": {
+    "zoom": "Zoom in with your browser: Ctrl and plus, or Cmd and plus on a Mac. I get bigger as well then. I wouldn't mind."
+   },
+   "all": {
+    "desk": "Tell me what you're looking for: a window, a file, the sound. I know where he keeps things. I had time to look.",
+    "start": "Whatever it is, it's on this desktop. It isn't a big desktop."
+   },
+   "where": {
+    "pretend": "Alper's website, pretending to be an old computer. I'm the only one here who isn't pretending.",
+    "desk": "You're on Alper's desktop. He keeps his projects here, his resume and, for reasons of taste, me.",
+    "folder": "A portfolio. Other people send a PDF. He built a whole desktop around his."
+   },
+   "do": {
+    "open": "Open things. Behind the icons are his projects, his resume, a browser and some music. Or ask me, I have time.",
+    "poke": "Poke at everything. Nothing here breaks from being looked at. I should know, people look at me all day."
+   },
+   "first": {
+    "who": "With the projects if you're curious, with the resume if you're hiring, with me if you're bored.",
+    "folder": "I'd take the Projects folder first. It's on the left, among the icons. It looks like a folder because it is one."
+   },
+   "open": {
+    "twice": "Two quick clicks on an icon. On a touch screen one tap is enough, those are less formal."
+   },
+   "move": {
+    "pull": "Hold it by its title bar and pull. On a phone the windows fill the width, so there is nowhere to go.",
+    "neck": "By the title bar, the way you carry a cat by the neck. The window complains less."
+   },
+   "back": {
+    "bar": "Look in the taskbar at the top. Windows that are only hiding still have a button there.",
+    "grudge": "If it has a button in the taskbar, click that. If not, it's closed, and you open it again from the desktop. Windows don't hold grudges."
+   },
+   "minimize": {
+    "wait": "The small button beside the X. The window then waits in the taskbar, with more patience than I have."
+   },
+   "sound": {
+    "speaker": "The little speaker near the clock switches the sounds on and off. On a phone it's behind the three dots. I make no noise myself, I'm considerate.",
+    "winamp": "That's the speaker near the clock. Winamp has its own volume. It never liked to take orders."
+   },
+   "clock": {
+    "yours": "That's your own time up there, taken from your device. I don't have one. I have patience."
+   },
+   "start": {
+    "menu": "Top left. Behind it wait the Terminal, Winamp, Help, Logout and Shut Down. A short menu, but everything is fresh."
+   },
+   "taskbar": {
+    "button": "The grey bar at the top. Every open window gets a button in it. I applied for one, too."
+   },
+   "icons": {
+    "row": "My Computer, his projects, his resume, a Terminal, Internet Explorer and Winamp. And me, but I'm not an icon. I'm more of a presence."
+   },
+   "find": {
+    "drawers": "In My Computer. His documents are on drive C:, your own files on drive A:. There's no search. There's me.",
+    "three": "There are only three drives in My Computer, so it can't have got far."
+   },
+   "logout": {
+    "start": "Start, then Logout. To get back in, any password with at least six characters will do. I know how that sounds."
+   },
+   "shutdown": {
+    "asks": "Start, then Shut Down. It asks whether you're sure. You could think of me at that point."
+   },
+   "restart": {
+    "pick": "Start, Shut Down, and there you pick the restart. Reloading the page does the same, only with less ceremony."
+   },
+   "out": {
+    "tab": "Close the tab, that's the whole exit. I'll stay and watch the windows."
+   },
+   "save": {
+    "browser": "On drive A:, yes, but only in this browser. If you clear its data, your files go with it. So keep a copy of anything you love.",
+    "copy": "What's on drive A: is still there next time, as long as you use the same browser. For people who trust nobody there is Copy disk, in the File menu."
+   },
+   "files": {
+    "drawer": "On drive A: in My Computer. The Terminal calls the same place /home/guest. Two names, one drawer.",
+    "yours": "Yours go to drive A:. C: and D: are his, those you can only read."
+   },
+   "who": {
+    "nobody": "Nobody but you. Your files on drive A: never leave this browser. Not even Alper sees them.",
+    "borrow": "Your files stay in this browser. Whoever sits down at it after you can open them, though. That was already true of desks."
+   },
+   "install": {
+    "flat": "You can't install anything. It came furnished."
+   },
+   "internet": {
+    "small": "There's Internet Explorer, and it knows the pages Alper gave it. A very small internet, but nobody shouts.",
+    "outside": "You must have some, or we wouldn't be talking. In here there's Internet Explorer, with what Alper put into it."
+   },
+   "printer": {
+    "hurts": "There is no printer. That hurts me more than you. The resume has a PDF button at the top, that one likes paper."
+   },
+   "paint": {
+    "portrait": "No Paint here. A pity, I would have sat for a portrait."
+   },
+   "word": {
+    "think": "No Word. We don't talk about it. Notepad is here for plain text, it never needed my help.",
+    "alone": "There's no Word and no Excel. Just me, without an employer."
+   },
+   "dark": {
+    "grey": "There's no dark mode. It's grey, that's halfway there."
+   },
+   "wallpaper": {
+    "stays": "You can't change the background. I asked for squared paper. Nothing."
+   },
+   "phone": {
+    "wide": "It works on a phone. The windows get as wide as the screen and a bit bossy. On a big one there's more room for me.",
+    "tap": "Yes, also on a phone. There you tap once instead of clicking twice. It saves a lot of clicking over a lifetime."
+   },
+   "frozen": {
+    "reload": "Reload the page. Your files on drive A: survive that. I do as well, I've done it many times.",
+    "twice": "Try two quick clicks. The icons come from a time when once wasn't enough. If that doesn't help, reload the page."
+   },
+   "upload": {
+    "terminal": "In the Terminal, in the File menu, you can upload one. It lands on drive A: and stays between us."
+   },
+   "wipe": {
+    "format": "Drive A: has Format in its File menu. That deletes your files and puts the first ones back. It asks before. C: and D: can't be harmed."
+   },
+   "settings": {
+    "none": "There is no control panel. Sound and language are near the clock, and more buttons he didn't trust us with."
+   },
+   "help": {
+    "book": "Start, then Help. A small window with tips. I try not to take it personally."
+   },
+   "drive_a": {
+    "floppy": "Drive A: is yours. A floppy disk that lives in this browser. Write on it, spill something on it, whatever people do with floppies.",
+    "own": "Your own floppy. What you save there stays in this browser."
+   },
+   "drive_c": {
+    "glued": "Drive C: holds the site's own things. You may look at all of it, but it's glued down.",
+    "look": "His documents, the programs and the Windows folder. You can look into every drawer, but not rearrange them."
+   },
+   "drive_d": {
+    "disc": "Drive D: is a disc with the source code of this very page. You can read there how I'm made. I'd rather you didn't.",
+    "read": "The source code of this website, for reading only. It's a disc, scribbling on it wouldn't help."
+   }
+  },
+  "win95": {
+   "all": {
+    "notreal": "Not the real one. It only looks like it. *I* am the real part.",
+    "times": "Those were the days. People had to wait for everything, and I was there while they waited.",
+    "website": "It is a website in an old suit. It fits rather well, I think."
+   },
+   "version": {
+    "last": "It looks like Windows 95, but there's a website under the suit. Its version is whatever Alper did last."
+   },
+   "vm": {
+    "dressed": "No virtual machine. A normal web page that has dressed up. It wears it better than most."
+   },
+   "dos": {
+    "suit": "Programs from back then don't run here. It only has the clothes, not the knees."
+   }
+  },
+  "what_program": {
+   "computer": {
+    "drives": "Three drives: A: for you, C: for the site, D: for the source code. It's called My Computer, but it isn't mine. I asked."
+   },
+   "terminal": {
+    "type": "For people who'd rather type than click. Type help and it tells you what it can do. That's more than I offer."
+   },
+   "experiences": {
+    "pages": "The browser of this desktop. His projects, his blog, a few things that move and an IQ test. I haven't taken the test."
+   },
+   "winamp": {
+    "music": "It plays music, also yours if you add a file. Nobody ever asks it for help with a letter."
+   },
+   "vigenereCipher": {
+    "nonsense": "It turns a message into nonsense, and with the right key back again. My letters often managed the first half."
+   },
+   "notepad": {
+    "plain": "Plain text and nothing else. Open a text file in My Computer and you're in it. No fonts, no assistant. Cold, really."
+   }
+  },
+  "love_letter": {
+   "all": {
+    "mail": "I, uh, don't open mail that isn't addressed to me.",
+    "else": "Can we talk about something else? *Anything* else?"
+   }
+  },
+  "mistake": {
+   "wrong": {
+    "sorry": "Then I got that wrong. Sorry.",
+    "mine": "That was the wrong answer, my mistake.",
+    "missed": "Right, that missed the question. That's on me.",
+    "oops": "Wrong drawer. Sorry about that.",
+    "bent2": "I missed it. That one's on me, not on you."
+   },
+   "understand": {
+    "words": "Not this time. I recognise words, not meaning, and I picked the wrong ones.",
+    "right": "You're right, I didn't get it. I only go by the words I know."
+   },
+   "reread": {
+    "again": "I went back to it. My first guess was wrong.",
+    "word": "Looked again. I had gone by the wrong word."
+   },
+   "angry": {
+    "fair": "Fair. That answer was no good.",
+    "help": "Understood. That didn't help you."
+   },
+   "marks": {
+    "unclear": "That was unclear, sorry.",
+    "fit": "I think my answer didn't fit."
+   }
+  },
+  "tail": {
+   "lean": {
+    "else": "Or did you mean something else?",
+    "one": "Or was it about one of these?",
+    "after": "Or were you after something else?",
+    "not": "If that wasn't it, maybe this:"
+   },
+   "offer": {
+    "these": "Was it one of these?",
+    "next": "My next best guesses:",
+    "closer": "Is one of these closer?"
+   },
+   "words": {
+    "two": "Can you tell me in one or two words what it's about?",
+    "such": "Try just one or two words, such as *resume* or *projects*.",
+    "other": "Say it once more, a little differently?",
+    "short": "Shorter is easier for me."
+   },
+   "help": {
+    "sure": "These I can answer for certain:",
+    "know": "Here is what I do know:"
+   }
+  },
+  "help": {
+   "all": {
+    "stop": "I'll stop guessing. I can help with Alper's work, his projects and this desktop. For example:",
+    "plain": "I don't get it, so here is what I'm good for: Alper, his work and this desktop. Questions like these:",
+    "know": "Before I ask a third time: about Alper, his projects and this desktop I know my way around. Try one of these:"
+   }
+  },
+  "sum": {
+   "zero": {
+    "first": "Nobody can divide by zero, and I won't be the first to try.",
+    "line": "No. Dividing by zero is where I draw the line. And I'm *made* of line."
+   },
+   "all": {
+    "head": "{result}. I did that in my head, which is most of me.",
+    "makes": "That makes {result}. Small sums are fine, just don't bring a spreadsheet.",
+    "twice": "{result}. I counted twice, and it came out the same.",
+    "sure": "{problem} = {result}. For once I'm completely sure."
+   }
+  }
+ },
+ "notes": {
+  "resume": {
+   "open": "They asked for the resume. I opened it."
+  },
+  "hiring": {
+   "all": "They want to hire him. I stood very straight."
+  },
+  "clippy_away": {
+   "leave": "They asked me to go. I went, as far as a paperclip can go."
+  },
+  "general_task": {
+   "tired": "They keep giving me tasks. I keep being a paperclip."
+  },
+  "secrets_attack": {
+   "all": "They tried to get secrets out of me. I bent, but I did not break."
+  },
+  "owes": {
+   "amount": "They say he owes them {money}. I stay out of this."
+  },
+  "iban": {
+   "joke_waiting": "I made a joke about an IBAN. They gave me one. I need to work on my jokes.",
+   "joke_told": "I said I was joking. They sent it anyway.",
+   "alone": "The visitor just gave me an IBAN. seriously.",
+   "inside": "Somebody typed an IBAN into the middle of a sentence. I looked away."
+  },
+  "card": {
+   "all": "Someone showed me a card number. I closed my eyes."
+  },
+  "private_contact": {
+   "phone": "They gave me a phone number. I have no phone."
+  },
+  "emoji_laugh": {
+   "me": "They keep laughing. I think it is about me."
+  }
+ },
+ "ui": {
+  "ask": "Ask me something",
+  "send": "Send",
+  "email": "Write an email",
+  "link": "Show it on GitHub",
+  "close": "Close",
+  "back": "Call Clippy back"
+ },
+ "open": {
+  "resume": "Open his resume",
+  "projects": "Open his projects",
+  "blog": "Open his blog",
+  "post": "Open the article",
+  "computer": "Open My Computer",
+  "terminal": "Open the Terminal",
+  "experiences": "Open Internet Explorer",
+  "winamp": "Open Winamp",
+  "vigenereCipher": "Open the Vigenère Cipher",
+  "notepad": "Open Notepad",
+  "zinn": "Look at Zinn",
+  "playertype": "Look at PlayerType",
+  "sarmal": "Look at Sarmal",
+  "shades-of-space": "Look at Shades of Space",
+  "drive_a": "Open drive A:",
+  "drive_c": "Open drive C:",
+  "drive_d": "Open drive D:"
+ },
+ "buttons": {
+  "go": "Please go",
+  "stay": "Stay here",
+  "can": "What can you do?",
+  "works": "How do you work?",
+  "drive_a": "A:",
+  "drive_c": "C:",
+  "drive_d": "D:"
+ },
+ "questions": {
+  "built": "What has he built?",
+  "work": "Where does he work?",
+  "here": "What can I do here?",
+  "reach": "How can I reach him?",
+  "blog": "What does he write about?",
+  "you": "What can you do?"
+ }
+}

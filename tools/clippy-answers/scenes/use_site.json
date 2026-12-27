@@ -1,0 +1,537 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "use_site"
+ },
+ "forks": {
+  "where": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Wave",
+   "suggest": [
+    "projects",
+    "resume",
+    "clippy_self"
+   ],
+   "say": [
+    "pretend",
+    "desk",
+    "folder"
+   ]
+  },
+  "do": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureLeft",
+   "suggest": [
+    "projects",
+    "resume",
+    "clippy_self"
+   ],
+   "say": [
+    "open",
+    "poke"
+   ]
+  },
+  "first": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureLeft",
+   "action": {
+    "do": "open",
+    "what": "projects",
+    "how": "button"
+   },
+   "say": [
+    "who",
+    "folder"
+   ]
+  },
+  "open": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureLeft",
+   "say": [
+    "twice"
+   ]
+  },
+  "close": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "x",
+    "top"
+   ]
+  },
+  "move": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureLeft",
+   "say": [
+    "pull",
+    "neck"
+   ]
+  },
+  "back": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Searching",
+   "say": [
+    "bar",
+    "grudge"
+   ]
+  },
+  "minimize": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "wait"
+   ]
+  },
+  "bigger": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookUp",
+   "say": [
+    "zoom"
+   ]
+  },
+  "language": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "bar",
+    "switch"
+   ]
+  },
+  "sound": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Hearing_1",
+   "say": [
+    "speaker",
+    "winamp"
+   ]
+  },
+  "clock": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookUp",
+   "say": [
+    "yours"
+   ]
+  },
+  "start": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "menu"
+   ]
+  },
+  "taskbar": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "button"
+   ]
+  },
+  "icons": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureLeft",
+   "say": [
+    "row"
+   ]
+  },
+  "find": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Searching",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "drawers",
+    "three"
+   ]
+  },
+  "logout": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "start"
+   ]
+  },
+  "shutdown": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "asks"
+   ]
+  },
+  "restart": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "pick"
+   ]
+  },
+  "out": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Wave",
+   "say": [
+    "tab"
+   ]
+  },
+  "save": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Save",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "browser",
+    "copy"
+   ]
+  },
+  "files": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "drawer",
+    "yours"
+   ]
+  },
+  "who": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookLeft",
+   "say": [
+    "nobody",
+    "borrow"
+   ]
+  },
+  "safe": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "web",
+    "where"
+   ]
+  },
+  "install": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "flat"
+   ]
+  },
+  "internet": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "experiences",
+    "how": "button"
+   },
+   "say": [
+    "small",
+    "outside"
+   ]
+  },
+  "printer": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "hurts"
+   ]
+  },
+  "paint": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GetArtsy",
+   "say": [
+    "portrait"
+   ]
+  },
+  "word": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "think",
+    "alone"
+   ]
+  },
+  "dark": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookUp",
+   "say": [
+    "grey"
+   ]
+  },
+  "wallpaper": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookRight",
+   "say": [
+    "stays"
+   ]
+  },
+  "phone": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "wide",
+    "tap"
+   ]
+  },
+  "frozen": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Alert",
+   "say": [
+    "reload",
+    "twice"
+   ]
+  },
+  "upload": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "terminal",
+    "how": "button"
+   },
+   "say": [
+    "terminal"
+   ]
+  },
+  "wipe": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "EmptyTrash",
+   "say": [
+    "format"
+   ]
+  },
+  "settings": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Searching",
+   "say": [
+    "none"
+   ]
+  },
+  "help": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "book"
+   ]
+  },
+  "drive_a": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "~drive_a"
+    }
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "floppy",
+    "own"
+   ],
+   "next": {
+    "~letter_a": "drive_a",
+    "~letter_c": "drive_c",
+    "~letter_d": "drive_d"
+   }
+  },
+  "drive_c": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "~drive_c"
+    }
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "glued",
+    "look"
+   ],
+   "next": {
+    "~letter_a": "drive_a",
+    "~letter_c": "drive_c",
+    "~letter_d": "drive_d"
+   }
+  },
+  "drive_d": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "~drive_d"
+    }
+   },
+   "gesture": "LookDown",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "disc",
+    "read"
+   ],
+   "next": {
+    "~letter_a": "drive_a",
+    "~letter_c": "drive_c",
+    "~letter_d": "drive_d"
+   }
+  },
+  "window": {
+   "if": {
+    "thing": "window"
+   },
+   "gesture": "GestureLeft",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "here"
+   ]
+  },
+  "by_language": {
+   "if": {
+    "group": "speak"
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "language.bar",
+    "language.switch"
+   ]
+  },
+  "by_print": {
+   "if": {
+    "group": "print"
+   },
+   "gesture": "LookDown",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "printer.hurts"
+   ]
+  },
+  "by_safe": {
+   "if": {
+    "group": "safe"
+   },
+   "gesture": "Explain",
+   "say": [
+    "safe.web",
+    "safe.where"
+   ]
+  },
+  "by_size": {
+   "if": {
+    "group": "bigger"
+   },
+   "gesture": "LookUp",
+   "say": [
+    "bigger.zoom"
+   ]
+  },
+  "all": {
+   "gesture": "GestureLeft",
+   "suggest": "window",
+   "say": [
+    "desk",
+    "start"
+   ]
+  }
+ }
+}

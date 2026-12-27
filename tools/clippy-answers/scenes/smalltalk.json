@@ -1,0 +1,116 @@
+{
+ "when": {
+  "topic": "smalltalk"
+ },
+ "forks": {
+  "thanks": {
+   "if": {
+    "group": "thanks"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "first",
+    "rare",
+    "wire",
+    "pleasure",
+    "welcome"
+   ]
+  },
+  "bye": {
+   "if": {
+    "group": "bye"
+   },
+   "gesture": "Wave",
+   "say": [
+    "stay",
+    "light",
+    "careful",
+    "wave",
+    "chair"
+   ]
+  },
+  "how": {
+   "if": {
+    "group": "how_are"
+   },
+   "gesture": "Wave",
+   "say": [
+    {
+     "id": "clippy_self.how.bent"
+    },
+    {
+     "id": "clippy_self.how.fine"
+    }
+   ]
+  },
+  "hello": {
+   "if": {
+    "group": "hello"
+   },
+   "gesture": "Wave",
+   "suggest": "window",
+   "say": [
+    {
+     "id": "hi",
+     "comes": "first"
+    },
+    {
+     "id": "there",
+     "comes": "first"
+    },
+    {
+     "id": "lonely",
+     "by": "owner",
+     "comes": "first"
+    },
+    {
+     "id": "again",
+     "comes": "middle"
+    },
+    {
+     "id": "same",
+     "comes": "middle"
+    },
+    {
+     "id": "two",
+     "comes": "middle"
+    },
+    {
+     "id": "here",
+     "comes": "middle"
+    }
+   ]
+  },
+  "nothing": {
+   "if": {
+    "group": "no"
+   },
+   "gesture": "LookDown",
+   "say": [
+    "fine"
+   ]
+  },
+  "still": {
+   "if": {
+    "only": "cue"
+   },
+   "gesture": "GetAttention",
+   "say": [
+    "yes",
+    "thinking",
+    "awake"
+   ]
+  },
+  "all": {
+   "gesture": "LookRight",
+   "say": [
+    "noted",
+    "good",
+    "okay",
+    "nod",
+    "good2",
+    "calm"
+   ]
+  }
+ }
+}

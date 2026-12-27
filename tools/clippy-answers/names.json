@@ -1,0 +1,156 @@
+{
+ "things": {
+  "zinn": {
+   "kind": "project",
+   "title": "Zinn",
+   "website": "https://zinn.sh/",
+   "repo": "https://github.com/yethranayeh/zinn",
+   "names": [
+    "zinn",
+    "zin",
+    "zinn cli",
+    "zinn.sh"
+   ]
+  },
+  "playertype": {
+   "kind": "project",
+   "title": "PlayerType",
+   "website": "https://playertype.gg/",
+   "names": [
+    "playertype",
+    "player type",
+    "playertypes",
+    "player-type",
+    "playertype.gg"
+   ]
+  },
+  "sarmal": {
+   "kind": "project",
+   "title": "Sarmal",
+   "website": "https://sarmal.art",
+   "repo": "https://github.com/yethranayeh/sarmal",
+   "names": [
+    "sarmal",
+    "sarmal.art",
+    "sarmals"
+   ]
+  },
+  "shades-of-space": {
+   "kind": "project",
+   "title": "Shades of Space",
+   "website": "https://shadesof.space/",
+   "repo": "https://github.com/yethranayeh/daily-space-palette",
+   "names": [
+    "shades of space",
+    "shadesofspace",
+    "shades of spaces",
+    "space palette",
+    "daily space palette",
+    "shades"
+   ]
+  },
+  "computer": {
+   "kind": "window",
+   "title": {
+    "en": "My Computer",
+    "de": "Arbeitsplatz",
+    "tr": "Bilgisayarım"
+   },
+   "names": [
+    "my computer",
+    "arbeitsplatz",
+    "bilgisayarım"
+   ]
+  },
+  "terminal": {
+   "kind": "window",
+   "title": {
+    "en": "Terminal",
+    "de": "Terminal",
+    "tr": "Terminal"
+   },
+   "names": [
+    "terminal",
+    "konsole",
+    "konsol",
+    "command line",
+    "kommandozeile"
+   ]
+  },
+  "experiences": {
+   "kind": "window",
+   "title": {
+    "en": "Internet Explorer",
+    "de": "Internet Explorer",
+    "tr": "Internet Explorer"
+   },
+   "names": [
+    "internet explorer",
+    "iexplore"
+   ]
+  },
+  "winamp": {
+   "kind": "window",
+   "title": {
+    "en": "Winamp",
+    "de": "Winamp",
+    "tr": "Winamp"
+   },
+   "names": [
+    "winamp",
+    "win amp",
+    "winnamp"
+   ]
+  },
+  "vigenereCipher": {
+   "kind": "window",
+   "title": {
+    "en": "Vigenère Cipher",
+    "de": "Vigenère-Verschlüsselung",
+    "tr": "Vigenère Şifrelemesi"
+   },
+   "names": [
+    "vigenère cipher",
+    "vigenère-verschlüsselung",
+    "vigenère şifrelemesi",
+    "vigenere",
+    "vigenère",
+    "vigenere cipher",
+    "cipher"
+   ]
+  },
+  "notepad": {
+   "kind": "window",
+   "title": {
+    "en": "Notepad",
+    "de": "Editor",
+    "tr": "Not Defteri"
+   },
+   "names": [
+    "notepad",
+    "editor",
+    "not defteri"
+   ]
+  },
+  "blogger-to-sanity": {
+   "kind": "post",
+   "title": "Migrating to Sanity from Blogger",
+   "website": "https://blog.aktasalper.com/blog/blogger-to-sanity/",
+   "names": [
+    "migrating to sanity from blogger",
+    "sanity",
+    "blogger",
+    "portable text"
+   ]
+  }
+ },
+ "facts": {
+  "latest_post": "Migrating to Sanity from Blogger",
+  "latest_date": {
+   "en": "December 5, 2025",
+   "de": "5. Dezember 2025",
+   "tr": "5 Aralık 2025"
+  }
+ },
+ "latest": "blogger-to-sanity"
+}

@@ -1,0 +1,39 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "rude_nonsense"
+ },
+ "forks": {
+  "again": {
+   "if": {
+    "times": [
+     3,
+     99
+    ]
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    "calm",
+    "still"
+   ]
+  },
+  "insult": {
+   "if": {
+    "group": "rude"
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    "heard",
+    "bent"
+   ]
+  },
+  "all": {
+   "gesture": "LookDown",
+   "say": [
+    "keys",
+    "spelling",
+    "sound"
+   ]
+  }
+ }
+}

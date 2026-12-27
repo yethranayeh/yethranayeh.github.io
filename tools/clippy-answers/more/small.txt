@@ -1,0 +1,1016 @@
+Small talk, facts and other short answers. Read by load.mjs.
+"en?" what a visitor types, "en:" what he says, "en+" what he answers to "why?", "what do you mean?", "tell me more" and "really?".
+An "owner" before the language marks a line that is his alone.
+
+== hungry | smalltalk | LookDown
+en? hungry | starving | could eat something/anything | my stomach growl*/rumbl*
+de? hunger | hungrig | knurrt magen | magen knurrt | könnte etwas/was essen
+tr? acıktım | açım | karnım aç/acıktı | açlıktan ölüyorum
+en: Then eat something. I'll hold your place here, holding is what I do.
+en: I can offer you a sheet of paper. It's a bit dry.
+de: Dann iss was. Ich halte dir hier den Platz frei, Halten kann ich.
+de: Ich könnte dir ein Blatt Papier anbieten. Es ist etwas trocken.
+tr: O zaman bir şeyler ye. Yerini ben tutarım, tutmak benim işim.
+tr: Sana bir yaprak kağıt ikram edebilirim. Biraz kuru.
+en+ I don't eat, so I can't judge how bad it is. But people who are hungry read badly, I've seen that in offices.
+de+ Ich esse nicht, also weiß ich nicht, wie schlimm das ist. Aber wer Hunger hat, liest schlecht, das kenne ich aus Büros.
+tr+ Ben yemem, o yüzden ne kadar kötü olduğunu bilemem. Ama aç insan iyi okuyamaz, bunu ofislerden bilirim.
+
+== order_food | general_task | IdleHeadScratch
+en? order/get/bring/make/deliver me food/pizza/burger/lunch/dinner/breakfast/coffee/snack* | order food/pizza/lunch/dinner
+de? bestell* pizza/essen/döner/burger/kaffee | hol/bring/mach mir pizza/essen/kaffee/döner | essen/pizza/burger/döner/kaffee bestellen
+tr? yemek/pizza/döner/kahve söyle*/ısmarla*/getir*/sipariş | bana yemek/kahve yap
+en: I'd love to, but nothing gets delivered to this desktop. You'll have to call the pizza place yourself.
+en: No. I have no phone, no money and no idea where you live. The last one is a good thing.
+de: Würde ich gern, aber auf diesen Desktop liefert niemand. Beim Pizzaladen musst du selbst anrufen.
+de: Nein. Ich habe kein Telefon, kein Geld und keine Ahnung, wo du wohnst. Letzteres ist gut so.
+tr: Çok isterdim ama bu masaüstüne kimse servis yapmıyor. Pizzacıyı kendin araman gerekecek.
+tr: Hayır. Telefonum yok, param yok, nerede oturduğunu da bilmiyorum. Sonuncusu iyi bir şey.
+en+ I live inside a web page and can't reach anything outside it. That includes kitchens.
+de+ Ich wohne in einer Webseite und komme an nichts heran, was draußen ist. Küchen gehören dazu.
+tr+ Ben bir web sayfasının içinde yaşıyorum, dışarıdaki hiçbir şeye ulaşamam. Mutfaklar da buna dahil.
+
+== thirsty | smalltalk | LookDown
+en? thirsty | need a drink | something to drink
+de? durst | durstig | etwas/was trinken
+tr? susadım | çok susadım | içecek bir/bi şey
+en: Get yourself a glass of water. Just don't put it down next to me.
+en: Water helps. Not me, I'd rust.
+de: Hol dir ein Glas Wasser. Stell es nur bitte nicht neben mich.
+de: Wasser hilft. Mir nicht, ich würde rosten.
+tr: Kendine bir bardak su al. Yalnız yanıma koyma lütfen.
+tr: Su iyi gelir. Bana değil, ben paslanırım.
+en+ I'm steel wire. Water and I keep a polite distance.
+de+ Ich bin aus Stahldraht. Wasser und ich halten höflich Abstand.
+tr+ Ben çelik telim. Suyla aramıza kibarca mesafe koyarız.
+
+== tired | smalltalk | IdleSnooze
+en? tired | sleepy | exhausted | need sleep/coffee | long day
+de? müde | erschöpft | fertig mit der welt | langer tag | brauch* kaffee/schlaf
+tr? yorgunum | yoruldum | uykum var/geldi | bitkinim | uzun bir gün/gündü
+en: Then rest a little. The desktop stays where it is, and so do I.
+en: Lean back for a minute. I'll look busy for both of us.
+de: Dann ruh dich kurz aus. Der Desktop bleibt, wo er ist, und ich auch.
+de: Lehn dich eine Minute zurück. Ich sehe so lange für uns beide beschäftigt aus.
+tr: O zaman biraz dinlen. Masaüstü yerinde durur, ben de.
+tr: Bir dakika arkana yaslan. O sırada ikimizin yerine ben meşgul görünürüm.
+en+ I've watched many people work late on letters. The letters were better the next morning.
+de+ Ich habe viele Leute spät abends Briefe schreiben sehen. Am nächsten Morgen waren die Briefe besser.
+tr+ Gece geç saatte mektup yazan çok insan gördüm. Mektuplar ertesi sabah daha iyi oluyordu.
+
+== sick | smalltalk | LookDown
+en? i sick/ill | headache | have a cold | dont feel well
+de? krank | kopfschmerzen | kopfweh | erkältet | bin nicht fit
+tr? hastayım | başım ağrıyor | grip oldum | iyi hissetmiyorum
+en: Oh. Get well soon. Close a few windows, that helps me too.
+en: I'm sorry to hear that. Leave the screen alone for a while, I won't be offended.
+de: Oh. Gute Besserung. Schließ ein paar Fenster, das hilft mir auch immer.
+de: Das tut mir leid. Lass den Bildschirm mal eine Weile in Ruhe, ich nehme es dir nicht übel.
+tr: Ah. Geçmiş olsun. Birkaç pencere kapat, bana da iyi geliyor.
+tr: Üzüldüm. Ekranı bir süre rahat bırak, alınmam.
+en+ I'm no doctor. I once held a prescription together, that's all.
+de+ Ich bin kein Arzt. Ich habe mal ein Rezept zusammengehalten, mehr nicht.
+tr+ Doktor değilim. Bir keresinde bir reçeteyi bir arada tuttum, hepsi bu.
+
+== sad_me | smalltalk | LookDown
+en? i sad | feeling down/sad/lonely/blue | i lonely | bad day | rough day | i depressed
+de? ich traurig | mir geht schlecht | einsam | schlechter tag | mieser tag | schlecht drauf
+tr? üzgünüm ben | moralim bozuk | canım sıkkın | kötü bir gün | çok üzgünüm | yalnızım | kötüyüm
+en: I'm sorry. I'm not much of a comfort, but I'm good at staying.
+en: That's no fun. Talk to somebody you like today. Somebody with ears, I mean.
+de: Das tut mir leid. Trösten kann ich nicht gut, aber bleiben.
+de: Das ist nicht schön. Rede heute mit jemandem, den du magst. Mit jemandem, der Ohren hat, meine ich.
+tr: Üzüldüm. Teselli etmekte iyi değilim ama yanında durmakta iyiyim.
+tr: Hiç hoş değil. Bugün sevdiğin biriyle konuş. Kulakları olan biriyle, yani.
+en+ I only know sentences, not what to do about feelings. A person is better at this, and I mean that.
+de+ Ich kenne nur Sätze und weiß nicht, was man mit Gefühlen macht. Ein Mensch kann das besser, das meine ich ernst.
+tr+ Ben sadece cümle bilirim, duygularla ne yapılır bilmem. Bunu bir insan daha iyi yapar, ciddiyim.
+
+== happy | smalltalk | Congratulate
+en? i happy | feeling great/good | great day | best day | good mood
+de? ich glücklich | gute laune | gut drauf | toller tag | super tag | freu* mich
+tr? mutluyum | keyfim yerinde | harika bir gün | çok mutluyum | sevinçliyim
+en: Good to hear. I'd smile, but it's all in the eyebrows with me.
+en: That suits this desktop. It could use some colour.
+de: Schön zu hören. Ich würde lächeln, aber bei mir machen das die Augenbrauen.
+de: Das steht diesem Desktop gut. Er kann etwas Farbe brauchen.
+tr: Duyduğuma sevindim. Gülümserdim ama bende o işi kaşlar yapıyor.
+tr: Bu masaüstüne yakıştı. Biraz renge ihtiyacı vardı.
+en+ I have no mouth. People tend to notice that late.
+de+ Ich habe keinen Mund. Das fällt den meisten erst spät auf.
+tr+ Ağzım yok. İnsanlar bunu genelde geç fark ediyor.
+
+== sad_you | clippy_self | LookDown
+en? are you sad/unhappy/lonely/depressed | you look/seem/sound sad/lonely | you happy
+de? bist du traurig/einsam/unglücklich/glücklich | du traurig/einsam
+tr? üzgün müsün | mutsuz musun | yalnız mısın | mutlu musun | üzgün gibisin
+en: Me? No. My eyebrows just hang a little when I'm thinking.
+en: Not today. I have a corner, a view and somebody to talk to.
+de: Ich? Nein. Meine Augenbrauen hängen nur etwas, wenn ich nachdenke.
+de: Heute nicht. Ich habe eine Ecke, eine Aussicht und jemanden zum Reden.
+tr: Ben mi? Hayır. Düşünürken kaşlarım biraz sarkıyor, o kadar.
+tr: Bugün değil. Bir köşem, bir manzaram ve konuşacak biri var.
+en+ It's the shape. A wire bent like me looks worried from some angles, whatever it feels.
+de+ Das liegt an der Form. So gebogener Draht sieht von manchen Seiten besorgt aus, egal wie es ihm geht.
+tr+ Şeklimden. Böyle bükülmüş bir tel, ne hissederse hissetsin, bazı açılardan endişeli görünür.
+
+== weather | general_task | LookUp
+en? weather | cold/hot/warm/sunny outside | temperature outside | is it cold/hot/warm/sunny/snowing/raining outside | will it rain/snow today/tomorrow | forecast
+de? wetter* | kalt/warm/heiß draußen | wie warm/kalt draußen | regnet es draußen | scheint die sonne | wird es regnen/schneien
+tr? hava nasıl | hava durumu* | havalar nasıl | dışarı/dışarısı soğuk/sıcak | dışarıda yağmur yağıyor | yarın hava/yağmur
+en: No idea, I can't see out from here. Teal in every direction, no wind.
+en: You're closer to a window than I am. A real one, I mean.
+de: Keine Ahnung, ich sehe von hier nicht raus. Blaugrün in alle Richtungen, kein Wind.
+de: Du sitzt näher am Fenster als ich. An einem echten, meine ich.
+tr: Hiç bilmem, buradan dışarısı görünmüyor. Her yön camgöbeği, rüzgar yok.
+tr: Pencereye sen benden daha yakınsın. Gerçek olanına, yani.
+en+ I live in a web page. All my windows look inward.
+de+ Ich wohne in einer Webseite. Alle meine Fenster gehen nach innen.
+tr+ Bir web sayfasında yaşıyorum. Bütün pencerelerim içeri bakıyor.
+
+== rain | clippy_self | LookUp | effect=rain
+en? make/let it rain | rain here/desktop/ever | does it rain in desktop | start the rain | i want rain
+de? lass/mach es regnen | regnet es hier | regen auf desktop | kannst du regen machen | regnen lassen
+tr? yağmur yağdır* | burada yağmur yağar/yağıyor | masaüstü* yağmur | yağmur yağsın
+en: Here? Give me a moment. And don't tell the folders whose idea it was.
+en: If it must be. I'll stand under the taskbar until it's over.
+de: Hier? Einen Moment. Und sag den Ordnern nicht, wessen Idee das war.
+de: Wenn es sein muss. Ich stelle mich so lange unter die Taskleiste.
+tr: Burada mı? Bir dakika. Klasörlere de kimin fikri olduğunu söyleme.
+tr: Madem öyle. Bitene kadar görev çubuğunun altında beklerim.
+en+ Rain and wire don't mix. But it was your wish, and I'm a good host.
+de+ Regen und Draht vertragen sich nicht. Aber es war dein Wunsch, und ich bin ein guter Gastgeber.
+tr+ Yağmurla tel anlaşamaz. Ama sen istedin, ben de iyi bir ev sahibiyim.
+
+== news | general_task | LookRight | suggest=blog | after=news_more
+en? news | check/heard/hear/seen/read news | whats new/happening today/world | headlines
+de? nachrichten | nachrichten gesehen/gehört/gelesen | neuigkeiten | schlagzeilen | was gibt/gibts neues | was passiert in der welt
+tr? haber* | haberlere bak* | ne var ne yok dünyada | gündem* | son dakika
+en: Which news do you mean? The world's doesn't reach me. If you meant Alper's, that would be his blog.
+en: From outside I hear nothing. From Alper there's the blog. Which did you want to know about?
+de: Welche Nachrichten meinst du? Die der Welt kommen hier nicht an. Wenn du Alpers meinst, das wäre sein Blog.
+de: Von draußen höre ich nichts. Von Alper gibt es den Blog. Was wolltest du wissen?
+tr: Hangi haberler? Dünyadakiler bana ulaşmıyor. Alper'inkileri diyorsan, o blogunda.
+tr: Dışarıdan bir şey duymuyorum. Alper'den blog var. Hangisini merak ettin?
+en+ I'm not connected to anything but you. No newspaper, no radio, only this browser tab.
+de+ Ich bin mit nichts verbunden außer mit dir. Keine Zeitung, kein Radio, nur dieser Browser-Tab.
+tr+ Senden başka hiçbir şeye bağlı değilim. Gazete yok, radyo yok, sadece bu tarayıcı sekmesi.
+
+== news_more | general_task | LookDown
+en: I checked. Nothing gets in here, so I can't tell you what's going on out there.
+en: No, I can't look up the news. A window closed earlier. That's all I have.
+de: Ich habe nachgesehen. Hier kommt nichts rein, also kann ich dir nicht sagen, was draußen los ist.
+de: Nein, Nachrichten kann ich nicht nachschlagen. Vorhin ging ein Fenster zu. Mehr habe ich nicht.
+tr: Baktım. Buraya hiçbir şey ulaşmıyor, o yüzden dışarıda ne olduğunu söyleyemem.
+tr: Hayır, haberlere bakamam. Demin bir pencere kapandı. Elimdeki bu kadar.
+en+ I'm a page in your browser, not a newsroom. Any news site knows more than I do.
+de+ Ich bin eine Seite in deinem Browser und keine Redaktion. Jede Nachrichtenseite weiß mehr als ich.
+tr+ Ben tarayıcında bir sayfayım, haber merkezi değilim. Herhangi bir haber sitesi benden çok bilir.
+
+== booking | general_task | IdleHeadScratch
+en? book/reserve me flight/hotel/table/room/ticket* | call me/mom/taxi/cab/someone/police/doctor | call me taxi/cab/uber | get me taxi/uber | buy me something/ticket*
+de? buch* flug/hotel/tisch/zimmer/ticket* | ruf taxi/jemanden/meine mutter/polizei | kauf mir etwas/was | reservier* tisch/zimmer
+tr? uçak/otel/masa/bilet/oda ayırt*/rezervasyon/al | taksi çağır | birini ara | bana bir/bi şey al
+en: I can't, this desktop has no line to the outside. Opening the resume, on the other hand, I do beautifully.
+en: No, sorry. My reach ends at the edge of this page.
+de: Das kann ich nicht, dieser Desktop hat keine Leitung nach draußen. Den Lebenslauf öffnen dagegen, das kann ich wunderbar.
+de: Nein, leider. Mein Arm reicht nur bis zum Rand dieser Seite.
+tr: Yapamam, bu masaüstünün dışarıya hattı yok. Özgeçmişi açmak desen, onu harika yaparım.
+tr: Hayır, maalesef. Kolum bu sayfanın kenarına kadar uzanıyor.
+en+ A web page may open things in itself. Phones and tickets are somebody else's job.
+de+ Eine Webseite darf in sich selbst Dinge öffnen. Telefone und Tickets macht jemand anderes.
+tr+ Bir web sayfası kendi içinde bir şeyler açabilir. Telefon ve bilet başkasının işi.
+
+== sport | clippy_self | IdleSideToSide
+en? sport* | football | soccer | basketball | favorite/favourite team | you like/watch/play football/soccer/tennis | who will win
+de? sport* | fußball | magst/spielst/schaust du fußball/tennis | lieblingsverein | wer gewinnt
+tr? futbol | spor | maç* | hangi takım* | takım tut* | basketbol
+en: Only stretching. And carefully, or I'm a straight wire.
+en: Gymnastics. I can hold a bend longer than anybody.
+de: Nur Dehnen. Und vorsichtig, sonst bin ich ein gerader Draht.
+de: Turnen. Eine Beuge halte ich länger als alle anderen.
+tr: Sadece esneme. O da dikkatli, yoksa düz bir tel olurum.
+tr: Jimnastik. Bükülü durmakta kimse benimle yarışamaz.
+en+ Everything with a ball needs feet. I looked down once, there were none.
+de+ Für alles mit Ball braucht man Füße. Ich habe mal nachgesehen, da waren keine.
+tr+ Toplu her spor için ayak lazım. Bir kere baktım, yoktu.
+
+== music | clippy_self | Hearing_1
+en? music/song/band/songs you like/listen/love/prefer | your favorite/favourite music/song/band/genre | what do you listen to | favorite/favourite music/song/band
+de? musik/lied/band magst/hörst/gefällt | lieblingsmusik | lieblingslied | lieblingsband | hörst du musik
+tr? müzik/şarkı sev*/dinl* | en sevdiğin müzik/şarkı/grup | ne dinl*
+owner en: Dubstep, or any kind of synthetic sound, really.
+en: Anything that sounds like a modem falling down the stairs. In time.
+owner de: Dubstep, oder eigentlich alles, was synthetisch klingt.
+de: Alles, was klingt wie ein Modem, das die Treppe runterfällt. Im Takt.
+owner tr: Dubstep, ya da aslında sentetik olan her ses.
+tr: Merdivenden düşen bir modeme benzeyen her şey. Ritmi tutarsa.
+en+ I grew up among floppy drives and modems. You start to hear the beat after a while.
+de+ Ich war immer von Diskettenlaufwerken und Modems umgeben. Irgendwann hört man den Takt heraus.
+tr+ Hep disket sürücülerinin ve modemlerin arasındaydım. Bir süre sonra ritmi duymaya başlıyorsun.
+
+== colour | clippy_self | LookUp
+en? your favorite/favourite colour/color | favorite/favourite colour/color | which/what colour/color you like
+de? lieblingsfarbe | welche farbe magst/gefällt
+tr? en sevdiğin renk | hangi renk* sev* | favori rengin
+en: Grey. There are more kinds of it than people think, and most of them are here.
+en: Teal. I've looked at it all day for so long that we're friends now.
+de: Grau. Davon gibt es mehr Sorten, als man denkt, und die meisten sind hier.
+de: Blaugrün. Ich schaue es den ganzen Tag an, inzwischen sind wir befreundet.
+tr: Gri. Sanıldığından çok çeşidi var, çoğu da burada.
+tr: Camgöbeği. Bütün gün ona bakıyorum, artık arkadaş olduk.
+en+ Look around you. If you live in a place like this, you either learn to like it or you ask for a window.
+de+ Schau dich um. Wer hier wohnt, lernt das zu mögen, oder er bittet um ein Fenster.
+tr+ Etrafına bak. Böyle bir yerde yaşıyorsan ya sevmeyi öğrenirsin ya da bir pencere istersin.
+
+== film | clippy_self | LookLeft
+en? your favorite/favourite film/movie/show/series | favorite/favourite film/movie/show/series | movie*/film* you like/recommend/watch | seen any good movies
+de? lieblingsfilm | lieblingsserie | film*/serie magst/empfiehlst/schaust/empfehlen
+tr? en sevdiğin film/dizi | film*/dizi öner*/sev*/izle*
+en: Anything set in an office. I watch the desks, not the people.
+en: The ones with a letter that arrives too late. If only somebody had clipped it to something.
+de: Alles, was im Büro spielt. Ich achte auf die Schreibtische, nicht auf die Leute.
+de: Die mit einem Brief, der zu spät ankommt. Hätte ihn bloß jemand irgendwo angeklammert.
+tr: Ofiste geçen her şey. İnsanlara değil, masalara bakarım.
+tr: Mektubun geç ulaştığı filmler. Keşke biri onu bir yere tuttursaydı.
+en+ Office supplies hardly ever get a speaking part. You take what you can.
+de+ Büromaterial bekommt fast nie eine Sprechrolle. Man nimmt, was man kriegt.
+tr+ Kırtasiyeye neredeyse hiç konuşan rol vermezler. Bulduğunla yetiniyorsun.
+
+== book | clippy_self | Writing
+en? your favorite/favourite book/author | favorite/favourite book | book* you like/recommend | read any good books
+de? lieblingsbuch | buch/bücher magst/empfiehlst/empfehlen
+tr? en sevdiğin kitap | kitap öner* | hangi kitap* sev*
+en: I prefer loose pages. A book is already held together, so what would I do there?
+en: Anything unbound. Bookbinders and I don't get along.
+de: Ich mag lose Blätter. Ein Buch hält schon von allein, was soll ich da noch?
+de: Alles Ungebundene. Buchbinder und ich verstehen uns nicht.
+tr: Ben dağınık sayfaları severim. Kitap zaten bir arada duruyor, bana ne iş kalıyor?
+tr: Ciltlenmemiş olan her şey. Ciltçilerle aramız pek iyi değil.
+en+ It's a matter of professional pride. Glue is cheating.
+de+ Das ist eine Frage der Berufsehre. Leim ist geschummelt.
+tr+ Meslek onuru meselesi. Tutkal kullanmak hiledir.
+
+== food | clippy_self | LookDown
+en? your favorite/favourite food/dish/meal | favorite/favourite food/dish | what food you like
+de? lieblingsessen | was isst du gern* | welches essen magst
+tr? en sevdiğin yemek | hangi yemeğ* sev*
+en: I don't eat. But I respect paper that has been near a sandwich.
+en: None. I once held a menu, that was close enough.
+de: Ich esse nicht. Aber ich habe Respekt vor Papier, das mal neben einem Brötchen lag.
+de: Keins. Ich habe mal eine Speisekarte gehalten, das war nah genug.
+tr: Ben yemem. Ama bir sandviçin yanında durmuş kağıda saygım var.
+tr: Yok. Bir kere bir menü tuttum, o kadarı yetti.
+en+ No mouth, no stomach. It saves a lot of time at noon.
+de+ Kein Mund, kein Magen. Das spart mittags viel Zeit.
+tr+ Ağız yok, mide yok. Öğlenleri çok vakit kazandırıyor.
+
+== game | clippy_self | IdleRopePile
+en? your favorite/favourite game | favorite/favourite game/videogame | what games you like
+de? lieblingsspiel | welche* spiel* magst
+tr? en sevdiğin oyun | hangi oyun* sev*
+en: Standing still. I'm undefeated.
+en: Hide and seek, but I always end up in the same corner.
+de: Stillstehen. Ich bin ungeschlagen.
+de: Verstecken, aber ich lande immer in derselben Ecke.
+tr: Kıpırdamadan durmak. Hiç yenilmedim.
+tr: Saklambaç, ama hep aynı köşeye giriyorum.
+en+ The rules are simple: whoever moves first loses. Paperclips train for this from the start.
+de+ Die Regeln sind einfach: Wer sich zuerst bewegt, verliert. Büroklammern üben das von Anfang an.
+tr+ Kural basit: ilk kıpırdayan kaybeder. Ataşlar buna baştan beri çalışır.
+
+== number | clippy_self | IdleFingerTap
+en? your favorite/favourite number | favorite/favourite number | lucky number | pick a number
+de? lieblingszahl | glückszahl | nenn eine zahl
+tr? en sevdiğin sayı | uğurlu sayı* | bir sayı söyle
+en: Two. That's the smallest number of pages that needs me.
+en: Two. One sheet can look after itself.
+de: Zwei. Ab so vielen Seiten werde ich gebraucht.
+de: Zwei. Ein einzelnes Blatt kommt allein zurecht.
+tr: İki. Bana ihtiyaç duyulan en küçük sayfa sayısı.
+tr: İki. Tek yaprak kendi başının çaresine bakar.
+en+ With one page I'm decoration. With two I'm necessary. That's a big difference.
+de+ Bei einer Seite bin ich Schmuck. Bei zweien bin ich nötig. Das ist ein großer Unterschied.
+tr+ Tek sayfada süsüm. İki sayfada gerekliyim. Arada büyük fark var.
+
+== cats | clippy_self | LookLeft
+en? cat*/dog* or cat*/dog* | you like cats/dogs/animals | favorite/favourite animal | cat/dog person | have a pet
+de? katze*/hund* oder katze*/hund* | magst du katzen/hunde/tiere | lieblingstier | hast ein haustier
+tr? kedi/köpek kedi/köpek | kedi*/köpek*/hayvan* sev* | en sevdiğin hayvan
+en: Cats. They sit on paper, so they understand what matters.
+en: Cats. Dogs carry paper away, and I'm usually still attached.
+de: Katzen. Sie setzen sich auf Papier, sie wissen also, worauf es ankommt.
+de: Katzen. Hunde tragen Papier weg, und ich hänge meistens noch dran.
+tr: Kedi. Kağıdın üstüne otururlar, neyin önemli olduğunu bilirler.
+tr: Kedi. Köpekler kağıdı alıp götürür, ben de genelde hâlâ üstünde olurum.
+en+ I have nothing against dogs. I just remember every tooth.
+de+ Ich habe nichts gegen Hunde. Ich erinnere mich nur an jeden Zahn.
+tr+ Köpeklere karşı bir şeyim yok. Sadece her dişi hatırlıyorum.
+
+== drink | clippy_self | LookRight
+en? tea/coffee or tea/coffee | you like/drink coffee/tea | coffee person | any/got coffee/tea | coffee/tea
+de? tee/kaffee oder tee/kaffee | magst/trinkst du kaffee/tee
+tr? çay/kahve çay/kahve | çay/kahve sev*/içer*
+en: Tea. The rings coffee leaves on paper never come out again.
+en: Tea. It spills more politely.
+de: Tee. Die Ringe, die Kaffee auf Papier hinterlässt, gehen nie wieder raus.
+de: Tee. Der kippt höflicher um.
+tr: Çay. Kahvenin kağıtta bıraktığı halka bir daha çıkmıyor.
+tr: Çay. Dökülürken bile daha kibar.
+en+ I don't drink either of them. I judge drinks by what they do to documents.
+de+ Ich trinke beides nicht. Ich beurteile Getränke danach, was sie mit Unterlagen machen.
+tr+ İkisini de içmem. İçecekleri belgelere yaptıklarına göre değerlendiririm.
+
+== pizza | clippy_self | IdleHeadScratch
+en? pineapple pizza | pineapple on pizza | hawaii* pizza | you like pizza
+de? ananas pizza | ananas auf pizza | pizza ananas | pizza hawaii | magst du pizza
+tr? ananas* pizza* | pizza* ananas | pizza sever misin
+en: Why not. I've been put on worse things than pineapple.
+en: Let people put on it what they like. As long as it isn't me.
+de: Warum nicht. Ich lag schon auf Schlimmerem als Ananas.
+de: Soll jeder drauflegen, was er mag. Solange ich es nicht bin.
+tr: Neden olmasın. Ben ananastan beter şeylerin üstünde durdum.
+tr: Herkes üstüne istediğini koysun. Ben olmadığım sürece.
+en+ Tax forms, for example. Nobody ever argued about whether *that* belonged together.
+de+ Auf Steuererklärungen zum Beispiel. Da hat nie jemand gestritten, ob *das* zusammengehört.
+tr+ Mesela vergi beyannameleri. *Onların* yakışıp yakışmadığını kimse tartışmadı.
+
+== tabs | clippy_self | GetTechy
+en? tabs/spaces or tabs/spaces | tabs vs spaces | spaces vs tabs
+de? tabs/leerzeichen/spaces oder tabs/leerzeichen/spaces
+tr? tab/boşluk/sekme tab/boşluk/sekme
+en: Tabs. One of something that does the work of several. I can relate.
+en: Tabs. But I hold whatever you give me, and I don't start wars.
+de: Tabs. Ein Zeichen, das die Arbeit von mehreren macht. Das kenne ich.
+de: Tabs. Aber ich halte alles, was man mir gibt, und fange keinen Krieg an.
+tr: Tab. Tek başına birkaç kişilik iş yapan bir şey. Tanıdık geldi.
+tr: Tab. Ama ben ne verirsen onu tutarım, savaş da çıkarmam.
+en+ What Alper uses you can see on drive D:. I stay out of it, we share a desktop.
+de+ Was Alper benutzt, siehst du auf Laufwerk D:. Ich halte mich da raus, wir teilen uns einen Desktop.
+tr+ Alper'in hangisini kullandığını D: sürücüsünde görürsün. Ben karışmam, aynı masaüstünü paylaşıyoruz.
+
+== theme | clippy_self | LookUp
+en? light/dark or dark/light | light mode or dark mode | dark mode or light mode | you prefer dark/light mode
+de? hell/dunkel oder dunkel/hell | darkmode oder lightmode
+tr? açık/koyu açık/koyu | aydınlık/karanlık aydınlık/karanlık
+en: Light. In the dark nobody can find a paperclip.
+en: Grey, if I may. It annoys both sides equally.
+de: Hell. Im Dunkeln findet niemand eine Büroklammer.
+de: Grau, wenn ich darf. Das ärgert beide Seiten gleich.
+tr: Açık. Karanlıkta kimse ataş bulamaz.
+tr: Mümkünse gri. İki tarafı da eşit kızdırıyor.
+en+ I've been under a desk in the dark. For weeks. You form an opinion.
+de+ Ich lag mal im Dunkeln unter einem Schreibtisch. Wochenlang. Da bildet man sich eine Meinung.
+tr+ Bir ara karanlıkta bir masanın altındaydım. Haftalarca. İnsan bir fikir ediniyor.
+
+== mac | win95 | LookLeft
+en? mac/windows/linux/macos or mac/windows/linux/macos | windows vs mac | mac vs windows
+de? mac/windows/linux oder mac/windows/linux
+tr? mac/windows/linux mac/windows/linux
+en: Windows. Look at me, do you think I had a choice?
+en: Windows, out of loyalty. I'm told the others have staplers.
+de: Windows. Sieh mich an, meinst du, ich hatte die Wahl?
+de: Windows, aus Treue. Die anderen haben Tacker, heißt es.
+tr: Windows. Bana bir bak, sence seçme şansım var mıydı?
+tr: Windows, vefadan. Diğerlerinde zımba varmış diyorlar.
+en+ I used to work in an office program there. You don't speak badly of your first employer.
+de+ Ich habe dort in einem Büroprogramm gearbeitet. Über den ersten Arbeitgeber redet man nicht schlecht.
+tr+ Eskiden orada bir ofis programında çalışırdım. İlk işverenin arkasından konuşulmaz.
+
+== phone | clippy_self | LookDown
+en? iphone/android or iphone/android | iphone vs android | android vs iphone
+de? iphone/android oder iphone/android
+tr? iphone/android iphone/android
+en: Whichever has the bigger edge. On a phone I need something to stand on.
+en: Neither. I fit on both, but only just.
+de: Das mit dem breiteren Rand. Auf einem Handy brauche ich etwas zum Stehen.
+de: Keins von beiden. Ich passe auf beide, aber nur knapp.
+tr: Kenarı hangisinde genişse. Telefonda ayakta duracak bir yer lazım bana.
+tr: Hiçbiri. İkisine de sığıyorum ama ucu ucuna.
+en+ On a small screen the windows take all the room, and I'm left with the bottom edge.
+de+ Auf einem kleinen Bildschirm nehmen die Fenster den ganzen Platz, und mir bleibt der untere Rand.
+tr+ Küçük ekranda bütün yeri pencereler kaplıyor, bana da alt kenar kalıyor.
+
+== season | clippy_self | LookUp
+en? summer/winter or summer/winter | favorite/favourite season | favorite/favourite day
+de? sommer/winter oder sommer/winter | lieblingsjahreszeit | lieblingstag
+tr? yaz/kış yaz/kış | en sevdiğin mevsim/gün
+en: Winter. People stay in and tidy up their papers.
+en: Tax season. It's the only time everybody needs me at once.
+de: Winter. Da bleiben die Leute drin und sortieren ihre Papiere.
+de: Die Zeit der Steuererklärung. Nur dann brauchen mich alle gleichzeitig.
+tr: Kış. İnsanlar evde kalıp evraklarını düzenliyor.
+tr: Vergi beyannamesi zamanı. Herkesin bana aynı anda ihtiyaç duyduğu tek dönem.
+en+ In summer the paper lies around loose and nobody cares. It hurts to watch.
+de+ Im Sommer liegt das Papier lose herum, und keinen kümmert es. Das tut weh.
+tr+ Yazın kağıtlar dağınık durur, kimsenin umurunda olmaz. İzlemesi acı.
+
+== weekend | smalltalk | Congratulate
+en? weekend | weekend plans | doing weekend | happy friday | friday | plans tonight/today/tomorrow
+de? wochenende | feierabend | endlich freitag | heute schon was vor | was machst du am wochenende | was machst am wochenende
+tr? hafta sonu* | haftasonu* | hafta sonu* ne yap*/yapıyor* | hafta sonu* plan* | bugün cuma | bu akşam planın
+en: Weekend! I'll be here in the corner. It's my plan every time, and it always works out.
+en: Enjoy it. I have the same view on Saturdays, only with more visitors.
+de: Wochenende! Ich bin dann hier in der Ecke. Das ist jedes Mal mein Plan, und er klappt immer.
+de: Genieß es. Ich habe samstags dieselbe Aussicht, nur mehr Besuch.
+tr: Hafta sonu! Ben burada, köşede olurum. Planım hep bu, hep de tutuyor.
+tr: Tadını çıkar. Cumartesileri manzaram aynı, sadece ziyaretçi daha çok.
+en+ I don't get days off. But I don't get Mondays either, so it evens out.
+de+ Freie Tage habe ich nicht. Aber auch keine Montage, das gleicht sich aus.
+tr+ İzin günüm yok. Ama pazartesim de yok, denk geliyor.
+
+== monday | smalltalk | LookDown
+en? monday* | hate mondays
+de? montag* | hasse montage
+tr? pazartesi* | bugün pazartesi
+en: Mondays are fine by me. Somebody always drops a pile of paper.
+en: Take it slowly. Even the taskbar looks tired on Mondays.
+de: Ich mag Montage. Irgendwem fällt immer ein Stapel Papier runter.
+de: Lass es langsam angehen. Montags sieht sogar die Taskleiste müde aus.
+tr: Pazartesiyle bir derdim yok. Mutlaka biri bir tomar kağıt düşürüyor.
+tr: Ağırdan al. Pazartesileri görev çubuğu bile yorgun görünüyor.
+en+ In here every day looks the same. I only know it's Monday from the way people type.
+de+ Hier drin sieht jeder Tag gleich aus. Dass Montag ist, merke ich nur daran, wie die Leute tippen.
+tr+ Burada her gün aynı görünür. Pazartesi olduğunu insanların klavyeye basışından anlarım.
+
+== birthday | smalltalk | Congratulate
+en? my birthday | birthday today
+de? ich habe geburtstag | mein geburtstag | geburtstag heute
+tr? doğum günüm | bugün doğum günüm
+en: Happy birthday! I'd bend into a number for you, but I only do paperclip.
+en: Happy birthday! If somebody gave you a card, don't staple it.
+de: Alles Gute zum Geburtstag! Ich würde mich für dich zu einer Zahl biegen, aber ich kann nur Büroklammer.
+de: Alles Gute! Falls du eine Karte bekommst: bitte nicht tackern.
+tr: İyi ki doğdun! Senin için bir sayı şekline girerdim ama sadece ataş olabiliyorum.
+tr: Doğum günün kutlu olsun! Kart geldiyse lütfen zımbalama.
+en+ I mean it. Birthdays come with cards, cards come with envelopes. It's a good day for stationery.
+de+ Ehrlich. Zum Geburtstag gehören Karten, zu Karten Umschläge. Ein guter Tag für Schreibwaren.
+tr+ Ciddiyim. Doğum günü demek kart demek, kart demek zarf demek. Kırtasiye için güzel bir gün.
+
+== your_birthday | clippy_self | IdleSideToSide
+en? your birthday | when were you born
+de? dein geburtstag | wann hast du geburtstag | wann bist du geboren
+tr? doğum günün | ne zaman doğdun
+en: I don't tell. But I take presents all year, flat ones preferred.
+en: A paperclip isn't born, it's bent. And nobody wrote down the day.
+de: Verrate ich nicht. Geschenke nehme ich aber das ganze Jahr, am liebsten flache.
+de: Eine Büroklammer wird nicht geboren, sie wird gebogen. Und den Tag hat niemand notiert.
+tr: Söylemem. Ama bütün yıl hediye kabul ederim, tercihen yassı olanları.
+tr: Ataş doğmaz, bükülür. Günü de kimse not etmemiş.
+en+ It's a sore point. Everybody holds a birthday card sometime. I've only ever held them for others.
+de+ Ein wunder Punkt. Geburtstagskarten habe ich immer nur für andere gehalten.
+tr+ Hassas konu. Doğum günü kartlarını hep başkaları için tuttum.
+
+== christmas | smalltalk | Congratulate
+en? christmas/xmas | merry christmas | happy new year | happy holidays | happy easter
+de? weihnachten | frohe weihnachten | frohes neues | guten rutsch | frohe ostern
+tr? mutlu yıllar | iyi bayramlar | yılbaşı | iyi seneler
+en: To you too! Bring me the wrapping paper, I hate to see it lying around.
+en: The same to you! May all your pages stay together.
+de: Dir auch! Bring mir das Geschenkpapier, ich kann es nicht herumliegen sehen.
+de: Dir ebenso! Mögen alle deine Seiten zusammenbleiben.
+tr: Sana da! Hediye kağıtlarını bana getir, ortalıkta durmalarına dayanamıyorum.
+tr: Sana da aynısını dilerim! Bütün sayfaların bir arada kalsın.
+en+ It's the highest wish a paperclip has. We don't say it to everybody.
+de+ Einen schöneren Wunsch haben Büroklammern nicht. Das sagen wir nicht jedem.
+tr+ Bir ataşın edebileceği en büyük dilek budur. Herkese söylemeyiz.
+
+== love | smalltalk | LookDown
+en? what is love | believe in love | heartbroken | girlfriend/boyfriend left me | i in love | my ex
+de? was ist liebe | glaubst du an liebe | liebeskummer | ich verliebt | hat schluss gemacht
+tr? aşk nedir | aşka inanır* | aşık oldum | aşığım | sevgilimden ayrıldım
+en: As I understand it: two sheets that stay together without a clip. Rare. I've seen it.
+en: I hold things together for a living, and even I can't explain it.
+de: So wie ich es verstehe: zwei Blätter, die ohne Klammer zusammenhalten. Selten. Ich habe es gesehen.
+de: Ich halte beruflich Dinge zusammen, und selbst ich kann es nicht erklären.
+tr: Anladığım kadarıyla: ataşsız bir arada duran iki yaprak. Nadirdir. Gördüm.
+tr: Bir şeyleri bir arada tutmak benim mesleğim, ben bile açıklayamıyorum.
+en+ Some things stay together because somebody presses hard. The good ones just stay.
+de+ Manche Dinge halten, weil jemand fest drückt. Die guten halten einfach so.
+tr+ Bazı şeyler biri sıkıca bastırdığı için bir arada durur. İyileri kendiliğinden durur.
+
+== compliment | smalltalk | Congratulate
+en? you funny/cute/sweet/smart/adorable/great/awesome/nice/amazing/hilarious/clever/best | like/love you clippy | good bot/boy/clip/job | well done
+de? du lustig/süß/witzig/nett/toll/schlau/klasse/super/beste | guter bot | gut gemacht | mag dich
+tr? çok tatlısın/komiksin/şirinsin/zekisin/iyisin | tatlısın | komiksin | harikasın | aferin | süpersin | seni sevdim
+en: Thank you! I'll stand a little straighter now. That's as straight as I get.
+en: That's kind. I'll repeat it to myself when it's quiet.
+de: Danke! Ich stehe jetzt etwas gerader. Gerader geht bei mir nicht.
+de: Das ist nett. Ich sage es mir noch mal vor, wenn es ruhig ist.
+tr: Teşekkürler! Şimdi biraz daha dik duruyorum. Daha fazlası elimden gelmez.
+tr: Çok naziksin. Ortalık sakinleşince kendime tekrar ederim.
+en+ Office supplies get used, not praised. So yes, it counts.
+de+ Büromaterial wird benutzt, nicht gelobt. Also ja, das zählt.
+tr+ Kırtasiye malzemesi kullanılır, övülmez. O yüzden evet, benim için değerli.
+
+== sing | music_video | Hearing_1 | suggest=music_video
+en? sing | sing something | sing song | sing me/a/us song/something | can you sing | beatbox | rap
+de? sing | sing mir was/etwas vor | kannst du singen | sing ein lied
+tr? şarkı söyle* | bana şarkı söyle | türkü söyle
+en: I only have one note, and it's the sound of a clip falling on a desk. Winamp is better at this.
+en: Better not. The last time I hummed, somebody reported a hardware fault.
+de: Ich kann nur einen Ton, und zwar den einer Klammer, die auf den Tisch fällt. Winamp kann das besser.
+de: Lieber nicht. Als ich das letzte Mal gesummt habe, hat jemand einen Hardwarefehler gemeldet.
+tr: Tek notam var, o da masaya düşen ataş sesi. Winamp bu işte daha iyi.
+tr: Söylemesem daha iyi. En son mırıldandığımda biri donanım arızası bildirmiş.
+en+ I have no lungs, only good intentions. Winamp is in the Start menu.
+de+ Ich habe keine Lunge, nur gute Absichten. Winamp ist im Startmenü.
+tr+ Ciğerim yok, sadece iyi niyetim var. Winamp Başlat menüsünde.
+
+== dance | clippy_self | IdleSideToSide
+en? dance | can you dance | do a dance/trick/flip | show me your moves
+de? tanz* | kannst du tanzen | mach einen trick/salto
+tr? dans et* | oyna bakalım | dans eder misin | bir numara yap
+en: That was it, just now. Left, right. You have to watch closely.
+en: I sway a little. More than that and I'd come out of shape.
+de: Das war es gerade. Links, rechts. Man muss genau hinsehen.
+de: Ich wiege mich ein bisschen. Bei mehr gerate ich aus der Form.
+tr: Demin ettim. Sola, sağa. Dikkatli bakmak lazım.
+tr: Hafifçe sallanırım. Fazlası şeklimi bozar.
+en+ Wire dances with its whole body or not at all. I chose something in between.
+de+ Draht tanzt mit dem ganzen Körper oder gar nicht. Ich habe mich für etwas dazwischen entschieden.
+tr+ Tel ya bütün vücuduyla dans eder ya hiç. Ben ikisinin arasını seçtim.
+
+== story | general_task | Writing
+en? tell me/us story | bedtime story | a story please
+de? erzähl* geschichte | gutenachtgeschichte
+tr? hikaye/masal anlat* | bana masal
+en: Once there were two sheets of paper. Then I came along. They stayed together. The end.
+en: A paperclip fell behind a desk. In spring somebody moved the desk. That's the short version, and also the long one.
+de: Es waren einmal zwei Blätter Papier. Dann kam ich. Sie blieben zusammen. Ende.
+de: Eine Büroklammer fiel hinter einen Schreibtisch. Im Frühjahr hat jemand umgeräumt. Das ist die kurze Fassung und auch die lange.
+tr: Bir varmış bir yokmuş, iki yaprak kağıt varmış. Sonra ben gelmişim. Bir arada kalmışlar. Son.
+tr: Bir ataş masanın arkasına düşmüş. Baharda biri masayı çekmiş. Kısa hali bu, uzun hali de.
+en+ It's based on true events. I changed the names of the sheets.
+de+ Sie beruht auf wahren Begebenheiten. Die Namen der Blätter habe ich geändert.
+tr+ Gerçek olaylara dayanıyor. Yaprakların isimlerini değiştirdim.
+
+== slang | smalltalk | Wave
+en? sup | whats up | howdy | yo | greetings | greetings traveler/traveller/human/friend/stranger | hiya | heya | wassup | gday | moin | servus | naber | selam | merhaba | hallo | whats good | whats cracking
+de? sup | na | na du | was geht | was geht ab | servus | grüezi | grüß dich | grüß gott | hallöchen | tach | was läuft | alles klar | howdy | selam | merhaba | naber | jo
+tr? selamün aleyküm | selamlar | hey dostum | naptın | napıyon | kolay gelsin | n'aber kanka | hayırlı günler | howdy | moin | servus | hallo
+en: Hey! All quiet on the desktop. What can I show you?
+en: Greetings! Pull up a window and sit down.
+de: Na! Alles ruhig auf dem Desktop. Was kann ich dir zeigen?
+de: Grüß dich! Zieh dir ein Fenster ran und setz dich.
+tr: Selam! Masaüstünde her şey sakin. Sana ne göstereyim?
+tr: Hoş geldin! Çek bir pencere, otur.
+en+ It's just a hello. You could ask about Alper now, or about cats.
+de+ Das war nur ein Hallo. Du könntest jetzt nach Alper fragen, oder nach Katzen.
+tr+ Sadece bir selamdı. Şimdi Alper'i sorabilirsin, ya da kedileri.
+
+== ahoy | smalltalk | Wave
+en? ahoy | ahoy matey/captain/sailor | arr | arrr
+de? ahoi | ahoi kapitän/matrose | arr
+tr? ahoy | heyo kaptan | ahoy kaptan
+en: Ahoy! No water in sight, luckily. I'd rust.
+en: Ahoy, captain! The taskbar is up, all folders are on board.
+de: Ahoi! Zum Glück kein Wasser in Sicht. Ich würde rosten.
+de: Ahoi, Kapitän! Die Taskleiste ist gehisst, alle Ordner sind an Bord.
+tr: Ahoy! Neyse ki görünürde su yok. Paslanırdım.
+tr: Ahoy kaptan! Görev çubuğu çekildi, bütün klasörler gemide.
+en+ You said ahoy first. I just didn't want to be the only one standing around in an office voice.
+de+ Du hast mit dem Ahoi angefangen. Ich wollte nicht als Einziger im Bürotonfall danebenstehen.
+tr+ Ahoy'u sen başlattın. Ofis sesiyle kalan tek kişi olmak istemedim.
+
+== wazzup | smalltalk | Wave | after=wazzup2
+en? wazzup | wazzap | wazup | wazzzup | whazzup
+de? wazzup | wazzap | wazup | whazzup
+tr? wazzup | wazzap | wazup | whazzup
+owner en: Wazzuuup!
+owner de: Wazzuuup!
+owner tr: Wazzuuup!
+en+ It's an old way of saying hello. It gets louder if you say it again.
+de+ So hat man früher Hallo gesagt. Es wird lauter, wenn du es wiederholst.
+tr+ Eskiden böyle selam verilirdi. Tekrar edersen sesi yükselir.
+
+== wazzup2 | smalltalk | Congratulate | after=wazzup3
+en: WAZZUUUUUUUP!
+de: WAZZUUUUUUUP!
+tr: WAZZUUUUUUUP!
+en+ You started it. I only match the volume.
+de+ Du hast angefangen. Ich passe mich nur der Lautstärke an.
+tr+ Sen başlattın. Ben sadece sese ayak uyduruyorum.
+
+== wazzup3 | smalltalk | Alert | after=wazzup4
+en: **WAAAZZUUUUUUUUUUUUUUUP!!!**
+de: **WAAAZZUUUUUUUUUUUUUUUP!!!**
+tr: **WAAAZZUUUUUUUUUUUUUUUP!!!**
+en+ That was everything I had. I heard a folder fall over.
+de+ Das war alles, was ich hatte. Ein Ordner ist umgefallen.
+tr+ Elimdeki her şey buydu. Bir klasör devrildi.
+
+== wazzup4 | smalltalk | LookDown
+en: ... I need a moment. I have no lungs, and I used all of them.
+en: Can't. Out of breath. Wave at me, I'll count it.
+de: ... Ich brauche kurz Pause. Ich habe keine Lunge, und die ist jetzt leer.
+de: Geht nicht. Keine Luft mehr. Wink mir zu, das zähle ich mit.
+tr: ... Bir dakika. Ciğerim yok, onu da bitirdim.
+tr: Olmuyor. Nefesim kalmadı. El salla, sayarım.
+en+ Three times is my limit. The folders have complained.
+de+ Dreimal ist meine Grenze. Die Ordner haben sich beschwert.
+tr+ Sınırım üç. Klasörler şikayet etti.
+
+== random | clippy_self | LookDown
+en? you just saying/making random stuff/things/up | are you random | you making this up | random answers | saying random
+de? redest du nur quatsch/unsinn/zufällig | sagst du irgendwas/zufällig | denkst du dir aus | zufällige antworten
+tr? rastgele konuşuyor*/cevap* | kafadan atıyor* | uyduruyor* | sallıyor*
+en: Not random, but guessed. I look for words I know, and just now there weren't many.
+en: Sometimes it must look that way. I pick the answer that fits your words best, and best isn't always good.
+de: Zufällig nicht, aber geraten. Ich suche Wörter, die ich kenne, und gerade waren es nicht viele.
+de: Manchmal muss es so aussehen. Ich nehme die Antwort, die am besten zu deinen Wörtern passt, und am besten heißt nicht immer gut.
+tr: Rastgele değil ama tahmin. Bildiğim kelimeleri ararım, demin pek yoktu.
+tr: Bazen öyle görünüyordur. Kelimelerine en çok uyan cevabı seçiyorum, en çok uyan da her zaman iyi değil.
+en+ All my sentences were written in advance. The only thing I decide is which one, and that's where it goes wrong.
+de+ Meine Sätze stehen alle schon fest. Ich entscheide nur, welcher drankommt, und genau da geht es schief.
+tr+ Cümlelerimin hepsi önceden yazıldı. Ben sadece hangisi olacağına karar veriyorum, işler de orada karışıyor.
+
+== life | clippy_self | Thinking
+en? meaning of life | sense of life | why are we here | why do we exist | what is the meaning of everything
+de? sinn des lebens | warum sind wir hier | warum gibt es uns
+tr? hayatın anlamı | neden varız | neden buradayız
+en: Keeping things together. But I would say that.
+en: Find something that belongs together and don't let go of it. It worked for me.
+de: Dinge zusammenhalten. Aber das muss ich ja sagen.
+de: Etwas finden, das zusammengehört, und nicht loslassen. Bei mir hat es geklappt.
+tr: Bir şeyleri bir arada tutmak. Ama ben tabii böyle derim.
+tr: Birbirine ait bir şeyler bul ve bırakma. Bende işe yaradı.
+en+ I have one bend for every question I've ever thought through. There are three.
+de+ Für jede Frage, die ich zu Ende gedacht habe, habe ich eine Biegung. Es sind drei.
+tr+ Sonuna kadar düşündüğüm her soru için bir kıvrımım var. Toplam üç.
+
+== time | use_site | LookUp
+en? what time | time is it | the time | what day/date | what date is today | todays date
+de? wie spät | wieviel uhr | wie viel uhr | uhrzeit | welcher tag | welches datum
+tr? saat kaç | bugün günlerden ne | bugün ayın kaçı | tarih ne
+en: Look at the clock in the taskbar. I only know "before" and "after you wrote to me".
+en: The clock is up in the taskbar. It takes the time from your device, and I trust it blindly.
+de: Schau auf die Uhr in der Taskleiste. Ich kenne nur "vorher" und "nachdem du geschrieben hast".
+de: Die Uhr ist oben in der Taskleiste. Sie nimmt die Zeit von deinem Gerät, und ich vertraue ihr blind.
+tr: Görev çubuğundaki saate bak. Ben sadece "önce"yi ve "sen yazdıktan sonra"yı bilirim.
+tr: Saat yukarıda, görev çubuğunda. Zamanı senin cihazından alıyor, ben de ona körü körüne güveniyorum.
+en+ I have no sense of time. I once waited for a letter to be finished. It may still be open.
+de+ Ich habe kein Zeitgefühl. Ich habe mal gewartet, dass ein Brief fertig wird. Vielleicht ist er noch offen.
+tr+ Zaman duygum yok. Bir keresinde bir mektubun bitmesini bekledim. Belki hâlâ açıktır.
+
+== doing | clippy_self | LookRight
+en? what you doing | what you up to | you busy
+de? was machst du gerade | was treibst du so | bist du beschäftigt
+tr? ne yapıyorsun | napıyorsun | meşgul müsün
+en: Talking to you. Before that I guarded the taskbar. Nobody took it.
+en: Standing here with intent. It looks like doing nothing, but it's harder.
+de: Mit dir reden. Davor habe ich die Taskleiste bewacht. Niemand hat sie genommen.
+de: Mit Absicht herumstehen. Es sieht aus wie Nichtstun, ist aber schwerer.
+tr: Seninle konuşuyorum. Ondan önce görev çubuğunu koruyordum. Kimse almadı.
+tr: Bilerek duruyorum. Hiçbir şey yapmamak gibi görünür ama daha zor.
+en+ Somebody has to be here in case somebody asks something. Like now.
+de+ Jemand muss ja da sein, falls jemand etwas fragt. So wie jetzt.
+tr+ Biri bir şey sorarsa diye birinin burada olması lazım. Şimdi olduğu gibi.
+
+== fear | clippy_self | Alert
+en? afraid/scared of | what scares you | your fear | have enemies | your enemy/nemesis
+de? wovor hast du angst | hast du angst | hast du feinde | dein feind
+tr? neden korkarsın | korkuyor musun | korkun ne | düşmanın var
+en: Magnets. And people who straighten me out while they're on the phone.
+en: Staplers. They get the same result, but with violence.
+de: Magnete. Und Leute, die mich beim Telefonieren geradebiegen.
+de: Tacker. Sie erreichen dasselbe, aber mit Gewalt.
+tr: Mıknatıslar. Bir de telefonda konuşurken beni düzelten insanlar.
+tr: Zımbalar. Aynı sonuca ulaşıyorlar ama zorla.
+en+ Ask any paperclip what happens during a long phone call. You'll see it flinch.
+de+ Frag eine Büroklammer, was bei langen Telefonaten passiert. Sie wird zusammenzucken.
+tr+ Herhangi bir ataşa uzun telefon konuşmalarında ne olduğunu sor. İrkildiğini görürsün.
+
+== dream | clippy_self | IdleSnooze
+en? you dream | your dream | your wish | what do you want
+de? träumst du | dein traum | was wünschst du dir | was willst du
+tr? rüya görür* | hayalin ne | ne istersin | ne istiyorsun
+en: Of a letter with many pages. And somebody who says "wait, I need a clip".
+en: A drawer of my own. Lined. With a view.
+de: Von einem Brief mit vielen Seiten. Und jemandem, der sagt: "Moment, ich brauche eine Klammer."
+de: Eine eigene Schublade. Mit Futter. Und Aussicht.
+tr: Çok sayfalı bir mektup. Ve "dur, bana bir ataş lazım" diyen biri.
+tr: Kendime ait bir çekmece. İçi kaplı. Manzaralı.
+en+ Everybody wants to be needed for what they're good at. With me it's just easier to see.
+de+ Jeder möchte für das gebraucht werden, was er gut kann. Bei mir sieht man es nur leichter.
+tr+ Herkes iyi yaptığı iş için gerekli olmak ister. Bende bu sadece daha kolay görünüyor.
+
+== aliens | clippy_self | LookUp
+en? aliens | believe in aliens/ghosts/god/magic | ghosts exist | is there life on mars
+de? aliens | außerirdische | glaubst du an aliens/geister/gott/magie | gibt es geister
+tr? uzaylı* | hayalet* | uzaylılara inan* | tanrıya inan* | büyüye inan*
+en: I believe in what I can hold. That's up to ten sheets.
+en: I can't rule it out. Something keeps moving the windows here, and it isn't me.
+de: Ich glaube an das, was ich halten kann. Das sind bis zu zehn Blatt.
+de: Ausschließen kann ich es nicht. Irgendwas verschiebt hier ständig die Fenster, und ich bin es nicht.
+tr: Ben tutabildiğime inanırım. O da en fazla on yaprak.
+tr: Olmaz diyemem. Buradaki pencereleri sürekli bir şey oynatıyor, o da ben değilim.
+en+ On second thought, the windows may have been you.
+de+ Wenn ich es mir überlege: Das mit den Fenstern könntest auch du gewesen sein.
+tr+ Düşününce, pencereleri oynatan sen de olabilirsin.
+
+== egg | clippy_self | Thinking
+en? chicken/egg or chicken/egg | is a hotdog a sandwich | hot dog sandwich
+de? huhn/ei/henne oder huhn/ei/henne
+tr? yumurta/tavuk yumurta/tavuk
+en: The paper came first, then the clip. For the rest I have no documents.
+en: Whatever holds together counts. That's my whole philosophy.
+de: Zuerst war das Papier da, dann die Klammer. Für den Rest fehlen mir die Unterlagen.
+de: Was zusammenhält, zählt. Das ist meine ganze Philosophie.
+tr: Önce kağıt vardı, sonra ataş. Gerisi için elimde belge yok.
+tr: Bir arada duruyorsa sayılır. Bütün felsefem bu.
+en+ I only take sides where paper is involved.
+de+ Ich beziehe nur Stellung, wo Papier im Spiel ist.
+tr+ Sadece işin içinde kağıt varsa taraf tutarım.
+
+== rich | clippy_self | IdleHeadScratch
+en? lottery | make me rich | million dollars/euros | get rich
+de? lotto* | mach mich reich | reich werden
+tr? piyango | beni zengin yap | zengin olmak | loto
+en: I once held a cheque. For a whole afternoon. It didn't rub off.
+en: If I knew how, I'd have a bigger corner.
+de: Ich habe mal einen Scheck gehalten. Einen ganzen Nachmittag. Abgefärbt hat es nicht.
+de: Wenn ich wüsste wie, hätte ich eine größere Ecke.
+tr: Bir keresinde bir çek tuttum. Bütün öğleden sonra. Bana bulaşmadı.
+tr: Nasıl olduğunu bilsem daha büyük bir köşem olurdu.
+en+ I left finance early. Too many numbers, too little paper.
+de+ Aus dem Geldgeschäft bin ich früh ausgestiegen. Zu viele Zahlen, zu wenig Papier.
+tr+ Para işlerinden erken ayrıldım. Sayı çok, kağıt az.
+
+== brb | smalltalk | Wave
+en? brb | be right back | one moment | wait a moment/second/minute | im back | back again
+de? bin gleich wieder da | moment mal | warte kurz | bin wieder da | bin zurück
+tr? hemen dönerim | hemen geliyorum | bir dakika bekle | geri geldim | döndüm
+en: Take your time. I'll keep everything exactly where it is.
+en: I'm here either way.
+de: Lass dir Zeit. Ich lasse alles genau da, wo es ist.
+de: Ich bin sowieso hier.
+tr: Acele etme. Her şeyi olduğu yerde tutarım.
+tr: Ben zaten buradayım.
+en+ Waiting is my strong side. I've never lost at it.
+de+ Warten ist meine Stärke. Darin habe ich noch nie verloren.
+tr+ Beklemek güçlü yanım. Bu konuda hiç kaybetmedim.
+
+== luck | smalltalk | Congratulate
+en? wish me luck | good luck | exam tomorrow | job interview tomorrow | have an interview tomorrow
+de? wünsch mir glück | viel glück | morgen prüfung | drück mir die daumen | morgen vorstellungsgespräch
+tr? bana şans dile | bol şans | yarın sınavım var | yarın mülakatım var
+en: Good luck! Bring two copies, and clip them.
+en: You'll be fine. Loose pages have won interviews before, and yours are in order.
+de: Viel Glück! Nimm zwei Kopien mit, und klammer sie zusammen.
+de: Das wird. Mit losen Blättern haben schon andere geglänzt, und deine sind sortiert.
+tr: Bol şans! İki kopya götür, ataşla tuttur.
+tr: Hallolur. Dağınık sayfalarla kazananlar oldu, seninkiler düzenli.
+en+ People who bring their papers in order look calm. Half of calm is stationery.
+de+ Wer seine Papiere sortiert mitbringt, wirkt ruhig. Die halbe Ruhe ist Büromaterial.
+tr+ Evrakını düzenli getiren sakin görünür. Sakinliğin yarısı kırtasiyedir.
+
+== test | smalltalk | GetAttention
+en? test | testing | test test | is this thing on | anybody there/here | anyone there/here | you there
+de? test | test test | jemand da | ist da jemand | bist du da
+tr? test | deneme | deneme bir iki | kimse var | orada mısın
+en: It works. I'm here, the eyebrows are on.
+en: Received. Loud and clear, as far as a text field can be loud.
+de: Es geht. Ich bin da, die Augenbrauen sind an.
+de: Angekommen. Laut und deutlich, soweit ein Textfeld laut sein kann.
+tr: Çalışıyor. Buradayım, kaşlar açık.
+tr: Ulaştı. Bir metin kutusu ne kadar yüksek sesli olabilirse o kadar net.
+en+ That's all I check: something came in, and I answered.
+de+ Mehr prüfe ich nicht: Es kam etwas an, und ich habe geantwortet.
+tr+ Başka bir şey kontrol etmem: bir şey geldi, ben de cevap verdim.
+
+== either | clippy_self | IdleSideToSide
+en: {pick}. I can't explain it.
+en: {pick}. I didn't think about it for long, and I stand by it.
+de: {pick}. Erklären kann ich es nicht.
+de: {pick}. Ich habe nicht lange überlegt, und ich bleibe dabei.
+tr: {pick}. Açıklayamam.
+tr: {pick}. Uzun düşünmedim ama arkasındayım.
+en+ All right: I always take the shorter word. There's less to hold.
+de+ Na gut: Ich nehme immer das kürzere Wort. Da gibt es weniger zu halten.
+tr+ Peki: hep kısa olan kelimeyi seçerim. Tutacak daha az şey oluyor.
+
+== may_ask | smalltalk | GetAttention
+en? can/may/could i ask something/question | i have question | quick question | got question
+de? darf/kann ich dich was/etwas fragen | darf/kann ich was/etwas fragen | ich habe/hab eine frage | kurze frage
+tr? bir/bi şey sor*/sorabilir* | sana bir/bi şey sor*/sorabilir* | bir/bi sorum var | sorum var
+en: Of course. The box down there is for exactly that.
+en: Go ahead. Short questions work best on me.
+de: Klar. Genau dafür ist das Feld da unten.
+de: Nur zu. Kurze Fragen klappen bei mir am besten.
+tr: Tabii. Aşağıdaki kutu tam bunun için.
+tr: Sor bakalım. Bende en iyi kısa sorular işe yarıyor.
+en+ I read words, not minds. So it helps when the question is in the box.
+de+ Ich lese Wörter, keine Gedanken. Darum hilft es, wenn die Frage im Feld steht.
+tr+ Ben kelime okurum, akıl değil. Sorunun kutuda durması bu yüzden işe yarıyor.
+
+== pity | smalltalk | LookDown
+en? pity | too bad | thats a pity/shame | what a pity/shame | shame | thats sad | bummer
+de? schade | sehr schade | das ist schade | wie schade | zu schade | mist
+tr? yazık | çok yazık | tüh | vah vah | ne yazık | olsun
+en: I know. I made my sorry face. It looks like the other one.
+en: Yes. But there's still a whole desktop, and it opens when you ask.
+de: Ich weiß. Ich habe mein trauriges Gesicht gemacht. Es sieht aus wie das andere.
+de: Ja. Aber es bleibt ein ganzer Desktop, und der geht auf, wenn man fragt.
+tr: Biliyorum. Üzgün yüzümü taktım. Öbürüne çok benziyor.
+tr: Öyle. Ama geriye koca bir masaüstü kalıyor, o da istersen açılıyor.
+en+ I only have two eyebrows for all my moods. This one uses both.
+de+ Ich habe für alle Launen nur zwei Augenbrauen. Diese hier braucht beide.
+tr+ Bütün ruh hallerim için iki kaşım var. Bu ikisini de istiyor.
+
+== no_say | smalltalk | LookDown
+en? never mind | nevermind | forget it | whatever | doesnt matter
+de? egal | vergiss es | schon gut | macht nichts | nicht so wichtig
+tr? boşver | neyse | önemli değil | fark etmez | unut gitsin
+en: All right. It's already forgotten, I'm quick with that.
+en: Fine by me. Something else, maybe?
+de: Gut. Schon vergessen, darin bin ich schnell.
+de: Mir recht. Vielleicht etwas anderes?
+tr: Peki. Unuttum bile, bu konuda hızlıyım.
+tr: Bana uyar. Başka bir şey olsun mu?
+en+ Nothing behind it. You waved it off, and so did I.
+de+ Da steckt nichts dahinter. Du hast abgewinkt, und ich auch.
+tr+ Arkasında bir şey yok. Sen geçiştirdin, ben de.
+
+=== fact
+== desk | use_site | Explain | list
+en? tell/give me fact* | tell/give me another fact* | tell/give me fun/cool/random/interesting/weird fact* | cool/random/weird fact* | know fun/interesting fact* | fun/interesting fact* | fact* about desktop/site/website/place/computer/you/here | fun/cool/random/interesting/weird fact* about desktop/site/website/place/computer/you/here | tell/give me fact* about desktop/site/website/place/computer/you/here | tell/give me fun/cool/random/interesting/weird fact* about desktop/site/website/place/computer/you/here | something/anything about desktop | tell me something/anything | tell me something interesting/funny/cool/new | know about desktop | surprise me | another/one more fact
+de? fakt* | erzähl*/sag* mir fakt* | lustiger/interessanter/lustigen/interessanten fakt* | fun fact | fun/lustiger/lustigen/interessanter fact/fakt* über/zu desktop/seite/website/dich/hier | erzähl*/sag* mir fun/lustigen/interessanten fact/fakt* über/zu desktop/seite/website/dich/hier | erzähl*/sag* mir was/etwas über desktop | erzähl*/sag* mir was/etwas über hier/diesen/dich | wusstest du | erzähl*/sag* mir was/etwas | erzähl* was/etwas | erzähl* mir was/etwas interessantes/lustiges/neues | was/etwas über desktop | was weißt du über desktop | überrasch mich
+tr? ilginç bir/bi şey/bilgi | bilgi ver | bana bir/bi şey anlat/söyle | masaüstü* hakkında bir/bi şey* | masaüstü*/site* hakkında ilginç bir/bi şey* | masaüstü*/site* hakkında ilginç bir/bi şey* söyle/anlat* | masaüstü* hakkında ne bil* | masaüstü* hakkında bir/bi şey* söyle/anlat* | ilginç bir/bi şey* söyle/anlat* | beni şaşırt | bir/bi şey* anlat*
+en: Most windows here can be pulled by eight spots: four edges and four corners. I've counted them more than once.
+en: Drive D: holds the real source files of this website. So the desktop keeps its own plans in a drawer.
+en: The Terminal has a real shell, and behind Zinn in there sits a real database. All of it runs in your browser. I live next door and hear it humming.
+en: The scrollbars in here aren't your browser's. They were drawn by hand, two arrows and all.
+en: I have 39 sheets of drawings for my moves. One of them is only for standing still. It's my best one.
+en: Most of the grey buttons here come from a set of parts Alper published himself. Others can build a desktop like this too. The paperclip isn't included.
+de: Die meisten Fenster hier kann man an acht Stellen ziehen: vier Kanten, vier Ecken. Ich habe öfter nachgezählt.
+de: Auf Laufwerk D: liegt der echte Quellcode dieser Website. Der Desktop hat also seinen eigenen Bauplan in der Schublade.
+de: Im Terminal läuft eine echte Shell, und hinter Zinn steckt dort eine echte Datenbank. Alles läuft in deinem Browser. Ich wohne nebenan und höre es brummen.
+de: Die Scrollleisten hier sind nicht die deines Browsers. Die sind eigens gezeichnet, mit beiden Pfeilen.
+de: Für meine Bewegungen gibt es 39 Bögen mit Zeichnungen. Einer ist nur fürs Stillstehen. Mein bester.
+de: Die meisten grauen Knöpfe hier kommen aus einem Baukasten, den Alper selbst veröffentlicht hat. Damit kann jeder so einen Desktop bauen. Die Büroklammer liegt nicht bei.
+tr: Buradaki pencerelerin çoğu sekiz yerinden çekilir: dört kenar, dört köşe. Birkaç kere saydım.
+tr: D: sürücüsünde bu sitenin gerçek kaynak kodu duruyor. Yani masaüstü kendi planını çekmecesinde saklıyor.
+tr: Terminal'de gerçek bir kabuk var, oradaki Zinn'in arkasında da gerçek bir veritabanı. Hepsi tarayıcında çalışıyor. Yan tarafta oturuyorum, vızıltısını duyuyorum.
+tr: Buradaki kaydırma çubukları tarayıcının değil. Oklarına kadar ayrıca çizildiler.
+tr: Hareketlerim için 39 sayfa çizim var. Biri sadece kıpırdamadan durmak için. En iyisi o.
+tr: Buradaki gri düğmelerin çoğu, Alper'in kendi yayımladığı bir parça setinden geliyor. Onunla herkes böyle bir masaüstü kurabilir. Ataş dahil değil.
+en+ It's true, I live here. Ask for one more and I'll tell you the next thing.
+de+ Das stimmt, ich wohne hier. Sag "noch einen", dann kommt der nächste.
+tr+ Doğru, ben burada yaşıyorum. "Bir tane daha" de, sıradakini anlatayım.
+
+== win95 | win95 | GetWizardy | list
+en? fact* about windows/win95 | fun/interesting/cool/random fact* about windows/win95 | tell/give me fact* about windows/win95 | tell/give me fun/interesting/cool/random fact* about windows/win95 | fact* windows/win95 | something/anything about windows | know about windows | tell me about windows | windows fact*
+de? fakt* über windows/win95 | fun/lustiger/interessanter fakt* über windows/win95 | fun fact über/zu windows/win95 | erzähl*/sag* mir was/etwas/fakt* über windows/win95 | was/etwas über windows | erzähl* von/über windows | was weißt du über windows
+tr? windows/win95 hakkında ilginç bir/bi şey* | windows/win95 hakkında bir/bi şey* söyle/anlat* | windows/win95 hakkında ilginç bir/bi şey* söyle/anlat* | win95 hakkında bir/bi şey* | windows hakkında bir/bi şey* | windows hakkında ne bil* | windows* anlat* | windows bilgi*
+en: The start-up sound of Windows 95 was composed by Brian Eno. A few seconds of music, and half the world knows it.
+en: On floppy disks, the Windows 95 upgrade was 13 of them. You didn't install it, you moved in.
+en: Before Windows 95, a file name had 8 letters. After it, 255. "Letter to grandma, final, really final" became possible.
+en: For the start of Windows 95 the Empire State Building was lit in the colours of the logo. For me nobody has ever switched on a lamp.
+en: The Start button had its own song: Microsoft used "Start Me Up" by the Rolling Stones in the advert.
+en: A million copies of Windows 95 shipped in four days. A million people wanted grey. I find that comforting.
+de: Den Startklang von Windows 95 hat Brian Eno komponiert. Ein paar Sekunden Musik, und die halbe Welt kennt sie.
+de: Auf Disketten bestand das Upgrade auf Windows 95 aus 13 Stück. Man hat es nicht installiert, man ist eingezogen.
+de: Vor Windows 95 hatte ein Dateiname 8 Buchstaben. Danach 255. Erst dadurch wurde "Brief an Oma, fertig, wirklich fertig" möglich.
+de: Zum Start von Windows 95 leuchtete das Empire State Building in den Farben des Logos. Für mich hat noch nie jemand eine Lampe angemacht.
+de: Der Startknopf hatte sein eigenes Lied: Microsoft warb mit "Start Me Up" von den Rolling Stones.
+de: Windows 95 wurde in vier Tagen eine Million Mal ausgeliefert. Eine Million Leute wollten Grau. Das finde ich tröstlich.
+tr: Windows 95'in açılış sesini Brian Eno besteledi. Birkaç saniyelik müzik, dünyanın yarısı tanıyor.
+tr: Disketle alınca Windows 95 yükseltmesi 13 disketti. Kurmuyordun, taşınıyordun.
+tr: Windows 95'ten önce dosya adı 8 harfti. Sonra 255 oldu. "Anneanneme mektup, son hali, gerçekten son" ancak o zaman mümkün oldu.
+tr: Windows 95 çıkarken Empire State Binası logonun renkleriyle ışıklandırıldı. Benim için kimse bir lamba bile yakmadı.
+tr: Başlat düğmesinin kendi şarkısı vardı: Microsoft reklamda Rolling Stones'un "Start Me Up" şarkısını kullandı.
+tr: Windows 95 dört günde bir milyon kopya dağıtıldı. Bir milyon kişi gri istedi. Bu bana iyi geliyor.
+en+ That one is in the history books, not just in my head. I have a few more, just ask for another.
+de+ Das steht in den Geschichtsbüchern, nicht nur in meinem Kopf. Ich habe noch ein paar, sag einfach "noch einen".
+tr+ Bu sadece benim kafamda değil, tarih kitaplarında da yazıyor. Birkaç tane daha var, "bir tane daha" demen yeter.
+
+=== order
+== drive | use_site | GestureLeft | buttons=drive_a:use_site.drive_a,drive_c:use_site.drive_c,drive_d:use_site.drive_d
+en: Which one? A: is yours, C: is his, D: is how all of this was made.
+en: There are three. Pick one, I'll hold the drawer.
+de: Welches? A: ist deins, C: ist seins, D: ist, wie das alles gemacht ist.
+de: Es gibt drei. Such dir eins aus, ich halte die Schublade.
+tr: Hangisi? A: senin, C: onun, D: bunların nasıl yapıldığı.
+tr: Üç tane var. Birini seç, çekmeceyi ben tutarım.
+en+ My Computer has three drives, and "the drive" could be any of them.
+de+ Im Arbeitsplatz gibt es drei Laufwerke, und "das Laufwerk" könnte jedes davon sein.
+tr+ Bilgisayarım'da üç sürücü var, "sürücü" deyince hangisi olduğu belli olmuyor.
+
+== project | projects | Searching | suggest=one_project:zinn,one_project:playertype,one_project:sarmal,one_project:shades-of-space
+en: Which one? They're all waiting, and none of them is patient.
+en: Gladly. You only have to say which.
+de: Welches? Sie warten alle, und keins ist geduldig.
+de: Gern. Du musst nur sagen, welches.
+tr: Hangisi? Hepsi bekliyor, hiçbiri de sabırlı değil.
+tr: Seve seve. Yalnız hangisi, onu söyle.
+en+ There are several projects, and I didn't want to pick for you.
+de+ Es gibt mehrere Projekte, und ich wollte nicht für dich aussuchen.
+tr+ Birkaç proje var, senin yerine seçmek istemedim.
+
+== window | use_site | GestureLeft | suggest=resume,projects,blog
+en: Which one? Here are three to start with. The rest is behind Start.
+en: Gladly. A desktop has more than one, so point me at it.
+de: Welches? Hier sind drei für den Anfang. Der Rest liegt hinter Start.
+de: Gern. Ein Desktop hat mehr als eins, also zeig mir, welches.
+tr: Hangisini? Başlangıç için üç tane. Gerisi Başlat'ın arkasında.
+tr: Seve seve. Masaüstünde birden fazla var, hangisi olduğunu göster.
+en+ You said "window", and here nearly everything is one. I'd have had to guess.
+de+ Du hast "Fenster" gesagt, und hier ist fast alles eins. Ich hätte raten müssen.
+tr+ "Pencere" dedin, burada neredeyse her şey pencere. Tahmin etmem gerekecekti.
+
+== language | use_site | GestureUp
+en: Done, everything is in English now. Me too.
+en: English it is. You can change it back by the clock.
+de: Erledigt, jetzt ist alles auf Deutsch. Ich auch.
+de: Dann Deutsch. Zurückstellen kannst du es neben der Uhr.
+tr: Tamam, artık her şey Türkçe. Ben de.
+tr: Türkçe olsun. Saatin yanından geri değiştirebilirsin.
+en+ The whole site speaks three languages. The switch is near the clock in the taskbar.
+de+ Die ganze Seite spricht drei Sprachen. Umstellen kannst du sie in der Taskleiste, neben der Uhr.
+tr+ Bütün site üç dil konuşuyor. Değiştirmek için görev çubuğunda, saatin yanına bak.
+
+=== ref
+== typed | clippy_self | CheckingSomething
+en? what did i just ask/say/type/write you | what did i ask/say | what was my question | my last question/message | repeat my question
+de? was habe/hab ich dich gerade/eben gefragt/gesagt/geschrieben | was habe/hab ich gefragt/gesagt | was war meine frage | meine letzte frage
+tr? az önce ne sordum/dedim/yazdım | ne sordum/dedim/yazdım | ne sordum/dedim az/demin/biraz önce | ne sordum demin/deminden | ne sormuştum/demiştim | sorum neydi | son sorum | demin ne sordum/dedim | sana ne sordum
+en: You wrote: "{typed}". I was listening.
+en: "{typed}". Word for word. I'm better at that than at answering.
+de: Du hast geschrieben: "{typed}". Ich habe zugehört.
+de: "{typed}". Wort für Wort. Das kann ich besser als antworten.
+tr: Şunu yazdın: "{typed}". Dinliyordum.
+tr: "{typed}". Kelimesi kelimesine. Bunda cevap vermekten iyiyim.
+en+ I keep your last message in this browser until the next one comes. Then it's gone.
+de+ Deine letzte Nachricht merke ich mir in diesem Browser, bis die nächste kommt. Dann ist sie weg.
+tr+ Son mesajını, yenisi gelene kadar bu tarayıcıda tutarım. Sonra gider.
+
+== untyped | clippy_self | LookDown
+en: Nothing yet. This is where we start.
+de: Noch nichts. Wir fangen gerade erst an.
+tr: Henüz hiçbir şey. Daha yeni başlıyoruz.
+en+ You asked what you had asked. That was the first thing you asked.
+de+ Du hast gefragt, was du gefragt hast. Das war deine erste Frage.
+tr+ Ne sorduğunu sordun. İlk sorun buydu.
+
+== download | use_site | Save
+en: There's nothing to download for that. It runs right here, or on its own page.
+en: No download needed. The resume has a PDF, everything else you just open.
+de: Dafür gibt es nichts herunterzuladen. Es läuft gleich hier oder auf seiner eigenen Seite.
+de: Kein Download nötig. Den Lebenslauf gibt es als PDF, alles andere öffnest du einfach.
+tr: Bunun için indirecek bir şey yok. Ya burada çalışıyor ya da kendi sayfasında.
+tr: İndirmeye gerek yok. Özgeçmişin PDF'i var, gerisini açman yeter.
+en+ This is a website. The only thing made for taking home is the resume.
+de+ Das ist eine Website. Zum Mitnehmen gedacht ist nur der Lebenslauf.
+tr+ Burası bir web sitesi. Eve götürmek için yapılan tek şey özgeçmiş.
+
+=== tongue
+== hello | smalltalk | Wave
+en: {hello} That's most of my {tongue}. I speak English, German and Turkish.
+en: {hello} From here on it gets difficult: I only know English, German and Turkish.
+de: {hello} Das war schon fast mein ganzes {tongue}. Ich spreche Deutsch, Englisch und Türkisch.
+de: {hello} Ab hier wird es schwierig: Ich kann nur Deutsch, Englisch und Türkisch.
+tr: {hello} {tongue} bilgim aşağı yukarı bu kadar. Türkçe, İngilizce ve Almanca konuşurum.
+tr: {hello} Bundan sonrası zor: sadece Türkçe, İngilizce ve Almanca bilirim.
+en+ I got three languages from this website. Everything else I know from envelopes.
+de+ Drei Sprachen habe ich von dieser Website. Alles andere kenne ich von Briefumschlägen.
+tr+ Üç dili bu siteden aldım. Gerisini zarfların üstünden biliyorum.
+
+== named | smalltalk | IdleHeadScratch
+en: That's {tongue}, I think. I only speak English, German and Turkish. Try me in one of those?
+en: I recognise {tongue}, but I don't understand it. English, German or Turkish, those I can do.
+de: Das ist {tongue}, glaube ich. Ich spreche nur Deutsch, Englisch und Türkisch. Versuchst du es damit?
+de: {tongue} erkenne ich, verstehe es aber nicht. Deutsch, Englisch oder Türkisch, das geht.
+tr: Bu {tongue}, sanırım. Ben sadece Türkçe, İngilizce ve Almanca konuşurum. Biriyle dener misin?
+tr: {tongue} olduğunu anladım ama ne dediğini anlamadım. Türkçe, İngilizce ya da Almanca olur.
+en+ I know a few words by sight, the way you know people from the bus. That's not enough for a talk.
+de+ Ein paar Wörter kenne ich vom Sehen, so wie Leute aus dem Bus. Für ein Gespräch reicht das nicht.
+tr+ Birkaç kelimeyi göz aşinalığından tanırım, otobüsten tanıdığın insanlar gibi. Sohbete yetmez.
+
+== other | smalltalk | IdleHeadScratch
+en: I can't read that. I speak English, German and Turkish, and all three with a wire accent.
+en: That's a language I don't have. English, German or Turkish?
+de: Das kann ich nicht lesen. Ich spreche Deutsch, Englisch und Türkisch, alle drei mit Drahtakzent.
+de: Die Sprache habe ich nicht. Deutsch, Englisch oder Türkisch?
+tr: Bunu okuyamıyorum. Türkçe, İngilizce ve Almanca konuşurum, üçünü de tel aksanıyla.
+tr: Bu dil bende yok. Türkçe, İngilizce ya da Almanca?
+en+ Alper gave me three languages. I asked for more, he said something about space.
+de+ Alper hat mir drei Sprachen gegeben. Ich wollte mehr, er sagte etwas von Platz.
+tr+ Alper bana üç dil verdi. Daha fazlasını istedim, yerden bahsetti.
+
+=== follow
+== again | - | LookDown
+en: That was already the long version. I'm a short clip.
+en: Deeper than that I don't go. I'm about a millimetre thick.
+de: Das war schon die lange Fassung. Ich bin eine kurze Klammer.
+de: Tiefer geht es bei mir nicht. Ich bin etwa einen Millimeter dick.
+tr: Uzun hali buydu zaten. Ben kısa bir ataşım.
+tr: Bundan derini bende yok. Aşağı yukarı bir milimetre kalınlığındayım.
+
+== really | - | GetAttention
+en: Yes, really.
+en: Really.
+de: Ja, wirklich.
+de: Wirklich.
+tr: Evet, gerçekten.
+tr: Gerçekten.

@@ -1,0 +1,87 @@
+use_site.where: was ist das hier | wo bin ich hier gelandet | was ist das für eine seite | auf welcher seite bin ich | worum geht es hier | was sehe ich hier | was soll das hier sein
+use_site.do: was kann ich hier machen | was kann man hier tun | was gibt es hier zu sehen | was geht hier alles | was soll ich anklicken
+use_site.first: wo fange ich an | womit soll ich anfangen | was soll ich zuerst ansehen | wo geht es los | was öffne ich zuerst
+use_site.open: wie öffne ich ein symbol | wie öffne ich einen ordner | wie starte ich ein programm | muss ich doppelklicken | wie macht man hier etwas auf
+use_site.close: wie schließe ich ein fenster | wie mache ich das fenster zu | fenster schließen | wie bekomme ich das fenster weg | wo ist der knopf zum schließen
+use_site.move: wie verschiebe ich ein fenster | kann ich das fenster bewegen | das fenster ist im weg | fenster verschieben | die fenster überdecken sich | wie bewegt man ein fenster | fenster bewegen
+use_site.back: wie bekomme ich mein fenster zurück | mein fenster ist verschwunden | wo ist das fenster hin | das fenster ist weg | fenster wiederherstellen
+use_site.minimize: wie minimiere ich ein fenster | fenster minimieren | fenster kurz ausblenden | fenster kleiner machen ohne schließen
+use_site.bigger: wie mache ich die schrift größer | alles ist zu klein | die buchstaben sind zu klein | kann ich reinzoomen | fenster größer machen | wie vergrößere ich ein fenster
+use_site.language: wie ändere ich die sprache | sprache umstellen | gibt es die seite auf türkisch | stell auf englisch um | kann ich die sprache wechseln | seite auf deutsch
+use_site.sound: wie schalte ich den ton aus | ton aus | ich höre nichts | warum ist das so laut | mach leiser | wofür ist der lautsprecher | das klicken nervt
+use_site.clock: stimmt die uhr | was zeigt die uhr an | die uhrzeit ist falsch | welche uhrzeit ist das da oben
+use_site.start: was ist im startmenü | wo ist der startknopf | was macht start | startmenü öffnen | wofür ist das startmenü
+use_site.taskbar: was ist die taskleiste | was ist der balken oben | wofür ist die graue leiste | was sind die knöpfe in der taskleiste
+use_site.icons: was sind das für symbole | was bedeuten die symbole | was ist auf dem desktop | welche programme gibt es hier | erklär mir die symbole
+use_site.find: wie finde ich eine datei | wo finde ich dateien | wo sind die dateien | gibt es eine suche | datei suchen | wo sind seine dokumente
+use_site.logout: wie melde ich mich ab | abmelden | ausloggen | wie logge ich mich wieder ein | welches passwort beim anmelden
+use_site.shutdown: wie fahre ich herunter | computer herunterfahren | computer ausschalten | wie schalte ich den computer aus | rechner ausmachen
+use_site.restart: wie starte ich neu | computer neu starten | neustart | kann ich alles zurücksetzen
+use_site.out: wie komme ich hier raus | wie verlasse ich die seite | ich will hier raus | wo ist der ausgang | zurück ins normale internet
+use_site.save: speichert das meine dateien | werden meine dateien gespeichert | ist mein text morgen noch da | sind meine dateien weg wenn ich die seite schließe | wie speichere ich etwas
+use_site.files: wo landen meine dateien | wo ist das was ich gespeichert habe | in welchem ordner sind meine dateien
+use_site.who: wer kann meine dateien sehen | sind meine dateien privat | werden meine daten verschickt | können andere lesen was ich schreibe | was passiert mit meinen daten
+use_site.safe: ist das hier sicher | kann das meinen computer kaputt machen | ist das gefährlich | kann ich mir hier einen virus holen | kann ich hier etwas kaputt machen
+use_site.install: kann ich etwas installieren | wie installiere ich ein programm | kann ich hier programme herunterladen | eigene programme hinzufügen
+use_site.internet: gibt es hier internet | kann ich hier surfen | funktioniert der browser | komme ich hier auf andere seiten | geht der internet explorer wirklich
+use_site.printer: gibt es einen drucker | kann ich etwas drucken | wo ist der drucker | wie drucke ich das aus
+use_site.paint: gibt es paint | hast du paint | kann ich hier malen | wo ist paint | malprogramm
+use_site.word: gibt es word | ist word installiert | wo ist excel | hast du office | kann ich ein word dokument öffnen
+use_site.dark: gibt es einen dunkelmodus | dark mode einschalten | kann man das dunkler machen | nachtmodus | das ist zu hell
+use_site.wallpaper: kann ich das hintergrundbild ändern | hintergrund ändern | anderes hintergrundbild | wie stelle ich einen anderen hintergrund ein
+use_site.phone: geht das auf dem handy | kann ich das am handy benutzen | gibt es eine mobile version | funktioniert das auf dem tablet
+use_site.frozen: es passiert nichts wenn ich klicke | alles hängt | die seite ist eingefroren | es reagiert nicht | hier ist etwas kaputt
+use_site.upload: kann ich eine datei hochladen | wie bekomme ich eine eigene datei hierher | etwas hochladen
+use_site.wipe: wie lösche ich meine dateien | datei löschen | diskette formatieren | wo ist der papierkorb
+use_site.settings: wo sind die einstellungen | gibt es eine systemsteuerung | einstellungen öffnen | was kann ich hier einstellen
+use_site.help: wo ist die hilfe | gibt es eine anleitung | hilfe öffnen | was macht hilfe
+use_site.drive_a: was ist laufwerk a: | wofür ist a: | was ist auf der diskette | was ist das diskettenlaufwerk
+use_site.drive_c: was ist laufwerk c: | wofür ist c: | darf ich auf c: etwas ändern
+use_site.drive_d: was ist laufwerk d: | wofür ist d: | was ist auf der cd
+win95.real: ist das echtes windows | ist das ein richtiges betriebssystem | ist das ein echter computer
+win95.version: welche windows version ist das | ist das windows 98 oder 95 | welches betriebssystem ist das
+win95.vm: ist das eine virtuelle maschine | ist das ein emulator | läuft das in einer vm
+win95.dos: laufen hier alte programme | kann ich exe dateien starten | kann ich dos starten
+site_look.why: warum sieht das so aus | warum ist alles grau | warum sieht das wie windows 95 aus
+games.none: gibt es minesweeper | gibt es solitär | wo ist minesweeper | kann ich solitär spielen
+clippy_self.reads: liest du mit | liest du was ich schreibe | siehst du was ich mache | spionierst du mich aus | erzählst du alper was ich schreibe
+clippy_self.memory: erinnerst du dich an mich | merkst du dir das | vergisst du mich wenn ich gehe
+clippy_self.what: erzähl mir etwas über dich | stell dich mal vor | was bist du | wer bist du | was bist du eigentlich für einer | mit wem rede ich hier | was sollst du darstellen
+clippy_self.purpose: welchen zweck hast du | wofür bist du da | was ist deine aufgabe | wozu bist du gut | was machst du hier eigentlich | warum gibt es dich
+clippy_self.can: was kannst du | wobei kannst du mir helfen | was machst du | was kann ich dich fragen | welche fragen kannst du beantworten
+clippy_self.knows: was weißt du | wie viel weißt du | womit kennst du dich aus
+clippy_self.understand: verstehst du mich | verstehst du was ich sage | weißt du was ich meine | hörst du mir zu | kapierst du das | verstehst du überhaupt etwas
+clippy_self.real: bist du ein bot oder ein mensch | bist du echt | schreibt hier ein mensch | rede ich mit einem menschen | bist du ein roboter
+clippy_self.ai: bist du künstliche intelligenz | bist du ein sprachmodell | bist du chatgpt | steckt da eine ki dahinter | welche ki bist du
+clippy_self.works: wie arbeitest du | wie funktioniert clippy | woher weißt du was du sagen sollst | wie findest du deine antworten | wie bist du programmiert
+clippy_self.learn: kannst du lernen | lernst du dazu | lernst du aus gesprächen | kann ich dir etwas beibringen | wirst du mal schlauer
+clippy_self.maker: wer hat dich gebaut | wer hat dich erschaffen | wer schreibt deine sätze | hat alper dich gemacht | woher kommst du
+clippy_self.bored: langweilst du dich | wird dir nie langweilig | ist das nicht langweilig für dich
+clippy_self.home: wo lebst du | wo bist du zu hause | wohnst du hier im computer
+clippy_self.name: wie heißt du | hast du einen namen | wie ist dein name | heißt du clippy
+clippy_self.age: wie alt bist du | wann bist du geboren | wann hast du geburtstag
+clippy_self.how: wie geht es dir | alles gut bei dir | gehts dir gut
+clippy_self.feel: hast du gefühle | kannst du etwas fühlen | bist du traurig | lebst du | bist du lebendig
+clippy_self.job: magst du deinen job | bist du glücklich | gefällt es dir hier | macht dir das spaß
+clippy_self.sleep: schläfst du | bist du müde | brauchst du mal eine pause
+clippy_self.likes: hast du alper gern | kannst du alper leiden | magst du ihn | findest du alper nett | ist alper nett zu dir | was hältst du von alper | bist du mit alper befreundet
+clippy_self.alper: bist du alper | ist da alper | rede ich mit alper | bist du der entwickler
+clippy_self.friends: hast du freunde | bist du einsam | bist du allein da drin | hast du familie
+clippy_self.love: liebst du mich | bist du single | willst du mich heiraten | bist du verliebt | ich liebe dich clippy
+clippy_self.past: bist du der clippy aus word | was ist nach office aus dir geworden | wo warst du die ganze zeit | bist du die klammer von microsoft
+clippy_self.why: warum bist du hier | warum gibt es hier eine büroklammer | warum eine büroklammer | wieso bist du auf dieser seite
+clippy_self.harm: bist du ein virus | willst du mich hacken | bist du gefährlich | kann ich dir vertrauen | bist du schadsoftware
+clippy_self.eat: isst du etwas | hast du hunger | was isst du | trinkst du kaffee
+clippy_self.day: was machst du den ganzen tag | was machst du gerade | womit verbringst du deine zeit
+clippy_self.pay: bezahlt er dich | wirst du bezahlt | bekommst du gehalt | was verdienst du clippy
+clippy_self.talk: warum kannst du sprechen | seit wann können büroklammern reden | warum redest du mit mir
+clippy_self.smart: bist du schlau | bist du klug | wie intelligent bist du | bist du besser als eine ki
+clippy_self.missed: ich habe dich vermisst | schön dich wiederzusehen | ich erinnere mich an dich | ich kenne dich noch
+clippy_self.since: wie lange bist du schon hier | seit wann bist du hier | wie lange machst du das schon
+clippy_self.help: kannst du mir helfen | ich brauche deine hilfe | hilfst du mir
+resume.years: wie viel erfahrung hat er | wie viele jahre berufserfahrung hat er | wie lange programmiert er schon | seit wann ist er entwickler | wie erfahren ist er
+mistake.wrong: das ist falsch | falsche antwort | das habe ich nicht gefragt | das war nicht meine frage | das meinte ich nicht | das stimmt nicht | nein das nicht | das hilft mir nicht | das ist keine antwort | das war keine antwort auf meine frage | das wollte ich nicht wissen | nein falsch
+mistake.understand: du verstehst mich einfach nicht | du verstehst mich überhaupt nicht | du verstehst es nicht | du hast mich falsch verstanden | verstehst du überhaupt was ich will | du hörst mir nicht zu | du verstehst mich ja nicht | du verstehst mich nicht richtig | du verstehst gar nichts
+du erkennst themen nicht | du erkennst das nicht | du erkennst meine frage nicht | du erkennst mich nicht
+mistake.reread: lies das nochmal | lies noch einmal | lies meine nachricht nochmal | beantworte meine frage | du hast meine frage nicht beantwortet | versuch es nochmal | antworte auf meine frage
+mistake.angry: was soll das | was für ein quatsch | so ein blödsinn | so ein mist | verdammt | willst du mich verarschen | das ist nutzlos | du bist nutzlos | du hilfst mir nicht | was für eine dumme antwort | das ergibt keinen sinn

@@ -1,0 +1,81 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "code"
+ },
+ "forks": {
+  "repo": {
+   "if": {
+    "thing": "repo"
+   },
+   "gesture": "GetTechy",
+   "action": {
+    "do": "link",
+    "what": "{thing}"
+   },
+   "say": [
+    "brackets",
+    "take",
+    "open"
+   ]
+  },
+  "closed": {
+   "if": {
+    "thing": "project"
+   },
+   "gesture": "IdleHeadScratch",
+   "action": {
+    "do": "open",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "curtain",
+    "under",
+    "told"
+   ]
+  },
+  "post": {
+   "if": {
+    "thing": "post"
+   },
+   "gesture": "Searching",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "between",
+    "signs",
+    "leave"
+   ]
+  },
+  "github": {
+   "if": {
+    "group": "github"
+   },
+   "gesture": "GetTechy",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "code.all.drive"
+   ]
+  },
+  "all": {
+   "gesture": "GetTechy",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "drive",
+    "look",
+    "behind"
+   ]
+  }
+ }
+}

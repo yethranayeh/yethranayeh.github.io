@@ -1,0 +1,21 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "learn_code"
+ },
+ "forks": {
+  "all": {
+   "gesture": "Explain",
+   "suggest": [
+    "education",
+    "blog",
+    "code"
+   ],
+   "say": [
+    "start",
+    "small",
+    "source"
+   ]
+  }
+ }
+}

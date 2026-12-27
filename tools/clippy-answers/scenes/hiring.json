@@ -1,0 +1,50 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "hiring"
+ },
+ "forks": {
+  "when": {
+   "if": {
+    "group": [
+     "start_when"
+    ]
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "ask"
+   ]
+  },
+  "remote": {
+   "if": {
+    "group": "remote"
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "says",
+    "know"
+   ]
+  },
+  "all": {
+   "gesture": "GetAttention",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "note": true,
+   "say": [
+    "address",
+    "careful",
+    "now"
+   ]
+  }
+ }
+}

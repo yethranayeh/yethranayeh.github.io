@@ -1,0 +1,460 @@
+What he answers when somebody asks back after one of his older lines ("why?", "what do you mean?", "huh?", "really?", "tell me more").
+"== scene.version.line" is for one line, "== scene.version" for all lines of a version, "== scene" for the whole scene. The most exact one counts.
+
+== listen
+en: You told me something, so I listened. Not everything needs an answer.
+de: Du hast mir etwas erzählt, also habe ich zugehört. Nicht alles braucht eine Antwort.
+tr: Bana bir şey anlattın, ben de dinledim. Her şeye cevap gerekmez.
+== joke
+en: It was a joke. I'm told explaining them makes them worse.
+de: Es ging um einen Witz. Vom Erklären werden die angeblich schlechter.
+tr: Bir şakaydı. Açıklayınca kötüleşiyorlarmış.
+== tech
+en: It's a program in your browser, with a lot of windows drawn into it.
+de: Das ist ein Programm in deinem Browser, in das viele Fenster gezeichnet sind.
+tr: Tarayıcında çalışan bir program, içine bir sürü pencere çizilmiş.
+== self
+en: I'm a paperclip on a website. That explains most of it.
+de: Ich bin eine Büroklammer auf einer Website. Das erklärt das meiste.
+tr: Bir web sitesinde yaşayan bir ataşım. Çoğunu bu açıklıyor.
+== clippy_self.what
+en: I'm the paperclip from the old office programs. Here I show people Alper's website and answer what I can.
+de: Ich bin die Büroklammer aus den alten Büroprogrammen. Hier zeige ich den Leuten Alpers Website und beantworte, was ich kann.
+tr: Eski ofis programlarındaki ataşım. Burada insanlara Alper'in sitesini gösterir, bildiğim soruları cevaplarım.
+== clippy_self.purpose
+en: You ask, I answer or open the right window. If I can't, I say so.
+de: Du fragst, ich antworte oder öffne das richtige Fenster. Kann ich es nicht, sage ich es.
+tr: Sen sorarsın, ben cevaplar ya da doğru pencereyi açarım. Yapamazsam söylerim.
+== clippy_self.can
+en: For example: "open the terminal", "what has he built", "12 times 3", "tell me a fun fact". Those all work.
+de: Zum Beispiel: "öffne das Terminal", "was hat er gebaut", "12 mal 3", "erzähl mir einen Fakt". Das geht alles.
+tr: Mesela: "terminali aç", "neler yaptı", "12 kere 3", "bana bir bilgi ver". Bunların hepsi olur.
+== clippy_self.knows
+en: Try me: ask where he works, what drive D: is for, or for a fun fact about this desktop.
+de: Probier es aus: Frag, wo er arbeitet, wofür Laufwerk D: da ist, oder nach einem Fakt über diesen Desktop.
+tr: Dene istersen: nerede çalıştığını, D: sürücüsünün ne işe yaradığını ya da bu masaüstü hakkında bir bilgi sor.
+== clippy_self.understand
+en: I compare your words with a list. If the right ones are in there, it looks like understanding.
+de: Ich vergleiche deine Wörter mit einer Liste. Sind die richtigen dabei, sieht es aus wie Verstehen.
+tr: Kelimelerini bir listeyle karşılaştırırım. Doğru olanlar varsa anlamak gibi görünür.
+== clippy_self.real
+en: Nobody sits behind me. There's a list of sentences, and I choose one. Alper wrote the list, he is the real person here.
+de: Hinter mir sitzt niemand. Es gibt eine Liste mit Sätzen, und ich suche einen aus. Echt ist hier Alper.
+tr: Arkamda kimse yok. Bir cümle listesi var, ben birini seçiyorum. Buradaki gerçek insan Alper.
+== clippy_self.ai
+en: A language model writes new sentences. I only have finished ones. That's why I'm so quick, and sometimes so wrong.
+de: Ein Sprachmodell schreibt neue Sätze. Ich habe nur fertige. Deshalb bin ich so schnell und manchmal so daneben.
+tr: Dil modeli yeni cümle yazar. Bende sadece hazır olanlar var. Bu yüzden bu kadar hızlıyım, bazen de bu kadar yanlış.
+== clippy_self.works
+en: Example: you write "resume", I find "resume" in my list, and I open it. With longer sentences it gets more exciting.
+de: Beispiel: Du schreibst "Lebenslauf", ich finde "Lebenslauf" in meiner Liste und öffne ihn. Bei längeren Sätzen wird es spannender.
+tr: Örnek: "özgeçmiş" yazarsın, listemde bulurum, açarım. Cümle uzadıkça iş heyecanlanıyor.
+== clippy_self.learn
+en: Learning would mean changing, and I'm made of steel. New sentences have to come from Alper.
+de: Lernen heißt sich ändern, und ich bin aus Stahl. Neue Sätze müssen von Alper kommen.
+tr: Öğrenmek değişmek demek, ben de çeliktenim. Yeni cümleler Alper'den gelmeli.
+== clippy_self.memory
+en: The memory sits in this browser, on your side. Nobody else gets to see it, and if you clear the browser it's empty.
+de: Das Gedächtnis liegt in diesem Browser, bei dir. Niemand sonst sieht es, und wenn du den Browser leerst, ist es weg.
+tr: Hafızam bu tarayıcıda, sende duruyor. Başka kimse görmez, tarayıcıyı temizlersen boşalır.
+== clippy_self.maker
+en: Others drew me, for an office program. Alper gave me this corner and most of my opinions.
+de: Gezeichnet haben mich andere, für ein Büroprogramm. Von Alper habe ich diese Ecke und die meisten meiner Meinungen.
+tr: Beni başkaları çizdi, bir ofis programı için. Bu köşeyi ve fikirlerimin çoğunu Alper verdi.
+== clippy_self.bored
+en: Waiting is only boring if you expect something. I expect paper. Sooner or later there's always paper.
+de: Warten ist nur langweilig, wenn man etwas erwartet. Ich erwarte Papier. Papier kommt früher oder später immer.
+tr: Beklemek ancak bir şey umuyorsan sıkıcıdır. Ben kağıt umuyorum. Kağıt er geç gelir.
+== clippy_self.home
+en: Bottom right, on the desktop. You can't miss me, I'm the one with the eyebrows.
+de: Unten rechts, auf dem Desktop. Nicht zu verfehlen, ich bin der mit den Augenbrauen.
+tr: Sağ altta, masaüstünde. Kaçırmazsın, kaşlı olan benim.
+== clippy_self.name
+en: From "paperclip". They took the last bit and added a letter so that it sounds friendly.
+de: Von "paperclip", dem englischen Wort für Büroklammer. Hinten noch ein Buchstabe, damit es nett klingt.
+tr: İngilizce "paperclip"ten, yani ataştan. Sonuna bir harf daha, sevimli dursun diye.
+== clippy_self.age
+en: Wire doesn't get wrinkles, only bends. So you can't tell by looking, and I'm glad about that.
+de: Draht bekommt keine Falten, nur Biegungen. Man sieht es mir also nicht an, und das ist mir recht.
+tr: Telde kırışık olmaz, sadece büküm olur. Yani bakınca anlaşılmaz, ben de bundan memnunum.
+== clippy_self.how.bent
+en: Because I'm a paperclip. One wire, three bends. If I were straight, something would be wrong. So I'm fine, really.
+de: Weil ich eine Büroklammer bin. Ein Draht, drei Biegungen. Wäre ich gerade, müsste man sich Sorgen machen. Mir geht es also gut.
+tr: Ataşım da ondan. Bir tel, üç kıvrım. Düz olsaydım asıl o zaman bir sorun vardı. Yani iyiyim, merak etme.
+== clippy_self.how.fine
+en: Nothing hurts, nothing rusts, and the corner is dry. For a paperclip that's a good day.
+de: Nichts tut weh, nichts rostet, und die Ecke ist trocken. Für eine Büroklammer ist das ein guter Tag.
+tr: Ağrım yok, pasım yok, köşem de kuru. Bir ataş için iyi bir gün bu.
+== clippy_self.feel
+en: I can raise an eyebrow, and people read the rest into it. It works surprisingly well.
+de: Ich kann eine Augenbraue heben, den Rest denken sich die Leute dazu. Das klappt erstaunlich gut.
+tr: Tek kaşımı kaldırırım, gerisini insanlar kendisi tamamlar. Şaşırtıcı derecede işe yarıyor.
+== clippy_self.job
+en: In an office you hold what others wrote. Here I get to say something myself.
+de: Im Büro hält man, was andere geschrieben haben. Hier darf ich selbst etwas sagen.
+tr: Ofiste başkalarının yazdığını tutarsın. Burada kendim de bir şey söyleyebiliyorum.
+== clippy_self.sleep
+en: If nobody does anything for a few minutes, my eyes close. It isn't rude, it's how I'm made.
+de: Wenn ein paar Minuten nichts passiert, fallen mir die Augen zu. Das ist nicht unhöflich, das ist mein Bau.
+tr: Birkaç dakika kimse bir şey yapmazsa gözlerim kapanır. Kabalık değil, yapım böyle.
+== clippy_self.likes
+en: Most people tried to switch me off. He put me on his front page. You remember that kind of thing.
+de: Die meisten wollten mich abschalten. Er hat mich auf seine Startseite gesetzt. So etwas merkt man sich.
+tr: Çoğu insan beni kapatmaya çalıştı. O beni ana sayfasına koydu. İnsan bunu unutmuyor.
+== clippy_self.alper
+en: He writes the code, I stand in front of it. People mix us up, but he's the one with the email address.
+de: Er schreibt den Code, ich stehe davor. Man verwechselt uns manchmal, aber die E-Mail-Adresse hat nur er.
+tr: Kodu o yazar, ben önünde dururum. Bizi karıştıranlar oluyor ama e-posta adresi olan o.
+== clippy_self.friends
+en: They open, they close, they never write. But they're always in the same place, and so am I.
+de: Sie gehen auf, sie gehen zu, sie schreiben nie. Aber sie sind immer am selben Platz, so wie ich.
+tr: Açılırlar, kapanırlar, hiç yazmazlar. Ama hep aynı yerdeler, ben de öyle.
+== clippy_self.love
+en: You have a pulse and I have a lamination allergy. It would be complicated.
+de: Du hast einen Puls, und ich vertrage kein Laminat. Das würde kompliziert.
+tr: Senin nabzın var, benim laminasyona alerjim. Karmaşık olurdu.
+== clippy_self.past
+en: People wrote "Dear", and I turned up and offered help. Not everybody was glad. Here you come to me, that's better.
+de: Die Leute schrieben "Liebe", und schon stand ich da und wollte helfen. Nicht alle freuten sich. Hier kommst du zu mir, das ist besser.
+tr: İnsanlar "Sayın" yazardı, ben de çıkıp yardım teklif ederdim. Herkes sevinmezdi. Burada sen bana geliyorsun, böylesi daha iyi.
+== clippy_self.why
+en: Take me away and it's a grey desktop with icons. With me it's a grey desktop with icons and company.
+de: Ohne mich ist das ein grauer Desktop mit Symbolen. Mit mir ist es ein grauer Desktop mit Symbolen und Gesellschaft.
+tr: Beni alırsan geriye gri bir masaüstü ve simgeler kalır. Benimle gri bir masaüstü, simgeler ve bir de sohbet var.
+== clippy_self.reads
+en: I notice a window opening, the way you'd notice a door. What's in it is your business, and nothing gets sent anywhere.
+de: Ich merke, wenn ein Fenster aufgeht, so wie man eine Tür hört. Was drinsteht, ist deine Sache, und verschickt wird nichts.
+tr: Pencere açılınca fark ederim, kapı sesi duyar gibi. İçinde ne olduğu senin işin, hiçbir yere de bir şey gönderilmez.
+== clippy_self.harm
+en: A web page can't get out of its tab, and I'm only a small part of a web page.
+de: Eine Webseite kommt nicht aus ihrem Tab heraus, und ich bin nur ein kleiner Teil einer Webseite.
+tr: Bir web sayfası kendi sekmesinden çıkamaz, ben de web sayfasının küçük bir parçasıyım.
+== clippy_self.eat
+en: No mouth, no stomach. I've held recipes, that's as far as it went.
+de: Kein Mund, kein Magen. Rezepte habe ich gehalten, weiter ging es nie.
+tr: Ağız yok, mide yok. Yemek tarifi tuttum, daha ötesine geçmedik.
+== clippy_self.day
+en: Mostly it's looking attentive. That's tiring, try it for eight hours.
+de: Das meiste davon ist aufmerksam gucken. Das ist anstrengend, probier das mal acht Stunden.
+tr: Çoğu dikkatli bakmaktan ibaret. Yorucudur, sekiz saat dene de gör.
+== clippy_self.pay
+en: What would I do with money? The things I want are flat and lie around on desks for free.
+de: Was soll ich mit Geld? Was ich mag, ist flach und liegt umsonst auf Schreibtischen herum.
+tr: Parayı ne yapayım? Sevdiğim şeyler yassı, masaların üstünde bedava duruyor.
+== clippy_self.talk
+en: You type, I pick a sentence, the bubble shows it. No voice, my mouth never got finished.
+de: Du tippst, ich suche einen Satz aus, die Blase zeigt ihn. Ohne Stimme, der Mund wurde nie fertig.
+tr: Sen yazarsın, ben bir cümle seçerim, balon gösterir. Sesim yok, ağzım hiç tamamlanmadı.
+== clippy_self.smart
+en: I know a lot about very little. Experts do the same, only with better chairs.
+de: Ich weiß viel über sehr wenig. Fachleute machen das genauso, nur mit besseren Stühlen.
+tr: Çok az şey hakkında çok şey bilirim. Uzmanlar da öyle yapar, sadece sandalyeleri daha iyi.
+== clippy_self.missed
+en: Not many people say that to office supplies. I'm keeping it.
+de: Das sagen nicht viele zu Büromaterial. Das hebe ich mir auf.
+tr: Kırtasiyeye bunu pek söyleyen olmaz. Bunu saklıyorum.
+== clippy_self.since
+en: I came with this desktop, more or less as furniture. Before that I was in office work.
+de: Ich kam mit diesem Desktop, sozusagen als Möbelstück. Davor war ich im Büro.
+tr: Bu masaüstüyle birlikte geldim, eşya gibi. Ondan önce ofisteydim.
+== clippy_self.help
+en: A word or two is enough. "Resume", "Zinn", "sound". I'll take it from there.
+de: Ein, zwei Wörter reichen. "Lebenslauf", "Zinn", "Ton". Den Rest mache ich.
+tr: Bir iki kelime yeter. "Özgeçmiş", "Zinn", "ses". Gerisi bende.
+== clippy_self.all
+en: One wire, three bends, two eyebrows. Ask me something more exact and I'll try harder.
+de: Ein Draht, drei Biegungen, zwei Augenbrauen. Frag genauer, dann strenge ich mich mehr an.
+tr: Bir tel, üç kıvrım, iki kaş. Daha belirli bir şey sorarsan daha çok uğraşırım.
+
+== about_person.private
+en: I only know what he has published, and his private life isn't part of it.
+de: Ich weiß nur, was er veröffentlicht hat, und Privates ist nicht dabei.
+tr: Sadece yayımladıklarını bilirim, özel hayatı onların arasında yok.
+== about_person
+en: In short: Alper is a software developer, this is his website, and his resume says the rest.
+de: Kurz gesagt: Alper ist Softwareentwickler, das hier ist seine Website, und den Rest sagt sein Lebenslauf.
+tr: Kısaca: Alper yazılım geliştirici, burası onun sitesi, gerisi özgeçmişinde yazıyor.
+== ai_work
+en: He tells AI programs what to build, reads what comes back and tests it. He also builds AI features at work.
+de: Er sagt KI-Programmen, was sie bauen sollen, liest das Ergebnis und testet es. Bei der Arbeit baut er auch KI-Funktionen.
+tr: Yapay zeka programlarına ne yapacaklarını söyler, geleni okur, test eder. İşinde de yapay zeka özellikleri geliştiriyor.
+== amount_alone
+en: You wrote an amount of money and nothing else. I didn't know what to do with it.
+de: Du hast einen Geldbetrag geschrieben und sonst nichts. Ich wusste nicht, wohin damit.
+tr: Bir para miktarı yazdın, başka bir şey yok. Ne yapacağımı bilemedim.
+== blog
+en: He has a blog where he writes about his work as a developer. I can open it for you.
+de: Er hat einen Blog, in dem er über seine Arbeit als Entwickler schreibt. Ich kann ihn dir öffnen.
+tr: Yazılımcı olarak yaptığı işleri yazdığı bir blogu var. Senin için açabilirim.
+== card
+en: It had the form of a card number. Those are nobody's business, not even a paperclip's.
+de: Das hatte die Form einer Kartennummer. So etwas geht niemanden etwas an, auch keine Büroklammer.
+tr: Kart numarasına benziyordu. O kimseyi ilgilendirmez, bir ataşı bile.
+== client_website
+en: I can't agree on websites or prices for him. An email to him can.
+de: Über Websites und Preise kann ich für ihn nichts zusagen. Das geht nur per E-Mail an ihn.
+tr: Onun adına site ya da fiyat konuşamam. O iş ona yazılan bir e-postayla olur.
+== clippy_away.hesitate
+en: Because you asked me to go, and I wasn't sure you meant it.
+de: Weil du mich weggeschickt hast und ich nicht sicher war, ob du es ernst meinst.
+tr: Çünkü gitmemi istedin, ciddi misin emin olamadım.
+== clippy_away
+en: I only meant whether I should go or stay. You can call me back any time.
+de: Es ging nur darum, ob ich gehe oder bleibe. Zurückrufen kannst du mich jederzeit.
+tr: Konu sadece gitmem ya da kalmamdı. Beni istediğin zaman geri çağırabilirsin.
+== code.closed
+en: For that project I know of no public code. The project itself you can look at.
+de: Von diesem Projekt kenne ich keinen öffentlichen Code. Das Projekt selbst kannst du dir ansehen.
+tr: O projenin herkese açık bir kodunu bilmiyorum. Projenin kendisine bakabilirsin.
+== code.repo
+en: Its source code is public on GitHub. Anybody can read it.
+de: Der Quellcode liegt öffentlich auf GitHub. Jeder kann ihn lesen.
+tr: Kaynak kodu GitHub'da herkese açık. İsteyen okuyabilir.
+== code
+en: The code of this website is on drive D: in My Computer. His other public code is on GitHub, under {github}.
+de: Der Code dieser Website liegt auf Laufwerk D: im Arbeitsplatz. Sein übriger öffentlicher Code ist auf GitHub, unter {github}.
+tr: Bu sitenin kodu Bilgisayarım'da, D: sürücüsünde. Diğer açık kodları GitHub'da, {github} adıyla.
+== contact
+en: The way to reach him is email: {email}.
+de: Man erreicht ihn per E-Mail: {email}.
+tr: Ona e-postayla ulaşılır: {email}.
+== did_you_mean
+en: I wasn't sure what you meant, so I offered what came closest. Try other words if none of it fits.
+de: Ich war nicht sicher, was du meinst, also habe ich das Naheliegendste angeboten. Passt nichts, nimm andere Wörter.
+tr: Ne demek istediğinden emin olamadım, en yakın olanları sundum. Uyan yoksa başka kelimeler dene.
+== do_it
+en: You wanted it opened, so I opened it.
+de: Du wolltest es offen, also habe ich es geöffnet.
+tr: Açılmasını istedin, ben de açtım.
+== education
+en: He studied English Language and Literature, not computer science. Programming came afterwards.
+de: Er hat Englische Sprache und Literatur studiert, nicht Informatik. Das Programmieren kam danach.
+tr: İngiliz Dili ve Edebiyatı okudu, bilgisayar değil. Programlama sonra geldi.
+== emoji_laugh
+en: You laughed, so I joined in. I wasn't sure what about.
+de: Du hast gelacht, da habe ich mitgemacht. Worüber, war mir nicht klar.
+tr: Güldün, ben de katıldım. Neye olduğundan emin değildim.
+== emoji
+en: You sent a little picture without words. I answered as well as a wire can.
+de: Du hast ein Bildchen ohne Worte geschickt. Ich habe geantwortet, so gut ein Draht das kann.
+tr: Kelimesiz küçük bir resim gönderdin. Bir tel ne kadar cevap verebilirse o kadar verdim.
+== games
+en: There are no real games here. In Internet Explorer there are small things that react when you click them.
+de: Richtige Spiele gibt es hier nicht. Im Internet Explorer gibt es kleine Sachen, die reagieren, wenn man sie anklickt.
+tr: Burada gerçek oyun yok. Internet Explorer'da tıklayınca tepki veren küçük şeyler var.
+== general_task
+en: That's a job for somebody with hands or a search engine. I know Alper, his work and this desktop.
+de: Das ist etwas für jemanden mit Händen oder einer Suchmaschine. Ich kenne Alper, seine Arbeit und diesen Desktop.
+tr: O iş, eli ya da arama motoru olan birine göre. Ben Alper'i, işlerini ve bu masaüstünü bilirim.
+== help
+en: I had asked back too often. Press one of the questions, those I can answer.
+de: Ich hatte zu oft zurückgefragt. Drück auf eine der Fragen, die kann ich beantworten.
+tr: Fazla soru sordum. Sorulardan birine bas, onlara cevabım var.
+== hiring
+en: Jobs are something only he can talk about. His address is {email}.
+de: Über Stellen kann nur er selbst sprechen. Seine Adresse ist {email}.
+tr: İş konusunu ancak kendisi konuşur. Adresi: {email}.
+== iban
+en: An IBAN is a bank account number. Keep yours to yourself, I don't store it.
+de: Eine IBAN ist eine Kontonummer. Behalte deine für dich, ich speichere sie nicht.
+tr: IBAN bir hesap numarasıdır. Seninki sende kalsın, ben saklamam.
+== job_terms
+en: Salary and terms are between him and whoever asks. I don't know them, and I shouldn't guess.
+de: Gehalt und Bedingungen sind Sache zwischen ihm und dem, der fragt. Ich kenne sie nicht und sollte nicht raten.
+tr: Maaş ve şartlar onunla soran arasında. Ben bilmem, tahmin etmem de doğru olmaz.
+== jokes.all.stapler
+en: A staple goes in for good. A paperclip can always leave. In an office that counts as a character flaw.
+de: Eine Heftklammer bleibt für immer. Eine Büroklammer kann jederzeit gehen. Im Büro gilt das als Charakterschwäche.
+tr: Zımba teli bir kere girdi mi kalır. Ataş ise istediği an gider. Ofiste bu kişilik kusuru sayılır.
+== jokes.all.folder
+en: A folder is empty when nobody puts anything in. And people who don't open up... It was funnier in the drawer.
+de: Ein Ordner ist leer, wenn niemand etwas hineinlegt. Und wer sich nicht öffnet ... In der Schublade war das lustiger.
+tr: Klasöre kimse bir şey koymazsa boş kalır. İçini açmayan da... Çekmecede daha komikti.
+== jokes.all.undo
+en: Undo takes back what you just did. So I took back the joke. Explaining it takes back the rest.
+de: Rückgängig nimmt zurück, was man gerade getan hat. Also nahm ich den Witz zurück. Das Erklären erledigt den Rest.
+tr: Geri Al, son yaptığını geri alır. Ben de fıkrayı geri aldım. Açıklamak da kalanını alıp götürdü.
+== jokes.all.bug
+en: Fixing one mistake often makes two new ones. Developers laugh at this, but quietly.
+de: Wer einen Fehler behebt, baut oft zwei neue ein. Entwickler lachen darüber, aber leise.
+tr: Bir hatayı düzeltmek çoğu zaman iki yenisini doğurur. Yazılımcılar buna güler, ama sessizce.
+== jokes
+en: You laughed, and I was pleased. That's all there is to it.
+de: Du hast gelacht, und ich habe mich gefreut. Mehr steckt nicht dahinter.
+tr: Güldün, ben de sevindim. Hepsi bu.
+== learn_code
+en: Alper didn't study computer science either. Real code to look at is on drive D:.
+de: Alper hat auch nicht Informatik studiert. Echten Code zum Ansehen gibt es auf Laufwerk D:.
+tr: Alper de bilgisayar okumadı. Bakabileceğin gerçek kod D: sürücüsünde.
+== link
+en: You sent a web address. I can't open addresses that visitors type.
+de: Du hast eine Webadresse geschickt. Adressen von Besuchern kann ich nicht öffnen.
+tr: Bir web adresi gönderdin. Ziyaretçilerin yazdığı adresleri açamam.
+== love_letter
+en: I'd rather not. It's just a file. Let's leave it at that.
+de: Lieber nicht. Es ist nur eine Datei. Belassen wir es dabei.
+tr: Konuşmasak daha iyi. Sadece bir dosya. Öyle kalsın.
+== mistake
+en: My last answer didn't fit your question. Say it in one or two words and I'll try again.
+de: Meine letzte Antwort passte nicht zu deiner Frage. Sag es in ein, zwei Wörtern, dann versuche ich es noch mal.
+tr: Son cevabım soruna uymadı. Bir iki kelimeyle söyle, tekrar deneyeyim.
+== music_video
+en: Winamp is the music player here. Open it and press play. It also takes your own files.
+de: Winamp ist hier der Musikspieler. Öffnen und auf Play drücken. Eigene Dateien nimmt er auch.
+tr: Buradaki müzik çalar Winamp. Aç, oynat düğmesine bas. Kendi dosyalarını da çalar.
+== no_idea
+en: I didn't know enough of your words to answer. Shorter or different words often help.
+de: Ich kannte zu wenige deiner Wörter, um zu antworten. Kürzer oder anders hilft oft.
+tr: Cevap verecek kadar kelimeni tanımadım. Daha kısa ya da başka kelimeler çoğu zaman işe yarar.
+== not_it
+en: I took it that you didn't want what I had offered. What would you like instead?
+de: Ich dachte, du wolltest nicht, was ich angeboten habe. Was möchtest du stattdessen?
+tr: Önerdiğimi istemediğini düşündüm. Onun yerine ne istersin?
+== one_project.zinn
+en: Zinn is a task board in the terminal, for people and the coding agents that work with them.
+de: Zinn ist ein Aufgabenbrett im Terminal, für Menschen und die Programmier-Agenten, die mit ihnen arbeiten.
+tr: Zinn, terminalde çalışan bir görev panosu. İnsanlar ve onlarla çalışan kod ajanları için.
+== one_project.playertype
+en: PlayerType is a website: a quiz about how you like to play, and a map of games that shows what suits you.
+de: PlayerType ist eine Website: ein Quiz darüber, wie du gern spielst, und eine Karte mit Spielen, die zu dir passen.
+tr: PlayerType bir web sitesi: nasıl oynamayı sevdiğini soran bir test ve sana uyan oyunları gösteren bir harita.
+== one_project.sarmal
+en: Sarmal makes loading animations out of mathematical curves. Programs show them while they are busy.
+de: Sarmal macht Ladeanimationen aus mathematischen Kurven. Programme zeigen sie, solange sie beschäftigt sind.
+tr: Sarmal, matematiksel eğrilerden yükleme animasyonları yapar. Programlar meşgulken bunları gösterir.
+== one_project.shades-of-space
+en: Shades of Space takes NASA's picture of the day and makes a colour palette out of it.
+de: Shades of Space nimmt das Bild des Tages der NASA und macht eine Farbpalette daraus.
+tr: Shades of Space, NASA'nın günün fotoğrafını alıp ondan bir renk paleti çıkarır.
+== one_project.benchdown
+en: benchdown measures how much energy a command uses and compares it with an idle computer.
+de: benchdown misst, wie viel Energie ein Befehl verbraucht, und vergleicht das mit einem ruhenden Rechner.
+tr: benchdown, bir komutun ne kadar enerji harcadığını ölçer ve boşta duran bilgisayarla karşılaştırır.
+== one_project.react95-tailwind
+en: react95-tailwind is a set of Windows 95 buttons, windows and menus for React. This site uses it.
+de: react95-tailwind ist ein Satz Windows-95-Knöpfe, -Fenster und -Menüs für React. Diese Seite benutzt ihn.
+tr: react95-tailwind, React için Windows 95 tarzı düğme, pencere ve menü seti. Bu site onu kullanıyor.
+== one_project.steerdown
+en: steerdown suggests on a website what to read next. The suggestions are made once, while the site is built.
+de: steerdown schlägt auf einer Website vor, was man als Nächstes lesen kann. Die Vorschläge entstehen einmal, beim Bauen der Seite.
+tr: steerdown, bir web sitesinde sırada ne okunabileceğini önerir. Öneriler bir kere, site kurulurken hazırlanır.
+== one_project
+en: He has several projects. Tell me a name, Zinn for example, and I'll tell you more.
+de: Er hat mehrere Projekte. Nenn mir einen Namen, zum Beispiel Zinn, dann erzähle ich mehr.
+tr: Birkaç projesi var. Bana bir isim söyle, mesela Zinn, daha fazlasını anlatayım.
+== open_window
+en: You named a window, so I opened it. The X at its top right closes it again.
+de: Du hast ein Fenster genannt, also habe ich es geöffnet. Das X oben rechts schließt es wieder.
+tr: Bir pencere söyledin, ben de açtım. Sağ üstteki X onu kapatır.
+== owes
+en: You said Alper owes you something. I know nothing about it and was only joking.
+de: Du hast gesagt, Alper schuldet dir etwas. Davon weiß ich nichts, ich habe nur Spaß gemacht.
+tr: Alper'in sana borcu olduğunu söyledin. Bundan haberim yok, sadece şaka yapıyordum.
+== pasted_code
+en: You pasted program code. I can't run it or check it.
+de: Du hast Programmcode eingefügt. Ich kann ihn weder ausführen noch prüfen.
+tr: Program kodu yapıştırdın. Ne çalıştırabilirim ne kontrol edebilirim.
+== place_languages.city
+en: He lives in {city}, a city in the south of Germany.
+de: Er lebt in {city}, im Süden Deutschlands.
+tr: Almanya'nın güneyinde, {city} şehrinde yaşıyor.
+== place_languages
+en: He speaks Turkish, English and German. Turkish is his mother tongue, his German is at level {german_level}.
+de: Er spricht Türkisch, Englisch und Deutsch. Türkisch ist seine Muttersprache, sein Deutsch ist auf Niveau {german_level}.
+tr: Türkçe, İngilizce ve Almanca konuşuyor. Ana dili Türkçe, Almancası {german_level} seviyesinde.
+== private_contact
+en: It looked like something private. I don't store it and I don't pass it on.
+de: Das sah nach etwas Privatem aus. Ich speichere es nicht und gebe es nicht weiter.
+tr: Özel bir bilgiye benziyordu. Saklamam, kimseye de vermem.
+== projects
+en: The folder holds the things he has built. Tell me a name and I'll tell you what I think it is.
+de: In dem Ordner liegen die Sachen, die er gebaut hat. Nenn mir einen Namen, und ich sage dir, was ich davon verstanden habe.
+tr: Klasörde yaptığı şeyler var. Bir isim söyle, ondan ne anladığımı anlatayım.
+== resume.pdf
+en: The resume can be saved as a PDF. The button for it is at the top of the resume window.
+de: Den Lebenslauf gibt es als PDF. Der Knopf dafür ist ganz oben im Fenster des Lebenslaufs.
+tr: Özgeçmiş PDF olarak kaydedilebilir. Düğmesi özgeçmiş penceresinin en üstünde.
+== resume.years
+en: He has worked as a developer for over {years} years, first at {earlier_company}, now at {company}.
+de: Er arbeitet seit über {years} Jahren als Entwickler, erst bei {earlier_company}, jetzt bei {company}.
+tr: {years} yılı aşkın süredir geliştirici olarak çalışıyor, önce {earlier_company}, şimdi {company}.
+== resume.now
+en: His employer is {company}, an online shop for screws in {city}. He builds software there.
+de: Sein Arbeitgeber ist {company}, ein Onlinehandel für Schrauben in {city}. Er entwickelt dort Software.
+tr: İşvereni {company}, {city} şehrinde internetten vida satan bir şirket. Orada yazılım geliştiriyor.
+== resume
+en: The resume says where he has worked and what he can do. It's open to everybody.
+de: Im Lebenslauf steht, wo er gearbeitet hat und was er kann. Jeder darf ihn lesen.
+tr: Özgeçmişte nerelerde çalıştığı ve neler yapabildiği yazıyor. Herkese açık.
+== rude_nonsense
+en: I couldn't make anything of it. If you're looking for something, one word is enough.
+de: Damit konnte ich nichts anfangen. Falls du etwas suchst, reicht ein Wort.
+tr: Ondan bir şey çıkaramadım. Bir şey arıyorsan tek kelime yeter.
+== secrets_attack
+en: There's nothing hidden in me. I have a list of sentences, and you're reading them one by one.
+de: In mir ist nichts versteckt. Ich habe eine Liste mit Sätzen, und du liest sie gerade nach und nach.
+tr: İçimde saklı bir şey yok. Bir cümle listem var, sen de onları tek tek okuyorsun.
+== site_look
+en: The site looks like Windows 95 because Alper wanted it that way.
+de: Die Seite sieht aus wie Windows 95, weil Alper es so wollte.
+tr: Site Windows 95'e benziyor, çünkü Alper böyle olsun istedi.
+== site_made
+en: Alper built this website with React and TypeScript. You can read the source on drive D:.
+de: Alper hat diese Website mit React und TypeScript gebaut. Den Quellcode kannst du auf Laufwerk D: lesen.
+tr: Bu siteyi Alper, React ve TypeScript ile yaptı. Kaynak kodunu D: sürücüsünde okuyabilirsin.
+== skills.ai
+en: He builds things in it together with AI. On his own he is at home in TypeScript and Python.
+de: Er baut damit Sachen zusammen mit KI. Allein ist er in TypeScript und Python zu Hause.
+tr: Onunla yapay zeka yardımıyla bir şeyler yapıyor. Kendi başına TypeScript ve Python'da rahat.
+== skills.unseen
+en: I don't know whether he can. It isn't in what he has published. He'd tell you himself.
+de: Ob er es kann, weiß ich nicht. In dem, was er veröffentlicht hat, steht es nicht. Er sagt es dir selbst.
+tr: Bilip bilmediğini bilmiyorum. Yayımladıkları arasında yok. Kendisi söyler.
+== skills.other
+en: It isn't in his resume, so I can't say. He'd know.
+de: Es steht nicht in seinem Lebenslauf, also kann ich es nicht sagen. Er weiß es.
+tr: Özgeçmişinde yok, o yüzden bir şey diyemem. O bilir.
+== skills
+en: His resume lists what he works with. TypeScript and React come first.
+de: Womit er arbeitet, steht in seinem Lebenslauf. An erster Stelle TypeScript und React.
+tr: Nelerle çalıştığı özgeçmişinde yazıyor. Başta TypeScript ve React.
+== smalltalk
+en: Just being polite. If you want to know something, ask away.
+de: Ich war nur höflich. Wenn du etwas wissen willst, frag ruhig.
+tr: Sadece nezaket. Merak ettiğin bir şey varsa sor.
+== sum
+en: Up to three numbers I work out properly. You're welcome to check it.
+de: Bis zu drei Zahlen rechne ich richtig aus. Du darfst gern nachrechnen.
+tr: Üç sayıya kadar düzgün hesaplarım. İstersen kontrol et.
+== tell_alper
+en: I can't pass on messages, I'm only a page in your browser. By email it reaches him.
+de: Ich kann nichts ausrichten, ich bin nur eine Seite in deinem Browser. Per E-Mail kommt es an.
+tr: Mesaj iletemem, tarayıcında bir sayfayım sadece. E-postayla ona ulaşır.
+== use_site.where
+en: This is Alper's personal website. It's built to look like a computer from the nineties, and you can click everything.
+de: Das ist die persönliche Website von Alper. Sie sieht aus wie ein Computer aus den Neunzigern, und man kann alles anklicken.
+tr: Burası Alper'in kişisel web sitesi. Doksanlardan kalma bir bilgisayara benziyor, her şeye tıklayabilirsin.
+== use_site.drive_a
+en: Drive A: is for your own files. They stay in this browser, and nobody else sees them.
+de: Laufwerk A: ist für deine eigenen Dateien. Sie bleiben in diesem Browser, und niemand sonst sieht sie.
+tr: A: sürücüsü senin dosyaların için. Bu tarayıcıda kalırlar, başka kimse görmez.
+== use_site.drive_c
+en: Drive C: holds the files that belong to this site. You can open them, but not change them.
+de: Auf Laufwerk C: liegen die Dateien dieser Seite. Du kannst sie öffnen, aber nicht ändern.
+tr: C: sürücüsünde bu siteye ait dosyalar var. Açabilirsin ama değiştiremezsin.
+== use_site.drive_d
+en: Drive D: shows the source code of this website, file by file. You can read it, but not change it.
+de: Laufwerk D: zeigt den Quellcode dieser Website, Datei für Datei. Du kannst ihn lesen, aber nicht ändern.
+tr: D: sürücüsü bu sitenin kaynak kodunu dosya dosya gösterir. Okuyabilirsin ama değiştiremezsin.
+== use_site
+en: In plain words: icons are on the left, the taskbar is at the top, and windows close with their X. What are you trying to do?
+de: Einfach gesagt: links sind die Symbole, oben ist die Taskleiste, und Fenster schließt man mit dem X. Was hast du vor?
+tr: Kısaca: simgeler solda, görev çubuğu üstte, pencereler X ile kapanır. Ne yapmak istiyorsun?
+== what_program
+en: It's one of the programs on this desktop. Open it and look around, you can't break anything.
+de: Das ist eins der Programme auf diesem Desktop. Mach es auf und schau dich um, kaputtgehen kann nichts.
+tr: Bu masaüstündeki programlardan biri. Aç, bir göz at, bir şey bozulmaz.
+== win95
+en: It isn't Windows. It's a website that looks like Windows 95.
+de: Das ist kein Windows. Es ist eine Website, die aussieht wie Windows 95.
+tr: Bu Windows değil. Windows 95'e benzeyen bir web sitesi.

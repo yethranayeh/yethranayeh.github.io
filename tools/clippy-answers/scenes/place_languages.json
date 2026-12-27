@@ -1,0 +1,52 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "place_languages"
+ },
+ "forks": {
+  "german": {
+   "if": {
+    "group": "german"
+   },
+   "gesture": "Explain",
+   "say": [
+    "a2"
+   ]
+  },
+  "english": {
+   "if": {
+    "group": "english"
+   },
+   "gesture": "Explain",
+   "say": [
+    "fluent"
+   ]
+  },
+  "turkish": {
+   "if": {
+    "group": "turkish"
+   },
+   "gesture": "Explain",
+   "say": [
+    "native"
+   ]
+  },
+  "speak": {
+   "if": {
+    "group": "speak"
+   },
+   "gesture": "Explain",
+   "say": [
+    "three"
+   ]
+  },
+  "city": {
+   "gesture": "GestureUp",
+   "say": [
+    "home",
+    "south",
+    "life"
+   ]
+  }
+ }
+}

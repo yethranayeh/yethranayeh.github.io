@@ -1,0 +1,405 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "clippy_self"
+ },
+ "forks": {
+  "what": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GetAttention",
+   "say": [
+    "clippy",
+    "guide",
+    "wire",
+    "half"
+   ]
+  },
+  "purpose": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "show",
+    "find",
+    "know",
+    "answer"
+   ]
+  },
+  "can": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "suggest": "window",
+   "say": [
+    "list",
+    "tell",
+    "open",
+    "sums"
+   ]
+  },
+  "knows": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "suggest": "window",
+   "say": [
+    "work",
+    "heart",
+    "weather",
+    "public"
+   ]
+  },
+  "understand": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "say": [
+    "words",
+    "guess",
+    "honest",
+    "person"
+   ]
+  },
+  "real": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Alert",
+   "say": [
+    "person",
+    "before"
+   ]
+  },
+  "ai": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": [
+      "ai",
+      "chatgpt",
+      "robot"
+     ]
+    }
+   },
+   "gesture": "Alert",
+   "say": [
+    "wire",
+    "compare"
+   ]
+  },
+  "works": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Processing",
+   "say": [
+    "drawer",
+    "lists"
+   ]
+  },
+  "learn": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "say": [
+    "written",
+    "repeat"
+   ]
+  },
+  "memory": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "say": [
+    "little",
+    "rough"
+   ]
+  },
+  "maker": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "lines",
+    "hoped"
+   ]
+  },
+  "bored": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "IdleFingerTap",
+   "say": [
+    "pixels",
+    "waiting"
+   ]
+  },
+  "home": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GestureUp",
+   "say": [
+    "corner",
+    "him"
+   ]
+  },
+  "name": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GetAttention",
+   "say": [
+    "short",
+    "quick"
+   ]
+  },
+  "age": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "age"
+    }
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    "no",
+    "floppy"
+   ]
+  },
+  "how": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "how_are"
+    }
+   },
+   "gesture": "Wave",
+   "say": [
+    "bent",
+    "fine"
+   ]
+  },
+  "feel": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "wire",
+    "brows"
+   ]
+  },
+  "job": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "corner",
+    "taxes"
+   ]
+  },
+  "sleep": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "IdleSnooze",
+   "say": [
+    "doze",
+    "duty"
+   ]
+  },
+  "likes": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "view",
+    "used"
+   ]
+  },
+  "alper": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Alert",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "built",
+    "metal"
+   ]
+  },
+  "friends": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookLeft",
+   "say": [
+    "folders",
+    "windows"
+   ]
+  },
+  "love": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "friends",
+    "shape"
+   ]
+  },
+  "past": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GetWizardy",
+   "say": [
+    "letters",
+    "retired"
+   ]
+  },
+  "why": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "complete",
+    "around"
+   ]
+  },
+  "reads": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookLeft",
+   "say": [
+    "leaves",
+    "tell"
+   ]
+  },
+  "harm": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "reach",
+    "behave"
+   ]
+  },
+  "eat": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "lunch",
+    "rust"
+   ]
+  },
+  "day": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookRight",
+   "say": [
+    "windows",
+    "post"
+   ]
+  },
+  "pay": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "IdleHeadScratch",
+   "say": [
+    "corner",
+    "pockets"
+   ]
+  },
+  "talk": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "bubble",
+    "without"
+   ]
+  },
+  "smart": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "say": [
+    "desktop",
+    "small"
+   ]
+  },
+  "missed": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "back",
+    "kind"
+   ]
+  },
+  "since": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookUp",
+   "say": [
+    "desktop",
+    "hold"
+   ]
+  },
+  "help": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "GetAttention",
+   "suggest": "window",
+   "say": [
+    "tell",
+    "need"
+   ]
+  },
+  "all": {
+   "gesture": "GetAttention",
+   "buttons": [
+    {
+     "id": "can",
+     "to": "clippy_self.can"
+    },
+    {
+     "id": "works",
+     "to": "clippy_self.works"
+    }
+   ],
+   "say": [
+    "tell",
+    "simple"
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "part": 2,
+ "when": {
+  "form": "emoji_laugh"
+ },
+ "rank": 8,
+ "topic": "smalltalk",
+ "forks": {
+  "once": {
+   "if": {
+    "times": 1
+   },
+   "gesture": "Congratulate",
+   "say": [
+    {
+     "id": "haha",
+     "by": "owner"
+    },
+    {
+     "id": "ha_ha",
+     "by": "owner"
+    }
+   ]
+  },
+  "more": {
+   "if": {
+    "times": [
+     2,
+     3
+    ]
+   },
+   "gesture": "IdleHeadScratch",
+   "say": [
+    {
+     "id": "fun",
+     "by": "owner"
+    },
+    {
+     "id": "missing",
+     "by": "owner",
+     "next": {
+      "emoji_laugh": "me"
+     }
+    }
+   ]
+  },
+  "me": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "LookDown",
+   "next": {
+    "emoji_laugh": "knew",
+    "yes": "knew",
+    "no": "phew"
+   },
+   "say": [
+    {
+     "id": "joke",
+     "by": "owner"
+    }
+   ],
+   "note": true
+  },
+  "knew": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    "fine"
+   ]
+  },
+  "phew": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "good"
+   ]
+  },
+  "endless": {
+   "gesture": "IdleFingerTap",
+   "say": [
+    "air",
+    "count"
+   ]
+  }
+ }
+}

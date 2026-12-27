@@ -1,0 +1,39 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "jokes"
+ },
+ "forks": {
+  "all": {
+   "gesture": "GetArtsy",
+   "next": {
+    "other": "all",
+    "laugh": "laughed",
+    "emoji_laugh": "laughed"
+   },
+   "say": [
+    "stapler",
+    "folder",
+    "undo",
+    "bug",
+    "pdf",
+    "cache",
+    "printer"
+   ]
+  },
+  "laughed": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Congratulate",
+   "next": {
+    "other": "all"
+   },
+   "say": [
+    "bow",
+    "proud",
+    "more"
+   ]
+  }
+ }
+}

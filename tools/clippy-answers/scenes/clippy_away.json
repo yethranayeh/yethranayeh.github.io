@@ -1,0 +1,122 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "clippy_away"
+ },
+ "forks": {
+  "hesitate": {
+   "if": {
+    "once": true
+   },
+   "gesture": "LookDown",
+   "listens": 12,
+   "leans": 0.3,
+   "buttons": [
+    {
+     "id": "go",
+     "to": "clippy_away.leave"
+    },
+    {
+     "id": "stay",
+     "to": "clippy_away.relieved"
+    }
+   ],
+   "next": {
+    "~stay": "relieved",
+    "~unsorry": "leave",
+    "~go": "leave",
+    "quiet": "leave",
+    "rude_away": "leave",
+    "bye": "leave",
+    "~sorry": "forgiven",
+    "~kidding": "relieved",
+    "~because": "leave"
+   },
+   "say": [
+    {
+     "id": "why",
+     "by": "owner",
+     "next": {
+      "yes": "leave",
+      "no": "relieved"
+     }
+    },
+    {
+     "id": "wrong",
+     "by": "owner",
+     "next": {
+      "yes": "leave",
+      "no": "relieved"
+     }
+    },
+    {
+     "id": "upset",
+     "by": "owner",
+     "next": {
+      "yes": "leave",
+      "no": "relieved"
+     }
+    },
+    {
+     "id": "time",
+     "by": "owner",
+     "next": {
+      "yes": "relieved",
+      "no": "leave"
+     }
+    },
+    {
+     "id": "polite",
+     "by": "owner",
+     "if": {
+      "group": [
+       "rude_away",
+       "rude"
+      ]
+     },
+     "next": {
+      "yes": "forgiven",
+      "no": "leave"
+     }
+    }
+   ]
+  },
+  "leave": {
+   "action": {
+    "do": "leave",
+    "what": "clippy"
+   },
+   "note": true,
+   "say": [
+    {
+     "id": "bound",
+     "by": "owner",
+     "weight": 3
+    },
+    "bike"
+   ]
+  },
+  "relieved": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "unbend",
+    "far",
+    "pretend"
+   ]
+  },
+  "forgiven": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "spring",
+    "deadline",
+    "keep"
+   ]
+  }
+ }
+}

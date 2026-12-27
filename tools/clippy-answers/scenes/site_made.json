@@ -1,0 +1,53 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "site_made"
+ },
+ "forks": {
+  "site": {
+   "if": {
+    "thing": "this-site"
+   },
+   "gesture": "GestureLeft",
+   "say": [
+    "inside",
+    "desk"
+   ]
+  },
+  "font": {
+   "if": {
+    "group": "font"
+   },
+   "gesture": "GetArtsy",
+   "say": [
+    "pixeloid"
+   ]
+  },
+  "who": {
+   "if": {
+    "group": "who_made"
+   },
+   "gesture": "Congratulate",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "him"
+   ]
+  },
+  "all": {
+   "gesture": "GetTechy",
+   "action": {
+    "do": "open",
+    "what": "computer",
+    "how": "button"
+   },
+   "say": [
+    "react",
+    "buttons"
+   ]
+  }
+ }
+}

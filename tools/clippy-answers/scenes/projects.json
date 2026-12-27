@@ -1,0 +1,43 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "projects"
+ },
+ "forks": {
+  "example": {
+   "if": {
+    "only": "cue"
+   },
+   "gesture": "Explain",
+   "suggest": [
+    "one_project:zinn",
+    "one_project:playertype",
+    "one_project:sarmal",
+    "one_project:shades-of-space"
+   ],
+   "say": [
+    "space",
+    "games",
+    "curves"
+   ]
+  },
+  "all": {
+   "gesture": "GestureLeft",
+   "action": {
+    "do": "open",
+    "what": "projects"
+   },
+   "suggest": [
+    "one_project:zinn",
+    "one_project:playertype",
+    "one_project:sarmal",
+    "one_project:shades-of-space"
+   ],
+   "say": [
+    "shelf",
+    "here",
+    "four"
+   ]
+  }
+ }
+}

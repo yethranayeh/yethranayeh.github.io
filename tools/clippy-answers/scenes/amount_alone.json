@@ -1,0 +1,18 @@
+{
+ "part": 2,
+ "when": {
+  "form": "amount",
+  "words": 2
+ },
+ "rank": 1,
+ "topic": "smalltalk",
+ "forks": {
+  "all": {
+   "gesture": "LookDown",
+   "say": [
+    "pockets",
+    "what"
+   ]
+  }
+ }
+}

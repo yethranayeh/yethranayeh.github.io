@@ -1,0 +1,48 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "client_website"
+ },
+ "forks": {
+  "price": {
+   "if": {
+    "group": "price"
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "price1",
+    "price2"
+   ]
+  },
+  "small": {
+   "if": {
+    "only": "cue"
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "shops",
+    "write"
+   ]
+  },
+  "all": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "write",
+    "promise",
+    "start"
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "part": 2,
+ "when": {
+  "thing": "window",
+  "groups": [
+   "open"
+  ]
+ },
+ "rank": 4,
+ "topic": "use_site",
+ "forks": {
+  "all": {
+   "gesture": "GestureLeft",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "use_site.window.here"
+   ]
+  }
+ }
+}

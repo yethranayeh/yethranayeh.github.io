@@ -1,0 +1,98 @@
+{
+ "part": 2,
+ "when": {
+  "form": [
+   "iban",
+   "iban_wrong"
+  ]
+ },
+ "rank": 10,
+ "topic": "smalltalk",
+ "forks": {
+  "joke_waiting": {
+   "if": {
+    "waiting": "owes.amount.joking"
+   },
+   "gesture": "Alert",
+   "say": [
+    {
+     "id": "owes.amount.joking",
+     "by": "owner"
+    }
+   ],
+   "note": true
+  },
+  "wrong": {
+   "if": {
+    "form": "iban_wrong"
+   },
+   "gesture": "CheckingSomething",
+   "say": [
+    "digits"
+   ]
+  },
+  "joke_told": {
+   "if": {
+    "told": "owes.amount.joking"
+   },
+   "gesture": "Alert",
+   "say": [
+    {
+     "id": "iban.inside.real",
+     "by": "owner"
+    },
+    "said"
+   ],
+   "note": true
+  },
+  "alone": {
+   "if": {
+    "alone": true
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    {
+     "id": "financials",
+     "by": "owner"
+    },
+    "what",
+    "gone"
+   ],
+   "note": true,
+   "noteBy": "owner"
+  },
+  "inside": {
+   "gesture": "Alert",
+   "say": [
+    {
+     "id": "real",
+     "by": "owner",
+     "next": {
+      "yes": "was_real",
+      "no": "was_not"
+     }
+    },
+    "middle"
+   ],
+   "note": true
+  },
+  "was_real": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Alert",
+   "say": [
+    "oh"
+   ]
+  },
+  "was_not": {
+   "if": {
+    "only": "next"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "phew"
+   ]
+  }
+ }
+}

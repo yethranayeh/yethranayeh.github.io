@@ -1,0 +1,17 @@
+{
+ "part": 2,
+ "when": {
+  "form": "link",
+  "words": 1
+ },
+ "rank": 2,
+ "topic": "smalltalk",
+ "forks": {
+  "all": {
+   "gesture": "LookLeft",
+   "say": [
+    "no"
+   ]
+  }
+ }
+}

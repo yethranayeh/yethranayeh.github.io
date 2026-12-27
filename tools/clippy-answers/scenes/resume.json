@@ -1,0 +1,92 @@
+{
+ "when": {
+  "topic": "resume"
+ },
+ "forks": {
+  "pdf": {
+   "if": {
+    "group": "pdf"
+   },
+   "gesture": "Print",
+   "action": {
+    "do": "open",
+    "what": "resume"
+   },
+   "say": [
+    "top"
+   ]
+  },
+  "years": {
+   "if": {
+    "kind": true,
+    "or": {
+     "group": "years"
+    }
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "count",
+    "mostly",
+    "two"
+   ]
+  },
+  "before": {
+   "if": {
+    "group": "before"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "etstur",
+    "years"
+   ]
+  },
+  "now": {
+   "if": {
+    "group": [
+     "now",
+     "job"
+    ]
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "machholz",
+    "sole"
+   ]
+  },
+  "open": {
+   "gesture": "GetAttention",
+   "action": {
+    "do": "open",
+    "what": "resume"
+   },
+   "note": true,
+   "say": [
+    {
+     "id": "here",
+     "by": "task",
+     "if": {
+      "opens": true
+     }
+    },
+    "where",
+    "proof",
+    "tidy"
+   ]
+  }
+ }
+}

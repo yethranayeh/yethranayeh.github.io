@@ -1,0 +1,35 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "site_look"
+ },
+ "forks": {
+  "praise": {
+   "if": {
+    "group": "praise"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "mine",
+    "corner"
+   ]
+  },
+  "why": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Thinking",
+   "say": [
+    "match",
+    "fashion"
+   ]
+  },
+  "all": {
+   "gesture": "GetArtsy",
+   "say": [
+    "grey",
+    "taste"
+   ]
+  }
+ }
+}

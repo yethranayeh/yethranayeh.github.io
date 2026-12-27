@@ -1,0 +1,53 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "win95"
+ },
+ "forks": {
+  "version": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "last"
+   ]
+  },
+  "vm": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Explain",
+   "say": [
+    "dressed"
+   ]
+  },
+  "dos": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "LookDown",
+   "say": [
+    "suit"
+   ]
+  },
+  "real": {
+   "if": {
+    "kind": true
+   },
+   "gesture": "Alert",
+   "say": [
+    "win95.all.notreal",
+    "win95.all.website"
+   ]
+  },
+  "all": {
+   "gesture": "Wave",
+   "say": [
+    "notreal",
+    "times",
+    "website"
+   ]
+  }
+ }
+}

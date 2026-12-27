@@ -1,0 +1,176 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "one_project"
+ },
+ "forks": {
+  "free": {
+   "if": {
+    "thing": "repo",
+    "group": [
+     "free",
+     "price"
+    ]
+   },
+   "gesture": "Congratulate",
+   "action": {
+    "do": "link",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "mit"
+   ]
+  },
+  "age": {
+   "if": {
+    "thing": "project",
+    "group": "age"
+   },
+   "gesture": "IdleHeadScratch",
+   "action": {
+    "do": "open",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "birthday"
+   ]
+  },
+  "zinn": {
+   "if": {
+    "thing": "zinn"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "chores",
+    "itself",
+    "sticky",
+    "queue"
+   ]
+  },
+  "playertype": {
+   "if": {
+    "thing": "playertype"
+   },
+   "gesture": "Thinking",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "map",
+    "fingers",
+    "win"
+   ]
+  },
+  "sarmal": {
+   "if": {
+    "thing": "sarmal"
+   },
+   "gesture": "Processing",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "round",
+    "hands",
+    "line"
+   ]
+  },
+  "shades-of-space": {
+   "if": {
+    "thing": "shades-of-space"
+   },
+   "gesture": "LookUp",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "sky",
+    "black",
+    "kitchen"
+   ]
+  },
+  "benchdown": {
+   "if": {
+    "thing": "benchdown"
+   },
+   "gesture": "CheckingSomething",
+   "action": {
+    "do": "link",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "cheap",
+    "nothing",
+    "hungry"
+   ]
+  },
+  "react95-tailwind": {
+   "if": {
+    "thing": "react95-tailwind"
+   },
+   "gesture": "GetArtsy",
+   "action": {
+    "do": "link",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "related",
+    "edges",
+    "box"
+   ]
+  },
+  "steerdown": {
+   "if": {
+    "thing": "steerdown"
+   },
+   "gesture": "GestureRight",
+   "action": {
+    "do": "link",
+    "what": "{thing}",
+    "how": "button"
+   },
+   "say": [
+    "right",
+    "once",
+    "signs"
+   ]
+  },
+  "about": {
+   "if": {
+    "thing": "project"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "{thing}"
+   },
+   "say": [
+    "look"
+   ]
+  },
+  "which": {
+   "gesture": "Searching",
+   "suggest": [
+    "one_project:zinn",
+    "one_project:playertype",
+    "one_project:sarmal",
+    "one_project:shades-of-space"
+   ],
+   "say": [
+    "one",
+    "name"
+   ]
+  }
+ }
+}

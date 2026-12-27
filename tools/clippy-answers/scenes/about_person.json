@@ -1,0 +1,35 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "about_person"
+ },
+ "forks": {
+  "private": {
+   "if": {
+    "group": "private"
+   },
+   "gesture": "IdleHeadScratch",
+   "suggest": [
+    "resume",
+    "blog",
+    "contact"
+   ],
+   "say": [
+    "unknown",
+    "shy"
+   ]
+  },
+  "all": {
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "who",
+    "letters"
+   ]
+  }
+ }
+}

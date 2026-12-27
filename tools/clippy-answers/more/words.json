@@ -1,0 +1,513 @@
+{
+ "//": "Words he needs to follow a talk. fill: words that may stand around a phrase without changing it. why, more, really: asking back after a line of his. order: commands. tongues: how he notices a language.",
+ "fill": {
+  "en": "a an the is are am i im ive id you your u me my we it its this that there here do does did dont can could would will wanna want to of for on in at and so very really just please now today right then some any oh hey hi ok okay well um how hows kind type sort about have has be been got get with or bit like but yo man dude bro mate clippy what whats which actually even ever also too again honestly today tonight feel feeling lol already one prefer rather better think find tomorrow finally kinda maybe man else these those ever sometimes always oyu 95 his her their our",
+  "de": "ein eine einen einem der die das den dem ist sind bin bist ich du dir dich mir mich mein dein deine es hier da so sehr echt mal bitte jetzt heute denn eigentlich auch und oder was wie welche welcher welches für kann kannst können gerade schon noch ja hab habe hast gibt gibt's von zu zum zur im in am auf an mit wir uns wäre lieber doch na aber etwas ganz grad hallo hey hi clippy eher halt vielleicht total auf ab eben man magst findest hältst neues neue endlich morgen heut gern gerne lieber würdest manchmal immer oft vielleicht 95 seinen seinem seiner ihre ihren ihrem ihrer ihr unseren unsere unserem unser unsre",
+  "tr": "bir bu şu ben sen bana sana beni seni benim senin çok mi mı mu mü var ne nasıl hangi en de da için ile ve veya misin mısın musun miyim gibi bugün şimdi burada burda lütfen ama peki ya abi hadi biraz şey sence bence ki kanka clippy selam yoksa daha acaba işte şu an artık gerçekten sever seviyor sevdiğin yarın artık sizce olur mısın bi bazen hiç belki 95 onun bunun onların bizim sizin"
+ },
+ "why": {
+  "en": "why | why not | how come | why is/was that | why do you say/think that | what do/did you mean | what does that mean | what you mean | meaning | huh | huh what | what | come again | pardon | i dont understand/get that/it | i dont understand | i dont get it | explain | explain that/please | what | say what | in what way | how so | how do you know that/this/it | why that/this/that one",
+  "de": "warum | wieso | weshalb | warum das/nicht/denn | wieso das/denn/nicht | was meinst du | was meinst du damit | wie meinst du das | was soll das heißen | was heißt das | was bedeutet das | hä | häh | hä was | was | wie bitte | versteh/verstehe ich nicht | verstehe das nicht | hab ich nicht verstanden | erklär das/mal | inwiefern | wie jetzt | woher weißt/kennst du das | warum das | warum die/der",
+  "tr": "neden | niye | niçin | neden ki | neden öyle | neden böyle | niye öyle | ne demek | ne demek istedin | ne demek bu/o | ne demek istiyorsun | nasıl yani | ne yani | ne | efendim | anlamadım | bunu anlamadım | ne demek istedin anlamadım | açıkla* | noldu | ne oldu | hayırdır | nereden biliyorsun | bunu/onu nereden biliyorsun | neden o/bu | niye o/bu"
+ },
+ "more": {
+  "en": "more | tell me more | go on | more please | another/one more | another one | one more | and then | anything else | what else | details | more about that/it | keep going | next",
+  "de": "mehr | mehr davon | erzähl mehr | erzähl mir mehr | weiter | noch eins/einen/eine/mehr | noch einer | und weiter | und dann | was noch | sonst noch was | mehr dazu | mehr darüber | nächster | noch was",
+  "tr": "devam | devam et | daha fazla* | bir tane daha | bir daha | başka | başka ne/var | biraz daha anlat | daha anlat | daha | sonra | detay* | anlat* | dahası | bir şey daha | bi şey daha"
+ },
+ "really": {
+  "en": "really | seriously | for real | are you serious/sure/kidding/joking | is that true | no way | is that so | srsly | you sure | oh really | true",
+  "de": "echt | echt jetzt | wirklich | im ernst | ernsthaft | ehrlich | stimmt das | bist du sicher | ist das wahr | sicher | ach echt | wahr | ach wirklich",
+  "tr": "gerçekten mi | gerçekten | ciddi misin | cidden | cidden mi | ciddi mi | emin misin | doğru mu | bu doğru mu | hadi ya | öyle mi | yok artık | sahi mi"
+ },
+ "ref": {
+  "download": {
+   "en": "download | save it/that | get it/that as pdf",
+   "de": "runterladen | herunterladen | downloaden | als pdf",
+   "tr": "indir* | pdf olarak | indirebilir*"
+  },
+  "about": {
+   "en": "what is it/that/this about | whats it about | what are they about | whats in it/there | what is in it/there | what is it/this/that for | what does it/this/that do",
+   "de": "worum geht/gehts da/es/das | worum gehts | um was gehts da/es | was steht da drin | was ist da drin | was ist drin | wofür ist das | was macht das | wozu ist das",
+   "tr": "konusu ne | ne hakkında | neyle ilgili | ne anlatıyor | içinde ne var | ne işe yarar/yarıyor | bu ne işe yarar/yarıyor"
+  },
+  "show": {
+   "en": "show me | show it/that/me/them | let me see | open it/that/this/them",
+   "de": "zeig mal | zeig es/ihn/sie/das/mir | zeig her | mach/öffne es/ihn/sie/das auf | öffne es/ihn/sie/das | lass sehen",
+   "tr": "göster | onu/bunu/hadi göster | onu/bunu aç | bir bakayım | aç bakalım"
+  }
+ },
+ "nth": {
+  "en": {
+   "1": "first 1st",
+   "2": "second 2nd",
+   "3": "third 3rd",
+   "4": "fourth 4th",
+   "last": "last",
+   "this": "this_one that_one"
+  },
+  "de": {
+   "1": "erste ersten erstes erster",
+   "2": "zweite zweiten zweites zweiter",
+   "3": "dritte dritten drittes dritter",
+   "4": "vierte vierten viertes vierter",
+   "last": "letzte letzten letztes letzter"
+  },
+  "tr": {
+   "1": "birinci birincisi birinciyi ilk ilki ilkini",
+   "2": "ikinci ikincisi ikinciyi ikincisini",
+   "3": "üçüncü üçüncüsü üçüncüyü üçüncüsünü",
+   "4": "dördüncü dördüncüsü dördüncüyü",
+   "last": "son sonuncu sonuncusu sonuncusunu sonuncuyu"
+  }
+ },
+ "nthFill": {
+  "en": "one project of them what about show open take pick go",
+  "de": "projekt nehmen zeig zeigen öffne nimm davon",
+  "tr": "proje projeyi olan olanı aç göster olsun"
+ },
+ "order": {
+  "verbs": {
+   "en": "open show start play launch run go switch change turn display bring",
+   "de": "öffne öffnen zeig zeige starte starten spiel spiele mach mache stell stelle wechsle wechsel wechseln schalte umschalten geh anzeigen",
+   "tr": "aç açar açsana açabilir açarmısın göster gösterir gösterebilir başlat çal oynat geç çevir değiştir getir çalıştır"
+  },
+  "around": {
+   "en": "up on over into me us his he alper alpers window program app page site folder website everything language list for",
+   "de": "auf an um zeigen nach sein seine seinen seiner alper alpers fenster programm seite sprache ordner uns bitte",
+   "tr": "onun alper alperin pencere pencereyi pencereni penceresini programını sayfa sayfasını siteyi dil dili dile dilini klasör klasörü bize olarak"
+  },
+  "never": {
+   "en": "how why when where who what not dont",
+   "de": "wie warum wann wo wer nicht was",
+   "tr": "nasıl neden nerede kim değil ne"
+  },
+  "targets": {
+   "resume": {
+    "topic": "resume",
+    "scene": "resume",
+    "fork": "open",
+    "what": "resume",
+    "en": "resume cv resumé",
+    "de": "lebenslauf lebenslaufs cv",
+    "tr": "özgeçmiş özgeçmişi özgeçmişini cv cvsini cvyi"
+   },
+   "projects": {
+    "topic": "projects",
+    "scene": "projects",
+    "fork": "all",
+    "what": "projects",
+    "en": "projects work portfolio",
+    "de": "projekte projekten arbeiten",
+    "tr": "projeler projeleri projelerini"
+   },
+   "blog": {
+    "topic": "blog",
+    "scene": "blog",
+    "fork": "all",
+    "what": "blog",
+    "en": "blog articles posts",
+    "de": "blog artikel",
+    "tr": "blog blogu blogunu yazıları yazılarını"
+   },
+   "code": {
+    "topic": "code",
+    "scene": "code",
+    "fork": "all",
+    "what": "computer",
+    "en": "code source_code",
+    "de": "code quellcode",
+    "tr": "kodu kodları kaynak_kodu kaynak_kodunu"
+   },
+   "drive_a": {
+    "topic": "use_site",
+    "scene": "use_site",
+    "fork": "drive_a",
+    "what": "drive_a",
+    "en": "drivea floppy",
+    "de": "drivea diskette",
+    "tr": "drivea disket disketi"
+   },
+   "drive_c": {
+    "topic": "use_site",
+    "scene": "use_site",
+    "fork": "drive_c",
+    "what": "drive_c",
+    "en": "drivec hard_drive",
+    "de": "drivec festplatte",
+    "tr": "drivec"
+   },
+   "drive_d": {
+    "topic": "use_site",
+    "scene": "use_site",
+    "fork": "drive_d",
+    "what": "drive_d",
+    "en": "drived cd disc",
+    "de": "drived cd",
+    "tr": "drived cd"
+   },
+   "drives": {
+    "topic": "use_site",
+    "scene": "order",
+    "fork": "drive",
+    "en": "drive drives disk",
+    "de": "laufwerk laufwerke",
+    "tr": "sürücü sürücüyü sürücüleri"
+   },
+   "project": {
+    "topic": "projects",
+    "scene": "order",
+    "fork": "project",
+    "en": "project",
+    "de": "projekt",
+    "tr": "proje projeyi projesini"
+   },
+   "music": {
+    "topic": "music_video",
+    "scene": "music_video",
+    "fork": "all",
+    "what": "winamp",
+    "en": "music song songs",
+    "de": "musik lied song",
+    "tr": "müzik müziği şarkı şarkıyı"
+   },
+   "browser": {
+    "topic": "use_site",
+    "scene": "use_site",
+    "fork": "window",
+    "thing": "experiences",
+    "what": "experiences",
+    "en": "browser internet",
+    "de": "browser internet",
+    "tr": "tarayıcı tarayıcıyı internet interneti"
+   },
+   "en": {
+    "topic": "use_site",
+    "scene": "order",
+    "fork": "language",
+    "language": "en",
+    "en": "english",
+    "de": "englisch englische",
+    "tr": "ingilizce ingilizceye ingilizceyi"
+   },
+   "de": {
+    "topic": "use_site",
+    "scene": "order",
+    "fork": "language",
+    "language": "de",
+    "en": "german deutsch",
+    "de": "deutsch deutsche",
+    "tr": "almanca almancaya almancayı"
+   },
+   "tr": {
+    "topic": "use_site",
+    "scene": "order",
+    "fork": "language",
+    "language": "tr",
+    "en": "turkish türkçe",
+    "de": "türkisch türkische",
+    "tr": "türkçe türkçeye türkçeyi"
+   },
+   "window": {
+    "topic": "use_site",
+    "scene": "order",
+    "fork": "window",
+    "en": "window windows folder program app",
+    "de": "fenster ordner programm",
+    "tr": "pencere pencereyi klasör klasörü program programı"
+   }
+  }
+ },
+ "either": {
+  "en": "or",
+  "de": "oder",
+  "tr": "veya yoksa mi mu"
+ },
+ "routes": {
+  "about_person": {
+   "en": "who this alper guy | who alper guy | who is this guy/alper | whos alper | tell me about alper/him",
+   "de": "wer ist dieser alper/typ | wer ist denn alper",
+   "tr": "kim bu alper/adam | bu adam kim | alper kim"
+  },
+  "skills": {
+   "en": "is he any good | he any good | is he good | programming ones/languages | how good is he | can he code | know code | does he code | whats he do for a living | what does he do for a living | what does he do for work",
+   "de": "ist er gut | kann er was | taugt er was | und programmiersprachen | was macht er für einen job",
+   "tr": "iyi mi o/kendisi | iyi bir yazılımcı mı | işinde iyi mi | peki programlama dilleri"
+  },
+  "job_terms": {
+   "en": "how much would/does/will he cost | what would he cost | what would he want to earn | what does he cost",
+   "de": "was kostet er | was würde er kosten | wie viel kostet er | wieviel kostet er",
+   "tr": "bize kaça gelir | maaşı ne kadar | ne kadar ister | ne kadar maaş ister"
+  },
+  "site_made": {
+   "en": "who made/built this/the website/site/page",
+   "de": "wer hat die/diese seite/website gemacht/gebaut",
+   "tr": "siteyi/bunu kim yaptı | bu siteyi kim yaptı | nasıl yaptı bu masaüstünü | masaüstünü nasıl yaptı"
+  },
+  "blog": {
+   "en": "i mean/meant the blog",
+   "de": "den blog meine ich | ich meine den blog",
+   "tr": "blogu kastettim | blogu diyorum"
+  },
+  "clippy_self.bored": {
+   "en": "are you bored | you bored",
+   "de": "ist dir langweilig | langweilst du dich",
+   "tr": "sıkıldın mı | canın sıkılıyor mu | sıkılmıyon mu | sıkılmıyor musun | hiç sıkılmıyor musun | sıkılmıyorsun değil mi | canın sıkılmıyor mu"
+  },
+  "clippy_self.knows": {
+   "en": "what do you know | what do you actually know | what do you know about | what do you know about like what can you do",
+   "de": "was weißt du | was weißt du alles",
+   "tr": "ne biliyorsun | neler biliyorsun"
+  },
+  "clippy_self.how": {
+   "en": "are you ok/okay/alright | how are you doing",
+   "de": "alles gut bei dir | alles ok bei dir | gehts dir gut",
+   "tr": "iyi misin | sen iyi misin"
+  },
+  "games": {
+   "en": "bored | im so bored | i bored to death",
+   "de": "mir ist langweilig | ich langweile mich | langweilig hier",
+   "tr": "sıkıldım | canım sıkılıyor | canım sıkıldı | sıkılıyorum"
+  },
+  "smalltalk": {
+   "en": "bye | goodbye | bye bye | cya | see ya/you | see you later | good night | thanks | thank you | thx | cheers | thank you so much | im good/fine/great | im good/fine/great thanks | doing good/well/fine | are you free to talk/chat | free to talk/chat | are you available",
+   "de": "tschüss | tschau | ciao | bis dann/bald/später | gute nacht | danke | danke dir/schön | vielen dank | mir gehts/geht gut | gut danke | alles gut",
+   "tr": "görüşürüz | hoşça kal | hoşçakal | bay bay | iyi geceler | teşekkürler | teşekkür ederim | sağ ol | sağol | eyvallah | iyiyim | iyiyim sağol/teşekkürler | iyiyim sağ ol | ben de iyiyim | müsait misin | müsait misiniz | vaktin var mı"
+  },
+  "use_site.where": {
+   "en": "what is this | whats this | where am i | what this is | what that is | what is this thing | what this thing is",
+   "de": "was ist das | was ist das hier | wo bin ich | was das ist | was das hier ist | was das sein soll",
+   "tr": "bu ne | bu nedir | burası neresi | neredeyim | bu ne şey | bu ne demek"
+  },
+  "clippy_self.works": {
+   "en": "how do you work | how does it work inside you",
+   "de": "wie funktionierst du",
+   "tr": "nasıl çalışıyorsun"
+  },
+  "clippy_self.learn": {
+   "en": "can you learn | can you learn new things/stuff | do you learn",
+   "de": "kannst du lernen | lernst du | lernst du dazu",
+   "tr": "öğrenebilir misin | öğreniyor musun"
+  },
+  "clippy_self.what": {
+   "en": "and you are | who are you | what are you",
+   "de": "und du bist | wer bist du | was bist du",
+   "tr": "sen kimsin | sen nesin | sen de kimsin"
+  },
+  "clippy_self.can": {
+   "en": "what can you do | what can u do | are you just decoration | are you useless | what can u do for me | what can you do for me",
+   "de": "was kannst du | wofür bist du gut | bist du nur deko | bist du deko | was sind deine fähigkeiten | deine fähigkeiten | was kannst du alles",
+   "tr": "neler yapabilirsin | sadece süs | sadece süs müsün | sadece deko | sadece deko musun"
+  },
+  "clippy_self.job": {
+   "en": "what is your job | what is your job like | what do you do for work",
+   "de": "was ist dein job | was ist dein beruf | was machst du beruflich | was ist deine aufgabe",
+   "tr": "senin işin ne | mesleğin ne | sen ne iş yapıyorsun"
+  },
+  "place_languages": {
+   "en": "what place does he call home | what place call home | where does he call home",
+   "de": "wo nennt er sein zuhause",
+   "tr": "evi neresi"
+  },
+  "clippy_self.understand": {
+   "en": "can you understand what i write | can you understand me | can you understand what i say | do you understand what i write",
+   "de": "kannst du verstehen was ich schreibe | kannst du überhaupt verstehen was ich schreibe | kannst du mich verstehen | verstehst du was ich schreibe",
+   "tr": "yazdığımı anlıyor musun | ne yazdığımı anlıyor musun | beni anlıyor musun"
+  },
+  "clippy_self.reads": {
+   "en": "can you read this | can you read it | do you read along | can you see this | are you reading",
+   "de": "kannst du das lesen | kannst du den brief lesen | kannst du das sehen | liest du mit | kannst du mitlesen",
+   "tr": "bunu okuyabilir misin | bunu görebiliyor musun | okuyor musun | benimle okuyor musun"
+  },
+  "learn_code": {
+   "en": "where do i start learning | what should i learn first | how do i start coding | what to learn first | learn to code | where should i start | how do i start",
+   "de": "was soll ich zuerst lernen | wo fange ich an zu programmieren | was lernen anfänger | programmieren lernen | wie fange ich mit programmieren an | wo soll ich anfangen | wie fange ich an",
+   "tr": "ne öğrenmeli | ne öğrenmeliyim | nereden başlamalıyım | ilk adım ne | başta ne öğrenmeli | kod öğrenmeye nasıl başlarım | nasıl kod öğrenirim | ne öğrenmeli insan | başta ne öğrenmeli | ilk adım ne olsun | ilk adım ne | nereden başlasam | başta ne öğrenmeli insan | sence başta ne öğrenmeli | ne öğrenmeli insan | ilk adım ne olsun"
+  },
+  "use_site.do": {
+   "en": "what is on this site | whats on this site | what can i do here | what is there to see | whats there to see | what is there on this site",
+   "de": "was ist auf dieser seite | was kann ich hier machen | was gibt es hier zu sehen | was ist hier",
+   "tr": "bu sitede ne var | burada ne yapabilirim | burada neler var | burada ne var"
+  },
+  "clippy_self.sleep": {
+   "en": "do you ever get tired | do you get tired | are you tired | get tired of being a paperclip | never tired",
+   "de": "wirst du nie müde | wirst du müde | bist du müde | müde als büroklammer",
+   "tr": "hiç yorulmuyor musun | yorulmuyor musun | yoruldun mu | hiç yorulmaz mısın"
+  }
+ },
+ "tongues": {
+  "en": "the is are what who how why where does do you your this that he his can website made have with about tell show please want would did which not my i its and thanks know",
+  "de": "der die das ist bist wer wie warum wo und ich du er sein seine nicht was kostet eine ein einen kann kannst mir mich dir dich hat habe hast mit für auf auch wieso woher wohin welche welcher gibt es bitte danke machst macht zeig öffne diese dieser seite wohnt arbeitet den dem zu von sind heißt kennt kennst programmiert spricht",
+  "tr": "bu ne nedir kim nasıl neden niye nerede burası burada bir ve için mi mı mu mü var yok ben sen bana sana onun çok ama peki şu misin mısın musun değil hangi kaç göster aç nereden yaptı yapıyor çalışıyor biliyor alperin istiyorum teşekkürler site siteyi",
+  "es": "que donde esta el los las como cual quien por para una un es eres soy tu yo muy hablas puedes tienes hacer quiero trabaja cuanto biblioteca aqui esto trabajo",
+  "fr": "je tu il est une un les des que quoi qui ou comment pourquoi vous nous avec pour dans parlez parles es suis ce cest sur travaille combien site",
+  "it": "che cosa sei chi dove come perche una il gli sono per con questo quanto parli puoi lavora qui fai lo stai bella bello come",
+  "pt": "que onde voce esta o os uma um como quem porque para com isso fala quanto trabalha aqui nao eu ele",
+  "nl": "de het een wat wie waar hoe waarom ik jij je hij niet is zijn met voor van dit spreek kun kan werkt hoeveel",
+  "pl": "co to jest gdzie kto jak dlaczego czy ty ja nie sie mowisz po polsku ile pracuje on dla"
+ },
+ "hello": {
+  "es": {
+   "say": "¡Hola!",
+   "words": "hola | que pasa | que tal | buenos dias | buenas | buenas noches | buenas tardes"
+  },
+  "fr": {
+   "say": "Bonjour !",
+   "words": "bonjour | salut | ca va | bonsoir | comment ca va | coucou"
+  },
+  "it": {
+   "say": "Buongiorno!",
+   "words": "buongiorno | buonasera | come stai | come va | salve"
+  },
+  "pt": {
+   "say": "Olá!",
+   "words": "ola | bom dia | tudo bem | boa tarde | boa noite | oi"
+  },
+  "nl": {
+   "say": "Hoi!",
+   "words": "hoi | goedemorgen | goedendag | hoe gaat het | goedenavond"
+  },
+  "pl": {
+   "say": "Cześć!",
+   "words": "czesc | dzien dobry | siema | jak sie masz | dobry wieczor"
+  },
+  "ru": {
+   "say": "Привет!",
+   "words": "привет | здравствуйте | здравствуй | добрыи день | как дела"
+  },
+  "ar": {
+   "say": "مرحبا!",
+   "words": "مرحبا | السلام عليكم | اهلا"
+  },
+  "el": {
+   "say": "Γεια!",
+   "words": "γεια | γεια σου | καλημερα"
+  },
+  "ja": {
+   "say": "こんにちは!",
+   "words": "こんにちは"
+  },
+  "zh": {
+   "say": "你好!",
+   "words": "你好"
+  }
+ },
+ "scripts": {
+  "ru": "\\p{Script=Cyrillic}",
+  "ar": "\\p{Script=Arabic}",
+  "el": "\\p{Script=Greek}",
+  "ja": "[\\p{Script=Hiragana}\\p{Script=Katakana}]",
+  "ko": "\\p{Script=Hangul}",
+  "zh": "\\p{Script=Han}",
+  "other": "[\\p{Script=Hebrew}\\p{Script=Devanagari}\\p{Script=Thai}]"
+ },
+ "switchTo": {
+  "en": "Continue in English",
+  "de": "Auf Deutsch weiter",
+  "tr": "Türkçe devam et"
+ },
+ "speech": {
+  "en": {
+   "ask": "what whats what's who whos where wheres when why how hows which whose is are am do does did can could will would should has have was were may got wdym wut wat wher whatcha isnt arent doesnt dont didnt cant any anything",
+   "inside": "what whats who where why how which when if whether",
+   "asked": "asked ask meant mean wondering wonder curious know",
+   "orders": "open show give tell send write make draw sing play find list explain help say recommend suggest translate calculate stop close go bring take switch change turn start run order book buy call count dance guess drop gimme introduce lemme let introduce describe name sum look read forget ignore obey summarize rewrite print download pick choose do blink wave rewrite blink summarise make_me",
+   "want": "want need wanna looking lookin interested id_like i'd_like would_like searching hiring gotta",
+   "say": "i im ive ill id you youre youve ur u he hes she shes that thats this these those we were they theyre there theres my mine our nobody everyone someone was had been went used like love hate feels felt looks sounds makes made its",
+   "nono": "dont_open neednt no_need dont_need not_necessary dont_have_to dont_show dont_want dont_bother stop_opening didnt_ask not_asking not_open keep_opening just_opened close",
+   "how": "what_a how_nice how_cute how_sweet how_sad how_funny how_lovely how_kind how_rude how_cool how_dare",
+   "small": "hey hi hello yo hiya ok okay k oh ah aw aww well so and but then hmm hm huh yeah yes yep no nah nope nice cool great good fine right alright lol haha thanks thank thx ty sorry clippy paperclip bro dude man mate dear please really wow damn anyway btw sure true fair wait also man just now one more last thing quick again true chatgpt bro dude",
+   "tag": "right huh eh innit isnt_it wasnt_it doesnt_it arent_they dont_you_think dont_you",
+   "react": "yes yeah yep yup no nope nah ok okay k",
+   "but": "but however",
+   "me": "i im ive ill my me mine we our us id",
+   "opens": "open show see view look download print read get start launch visit pull",
+   "spans": "years year months weeks days hours minutes decades",
+   "named": "my_name_is i_am_called name_is they_call_me call_me",
+   "lead_sorry": "sorry apologies my_bad",
+   "lead_thanks": "thanks thank thx ty cheers",
+   "lead_sad": "died dead passed_away funeral cancer sad cried crying lonely heartbroken lost_my_job divorce",
+   "lead_praise": "nice cool great awesome cute lovely neat good_one funny impressive wow love_it amazing",
+   "lead_hello": "hi hello hey hiya greetings good_morning good_evening",
+   "lead_no": "no nope nah wrong",
+   "knock": "knock_knock",
+   "riddle": "why_did why_do why_was why_dont why_cant what_do_you_call what_did_the whats_the_difference how_many",
+   "whys": "why",
+   "prep": "in to at for on from by with about",
+   "that": "that this it so one there",
+   "owed": "still_havent havent_told havent_answered didnt_tell didnt_answer didnt_say never_told",
+   "because": "because cause cuz bc cos",
+   "plain": "main mean even ever around made much make bent both comes easier edge edges face hope least line locks matching mine noted picks pics pick rainy same shape skips stays such three took tool typed whole wine yooo youd bell colleague components types",
+   "bare": "",
+   "soft": ""
+  },
+  "de": {
+   "ask": "was wer wen wem wessen wo woher wohin wie wieso warum weshalb wann welche welcher welches welchen welchem wieviel wieviele wozu wofür woran womit worüber worum worauf worin wovon wodurch an_wen bei_wem mit_wem für_wen in_welcher in_welchem in_welcher auf_welchem seit_wann von_wem bei_welcher ist sind bist kann kannst können könnt hat hast haste habt gibt gibts macht machst machste mag magst spricht sprichst wohnt wohnst arbeitet arbeitest kennt kennst kennste weiß weißt weißte darf dürfte soll sollst will willst willste würde würdest wird wirst warst geht gehts möchtest findest glaubst denkst schreibt bloggt redet versteht nutzt benutzt programmiert biste kannste isses taugt hört läuft steht sieht braucht könnte könntest käme wäre wärst hätte hättest nimmt baut erstellt reicht liegt lebt sucht sprichter könnten möchten stehen kriegt passt taugen",
+   "inside": "was wer wo woher wohin wie wieso warum wann welche welcher welches wieviel wozu ob welchen welchem wem wen",
+   "asked": "gefragt frage frag meinte meine mein sagte wissen wüsste",
+   "orders": "zeig zeige öffne mach mache gib sag sage erzähl erzähle schick schicke schreib schreibe erklär erkläre hilf nenn nenne spiel spiele starte sing such suche übersetz übersetze rechne empfiehl lies komm geh verschwinde hör halt lass wechsle stell bestell buch tanz tanze ruf formuliere liste rück merk vergiss ignoriere ignorier beantworte beweg wink erzählen nennen zeigen formulier berechne wiederhol zwick",
+   "want": "brauche brauch bräuchte suche such möchte will hätte_gern hätte_gerne würde_gern würde_gerne interessiere wüsste_gern",
+   "say": "ich du er sie es das wir ihr man mein meine meinen unser unsere war waren warst hatte hab habe bin wurde dies dir dich mich mir",
+   "nono": "nicht_öffnen nicht_nötig brauchst_nicht musst_nicht mach_nicht nicht_aufmachen will_nicht wollte_nicht nicht_gefragt nichts_öffnen kein_bedarf brauch_ich_nicht nicht_zeigen schon_wieder nicht_öffnen",
+   "how": "was_für_ein was_für_eine wie_schade wie_süß wie_schön wie_nett wie_lustig wie_traurig wie_lieb",
+   "small": "hey hi hallo moin na ok okay oh ah ach achso naja tja so und aber dann also hm hmm ja jo nein nee nö gut schön cool super klar lol haha danke sorry clippy büroklammer mann alter bitte echt wow puh egal jedenfalls stimmt genau warte noch schon mal kurze frage top alles prima chatgpt",
+   "tag": "oder gell ne nicht_wahr stimmts oder_nicht findest_du_nicht",
+   "react": "ja jo jep nein nee nö ok okay klar",
+   "but": "aber jedoch allerdings",
+   "me": "ich mein meine meinen meiner mir mich wir unser unsere uns",
+   "opens": "öffne öffnen zeig zeige zeigen sehen anschauen ansehen angucken aufmachen anzeigen lesen runterladen herunterladen ausdrucken drucken mach starte gucken",
+   "spans": "jahre jahren jahr monate monaten wochen tage tagen stunden minuten",
+   "named": "ich_heiße ich_heisse mein_name_ist",
+   "lead_sorry": "sorry entschuldigung verzeihung",
+   "lead_thanks": "danke dankeschön merci",
+   "lead_sad": "gestorben tot verstorben beerdigung krebs traurig geweint einsam verloren scheidung",
+   "lead_praise": "schön cool super toll süß klasse witzig lustig nett wow genial beeindruckend",
+   "lead_hello": "hallo hi hey moin servus guten_tag guten_morgen guten_abend grüß",
+   "lead_no": "nein nee falsch",
+   "knock": "klopf_klopf",
+   "riddle": "warum was_ist_der_unterschied treffen_sich kommt_ein was_macht_ein wie_nennt_man was_sagt",
+   "whys": "warum wieso weshalb",
+   "prep": "an in bei mit für von auf aus seit zu über unter ab um",
+   "that": "das es sowas da einen",
+   "owed": "noch_nicht_gesagt immer_noch_nicht nicht_gesagt nicht_beantwortet",
+   "because": "weil",
+   "plain": "mal mehr meist meine eigentlich jedenfalls andre autsch beigen bock fakten gebs gehn hätt jetz nachm next profi schiss sehn trau wenns zeug abhalten affe deko gönn irgendwie nich pennen schiebst sitz verwandte irgendeine",
+   "bare": "ist war hat",
+   "soft": "grad gerade so ja echt schon halt heute hier voll ganz nur einfach nicht ziemlich irgendwie"
+  },
+  "tr": {
+   "ask": "mi mı mu mü misin mısın musun müsün mısınız misiniz musunuz miyim mıyım muyum miyiz mıyız midir mıdır mudur miydi mıydı muydu muyuz ne neler neden niye niçin nasıl nası nerede nerde nerden nereden nereye nereli neresi neresinde nerenin nerelerde kim kimin kimler kimi kime kiminle kaç kaçta hangi hangisi nedir neydi neymiş napıyosun napıyorsun napıyon napıyosunuz neyle neyi neye neyden naber dimi demi nesin kimsin noldu kimde kimden kimlerle",
+   "inside": "ne neler neden niye nasıl nerede nerde kim kaç hangi neyle",
+   "asked": "sordum soruyorum dedim merak",
+   "orders": "aç göster ver söyle anlat yaz gönder at yolla yap çevir bul açıkla listele öner getir çal oynat kapat sus bırak bak yardım tanıt bahset söylesene versene atsana açsana anlatsana göstersene yapsana yazsana söyleyiver oyna indir unut hesapla özetle oku güldür göz_kırp takla",
+   "want": "istiyorum isterim istiyoruz lazım gerek gerekiyor arıyorum ihtiyacım ihtiyacımız",
+   "say": "ben sen biz siz benim senin bizim sana bana seni beni",
+   "nono": "gerek_yok açma gösterme lazım_değil istemiyorum istemedim istemem açmana_gerek açmasana sormadım kapat niye_açtın",
+   "how": "ne_güzel ne_hoş ne_tatlı ne_yazık ne_komik ne_günlerdi ne_ayıp ne_kadar_güzel ne_kadar_tatlı ne_alaka",
+   "small": "hey selam merhaba slm tamam tamamdır ok peki ya yaa abi kanka of off ah oh vay haha lol hmm evet hayır yok yo iyi güzel harika süper teşekkürler sağol eyvallah pardon clippy ataç ataş evladım canım lütfen gerçekten vallahi valla neyse ama ve o_zaman hadi bi bir şey daha son aynen doğru işte chatgpt",
+   "tag": "değil_mi dimi demi di_mi",
+   "react": "evet hayır yok tamam olur peki",
+   "but": "ama fakat ancak yalnız",
+   "me": "ben benim bana beni bizim biz ım",
+   "opens": "aç açar açsana göster göstersene görebilir görmek bak bakabilir bakmak oku okumak indir indirebilir indirmek yazdır yazdırabilir",
+   "spans": "yıl yıldır sene senedir ay aydır hafta gün saat dakika yılım",
+   "named": "adım ismim benim_adım",
+   "lead_sorry": "pardon özür kusura_bakma",
+   "lead_thanks": "teşekkürler teşekkür sağol sağ_ol eyvallah",
+   "lead_sad": "öldü vefat cenaze kanser üzgünüm ağladım yalnızım kaybettim boşandım",
+   "lead_praise": "güzel süper harika tatlı komik hoş vay müthiş şahane",
+   "lead_hello": "merhaba selam slm günaydın iyi_akşamlar iyi_günler",
+   "lead_no": "hayır yok yanlış",
+   "knock": "tak_tak tık_tık",
+   "riddle": "neden niye niçin temel adamın_biri aradaki_fark ne_denir ne_demiş",
+   "whys": "neden niye niçin",
+   "prep": "hiçbiryer",
+   "that": "bunu böyle öyle",
+   "owed": "söylemedin cevap_vermedin hala_söylemedin",
+   "because": "çünkü cunku",
+   "plain": "abi yani hani yuzunden yuruyormus tanidik sade bari baya bile derdin dimi görünüşe guide have işletiyorum kader kodla kurulu like needs saol yaa umut yazarsan yazılıma kullanmaz adama basıyorum bağlanma bide buton büroya diyosun fırına görünümü gülen günlerdeki kaçtı oldun orda point tanımaya uyku whats yolumu bakınayım botu anladık anlamıyosun diye göre hangisiyle fikrin edelim dedin denedim işten senle sohbetti soru yanına sohbetten yazılırsa yağmurlu öğlen şehri butona atıyosun",
+   "bare": "",
+   "soft": ""
+  }
+ }
+}

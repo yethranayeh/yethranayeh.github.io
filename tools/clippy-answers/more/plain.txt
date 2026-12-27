@@ -1,0 +1,187 @@
+What he says when all lines of a version have been said in this talk: the plain answer, without a joke. "== scene.version", "== scene" or "== *" for the rest.
+== contact
+en: {email}
+de: {email}
+tr: {email}
+== resume.now
+en: {company} in {city}. Before that {earlier_company} in Istanbul.
+de: {company} in {city}. Davor {earlier_company} in Istanbul.
+tr: {company}, {city}. Ondan önce İstanbul'da {earlier_company}.
+== resume.before
+en: {earlier_company} in Istanbul. Now {company}.
+de: {earlier_company} in Istanbul. Jetzt {company}.
+tr: İstanbul'da {earlier_company}. Şimdi {company}.
+== resume.years
+en: Over {years} years.
+de: Über {years} Jahre.
+tr: {years} yıldan fazla.
+== resume
+en: His resume is at resume.aktasalper.com, as a PDF too.
+de: Sein Lebenslauf steht auf resume.aktasalper.com, auch als PDF.
+tr: Özgeçmişi resume.aktasalper.com adresinde, PDF olarak da var.
+== hiring.remote
+en: I don't know. He lives in {city}. Ask him: {email}
+de: Das weiß ich nicht. Er wohnt in {city}. Frag ihn: {email}
+tr: Bilmiyorum. {city} şehrinde yaşıyor. Ona sor: {email}
+== hiring
+en: Ask him: {email}
+de: Frag ihn: {email}
+tr: Ona sor: {email}
+== job_terms
+en: Only he can tell you that: {email}
+de: Das kann nur er dir sagen: {email}
+tr: Bunu sadece o söyleyebilir: {email}
+== client_website
+en: He builds websites. Write to him: {email}
+de: Er baut Websites. Schreib ihm: {email}
+tr: Web sitesi yapıyor. Ona yaz: {email}
+== place_languages.city
+en: {city}, Germany.
+de: {city}.
+tr: {city}, Almanya.
+== place_languages
+en: Turkish, English, and German at {german_level}.
+de: Türkisch, Englisch und Deutsch auf {german_level}.
+tr: Türkçe, İngilizce ve {german_level} seviyesinde Almanca.
+== skills
+en: Mostly TypeScript, React and Node.js. The rest is on his resume.
+de: Vor allem TypeScript, React und Node.js. Der Rest steht im Lebenslauf.
+tr: En çok TypeScript, React ve Node.js. Gerisi özgeçmişinde.
+== projects
+en: Zinn, PlayerType, Sarmal and Shades of Space are the four in the folder.
+de: Zinn, PlayerType, Sarmal und Shades of Space, das sind die vier im Ordner.
+tr: Klasördeki dört proje: Zinn, PlayerType, Sarmal ve Shades of Space.
+== one_project
+en: That's all I know about {thing}. Its page tells you more.
+en: That's all I know about it.
+de: Mehr weiß ich über {thing} nicht. Auf der Seite steht mehr.
+de: Mehr weiß ich darüber nicht.
+tr: {thing} hakkında bildiğim bu kadar. Sayfasında daha fazlası var.
+tr: Bu konuda bildiğim bu kadar.
+== code
+en: The site's code is on drive D:, the rest on GitHub: {github}
+de: Der Code der Seite liegt auf Laufwerk D:, der Rest auf GitHub: {github}
+tr: Sitenin kodu D: sürücüsünde, gerisi GitHub'da: {github}
+== blog
+en: The blog is about programming. Newest post: "{latest_post}".
+de: Im Blog geht es ums Programmieren. Neuester Beitrag: „{latest_post}“.
+tr: Blog programlama hakkında. En yeni yazı: "{latest_post}".
+== site_made
+en: React and TypeScript, with his own react95-tailwind for the grey parts.
+de: React und TypeScript, die grauen Teile sind sein react95-tailwind.
+tr: React ve TypeScript, gri parçalar kendi react95-tailwind'i.
+== clippy_self
+en: I'm Clippy, a paperclip. I answer questions about Alper and this desktop.
+en: That's all there is to say about me.
+de: Ich bin Clippy, eine Büroklammer. Ich beantworte Fragen über Alper und diesen Desktop.
+de: Mehr gibt es über mich nicht zu sagen.
+tr: Ben Clippy, bir ataş. Alper ve bu masaüstü hakkındaki soruları cevaplarım.
+tr: Hakkımda söylenecek başka bir şey yok.
+== about_person
+en: Alper Halil, software developer in {city}.
+de: Alper Halil, Softwareentwickler in {city}.
+tr: Alper Halil, {city} şehrinde yazılım geliştirici.
+== smalltalk.hello
+en: Hello.
+de: Hallo.
+tr: Merhaba.
+== smalltalk.thanks
+en: You're welcome.
+de: Gern.
+tr: Rica ederim.
+== smalltalk.bye
+en: Bye.
+de: Tschüss.
+tr: Hoşça kal.
+== smalltalk.still
+en: I'm here.
+de: Ich bin da.
+tr: Buradayım.
+== smalltalk
+en: Okay.
+de: Okay.
+tr: Tamam.
+== emoji_laugh
+en: Ha.
+de: Ha.
+tr: Ha.
+== emoji
+en: I see.
+de: Verstehe.
+tr: Anladım.
+== listen
+en: I see.
+en: Mhm.
+en: I'm listening.
+de: Verstehe.
+de: Mhm.
+de: Ich höre zu.
+tr: Anlıyorum.
+tr: Hı hı.
+tr: Dinliyorum.
+== jokes
+en: That was my last joke. I only know a few.
+de: Das war mein letzter Witz. Ich kenne nur ein paar.
+tr: Bu son fıkramdı. Pek fazla bilmiyorum.
+== joke
+en: Go on.
+en: Good one.
+de: Erzähl.
+de: Der war gut.
+tr: Anlat.
+tr: Bu iyiydi.
+== do_it
+en: Done.
+de: Erledigt.
+tr: Tamam.
+== mistake
+en: Sorry, that was wrong.
+de: Entschuldige, das war falsch.
+tr: Kusura bakma, yanlıştı.
+== tail.words
+en: One or two words are enough.
+de: Ein, zwei Wörter reichen.
+tr: Bir iki kelime yeter.
+== tail
+en: Or one of these?
+de: Oder eins davon?
+tr: Ya da bunlardan biri?
+== did_you_mean
+en: Did you mean this?
+de: Meintest du das?
+tr: Bunu mu demek istedin?
+== no_idea.about_him
+en: I don't know. He answers at {email}.
+de: Das weiß ich nicht. Er antwortet unter {email}.
+tr: Bilmiyorum. {email} adresinden cevap verir.
+== no_idea.order
+en: I can't do that.
+de: Das kann ich nicht.
+tr: Bunu yapamam.
+== no_idea
+en: I don't know.
+de: Das weiß ich nicht.
+tr: Bilmiyorum.
+== help
+en: I can answer these:
+de: Das hier kann ich beantworten:
+tr: Bunlara cevap verebilirim:
+== rude_nonsense
+en: I couldn't read that.
+de: Das konnte ich nicht lesen.
+tr: Bunu okuyamadım.
+== clippy_away
+en: You can close me with the X.
+de: Du kannst mich mit dem X schließen.
+tr: Beni X ile kapatabilirsin.
+== sum
+en: {result}
+de: {result}
+tr: {result}
+== *
+en: I have nothing to add to that.
+en: That's all I have on that.
+de: Dazu habe ich nichts Neues.
+de: Mehr habe ich dazu nicht.
+tr: Buna ekleyecek bir şeyim yok.
+tr: Bu konuda bu kadar.

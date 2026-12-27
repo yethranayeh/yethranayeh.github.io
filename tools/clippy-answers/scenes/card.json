@@ -1,0 +1,21 @@
+{
+ "part": 2,
+ "when": {
+  "form": [
+   "card",
+   "card_wrong"
+  ]
+ },
+ "rank": 10,
+ "topic": "smalltalk",
+ "forks": {
+  "all": {
+   "gesture": "Alert",
+   "say": [
+    "shop",
+    "close"
+   ],
+   "note": true
+  }
+ }
+}

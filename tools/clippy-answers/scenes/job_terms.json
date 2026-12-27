@@ -1,0 +1,20 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "job_terms"
+ },
+ "forks": {
+  "all": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "discreet",
+    "paper",
+    "him"
+   ]
+  }
+ }
+}

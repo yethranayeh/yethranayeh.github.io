@@ -1,0 +1,86 @@
+use_site.where: what is this supposed to be | what is this place | where have i landed | what kind of page is this | which site am i on | what am i looking at | what is this website about | is this a website or what | where am i
+use_site.do: what can i do here | what is there to do | what can you do on this site | what is possible here | what should i click | what can i look at here
+use_site.first: where do i start | where should i begin | what should i look at first | how do i get started | what to open first
+use_site.open: how do i open an icon | how do i open a folder here | how do i start a program | do i have to double click | how to open something
+use_site.close: how do i close this window | close the window | get rid of this window | how can i shut this window | where is the close button
+use_site.move: how do i move a window | can i drag the window | the window is in the way | how to move this window somewhere else | windows cover each other | can windows be moved around | moving windows | is it possible to move the windows
+use_site.back: how do i get my window back | my window disappeared | where did the window go | the window is gone | bring the window back | i lost my window | how do i restore a minimized window
+use_site.minimize: how do i minimize a window | minimise the window | hide a window for a moment | put the window away without closing it
+use_site.bigger: how do i make the text bigger | everything is too small | the letters are too small | can i zoom in | make the window bigger | how to enlarge a window | increase font size | i cannot read this it is tiny
+use_site.language: how do i change the language | switch the language | can i have this in german | is this site available in turkish | change language to english | set the site to german
+use_site.sound: how do i turn off the sound | mute the sounds | there is no sound | why is it so loud | turn the volume down | what is the speaker button | sound off | the clicking noise is annoying
+use_site.clock: is the clock right | what does the clock show | the time is wrong | whose time is that up there | why does the clock say that
+use_site.start: what is in the start menu | where is the start button | what does start do | open the start menu
+use_site.taskbar: what is the taskbar | what is the bar at the top | what is the grey bar for | what are the buttons in the taskbar
+use_site.icons: what are these icons | what do the icons mean | what is on the desktop | which programs are there | what programs does this have | explain the icons
+use_site.find: how do i find a file | where are the files | is there a search | search for a file | i am looking for a file | where are his documents
+use_site.logout: how do i log out | log me out | sign out | how do i log back in | what do i type at the login | which password for the login screen
+use_site.shutdown: how do i shut down | shut down the computer | turn off this computer | power off | how do i switch the computer off
+use_site.restart: how do i restart | restart the computer | reboot | can i reset everything | start it again
+use_site.out: how do i get out of here | how do i leave this site | i want to exit | how do i quit this page | take me back to the normal internet | where is the exit
+use_site.save: does it save my files | are my files saved | will my text still be there tomorrow | do i lose my files when i close the page | how do i save something | is my work kept
+use_site.files: where do my files go | where are my files | where is what i saved | in which folder are my files | where can i find my own files
+use_site.who: who can see my files | are my files private | is my data sent anywhere | can other visitors read what i write | do you upload my files | what happens with my data
+use_site.safe: is this safe | can this break my computer | will this harm my pc | is it dangerous to click around | can i get a virus here | can i break something here
+use_site.install: can i install something | how do i install a program | can i download a program here | install a game | can i add my own programs | can you install a program
+use_site.internet: is there internet here | can i browse the web | does the browser work | can i go to other websites here | does internet explorer really work
+use_site.printer: is there a printer | can i print something | where is the printer | how do i print this
+use_site.paint: is there paint | do you have ms paint | can i draw here | where is paint | drawing program
+use_site.word: is there word | is microsoft word installed | where is excel | do you have office | can i open a word document | powerpoint
+use_site.dark: is there a dark mode | turn on dark mode | can i make it darker | night mode | it is too bright
+use_site.wallpaper: can i change the wallpaper | change the background | how do i set another background | i want a different wallpaper | change the colors of the desktop
+use_site.phone: does this work on a phone | can i use it on mobile | is there a mobile version | how does it look on a tablet | is it better on a computer | does it work on a phone | does this run on android | can i open this on my phone
+use_site.frozen: nothing happens when i click | it is frozen | the page is stuck | it does not react | clicking does nothing | something is broken here
+use_site.upload: can i upload a file | how do i put my own file here | upload something | can i open my own files here
+use_site.wipe: how do i delete my files | delete a file | format the disk | can i erase everything on drive a: | where is the recycle bin
+use_site.settings: where are the settings | is there a control panel | how do i open the settings | what can i change here | preferences
+use_site.help: where is the help | is there a manual | open the help window | what does help do | are there instructions
+use_site.drive_a: what is drive a: | what is on the floppy disk | what is the floppy drive for
+use_site.drive_c: what is drive c: | may i change something on c:
+use_site.drive_d: what is drive d: | what is the cd drive for
+win95.real: is this real windows | is it an actual operating system | is this a real computer
+win95.version: which windows version is this | what version of windows | is this windows 98 or 95 | what operating system is this
+win95.vm: is this a virtual machine | is this an emulator | does this run in a vm | are you emulating windows
+win95.dos: can i run old programs | does this run exe files | can i start dos | can i run my old windows games here
+site_look.why: why does it look like that | why does this look so old | why is everything grey | why this old design
+games.none: is there minesweeper | do you have solitaire | where is minesweeper | can i play solitaire | is there a card game
+clippy_self.reads: do you read what i type | are you reading along | can you see what i write | are you spying on me | do you watch what i do | do you tell alper what i write
+clippy_self.memory: do you remember me | will you remember this | do you remember what i said | do you forget me when i leave
+clippy_self.what: tell me something about you | what are you | who are you | what kind of thing are you | tell me about yourself clippy | who am i talking to | what are you supposed to be
+clippy_self.purpose: what is your purpose | what are you for | why do you exist | what is the point of you | what are you here to do
+clippy_self.can: what can you do | what are you able to do | what can you help me with | what can i ask you | which questions can you answer
+clippy_self.knows: what do you know | how much do you know | which things do you know
+clippy_self.understand: do you understand me | can you understand what i say | do you even understand what i am saying | do you know what i mean | are you listening to me
+clippy_self.real: are you a bot or a person | are you a real human | am i talking to a real person | is there a real person behind this | are you a robot
+clippy_self.ai: are you an ai | are you artificial intelligence | are you a language model | are you chatgpt | is this ai | are you powered by an llm
+clippy_self.works: how do you function | how does clippy work | how do you know what to say | how do you find your answers | how do you come up with answers | how were you programmed
+clippy_self.learn: can you learn | do you learn from this | will you get smarter | can i teach you something
+clippy_self.maker: who created you | who built you | who programmed you | who wrote your lines | did alper make you | where do you come from
+clippy_self.bored: do you get bored | is it boring in there | is your job boring
+clippy_self.home: where do you live clippy | where is your home | where are you | do you live in this computer
+clippy_self.name: what is your name | what are you called | do you have a name
+clippy_self.age: how old are you | what is your age | when were you born | when is your birthday
+clippy_self.how: how are you | are you okay | how do you feel today
+clippy_self.feel: do you have feelings | can you feel anything | are you sad | are you alive | do you have a soul
+clippy_self.job: do you like your job | are you happy | do you like being here | do you enjoy this
+clippy_self.sleep: do you sleep | are you tired | do you need a break
+clippy_self.likes: do you like him | is alper nice to you | what do you think of alper | are you friends with alper
+clippy_self.alper: are you alper | is this alper | am i talking to alper | are you the developer
+clippy_self.friends: do you have friends | are you lonely | are you alone in there | do you have a family
+clippy_self.love: do you love me | are you single | will you marry me | are you in love | i love you clippy | do you have a girlfriend
+clippy_self.past: are you the clippy from word | what happened to you after office | are you the one from microsoft office | what have you been doing since then | where have you been all this time
+clippy_self.why: why are you here | why is there a paperclip here | why a paperclip | why are you on this website
+clippy_self.harm: are you a virus | will you hack me | are you dangerous | can you harm my computer | are you malware | can i trust you
+clippy_self.eat: do you eat | are you hungry | do you drink coffee
+clippy_self.day: what do you do all day | what are you doing right now | how do you spend your time | what are you up to
+clippy_self.pay: does he pay you | do you get paid | how much do you earn clippy | what is your salary clippy
+clippy_self.talk: why can you talk | how can a paperclip talk | since when can you talk | why are you talking to me
+clippy_self.smart: are you smart | are you clever | how intelligent are you | are you better than an ai
+clippy_self.missed: i missed you | nice to see you again clippy | i remember you | good to have you back
+clippy_self.since: how long have you been here | since when are you here
+clippy_self.help: i need your help | will you help me | are you here to help
+resume.years: how much experience has he got | how many years of experience does he have | how long has he been programming | years of experience | since when is he a developer | how experienced is he
+mistake.wrong: that's not what i asked | wrong | that is wrong | that is not what i meant | this is not what i wanted | wrong answer | that was not my question | incorrect | that does not answer my question | that doesn't answer what i asked | that does not answer what i asked | that doesn't answer my question | no that is not it | that did not help | not helpful | you are wrong | i did not ask that | not what i was looking for
+mistake.understand: you don't get it | you don't understand me | you do not understand me | you did not get it | you do not get it at all | do you even understand | do you even read what i write | you misunderstood me | you have no idea what i mean | you are not listening
+mistake.reread: read my question again | read that again | read it once more | answer my question | you did not answer my question | try again | look again | answer the question please
+mistake.angry: what the hell | what the fuck | wtf is this | bullshit | complete nonsense | this is useless | you are useless | are you kidding me | you are not helping | fuck | damn it | crap | what a stupid answer | this makes no sense

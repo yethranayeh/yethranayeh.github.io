@@ -1,0 +1,86 @@
+use_site.where: burası neresi | bu ne böyle | burası nasıl bir site | hangi sitedeyim | ne sitesi bu | nereye geldim ben | ben neredeyim
+use_site.do: burada ne yapabilirim | burada neler yapılır | burada ne var | nelere bakabilirim | neye tıklasam
+use_site.first: nereden başlayayım | nereden başlamalıyım | önce neye bakmalıyım | ilk ne açayım
+use_site.open: simge nasıl açılır | klasörü nasıl açarım | programı nasıl başlatırım | çift mi tıklamam lazım | burada bir şey nasıl açılır
+use_site.close: pencereyi nasıl kapatırım | pencere nasıl kapanır | bu pencereyi kapatmak istiyorum | kapatma düğmesi nerede
+use_site.move: pencereyi nasıl taşırım | pencereyi sürükleyebilir miyim | pencere önümü kapatıyor | pencereyi başka yere çekmek istiyorum | pencere nasıl taşınır | pencereyi kaydırabilir miyim
+use_site.back: pencereyi nasıl geri getiririm | pencerem kayboldu | pencere nereye gitti | küçülttüğüm pencere nerede | pencereyi geri getir
+use_site.minimize: pencereyi nasıl simge durumuna küçültürüm | pencereyi küçült | pencereyi kapatmadan gizle
+use_site.bigger: yazıyı nasıl büyütürüm | her şey çok küçük | harfler çok küçük | yakınlaştırabilir miyim | pencereyi büyüt
+use_site.language: dili nasıl değiştiririm | dili değiştir | site almanca var mı | türkçeye çevir siteyi | ingilizceye geçmek istiyorum | dil ayarı nerede
+use_site.sound: sesi nasıl kapatırım | ses gelmiyor | neden bu kadar sesli | sesi kıs | hoparlör düğmesi ne işe yarar | tık sesi rahatsız ediyor
+use_site.clock: saat doğru mu | saat neyi gösteriyor | saat yanlış | yukarıdaki saat kimin saati
+use_site.start: başlat menüsünde ne var | başlat düğmesi nerede | başlat ne işe yarar | başlat menüsünü aç
+use_site.taskbar: görev çubuğu ne | üstteki çubuk ne | gri çubuk ne işe yarar | görev çubuğundaki düğmeler ne
+use_site.icons: bu simgeler ne | simgeler ne anlama geliyor | masaüstünde ne var | hangi programlar var | simgeleri anlat
+use_site.find: dosyayı nasıl bulurum | dosyalar nerede | arama var mı | dosya ara | bir dosya arıyorum | belgeleri nerede
+use_site.logout: nasıl çıkış yaparım | oturumu kapat | hesaptan çık | tekrar nasıl giriş yaparım | giriş ekranında ne yazacağım
+use_site.shutdown: nasıl kapatılır bu bilgisayar | bilgisayarı kapat | sistemi kapat
+use_site.restart: nasıl yeniden başlatırım | bilgisayarı yeniden başlat | baştan başlat | her şeyi sıfırla
+use_site.out: buradan nasıl çıkarım | siteden nasıl çıkılır | çıkmak istiyorum | çıkış nerede | normal internete dönmek istiyorum
+use_site.save: dosyalarımı kaydediyor mu | dosyalarım kaydediliyor mu | yazdıklarım yarın burada olur mu | sayfayı kapatınca dosyalarım silinir mi | nasıl kaydederim
+use_site.files: dosyalarım nereye gidiyor | kaydettiğim şey nerede | benim dosyalarım hangi klasörde
+use_site.who: dosyalarımı kim görebilir | alper dosyalarımı görebilir mi | dosyalarım gizli mi | verilerim bir yere gönderiliyor mu | yazdıklarımı başkaları okuyabilir mi | verilerime ne oluyor
+use_site.safe: burası güvenli mi | bilgisayarımı bozar mı | tehlikeli mi | buradan virüs bulaşır mı | burada bir şey bozabilir miyim
+use_site.install: bir şey kurabilir miyim | program nasıl kurulur | buraya program yükleyebilir miyim | kendi programımı ekleyebilir miyim
+use_site.internet: burada internet var mı | internete girebilir miyim | tarayıcı çalışıyor mu | başka sitelere girebilir miyim | internet explorer gerçekten çalışıyor mu
+use_site.printer: yazıcı var mı | bir şey yazdırabilir miyim | yazıcı nerede | bunu nasıl yazdırırım
+use_site.paint: paint var mı | burada çizim yapabilir miyim | paint nerede | resim çizme programı
+use_site.word: word var mı | word yüklü mü | excel nerede | office var mı | word belgesi açabilir miyim
+use_site.dark: karanlık mod var mı | koyu temaya geç | daha karanlık yapabilir miyim | gece modu | çok parlak
+use_site.wallpaper: duvar kağıdını değiştirebilir miyim | arka planı değiştir | başka bir arka plan istiyorum | arka planı nasıl değiştiririm
+use_site.phone: telefonda çalışıyor mu | cepten kullanabilir miyim | mobil sürümü var mı | tablette nasıl görünüyor
+use_site.frozen: tıklayınca bir şey olmuyor | dondu | sayfa takıldı | tepki vermiyor | burada bir şey bozuk
+use_site.upload: dosya yükleyebilir miyim | kendi dosyamı buraya nasıl koyarım | dosya yükle
+use_site.wipe: dosyalarımı nasıl silerim | dosya sil | diski biçimlendir | geri dönüşüm kutusu nerede
+use_site.settings: ayarlar nerede | denetim masası var mı | ayarları aç | burada neyi değiştirebilirim
+use_site.help: yardım nerede | kullanma kılavuzu var mı | yardım penceresini aç | yardım ne işe yarar
+use_site.drive_a: a: sürücüsü ne | a: ne işe yarar | diskette ne var | disket sürücüsü ne için
+use_site.drive_c: c: sürücüsü ne | c: içinde ne var | c: ne işe yarar
+use_site.drive_d: d: sürücüsü ne | d: içinde ne var | d: ne işe yarar | cd sürücüsünde ne var
+win95.real: bu gerçek windows mu | gerçek windows 95 mi | bu gerçek bir işletim sistemi mi | gerçek bir bilgisayar mı bu
+win95.version: bu hangi windows sürümü | windows 98 mi 95 mi | bu hangi işletim sistemi
+win95.vm: bu sanal makine mi | bu bir emülatör mü | sanal makinede mi çalışıyor
+win95.dos: eski programlar çalışır mı | exe dosyası açılır mı | dos çalışıyor mu
+site_look.why: neden böyle görünüyor | neden bu kadar eski görünüyor | neden her şey gri | neden windows 95 gibi görünüyor
+games.none: mayın tarlası var mı | solitaire var mı | mayın tarlası nerede | kart oyunu var mı
+clippy_self.reads: yazdıklarımı okuyor musun | beni izliyor musun | ne yaptığımı görüyor musun | yazdıklarımı alper'e söylüyor musun
+clippy_self.memory: beni hatırlıyor musun | bunu hatırlayacak mısın | gidince beni unutur musun
+clippy_self.what: kendinden bahset | bana kendini tanıt | sen nesin | sen kimsin acaba | sen tam olarak nesin | kiminle konuşuyorum | sen ne oluyorsun
+clippy_self.purpose: ne işe yarıyorsun sen | amacın ne | görevin ne | ne için varsın | senin işin ne | neye yararsın
+clippy_self.can: neler yapabilirsin | sen ne yapıyorsun | başka ne yapabilirsin | bana nasıl yardım edebilirsin | sana ne sorabilirim | hangi soruları cevaplarsın | elinden ne gelir
+clippy_self.knows: ne biliyorsun | neler biliyorsun | alper hakkında ne biliyorsun | ne kadar şey biliyorsun
+clippy_self.understand: beni anlıyor musun sen | ne dediğimi anlıyor musun | dediklerimi anlayabiliyor musun | beni dinliyor musun | anladın mı beni
+clippy_self.real: bot musun insan mısın | gerçek bir insan mısın | insan mısın | gerçek misin | karşımda gerçek biri mi var | sen robot musun
+clippy_self.ai: sen bir yapay zeka mısın | chatgpt misin | arkanda yapay zeka mı var | hangi yapay zekasın | dil modeli misin
+clippy_self.works: nasıl çalışıyorsun | cevapları nereden buluyorsun | ne diyeceğini nereden biliyorsun | nasıl programlandın
+clippy_self.learn: öğrenebilir misin | benden bir şey öğreniyor musun | sana bir şey öğretebilir miyim | yeni şeyler öğreniyor musun | zamanla akıllanıyor musun
+clippy_self.maker: seni kim yarattı | seni kim programladı | seni alper mi yaptı | cümlelerini kim yazıyor | nereden geldin sen
+clippy_self.bored: burada sıkılıyor musun | canın sıkkın mı | canın sıkıldı mı | sıkılıyor musun | canın sıkılıyor mu | hiç sıkılmıyor musun | orada sıkılmıyor musun
+clippy_self.home: nerede yaşıyorsun sen | evin nerede | bu bilgisayarda mı yaşıyorsun
+clippy_self.name: adın ne | ismin ne | senin adın var mı | adın clippy mi
+clippy_self.age: kaç yaşındasın | yaşın kaç | ne zaman doğdun | doğum günün ne zaman
+clippy_self.how: nasılsın | nasılsın clippy | iyi misin | keyfin nasıl
+clippy_self.feel: duyguların var mı | bir şey hissediyor musun | üzgün müsün | canlı mısın | yaşıyor musun
+clippy_self.job: işini seviyor musun | mutlu musun | burada olmak hoşuna gidiyor mu | buradan memnun musun
+clippy_self.sleep: uyuyor musun | hiç uyur musun | yorgun musun | yoruldun mu
+clippy_self.likes: onu seviyor musun | alperi seviyor musun | alper sana iyi davranıyor mu | alper hakkında ne düşünüyorsun | alperle arkadaş mısın
+clippy_self.alper: sen alper misin | alperle mi konuşuyorum | geliştirici sen misin | bu alper mi
+clippy_self.friends: arkadaşların var mı | yalnız mısın | orada tek başına mısın | ailen var mı
+clippy_self.love: beni seviyor musun | bekar mısın | benimle evlenir misin | aşık mısın | seni seviyorum clippy
+clippy_self.past: worddeki ataş sen misin | officeten sonra sana ne oldu | bunca zaman neredeydin | microsoftun ataşı mısın
+clippy_self.why: neden buradasın | neden ataşsın | burada neden bir ataş var | niye bu sitedesin
+clippy_self.harm: virüs müsün | beni hackleyecek misin | tehlikeli misin | sana güvenebilir miyim | zararlı mısın
+clippy_self.eat: yemek yer misin | aç mısın | ne yersin | kahve içer misin
+clippy_self.day: bütün gün ne yapıyorsun | şu an ne yapıyorsun sen | vaktini nasıl geçiriyorsun
+clippy_self.pay: sana para veriyor mu | maaş alıyor musun | sen ne kadar kazanıyorsun clippy
+clippy_self.talk: neden konuşabiliyorsun | ataş nasıl konuşur | niye benimle konuşuyorsun
+clippy_self.smart: akıllı mısın | zeki misin | ne kadar zekisin | yapay zekadan iyi misin
+clippy_self.missed: seni özledim | seni tekrar görmek güzel | seni hatırlıyorum | hoş geldin geri
+clippy_self.since: ne zamandır buradasın | kaç zamandır bu işi yapıyorsun
+clippy_self.help: bana yardım eder misin | yardımına ihtiyacım var | yardımcı olabilir misin
+resume.years: kaç yıllık deneyimi var | ne kadar tecrübesi var | kaç yıldır yazılımcı | ne zamandır kod yazıyor
+mistake.wrong: bunu sormamıştım | onu sormadım ki | bu yanlış | yanlış cevap | bunu sormadım | sorum bu değildi | onu demek istemedim | öyle demedim | hayır o değil | öyle değil | işime yaramadı | bu cevap değil | bu soruma cevap değil | istediğim bu değildi | hayır yanlış
+mistake.understand: beni anlamıyorsun | hiçbir şey anlamıyorsun | yanlış anladın | anlamadın | ne dediğimi anlamadın | anlıyor musun gerçekten | beni dinlemiyorsun
+mistake.reread: tekrar oku | bir daha oku | sorumu cevapla | soruma cevap vermedin | tekrar dene | sorduğuma cevap ver
+mistake.angry: bu ne saçmalık | saçmalıyorsun | saçma sapan konuşma | dalga mı geçiyorsun | hiç yardımcı olmuyorsun | çok aptalca bir cevap | işe yaramıyorsun | lanet olsun | ne diyorsun ya

@@ -1,0 +1,27 @@
+{
+ "part": 2,
+ "when": {},
+ "forks": {
+  "all": {
+   "gesture": "Thinking",
+   "say": [
+    {
+     "id": "mean",
+     "by": "task"
+    },
+    {
+     "id": "close",
+     "if": {
+      "asked": 2
+     }
+    },
+    {
+     "id": "guess",
+     "if": {
+      "asked": 2
+     }
+    }
+   ]
+  }
+ }
+}

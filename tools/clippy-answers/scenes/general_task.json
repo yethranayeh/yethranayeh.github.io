@@ -1,0 +1,133 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "general_task"
+ },
+ "forks": {
+  "tired": {
+   "if": {
+    "times": [
+     4,
+     99
+    ]
+   },
+   "gesture": "IdleFingerTap",
+   "suggest": "window",
+   "note": true,
+   "say": [
+    "number",
+    "list"
+   ]
+  },
+  "translate": {
+   "if": {
+    "group": "translate"
+   },
+   "gesture": "IdleHeadScratch",
+   "say": [
+    "three"
+   ]
+  },
+  "poem": {
+   "if": {
+    "group": "poem"
+   },
+   "gesture": "Writing",
+   "say": [
+    {
+     "id": "roses",
+     "then": {
+      "say": "whole",
+      "after": 3500
+     }
+    },
+    "rhyme"
+   ]
+  },
+  "food": {
+   "if": {
+    "group": "food"
+   },
+   "gesture": "CheckingSomething",
+   "say": [
+    "hold",
+    "cook"
+   ]
+  },
+  "math": {
+   "if": {
+    "group": "math"
+   },
+   "gesture": "Processing",
+   "say": [
+    "one",
+    "calc"
+   ]
+  },
+  "homework": {
+   "if": {
+    "group": "homework"
+   },
+   "gesture": "Writing",
+   "say": [
+    "together",
+    "teacher"
+   ]
+  },
+  "letter": {
+   "if": {
+    "group": "letter"
+   },
+   "gesture": "Writing",
+   "say": [
+    {
+     "id": "dear",
+     "then": {
+      "say": "only",
+      "after": 3500
+     }
+    },
+    "begin"
+   ]
+  },
+  "chatgpt": {
+   "if": {
+    "group": "chatgpt"
+   },
+   "gesture": "Alert",
+   "say": [
+    "wrong",
+    "not"
+   ]
+  },
+  "facts": {
+   "if": {
+    "group": "facts"
+   },
+   "gesture": "LookUp",
+   "say": [
+    "window",
+    "encyclopedia"
+   ]
+  },
+  "all": {
+   "gesture": "IdleHeadScratch",
+   "say": [
+    "paperclip",
+    "ambitious",
+    "sheets",
+    "alper",
+    {
+     "id": "thinking",
+     "then": {
+      "say": "nothing",
+      "after": 4000
+     }
+    },
+    "flattered",
+    "helper",
+    "other"
+   ]
+  }
+ }
+}

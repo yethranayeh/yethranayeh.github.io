@@ -1,0 +1,89 @@
+{
+ "part": 2,
+ "when": {},
+ "forks": {
+  "order": {
+   "if": {
+    "about": "order"
+   },
+   "gesture": "IdleHeadScratch",
+   "say": [
+    "cant",
+    "arms",
+    "beyond"
+   ]
+  },
+  "about_him": {
+   "if": {
+    "about": "him"
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "notes",
+    "resume",
+    "guess"
+   ]
+  },
+  "about_you": {
+   "if": {
+    "about": "you"
+   },
+   "gesture": "Thinking",
+   "say": [
+    "never",
+    "blank",
+    "written",
+    "later"
+   ]
+  },
+  "first": {
+   "if": {
+    "misses": 1
+   },
+   "gesture": "IdleHeadScratch",
+   "say": [
+    {
+     "id": "caught",
+     "by": "task"
+    },
+    { "id": "model", "by": "owner" },
+    "polite",
+    "confident",
+    "read",
+    "nod",
+    "that",
+    "pass"
+   ]
+  },
+  "second": {
+   "if": {
+    "misses": 2
+   },
+   "gesture": "Searching",
+   "say": [
+    "looked",
+    "wire",
+    "letter",
+    "bends",
+    "outside",
+    "drawer"
+   ]
+  },
+  "third": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "him",
+    "person",
+    "honest"
+   ]
+  }
+ }
+}

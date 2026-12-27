@@ -1,0 +1,50 @@
+{
+ "when": {
+  "topic": "contact"
+ },
+ "forks": {
+  "linkedin": {
+   "if": {
+    "group": "linkedin"
+   },
+   "gesture": "GestureUp",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "card",
+    "office",
+    "few"
+   ]
+  },
+  "phone": {
+   "if": {
+    "group": [
+     "call",
+     "number"
+    ]
+   },
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "nophone"
+   ]
+  },
+  "mail": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "address",
+    "letter",
+    "stamp"
+   ]
+  }
+ }
+}

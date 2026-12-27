@@ -1,0 +1,254 @@
+{
+ "part": 2,
+ "when": {
+  "topic": "skills"
+ },
+ "forks": {
+  "some_known": {
+   "if": {
+    "levels": "known"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "hear"
+   ]
+  },
+  "some_unseen": {
+   "if": {
+    "levels": "unseen"
+   },
+   "gesture": "IdleHeadScratch",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "none"
+   ]
+  },
+  "some_known_ai": {
+   "if": {
+    "levels": "known ai"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "pen"
+   ]
+  },
+  "some_known_unseen": {
+   "if": {
+    "levels": "known unseen"
+   },
+   "gesture": "Thinking",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "half"
+   ]
+  },
+  "some_ai_unseen": {
+   "if": {
+    "levels": "ai unseen"
+   },
+   "gesture": "Thinking",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "rather"
+   ]
+  },
+  "some_all": {
+   "if": {
+    "levels": "known ai unseen"
+   },
+   "gesture": "CheckingSomething",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "table"
+   ]
+  },
+  "heart": {
+   "if": {
+    "tech": "heart"
+   },
+   "gesture": "GetTechy",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "blind",
+    "home",
+    "names"
+   ]
+  },
+  "sql": {
+   "if": {
+    "tech": "sql"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "polite",
+    "answers"
+   ]
+  },
+  "php": {
+   "if": {
+    "tech": "php"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "shops",
+    "some"
+   ]
+  },
+  "java": {
+   "if": {
+    "tech": "java"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "met",
+    "kept"
+   ]
+  },
+  "web": {
+   "if": {
+    "tech": "work"
+   },
+   "gesture": "GetArtsy",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "intern",
+    {
+     "id": "around",
+     "if": {
+      "tech": [
+       "html",
+       "css"
+      ]
+     }
+    }
+   ]
+  },
+  "ai": {
+   "if": {
+    "tech": "ai"
+   },
+   "gesture": "Processing",
+   "say": [
+    {
+     "id": "train",
+     "by": "owner"
+    },
+    "bones",
+    {
+     "id": "benchdown",
+     "action": {
+      "do": "link",
+      "what": "rust",
+      "how": "button"
+     }
+    }
+   ]
+  },
+  "unseen": {
+   "if": {
+    "tech": "unseen"
+   },
+   "gesture": "IdleHeadScratch",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "caught",
+    "lying",
+    "bones"
+   ]
+  },
+  "tool": {
+   "if": {
+    "tech": "tool"
+   },
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "holds",
+    "words"
+   ]
+  },
+  "other": {
+   "if": {
+    "tech": "other"
+   },
+   "gesture": "IdleHeadScratch",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "word",
+    "drawer"
+   ]
+  },
+  "all": {
+   "gesture": "Explain",
+   "action": {
+    "do": "open",
+    "what": "resume",
+    "how": "button"
+   },
+   "say": [
+    "list",
+    "both",
+    "builds"
+   ]
+  }
+ }
+}

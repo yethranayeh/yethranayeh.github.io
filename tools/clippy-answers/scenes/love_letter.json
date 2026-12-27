@@ -1,0 +1,20 @@
+{
+ "part": 2,
+ "when": {
+  "thing": "letter",
+  "not": [
+   "~write"
+  ]
+ },
+ "rank": 6,
+ "topic": "use_site",
+ "forks": {
+  "all": {
+   "gesture": "Alert",
+   "say": [
+    "mail",
+    "else"
+   ]
+  }
+ }
+}

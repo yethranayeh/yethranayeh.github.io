@@ -1,0 +1,13 @@
+{
+ "part": 2,
+ "when": {},
+ "forks": {
+  "all": {
+   "gesture": "GestureLeft",
+   "say": [
+    "here",
+    "done"
+   ]
+  }
+ }
+}

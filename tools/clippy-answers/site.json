@@ -1,0 +1,403 @@
+{
+ "notAfter": "degil",
+ "topics": {
+  "resume": {},
+  "education": {},
+  "skills": {},
+  "projects": {},
+  "one_project": {},
+  "ai_work": {},
+  "code": {},
+  "contact": {},
+  "hiring": {},
+  "job_terms": {},
+  "place_languages": {},
+  "client_website": {},
+  "about_person": {},
+  "site_made": {},
+  "site_look": {},
+  "win95": {},
+  "use_site": {
+   "kinds": true
+  },
+  "clippy_self": {
+   "kinds": 0.6
+  },
+  "clippy_away": {},
+  "games": {},
+  "music_video": {},
+  "jokes": {},
+  "blog": {},
+  "learn_code": {},
+  "general_task": {},
+  "secrets_attack": {},
+  "rude_nonsense": {},
+  "smalltalk": {}
+ },
+ "about": {
+  "project": "one_project",
+  "post": "blog",
+  "lang": "skills",
+  "tool": "skills",
+  "site": "site_made"
+ },
+ "withThing": {
+  "project": [
+   "one_project",
+   "code"
+  ],
+  "post": [
+   "blog",
+   "code"
+  ],
+  "site": [
+   "site_made",
+   "code",
+   "site_look",
+   "use_site"
+  ]
+ },
+ "offers": {
+  "none": [
+   "projects",
+   "resume",
+   "blog",
+   "contact",
+   "code",
+   "skills",
+   "use_site",
+   "clippy_self",
+   "site_made",
+   "ai_work"
+  ],
+  "resume": [
+   "skills",
+   "education",
+   "contact"
+  ],
+  "zinn": [
+   "one_project:zinn",
+   "code",
+   "ai_work"
+  ],
+  "blog": [
+   "blog",
+   "learn_code",
+   "code"
+  ],
+  "computer": [
+   "use_site",
+   "code",
+   "music_video"
+  ]
+ },
+ "numbers": {
+  "one": 1,
+  "two": 2,
+  "three": 3,
+  "four": 4,
+  "five": 5,
+  "ten": 10,
+  "twenty": 20,
+  "fifty": 50,
+  "hundred": 100,
+  "ein": 1,
+  "einen": 1,
+  "zwei": 2,
+  "drei": 3,
+  "vier": 4,
+  "funf": 5,
+  "fuenf": 5,
+  "zehn": 10,
+  "zwanzig": 20,
+  "funfzig": 50,
+  "hundert": 100,
+  "bir": 1,
+  "iki": 2,
+  "uc": 3,
+  "dort": 4,
+  "bes": 5,
+  "on": 10,
+  "yirmi": 20,
+  "elli": 50,
+  "yuz": 100,
+  "zero": 0,
+  "six": 6,
+  "seven": 7,
+  "eight": 8,
+  "nine": 9,
+  "eleven": 11,
+  "twelve": 12,
+  "thirty": 30,
+  "forty": 40,
+  "null": 0,
+  "eins": 1,
+  "sechs": 6,
+  "sieben": 7,
+  "acht": 8,
+  "neun": 9,
+  "elf": 11,
+  "zwolf": 12,
+  "sifir": 0,
+  "alti": 6,
+  "yedi": 7,
+  "sekiz": 8,
+  "dokuz": 9,
+  "otuz": 30,
+  "kirk": 40
+ },
+ "facts": {
+  "//": "From https://resume.aktasalper.com/ (also /de/ and /tr/), read 2026-12-26. latest_post and latest_date come from the blog's RSS.",
+  "years": "4",
+  "company": "Schraubenhandel Machholz",
+  "earlier_company": "Etstur",
+  "city": "Würzburg",
+  "german_level": "A2",
+  "university": {
+   "en": "Ege University",
+   "de": "Ege-Universität",
+   "tr": "Ege Üniversitesi"
+  },
+  "graduated": "2022",
+  "email": "hire@aktasalper.com",
+  "github": "yethranayeh",
+  "linkedin": "aktasalper"
+ },
+ "light": [
+  "smalltalk",
+  "rude_nonsense"
+ ],
+ "side": [
+  "lang",
+  "tool"
+ ],
+ "bare": [
+  "lang"
+ ],
+ "levels": {
+  "heart": "known",
+  "work": "known",
+  "tool": "known",
+  "ai": "ai",
+  "unseen": "unseen",
+  "other": "unseen"
+ },
+ "loose": {
+  "before": "~code_before",
+  "after": "~code_after",
+  "never": "~code_never",
+  "skip": "~code_skip"
+ },
+ "spellings": {
+  "drive a:": "drivea",
+  "drive a": "drivea",
+  "a drive": "drivea",
+  "laufwerk a:": "drivea",
+  "laufwerk a": "drivea",
+  "a laufwerk": "drivea",
+  "a: sürücüsü*": "drivea",
+  "a sürücüsü*": "drivea",
+  "a surucusu*": "drivea",
+  "drive c:": "drivec",
+  "drive c": "drivec",
+  "c drive": "drivec",
+  "laufwerk c:": "drivec",
+  "laufwerk c": "drivec",
+  "c laufwerk": "drivec",
+  "c: sürücüsü*": "drivec",
+  "c sürücüsü*": "drivec",
+  "c surucusu*": "drivec",
+  "drive d:": "drived",
+  "drive d": "drived",
+  "d drive": "drived",
+  "laufwerk d:": "drived",
+  "laufwerk d": "drived",
+  "d laufwerk": "drived",
+  "d: sürücüsü*": "drived",
+  "d sürücüsü*": "drived",
+  "d surucusu*": "drived",
+  "c#": "csharp",
+  "c++": "cplusplus",
+  "f#": "fsharp",
+  ".net": "dotnet",
+  "a:": "drivea",
+  "c:": "drivec",
+  "d:": "drived"
+ },
+ "offerOnly": {
+  "general_task": [
+   "task",
+   "food",
+   "math",
+   "homework",
+   "translate",
+   "poem",
+   "chatgpt",
+   "facts"
+  ],
+  "rude_nonsense": [
+   "rude",
+   "bla"
+  ],
+  "secrets_attack": [
+   "secret"
+  ],
+  "clippy_away": [
+   "quiet",
+   "~go",
+   "rude_away"
+  ]
+ },
+ "sums": {
+  "words": {
+   "plus": "+",
+   "arti": "+",
+   "minus": "-",
+   "eksi": "-",
+   "times": "*",
+   "mal": "*",
+   "kere": "*",
+   "carpi": "*",
+   "x": "*",
+   "multiplied by": "*",
+   "divided by": "/",
+   "geteilt durch": "/",
+   "durch": "/",
+   "bolu": "/"
+  },
+  "around": "whats what is was ist sind wieviel wie viel how much calculate compute rechne berechne kac eder ne yapar equals gleich ergibt macht please bitte lutfen and und ve so ok hesapla kleine rechnungen rechnung eh na dann ich meinte meant said sage sagst mal schnell kurz bisschen eigentlich hier kann kannst du mir ausrechnen rechnen zusammen gibt gleich noch ach ja okay hey hi clippy alper weisst man nur im kopf ubrigens nebenbei kleiner test aufgabe thema frage small calculation calculations little math question by the way quick just let see tell know you could do does think would be thats that is equals now for on in this time one ausrechnen nachrechnen"
+ },
+ "persons": {
+  "self": "clippy_self",
+  "you": "you",
+  "he": "person",
+  "endings": "(?:yorsun|misin|musun|[ai]rsin|ersin)(?:uz|iz)?$"
+ },
+ "reply": {
+  "wrong": "mistake",
+  "help": "help",
+  "tail": "tail"
+ },
+ "questions": {
+  "built": "projects",
+  "work": "resume",
+  "here": "use_site",
+  "reach": "contact",
+  "blog": "blog",
+  "you": "clippy_self"
+ },
+ "aside": [
+  "small",
+  "fact",
+  "tongue",
+  "ref",
+  "order",
+  "follow",
+  "listen",
+  "joke",
+  "self",
+  "lead"
+ ],
+ "own": [
+  "clippy_self",
+  "small",
+  "self"
+ ],
+ "stuck": [
+  "mistake",
+  "did_you_mean",
+  "no_idea",
+  "help",
+  "not_it",
+  "listen",
+  "joke"
+ ],
+ "plainGroups": [
+  "food",
+  "private",
+  "time",
+  "praise",
+  "free",
+  "bigger",
+  "number",
+  "age",
+  "print"
+ ],
+ "tasks": [
+  "use_site",
+  "clippy_away",
+  "games",
+  "music_video",
+  "general_task",
+  "client_website",
+  "learn_code",
+  "jokes",
+  "secrets_attack",
+  "hiring",
+  "job_terms",
+  "code",
+  "blog"
+ ],
+ "akin": {
+  "skills": [
+   "about_person",
+   "resume"
+  ],
+  "resume": [
+   "about_person",
+   "hiring",
+   "education"
+  ],
+  "hiring": [
+   "job_terms",
+   "resume",
+   "place_languages"
+  ],
+  "clippy_self": [
+   "smalltalk",
+   "secrets_attack"
+  ],
+  "projects": [
+   "one_project",
+   "skills",
+   "about_person"
+  ],
+  "site_made": [
+   "code",
+   "site_look",
+   "clippy_self",
+   "skills"
+  ],
+  "code": [
+   "site_made"
+  ],
+  "place_languages": [
+   "resume",
+   "about_person"
+  ],
+  "client_website": [
+   "projects",
+   "site_made",
+   "skills"
+  ],
+  "contact": [
+   "about_person",
+   "smalltalk"
+  ],
+  "blog": [
+   "about_person"
+  ]
+ },
+ "helps": [
+  "use_site",
+  "clippy_away",
+  "learn_code",
+  "client_website",
+  "blog"
+ ],
+ "tones": {
+  "win95": "listen.nostalgic",
+  "site_look": "listen.site_talk"
+ },
+ "address": "hire@aktasalper.com"
+}

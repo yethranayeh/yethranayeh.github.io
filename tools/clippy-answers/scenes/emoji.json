@@ -1,0 +1,70 @@
+{
+ "part": 2,
+ "when": {
+  "form": [
+   "emoji_heart",
+   "emoji_thumbs",
+   "emoji_sad",
+   "emoji_angry",
+   "emoji_clip",
+   "emoji_other"
+  ]
+ },
+ "rank": 8,
+ "topic": "smalltalk",
+ "forks": {
+  "heart": {
+   "if": {
+    "form": "emoji_heart"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "me",
+    "wire"
+   ]
+  },
+  "thumbs": {
+   "if": {
+    "form": "emoji_thumbs"
+   },
+   "gesture": "Congratulate",
+   "say": [
+    "back"
+   ]
+  },
+  "sad": {
+   "if": {
+    "form": "emoji_sad"
+   },
+   "gesture": "LookDown",
+   "say": [
+    "there"
+   ]
+  },
+  "angry": {
+   "if": {
+    "form": "emoji_angry"
+   },
+   "gesture": "IdleSideToSide",
+   "say": [
+    "what"
+   ]
+  },
+  "clip": {
+   "if": {
+    "form": "emoji_clip"
+   },
+   "gesture": "GetAttention",
+   "say": [
+    "photo"
+   ]
+  },
+  "other": {
+   "gesture": "IdleHeadScratch",
+   "say": [
+    "small",
+    "read"
+   ]
+  }
+ }
+}

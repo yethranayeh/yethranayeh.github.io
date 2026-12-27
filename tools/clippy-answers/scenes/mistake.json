@@ -1,0 +1,50 @@
+{
+ "part": 2,
+ "when": {},
+ "topic": "smalltalk",
+ "forks": {
+  "wrong": {
+   "gesture": "LookDown",
+   "tail": "words",
+   "say": [
+    "sorry",
+    "mine",
+    "missed",
+    "oops",
+    "bent2"
+   ]
+  },
+  "understand": {
+   "gesture": "Thinking",
+   "tail": "words",
+   "say": [
+    "words",
+    "right"
+   ]
+  },
+  "reread": {
+   "gesture": "CheckingSomething",
+   "tail": "words",
+   "say": [
+    "again",
+    "word"
+   ]
+  },
+  "angry": {
+   "gesture": "LookDown",
+   "tail": "words",
+   "say": [
+    "fair",
+    "help"
+   ]
+  },
+  "marks": {
+   "gesture": "LookDown",
+   "tail": "words",
+   "say": [
+    "unclear",
+    "fit"
+   ]
+  }
+ }
+}

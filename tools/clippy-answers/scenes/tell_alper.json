@@ -1,0 +1,23 @@
+{
+ "part": 2,
+ "when": {
+  "groups": [
+   "tell_him"
+  ]
+ },
+ "rank": 3,
+ "topic": "about_person",
+ "forks": {
+  "all": {
+   "gesture": "SendMail",
+   "action": {
+    "do": "email",
+    "how": "button"
+   },
+   "say": [
+    "far",
+    "self"
+   ]
+  }
+ }
+}

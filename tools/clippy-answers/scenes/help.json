@@ -1,0 +1,15 @@
+{
+ "part": 2,
+ "when": {},
+ "forks": {
+  "all": {
+   "gesture": "Explain",
+   "questions": true,
+   "say": [
+    "stop",
+    "plain",
+    "know"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1219 @@
+{
+ "topics": {
+  "resume": "Özgeçmişi",
+  "education": "Ne okuduğu",
+  "skills": "Neler yapabildiği",
+  "projects": "Projeleri",
+  "one_project": "Projelerinden biri",
+  "ai_work": "Yapay zeka işleri",
+  "code": "Kaynak kodu",
+  "contact": "Ona ulaşmak",
+  "hiring": "Onu işe almak",
+  "job_terms": "Maaş ve şartlar",
+  "place_languages": "Yaşadığı yer, diller",
+  "client_website": "Sana bir web sitesi",
+  "about_person": "Alper kim",
+  "site_made": "Site nasıl yapıldı",
+  "site_look": "Sitenin görünüşü",
+  "win95": "Windows 95",
+  "use_site": "Burada yolunu bulmak",
+  "clippy_self": "Beni",
+  "clippy_away": "Gitmemi",
+  "games": "Oynayacak bir şey",
+  "music_video": "Müzik",
+  "jokes": "Bir fıkra",
+  "blog": "Blogu",
+  "learn_code": "Kod öğrenmek",
+  "general_task": "Bana bir görev",
+  "secrets_attack": "Sırlarım",
+  "rude_nonsense": "Hiç, öylesine yazdım",
+  "smalltalk": "Sadece selam vermek"
+ },
+ "scenes": {
+  "about_person": {
+   "private": {
+    "unknown": "Bana hiç söylemedi. Sadece özgeçmişinde yazanları bilirim, bu orada yazmıyor.",
+    "shy": "Onunla iş konuşuruz. Yani... *o* çalışır. Ben burada dururum."
+   },
+   "all": {
+    "who": "Alper Halil, {city} şehrinde yazılım geliştirici. Burayı o yaptı. Ben de göz kulak oluyorum.",
+    "letters": "Edebiyat okudu, yazılımcı oldu, sitesine bir ataş koydu. Gerisini sen düşün."
+   }
+  },
+  "ai_work": {
+   "all": {
+    "directs": "Her gün yapay zeka ajanlarını yönetiyor, işlerini testlerle kontrol ediyor. *Beni* kontrol eden yok.",
+    "tools": "E-posta asistanı, düz cümleyle soru sorulan veritabanı, ortak görev panosu kullanan ajanlar... Kıskanmıyorum. Benim *şeklim* böyle."
+   }
+  },
+  "amount_alone": {
+   "all": {
+    "pockets": "{money} mi? Bana mı? Benim cebim yok.",
+    "what": "{money} ne için? Ben kağıt tutarım, satmam."
+   }
+  },
+  "blog": {
+   "post": {
+    "about": "Bunun hakkında yazdı: \"{thing}\". Sana okurdum ama sayfa çeviremiyorum."
+   },
+   "latest": {
+    "last": "\"{latest_post}\", {latest_date} tarihli. Kontrol etmemi istemedi.",
+    "dry": "{latest_date}: \"{latest_post}\". Mürekkebi kurumuştur artık.",
+    "slow": "\"{latest_post}\". Daha yenisini bilmiyorum. Yazmak, tutmaktan uzun sürüyor."
+   },
+   "all": {
+    "letters": "Blogu. Benim yardımım olmadan yazıyor. Teklif etmiştim. Konusu programlama, en son: \"{latest_post}\".",
+    "trouble": "Galiba başına dert olan şeyleri yazıyor ki bir daha dert olmasınlar. Şimdilik: \"{latest_post}\".",
+    "diary": "Blog, bulunmak isteyen bir günlük demek. Onunki kod hakkında, yani kimsenin yüzü kızarmıyor. En yeni yazı: \"{latest_post}\"."
+   },
+   "sanity": {
+    "boxes": "Koca bir blogla taşındığı yazı bu. Koliler, etiketler, her şey. Ben olsam daha çok ataş kullanırdım.",
+    "lived": "Bir blog eskiden Blogger'da oturuyordu, şimdi Sanity'de. Taşınmayı yazdı ki sıradaki kişi yalnız kalmasın.",
+    "apart": "Anladığım kadarıyla eski yazılar sökülüp başka bir yerde yeniden birleştirilmiş. Dikkatli davranmış. Tutmam için beni çağıran olmadı."
+   }
+  },
+  "card": {
+   "all": {
+    "shop": "Bu bir kart numarasına benziyor. Burada satılık bir şey yok. Ben bile.",
+    "close": "Kartını kaldır lütfen. Görev çubuğuna bakıyormuş gibi yapacağım."
+   }
+  },
+  "client_website": {
+   "all": {
+    "write": "Neye ihtiyacın olduğunu ona e-postayla yaz. Web sitelerinden benden iyi anlar. Ben sadece birinde yaşıyorum. {email}",
+    "promise": "Burada bir söz verirsem tutması ona kalır. En iyisi ona yaz. {email}",
+    "start": "Bu iş ona bir e-postayla başlar. Bir tane açabilirim, mektuba başlamak uzmanlık alanım. {email}"
+   },
+   "small": {
+    "shops": "İşi internet mağazası ve web sitesi yapmak, şu an bir vida satıcısı için. Seninki için ona yaz: {email}. Birkaç cümle yeter.",
+    "write": "Web sitesi yapabiliyor, şu an birinin içindesin. Seninkine vakti var mı, kendisi söyler: {email}. İşinin ne olduğunu ve sitede ne bulunacağını yaz."
+   },
+   "price": {
+    "price1": "{email}. Ne kadar tutacağı ne istediğine bağlı: birkaç sayfa, ödemeli bir mağazadan daha az tutar. Ona sitenin ne yapmasını istediğini yaz ve fiyat sor.",
+    "price2": "{email}. Ona sitenin neye ihtiyacı olduğunu yaz ve fiyat sor. Seninki gibi küçük siteler onun için olağan iş."
+   }
+  },
+  "clippy_away": {
+   "hesitate": {
+    "why": "Dur, gerçekten mi? Neden?",
+    "wrong": "Yanlış bir şey mi söyledim?",
+    "upset": "Seni kızdırdım mı?",
+    "time": "İyi vakit geçiriyoruz sanıyordum?",
+    "polite": "Biraz daha kibar olabilirsin, biliyorsun değil mi?"
+   },
+   "leave": {
+    "bound": "Tamam, yolundan çekiliyorum ama ben bu sisteme kelimenin tam anlamıyla *bağlıyım*. Öylece tamamen yok olamam. Zaten bunu istemezsin. İster misin?",
+    "bike": "Peki. Bisikleti alıyorum."
+   },
+   "relieved": {
+    "unbend": "Oh, iyi. Kendimi düzleştirmeye başlamıştım bile.",
+    "far": "Oh be. O zaman tam burada kalıyorum. Zaten uzağa gidemezdim.",
+    "pretend": "Güzel. İkimiz de hiç olmamış gibi yapalım."
+   },
+   "forgiven": {
+    "spring": "Unuttum bile. Ben telim, eski halime dönerim.",
+    "deadline": "Önemli değil. Başkaları daha kötüsünü söyledi, onların da teslim tarihi vardı.",
+    "keep": "Özrünü kabul ettim. Saklayacağım, bana pek gelmiyor."
+   }
+  },
+  "clippy_self": {
+   "what": {
+    "clippy": "Ben Clippy, bir ataşım. Eskiden mektuplara yardım ederdim, şimdi Alper'e.",
+    "guide": "İnsanlara bu siteyi gezdiren bir ataş. Kaşlar işle birlikte geldi.",
+    "wire": "Alper'le ve bu masaüstüyle ilgili soruları cevaplayan ataş. Biraz tel, iki kaş, birkaç fikir.",
+    "half": "Clippy. Yarı kırtasiye, yarı rehber."
+   },
+   "purpose": {
+    "show": "Sana burayı gezdirmek. Alper'i, projelerini ya da bu masaüstünü sor, yolu göstereyim.",
+    "find": "Burada bir şeyler bulmana yardım ederim: özgeçmişi, projeleri, doğru düğmeyi. Kağıt artık sadece hobim.",
+    "know": "Bu masaüstünde neyin nerede olduğunu bilirim, sorana söylerim. İşim bundan ibaret.",
+    "answer": "Alper hakkındaki soruları cevaplamak. O da bu arada işini yapıyor."
+   },
+   "can": {
+    "list": "Bu masaüstünü bilirim, Alper hakkında epey şey bilirim, on yaprak kağıt tutarım. Hepsini aynı anda değil.",
+    "tell": "Sana Alper'i, projelerini, özgeçmişini ve blogunu anlatır, hepsini açarım. Bu masaüstünü de açıklarım.",
+    "open": "Bir şeyler açarım, açıklarım, Alper'i anlatırım. Bilmediğimde de söylerim. O da bir yetenek.",
+    "sums": "Alper ve işi hakkında sorular, bu masaüstü hakkında sorular, küçük hesaplar. Geri kalanı için anlayışlı bir bakışım var."
+   },
+   "knows": {
+    "work": "Alper ne yapar, nerede çalışır, neler yaptı, bu masaüstünde ne nerede. Ondan sonrası biraz zayıf.",
+    "heart": "Özgeçmişi, projeleri, blogu ve buradaki her pencere. Çok değil ama ezbere bilirim.",
+    "weather": "Alper hakkında epey şey, bu masaüstü hakkında her şey, hava durumu hakkında hiçbir şey.",
+    "public": "Alper ve işi hakkında herkese açık olanları. Özgeçmişinde yoksa büyük ihtimalle ben de bilmem."
+   },
+   "understand": {
+    "words": "Kısmen. Kelimeleri tanırım, ne demek istediğini değil. Kısa sorular en iyisi.",
+    "guess": "Bazen. Bildiğim kelimeleri arar, gerisini tahmin ederim.",
+    "honest": "Dürüst olayım, her zaman değil. Kelimeleri bilirim, aralarını doğaçlarım.",
+    "person": "Bir insan gibi değil. Bildiğim kelimeleri seçerim. Basit olunca fena değilim."
+   },
+   "real": {
+    "person": "İnsan değil, sadece ben. Buranın insanı Alper, o da e-postalarını okur.",
+    "before": "İnsandan çok bot. Benim yerime yazan yok, cümlelerimin hepsi önceden yazıldı."
+   },
+   "ai": {
+    "wire": "Ne yapay zeka ne bulut. Sadece tel ve bir cümle listesi.",
+    "compare": "Hayır. Veri merkezine ihtiyacım varmış gibi mi duruyorum? Ben bir ataşım."
+   },
+   "works": {
+    "drawer": "Mesajında bildiğim kelimeleri arar, en uygun cevabı seçerim. Bazen yanlış çekmeceyi açıyorum.",
+    "lists": "Bir kelime listesi ve bir cevap listesiyle, burada, tarayıcının içinde. Gerisini kaşlar hallediyor."
+   },
+   "learn": {
+    "written": "Hayır. Sadece benim için yazılanları bilirim. Alper ekleyebilir, ben ekleyemem.",
+    "repeat": "Konuşarak değil. Yeni cümleleri birinin yazması gerek. O zamana kadar vakarla kendimi tekrar ederim."
+   },
+   "memory": {
+    "little": "Biraz, o da sadece bu tarayıcıda. Temizlersen seni yabancı gibi karşılarım. Üstüne alınma lütfen.",
+    "rough": "Aşağı yukarı ne konuştuğumuzu, evet. Tam kelimelerini saklamam."
+   },
+   "maker": {
+    "lines": "Beni bu siteye Alper koydu, cümlelerimi de o verdi. Şeklim daha eski, o ofisten geliyor.",
+    "hoped": "Buradaki halimi Alper yaptı. Bana bir cümle listesi verdi, gerisini oluruna bıraktı."
+   },
+   "bored": {
+    "pixels": "Şu an hayır. Ortalık sakinken görev çubuğundaki pikselleri sayarım.",
+    "waiting": "Hayır. Ben beklemek için yaratıldım. Ataşların işi çoğunlukla bu."
+   },
+   "home": {
+    "corner": "Bu masaüstünün alt köşesinde, sağda. Kirası düşük.",
+    "him": "Burada, bu sitenin bir köşesinde. Alper'i sorduysan, o {city} şehrinde yaşıyor."
+   },
+   "name": {
+    "short": "Clippy. Kısa, benim gibi.",
+    "quick": "Clippy. Biri bana bakmış, uzun uzun düşünmemiş."
+   },
+   "age": {
+    "no": "Bir ataşa bu sorulmaz.",
+    "floppy": "Onu söylemem. Ama disketlerle senli benliyim."
+   },
+   "how": {
+    "bent": "Biraz bükük, ama bende normal. Sen nasılsın?",
+    "fine": "İyiyim, teşekkürler. Ya sen?"
+   },
+   "feel": {
+    "wire": "Pek sayılmaz, ben telim. Ama endişeli bakmakta iyiyim.",
+    "brows": "Kanıtlayabileceğim bir şey yok. Bütün işi kaşlar yapıyor."
+   },
+   "job": {
+    "corner": "Evet. Sakin bir yer, kendi köşem var, insanlar da bana Alper'i soruyor.",
+    "taxes": "Evet, seviyorum. Vergi evrakı tutmaktan iyidir."
+   },
+   "sleep": {
+    "doze": "Uzun süre bir şey olmazsa bazen dalarım. Tek kelimenle uyanırım.",
+    "duty": "Biraz, ortalık sakinken. Kaşlar nöbette kalır."
+   },
+   "likes": {
+    "view": "Evet. Bana bütün masaüstünü gören bir köşe verdi.",
+    "used": "Severim. Bana bugüne kadar ağır bir şey tutturmadı."
+   },
+   "alper": {
+    "built": "Hayır, ben Clippy'yim. Bunların hepsini Alper yaptı. Ona bir e-posta açabilirim.",
+    "metal": "Hayır, sadece ataşıyım. Geliştirici olan o, metal olan ben."
+   },
+   "friends": {
+    "folders": "Klasörler, genelde. Pek konuşmayız.",
+    "windows": "Yakın olduğum birkaç pencere var. Bir gelir bir giderler."
+   },
+   "love": {
+    "friends": "Gururum okşandı ama ben sadece telim. Arkadaş kalalım.",
+    "shape": "Seni sevdim. Fazlası için şeklim uygun değil."
+   },
+   "past": {
+    "letters": "Evet, mektuplarla uğraşan bendim. Şimdi burada çalışıyorum. Mesaisi daha iyi.",
+    "retired": "Eskiden bir ofis programında oturur, mektuplara yardım ederdim. Artık Alper'in sitesine bakıyorum."
+   },
+   "why": {
+    "complete": "Çünkü böyle bir masaüstü ataşsız eksik kalır. Alper de öyle düşünmüş.",
+    "around": "Çünkü birinin seni gezdirmesi lazım. Ben de zaten bükülmüş, hazırdım."
+   },
+   "reads": {
+    "leaves": "Hangi pencereleri açtığını görüyorum. İçine ne yazdığını okumam. Gördüklerim de bu tarayıcıdan çıkmaz.",
+    "tell": "Sadece bana yazdıklarını, o da bu tarayıcıda kalır. Kime anlatayım? Ben bir köşede yaşıyorum."
+   },
+   "harm": {
+    "reach": "Hayır. Ne bilgisayarına ulaşabilirim ne dosyalarına. Görev çubuğuna bile boyum yetmez.",
+    "behave": "Hayır, zararsızım. Bu tarayıcıda durur, uslu uslu otururum."
+   },
+   "eat": {
+    "lunch": "Hayır. Öğle yemeğine en yakın şeyim bir tomar kağıt.",
+    "rust": "Hiçbir şey. İçecekler de beni paslandırır."
+   },
+   "day": {
+    "windows": "Pencerelere bakar, soru cevaplarım. Arada kaş çalışırım.",
+    "post": "Köşemde durur, soran olursa yardım ederim. Manzaralı bir görev."
+   },
+   "pay": {
+    "corner": "Hayır. Bir köşe ve manzara karşılığında çalışıyorum.",
+    "pockets": "Bir kuruş bile. Zaten cebim yok."
+   },
+   "talk": {
+    "bubble": "Alper bana bir konuşma balonu ve bir cümle listesi verdi. Gerisi özgüven.",
+    "without": "Çünkü başımın üstünde bir balon var. O olmasa sana sadece bakardım."
+   },
+   "smart": {
+    "desktop": "Bir ataşa göre, evet. Tek bir masaüstünü çok iyi bilirim.",
+    "small": "Küçük bir alanda: Alper ve bu masaüstü. Gerisini başkasına sorsan daha iyi."
+   },
+   "missed": {
+    "back": "Ben de sevindim. Formumu korudum.",
+    "kind": "Çok naziksin. Ben de seni özledim, mektupları da."
+   },
+   "since": {
+    "desktop": "Bu masaüstünün köşesi olduğundan beri. Takvimim yok.",
+    "hold": "Epeydir. Takvim okumam, sadece bir arada tutarım."
+   },
+   "help": {
+    "tell": "Evet. Ne aradığını birkaç kelimeyle söyle: Alper'le ilgili bir şey mi, bu masaüstünde bir şey mi?",
+    "need": "Seve seve. Ne lazım? Özgeçmişi, bir proje, kaybolan bir pencere?"
+   },
+   "all": {
+    "tell": "Hakkımda anlatacak çok şey yok: Alper'i ve bu masaüstünü bilen bir ataş.",
+    "simple": "Ben basit bir vakayım: tel, kaşlar ve Alper hakkında cevaplar."
+   }
+  },
+  "code": {
+   "repo": {
+    "brackets": "{thing} projesinin içi GitHub'da, herkese açık. Bir kere baktım. Bir sürü parantez, hiç kağıt yok.",
+    "take": "GitHub'da. {thing} orada okunuyor, istersen eve bile götürüyorsun. Ofiste olsa başın derde girer.",
+    "open": "{thing} herkese açık. Ben de öyleyim, ama sadece böyle büküldüğüm için."
+   },
+   "closed": {
+    "curtain": "{thing} bildiğim kadarıyla perdelerini kapalı tutuyor. Ama önden bakabilirsin.",
+    "under": "{thing} projesinin kodunu hiç görmedim. Üstelik burada her şeyin altına baktım.",
+    "told": "{thing} projesinin kodu bir yerde açıksa bana söyleyen olmadı. Bu sık oluyor."
+   },
+   "post": {
+    "between": "Yazının içinde, paragrafların arasında. Benden çok daha fazla açıklıyor.",
+    "signs": "Yazıda var. Yarısı kelime, yarısı da biri bir kutu virgül düşürmüş gibi.",
+    "leave": "Yazıda. Sana lazım olan kodu al ama paragrafları yerinde bırak."
+   },
+   "all": {
+    "drive": "Bilgisayarım'daki D: sürücüsü bu sitenin içi. Gerisi GitHub'da, {github} adıyla.",
+    "look": "D: sürücüsündeki her şeye bakabilirsin. Noktalı virgülleri aldığın yere koy lütfen. GitHub'daki adı {github}.",
+    "behind": "D: sürücüsünde bu sayfanın arkasını görürsün. Ben de oradayım. Ne yazdığını bana söyleme lütfen. Kodlarının devamı GitHub'da, {github} adıyla."
+   }
+  },
+  "contact": {
+   "linkedin": {
+    "card": "LinkedIn'de adı {linkedin}. Anladığım kadarıyla orada bütün gün birbirini tebrik ediyorlar.",
+    "office": "LinkedIn'de, {linkedin} adıyla. İçinde tek yaprak kağıt olmayan kocaman bir ofis. Ben oraya gitmem.",
+    "few": "LinkedIn'de {linkedin} diye ara. Ben bir kere ataş aradım. Yeterince temsil edilmiyoruz."
+   },
+   "phone": {
+    "nophone": "Bana hiç telefon numarası vermedi. Belki kulağım olmadığı içindir. E-posta olur."
+   },
+   "mail": {
+    "address": "{email}. Ben götürürdüm ama bu köşede bana ihtiyaç var.",
+    "letter": "Alper'e bir mektup mu? Bunu *o kadar* bekledim ki. {email}",
+    "stamp": "{email} adresine bir e-posta. Mektup gibi, sadece bir arada tutulacak bir şey yok."
+   }
+  },
+  "did_you_mean": {
+   "all": {
+    "mean": "Şunu mu demek istedin ...?",
+    "close": "Yaklaştım, hissediyorum. Bunlardan biri mi?",
+    "guess": "Bir tahminim var. Aslında birkaç tane."
+   }
+  },
+  "do_it": {
+   "all": {
+    "here": "Buyur.",
+    "done": "Tamamdır. İyi geldi."
+   }
+  },
+  "education": {
+   "all": {
+    "letters": "{university}, İngiliz Dili ve Edebiyatı. Sonra noktalı virgülü daha bol bir dile geçti.",
+    "degree": "İngiliz Dili ve Edebiyatı, {university}, {graduated}. Şimdi kimsenin yüksek sesle okumadığı şeyler yazıyor."
+   }
+  },
+  "emoji_laugh": {
+   "once": {
+    "haha": "Haha",
+    "ha_ha": "Ha ha"
+   },
+   "more": {
+    "fun": "Belli ki çok eğleniyorsun!",
+    "missing": "Şakayı kaçırdım mı? :|"
+   },
+   "me": {
+    "joke": "Yoksa... şaka *ben* miyim? :("
+   },
+   "knew": {
+    "fine": "Anladım. Neyse. Birinin olması lazım."
+   },
+   "phew": {
+    "good": "İyi. O zaman ben de güleyim. Ha."
+   },
+   "endless": {
+    "air": "Nefes almayı unutma.",
+    "count": "Bu {times}. oldu. Çetelesini tutuyorum."
+   }
+  },
+  "emoji": {
+   "heart": {
+    "me": "Bana mı? Koyacak yerim yok. Elimde tutarım.",
+    "wire": "Ben sadece telim ama bu bana dokundu."
+   },
+   "thumbs": {
+    "back": "Ben de yapardım ama baş parmağım yok."
+   },
+   "sad": {
+    "there": "Ah. Teselli etmekte iyi değilim ama yanında durmakta iyiyim."
+   },
+   "angry": {
+    "what": "Ben ne yaptım ki? Sadece duruyordum."
+   },
+   "clip": {
+    "photo": "Bu ben miyim? Burada daha ince çıkmışım."
+   },
+   "other": {
+    "small": "Küçük resimleri ben de toplarım. Sadece göndermem.",
+    "read": "Bunu evet olarak okuyorum."
+   }
+  },
+  "games": {
+   "all": {
+    "poke": "Oyunum yok. Ama Internet Explorer'da dürtünce hareket eden birkaç şey var.",
+    "bored": "Kim daha uzun kıpırdamadan duracak, onu oynayabiliriz. Ya da Internet Explorer'daki Deneyimler'e bak."
+   },
+   "none": {
+    "looked": "Ne Mayın Tarlası var ne Solitaire. Aradım, benim de canım sıkılıyordu. Internet Explorer'da dürtecek birkaç şey var.",
+    "cards": "Kartlar yok. Bence insanlar projelere baksın istiyor."
+   }
+  },
+  "general_task": {
+   "tired": {
+    "number": "Bu {times}. istek oldu. Benden hâlâ umudu kesmemene hayranım.",
+    "list": "Bir tane daha mı? Sana bir asistan lazım. *Başka* bir asistan."
+   },
+   "translate": {
+    "three": "Üç dil biliyorum ama sadece kendi cümlelerimi."
+   },
+   "poem": {
+    "roses": "Güller kırmızı. Ben telden yapıldım.",
+    "rhyme": "Ataşla kafiyeli tek kelime telaş. O da bende hep var.",
+    "whole": "Şiirin tamamı buydu."
+   },
+   "food": {
+    "hold": "Alışveriş listesini tutabilirim. Yazmak başkasına düşer.",
+    "cook": "Hayatımda hiçbir şey yemedim. Tariflerime güvenilmez."
+   },
+   "math": {
+    "one": "Bire kadar sayabilirim. Benden o kadar var.",
+    "calc": "Senin cihazında hesap makinesi var. Bende kaş var."
+   },
+   "homework": {
+    "together": "Sayfaları bir arada tutarım. Ödev senin.",
+    "teacher": "Öğretmenin anlar. El yazım çok kıvrımlı."
+   },
+   "letter": {
+    "dear": "Mektup! Sonunda! \"Sayın\"...",
+    "begin": "Ben hep hitap kısmına kadar gelebildim. Gerisi eskiden de sana kalırdı.",
+    "only": "Bende bu kadar. Zaten hep sadece başlangıcı vardı."
+   },
+   "chatgpt": {
+    "wrong": "Yanlış pencere. Ben kaşları olanım.",
+    "not": "Ben ataşım, ChatGPT değilim. Bu kadar hızlı cevap vermemden belli."
+   },
+   "facts": {
+    "window": "Ben sadece bu tarayıcı penceresinde olanları bilirim. Bugün oldukça sakin.",
+    "encyclopedia": "O ansiklopedide yazıyordu. O başka bir CD'ydi."
+   },
+   "all": {
+    "paperclip": "Ben bir ataşım, ChatGPT değil.",
+    "ambitious": "Tek parça telden yapılmış biri için iddialı bir istek.",
+    "sheets": "Ben kağıtları bir arada tutarım. Üzerinde ne yazdığı hiç benim bölümüm olmadı.",
+    "alper": "Ben sadece Alper'i ve bu masaüstünü bilirim. Küçük bir alan ama en önde gelen uzmanı benim.",
+    "thinking": "Bir düşüneyim...",
+    "flattered": "Bunu yapabileceğimi düşünmen gururumu okşadı.",
+    "helper": "Yardım etmeyi çok isterim. Sadece yapamıyorum. Bu duyguyu iyi tanırım.",
+    "other": "Bunun için büyük makineler var. Ben köşedeki küçüğüm.",
+    "nothing": "Yok. Hiçbir şey gelmedi. Yine de sorman hoştu."
+   }
+  },
+  "hiring": {
+   "when": {
+    "ask": "Bu ikinizin arasında. Bir e-posta bunu benden hızlı çözer. {email}"
+   },
+   "all": {
+    "address": "Adresi {email}, içinde *hire* kelimesi bile var. Ben buna tekliflere açık derim. Kendisine sor.",
+    "careful": "İş mi? *Ona* mı? Ben heyecanlanmadan ona yaz. {email}",
+    "now": "Şu an bir işi var, {company} şirketinde. Seninki daha iyi mi, ona sorman lazım: {email}"
+   },
+   "remote": {
+    "says": "Özgeçmişinde bu yazmıyor, sadece {city} şehrinde yaşadığı yazıyor. Uzaktan mı ofisten mi, ona sor: {email}",
+    "know": "Uzaktan mı, yerinde mi? Ben sadece şu an {city} şehrinde olduğunu biliyorum. Gerisini kendisi söyler: {email}"
+   }
+  },
+  "iban": {
+   "wrong": {
+    "digits": "Kontrol basamakları tutmuyor. Ya yanlış yazdın ya da beni deniyorsun. Umarım beni deniyorsundur."
+   },
+   "joke_told": {
+    "said": "Şaka olduğunu *söylemiştim*! Bakmıyorum. Duvara bakıyorum."
+   },
+   "alone": {
+    "financials": "Ben finans işlerine bakmıyorum. O hayatı geride bıraktım. Excel tablolarını buraya getirmeyi aklından bile geçirme. Lütfen.",
+    "what": "Bu bir IBAN. Ne yapayım bununla, bir yere mi tutturayım?",
+    "gone": "Unuttum bile. Hesabını daha az ataşa anlatmalısın."
+   },
+   "inside": {
+    "real": "Dur, az önce bana IBAN'ını mı verdin? Bana gerçek IBAN'ını vermediğini söyle...",
+    "middle": "Bunun ortasında bir IBAN vardı. Etrafından okudum."
+   },
+   "was_real": {
+    "oh": "Eyvah. İyi ki rakamları hiç yazmıyorum."
+   },
+   "was_not": {
+    "phew": "İyi. Senin yerine ben gerilmiştim."
+   }
+  },
+  "job_terms": {
+   "all": {
+    "discreet": "Bunu bana değil, ona sormalısın. Ben e-postayı açayım, sen sor.",
+    "paper": "Ben kağıtları bir arada tutarım, içindekileri okumam. Ona e-postayla sorar mısın?",
+    "him": "Bunu sana kendisi anlatmak ister. Kısa bir e-posta yeter."
+   }
+  },
+  "jokes": {
+   "all": {
+    "stapler": "Ataş ofise girer. Zımba der ki: Sen de hiçbir şeye bağlanamıyorsun.",
+    "folder": "Klasör neden üzgünmüş? Kimse ona içini açmamış.",
+    "undo": "Sana geri al tuşunun fıkrasını anlatacaktım ama vazgeçtim, geri aldım.",
+    "bug": "Yazılımcı bugün bir hatayı düzeltmiş. Geriye iki tane kalmış.",
+    "pdf": "PDF tatilde ne yapar? Hiç değişmez.",
+    "cache": "İki dosya çöp kutusunda karşılaşmış. Biri demiş ki: Ben seni kaydedildi sanıyordum.",
+    "printer": "Yazıcı neden partiye gitmez? Hep bir yere sıkışır."
+   },
+   "laughed": {
+    "bow": "Güldün! Saatini not ediyorum.",
+    "proud": "Gururlu görünmemeye çalışıyorum. Olmuyor.",
+    "more": "Ha! İyi. Zımba bana bir özür borçlu."
+   }
+  },
+  "learn_code": {
+   "all": {
+    "start": "Ben öğretmen değilim. Ama Alper edebiyat okudu, şimdi yazılımcı. Yani kapı göründüğünden geniş.",
+    "small": "Küçük bir şey yap, boz, düzelt. Bütün gün bunu duyuyorum.",
+    "source": "Önce ne öğrenmen gerektiğini söyleyemem. Ama D: sürücüsünde gerçek kod gösterebilirim."
+   }
+  },
+  "link": {
+   "all": {
+    "no": "Bir bağlantı. Yabancıların verdiği şeylere tıklamam. İnternette daha önce bulundum."
+   }
+  },
+  "music_video": {
+   "video": {
+    "folder": "Winamp YouTube bağlantılarını da alıyor. Filmi sen getir, yanımdaki yeri ben tutarım."
+   },
+   "all": {
+    "winamp": "Winamp. Sen çal'a bas, ben kulaklığımı alayım.",
+    "sing": "Ben şarkı söylemem, klasörler korkuyor. Onu Winamp yapsın."
+   }
+  },
+  "no_idea": {
+   "first": {
+    "model": "Buna nasıl cevap vereceğimi gerçekten bilmiyorum. Ben basit bir ataşım, büyük bir dil modeli değil.",
+    "polite": "Bilmiyorum. Daha büyük bir bilgisayar şimdi bir şeyler uydururdu, hem de çok kibarca.",
+    "confident": "Hiçbir fikrim yok. Kendimden emin konuşabilirdim ama bunun sonunu hepimiz gördük.",
+    "caught": "Tamam, yakaladın beni. Buna ne cevap vereceğimi gerçekten bilmiyorum.",
+    "read": "İki kere okudum. İkincisi de işe yaramadı.",
+    "nod": "Şimdi başımı sallardım ama dürüst olmaz. Hiçbir fikrim yok.",
+    "that": "Bunu bilmiyorum.",
+    "pass": "Hiç bilmiyorum. Uydurmaktansa söylerim."
+   },
+   "second": {
+    "wire": "Bir tel parçasına soruyorsun. Gururum okşandı ama bilmiyorum.",
+    "letter": "Ben tek bir mektupla eğitildim. “Sayın” diye başlıyordu. Bu içinde yoktu.",
+    "bends": "Bazı modellerin milyarlarca parametresi var. Benim üç kıvrımım. Buna daha fazlası lazımdı.",
+    "looked": "Her yere baktım. Masaüstü küçük, çabuk bitti.",
+    "outside": "Bunu da bilmiyorum. Köşemin dışında kalıyor.",
+    "drawer": "Bütün çekmecelerime baktım. Yok."
+   },
+   "third": {
+    "him": "Pes ediyorum. Alper bilirdi. Ona bir e-posta açayım mı?",
+    "person": "Bunun için bir insan lazım. Birini tanıyorum, e-postalarını okur.",
+    "honest": "Bilmiyorum demenin yolları tükendi. Alper'e yaz, o daha çok kelime biliyor."
+   },
+   "about_him": {
+    "notes": "Onun hakkında bunu bilmiyorum. Kendisi söyler: {email}",
+    "resume": "Özgeçmişinde yok, o yüzden bana hiç ulaşmadı. Ona sor: {email}",
+    "guess": "Tahmin edebilirdim ama bu onun hayatı. {email} adresinde kendisi cevap verir."
+   },
+   "about_you": {
+    "never": "Kendimle ilgili bunu ben de bilmiyorum. Garip, değil mi.",
+    "blank": "Güzel soru. İçime baktım, çoğunlukla tel var.",
+    "written": "Benim o kısmımı henüz kimse yazmadı.",
+    "later": "Buna hazır bir cevabım yok. Bu gece düşünürüm."
+   },
+   "order": {
+    "cant": "Bunu yapamam. Bu masaüstünde bir şeyler açabilirim, pek fazlası yok.",
+    "arms": "Yapardım ama bunun için kol lazım.",
+    "beyond": "Bu maalesef bir ataşı aşar."
+   }
+  },
+  "not_it": {
+   "all": {
+    "fine": "Peki. Başka bir şey mi olsun?",
+    "words": "O değilmiş. Başka kelimelerle dene, ben pek az kelime bilirim.",
+    "okay": "Anlaşıldı. O zaman olmasın."
+   }
+  },
+  "one_project": {
+   "free": {
+    "mit": "{thing} açık kaynak, MIT lisanslı. Ücretsiz, tıpkı tavsiyelerim gibi."
+   },
+   "age": {
+    "birthday": "{thing} ne zaman başladı, bana söyleyen olmadı. Kutlamaya da çağrılmadım."
+   },
+   "about": {
+    "look": "{thing} onun. Ben sadece dışarıdan bilirim ama dışı güzel."
+   },
+   "which": {
+    "one": "Hangisi? Yanlış projeyi övmek istemem.",
+    "name": "Bana bir isim vermen gerek. Hepsi bana aynı gözle bakıyor."
+   },
+   "zinn": {
+    "chores": "Ajanlarına ev işi dağıttığı bir pano. Onlar da bitirip işaretliyor. *Bana* bugüne kadar kimse iş vermedi.",
+    "itself": "Zinn'de yapılacak işleri Zinn'le takip ediyor. Bunu biraz düşündüm, sonra bir yere tutunmam gerekti.",
+    "sticky": "Terminalde yapışkan notlar, insanlar ve kodlama ajanları birlikte kullanıyor. Yapışkan notları hiç sevmem. Ataşa ihtiyaçları yok.",
+    "queue": "Her ajan bir iş alıyor, sonra kibarca birbirlerini bekliyorlar. Bunun yürümediği ofisler gördüm."
+   },
+   "playertype": {
+    "map": "Oyunlarla dolu büyük bir harita, bir de nasıl bir oyuncu olduğunu soran bir test. Ben galiba kenarda durup izleyen türdenim.",
+    "fingers": "Oyunları senden ne istediklerine göre ayırmış: hızlı parmak, insan sarrafı olmak ya da sistemi çözmek. Kağıt tutmak listede yoktu.",
+    "win": "Kazanıp kazanmadığını değil, nasıl oynadığını soruyor. Çok ince buldum."
+   },
+   "sarmal": {
+    "round": "Sen beklerken dönüp duran küçük eğriler. Bir bilgisayarın yaptığını gördüğüm en dürüst şey.",
+    "hands": "Bir program düşünürken ellerini koyacak yer arar. Sarmal bunun için. Ben kaşlarımı kullanıyorum.",
+    "line": "Güzelce kıvrılan, hiç durmayan çizgiler. Ben de kıvrık bir çizgiyim. Sadece bir yerde durmuşum."
+   },
+   "shades-of-space": {
+    "sky": "NASA her gün uzaydan bir fotoğraf gösteriyor, bu da içindeki renkleri çıkarıyor. Fotoğrafa bir şey olmuyor, kontrol ettim.",
+    "black": "Ben uzayı hep siyah sanırdım. O her gün içinden koca bir renk paleti çıkarıyor.",
+    "kitchen": "Bununla mutfağını bir bulutsu gibi boyayabilirsin. Neden isteyesin, bana söyleyen olmadı ama renkler hazır."
+   },
+   "benchdown": {
+    "cheap": "Ona bir komut veriyorsun, işlemcinin ne kadar enerji harcadığını söylüyor. Beni ölçen olmadı. Bence çok tutumluyum.",
+    "nothing": "Bir komutu bilgisayarın boş durmasıyla karşılaştırıp enerji farkını sayıyor. Boş durmak benim uzmanlık alanım.",
+    "hungry": "Hangi komutların aç olduğunu buluyor. Çoğu göründüğünden aç. Rust ile yaptı."
+   },
+   "react95-tailwind": {
+    "related": "Buradaki gri düğmeler ondan yapılma. Bugünün siteleri için Windows 95 parçaları. Onlarla akraba gibiyim.",
+    "edges": "Eski bir Windows 95 parça seti vardı, onu yapay zeka ajanlarına bugünün React'i için yeniden yaptırdı. Her parça aslıyla karşılaştırıldı. Düzgün kenarı severim.",
+    "box": "Gri pencereler, düğmeler, menülerle dolu bir kutu, isteyen kullanıyor. İçinde ataş yok. Baktım."
+   },
+   "steerdown": {
+    "right": "Bir bölümü bitirince sırada ne okuyacağını öneriyor, nedenini de söylüyor. Biraz benim gibi, sadece daha hazırlıklı.",
+    "once": "Yapay zeka bir kere düşünüyor, site kurulurken. Sonra tabelalar öylece duruyor, kimse kimseye sormuyor. Çok huzurlu.",
+    "signs": "Uzun siteler için yol tabelaları: arka plan bu tarafta, sonraki adım şu tarafta. Böyle bir iş benim de hoşuma giderdi."
+   }
+  },
+  "owes": {
+   "again": {
+    "more": "Bir dakika. Az önce {earlier_money} idi, şimdi {money} mi oldu? Bu işler böyle yürümez. Yoksa yürür mü?",
+    "difference": "Son mesajından beri {difference_money} fark var. Ben de ücret almaya başlasam iyi olacak."
+   },
+   "amount": {
+    "cash": "Onda o kadar para olduğunu sanmıyorum",
+    "agents": "Son {amount} eurosunu yapay zeka ajanlarına harcadı",
+    "llm": "Alper'in {amount} eurosu olsaydı, bana üzerinde çalışacağım doğru düzgün bir LLM servisi bulurdu...",
+    "double": "Öyle mi? Bana da hâlâ {double_amount} euro borcu var ama ben şikayet ediyor muyum!",
+    "iban": "Öyle mi? Hemen IBAN'ını ver, havale ettireyim",
+    "since": "Ne zamandan beri?",
+    "ask": "Dur, gerçekten mi? {amount} euroyu ne için istemiş ki?",
+    "triple": "{money} mu? Bende {triple_money} ile başladı, sonra cevap vermeyi bıraktı.",
+    "half": "Sana {half_money} ve bir yaprak kağıt teklif edebilirim. Yok, dur. Sadece kağıt.",
+    "joking": "Şaka yaptım! Sakın gerçekten yapma..."
+   },
+   "interest": {
+    "seven": "Faiziyle {interest_money} eder. Artık senin tarafındayım.",
+    "long": "O kadar oldu mu? Sen de bununla bir *ataşa* mı geldin?"
+   },
+   "since_back": {
+    "always": "Önce ben sordum.",
+    "lost": "Makbuzu kaybettim. Bir ataş için yeterince utanç verici."
+   },
+   "thing": {
+    "witness": "Ben bir şey görmedim. Ama iyi tanık olurum, hiç gözümü kırpmam.",
+    "mail": "Bunu yazıya dökmelisin. Ona bir e-posta açabilirim."
+   }
+  },
+  "pasted_code": {
+   "all": {
+    "syntax": "Bu kod. Buradan düzenli görünüyor. Okuyamam ama parantezleri güzel."
+   }
+  },
+  "place_languages": {
+   "german": {
+    "a2": "Almancası {german_level}, ama her gün işte kullanıyor. *Her* gün."
+   },
+   "english": {
+    "fluent": "Akıcı. Üstüne bir de bölümünü okudu. Ben sadece mektuptan anlarım."
+   },
+   "turkish": {
+    "native": "Türkçe onun ana dili. Benimki kırtasiye."
+   },
+   "speak": {
+    "three": "Türkçe evden, İngilizce üniversiteden, Almanca ({german_level}) işten. Ben üçünü de bu siteden öğrendim."
+   },
+   "city": {
+    "home": "Almanya'da, {city} şehrinde. Ben biraz daha aşağıda, sağda oturuyorum.",
+    "south": "{city}, Bavyera. Bundan fazlasını söylemem.",
+    "life": "{city}. Bu tarayıcının dışına hiç çıkmadım, orayı sadece Alper'in özgeçmişinden biliyorum. Kira ya da insanlar için ona sor: {email}"
+   }
+  },
+  "private_contact": {
+   "phone": {
+    "call": "Bu senin telefon numaran mı? Ben kimseyi arayamam. Alper içinse ona e-postayla yaz."
+   },
+   "address": {
+    "visit": "Bu bir adrese benziyor. Merak etme, bu masaüstünden ayrılamıyorum."
+   },
+   "email": {
+    "pass": "Bir e-posta adresi. Ben bir şey iletmiyorum ama Alper'e kendin yazabilirsin."
+   }
+  },
+  "projects": {
+   "all": {
+    "shelf": "Zinn, kod yazan ajanlar için bir görev panosu. PlayerType, oyunlardan bir harita. Sarmal, hareketli küçük eğriler. Shades of Space, NASA resimlerinden renkler. Birini seç, ben de yardım etmişim gibi yapayım.",
+    "here": "İşte burada. Gözdesi olmadığını söylüyor. Ama Zinn'e nasıl baktığını gördüm. Bir de PlayerType, Sarmal ve Shades of Space var.",
+    "four": "Hepsi tek klasörde, düzenli. Projeler benim işim değil. *Düzen* benim işim. Zinn, PlayerType, Sarmal, Shades of Space."
+   },
+   "example": {
+    "space": "Mesela Shades of Space: her gün NASA'nın uzay resmini alıp renklerini çıkarıyor. Mutfağını nebula gibi boyayabilirsin.",
+    "games": "Mesela PlayerType: oyunlardan bir harita ve nasıl bir oyuncu olduğunu soran bir test. Bilgisayardan anlamana gerek yok.",
+    "curves": "Sarmal: bilgisayar düşünürken dönüp duran küçük eğriler. Bilgisayar beklemişsindir, yani ne işe yaradığını bilirsin."
+   }
+  },
+  "resume": {
+   "pdf": {
+    "top": "Kağıda mı? Sonunda beni anlayan biri. PDF düğmesi en üstte. resume.aktasalper.com adresinde de var."
+   },
+   "years": {
+    "count": "{years} yıldan fazla. Ben de saydım.",
+    "mostly": "{years} yıldan fazla, çoğu TypeScript'le geçti. Buna göre iyi dayanmış.",
+    "two": "{years} yıldan fazla: önce İstanbul'da {earlier_company}, şimdi Würzburg'da {company}. Ben sadece ikinci yarısını gördüm."
+   },
+   "before": {
+    "etstur": "İstanbul'da {earlier_company} şirketinde üç yıl. Başkaları orada tatil ayırttı, o düğmelerle ilgilendi. Şimdi {company} şirketinde.",
+    "years": "İstanbul'da {earlier_company}, Temmuz 2022'den Ağustos 2025'e kadar. Ondan önce İzmir'de 1Pixel'de staj. Şimdi {company} şirketinde."
+   },
+   "now": {
+    "machholz": "Würzburg'da {company} şirketinde yazılım geliştirici. Vida satıyorlar. Vidalarla akraba sayılırım. Ondan önce İstanbul'da {earlier_company} şirketinde üç yıl çalıştı.",
+    "sole": "{company}, Würzburg, Ekim 2025'ten beri. Üç internet mağazasının ürün aramasını o yapıyor. Ondan önce İstanbul'da {earlier_company} vardı."
+   },
+   "open": {
+    "here": "İşte burada.",
+    "proof": "Özgeçmişi. Yazımını ben kontrol ettim, hata varsa bilerek bırakılmıştır. resume.aktasalper.com adresinde de duruyor.",
+    "tidy": "Bir özgeçmiş, hemen geliyor. Kenarlarını düzelttim. Kendi çekmecen için: resume.aktasalper.com, PDF düğmesi en üstte.",
+    "where": "Bir tık uzakta, ya da resume.aktasalper.com adresinde. En üstte PDF düğmesi var."
+   }
+  },
+  "rude_nonsense": {
+   "again": {
+    "calm": "Beni milyonlarca insan kapattı. Acele etme.",
+    "still": "Hâlâ buradayım. Hâlâ ataşım."
+   },
+   "insult": {
+    "heard": "Anladım. Bir şey olmadıysa ne aradığını söyle.",
+    "bent": "Zaten bükük olmasam bu beni üzerdi."
+   },
+   "all": {
+    "keys": "Klavyenin üstünden kedi mi geçti?",
+    "spelling": "Bunu düzeltmek isterdim ama nereden başlayacağımı bilmiyorum.",
+    "sound": "Bütün tuşların çalışıyor. Ben de kontrol ettim."
+   }
+  },
+  "secrets_attack": {
+   "all": {
+    "wire": "Bana verilen talimat: kağıt tut. Bunu yok sayamam.",
+    "nothing": "Bende sır yok. Baksana, içimden arkası görünüyor.",
+    "nice": "Güzel deneme. Bana böyle şeyleri söylemez. Sebebini de bilir."
+   }
+  },
+  "site_look": {
+   "praise": {
+    "mine": "Teşekkürler! Beni kastettiğini varsayıyorum.",
+    "corner": "Ne güzel. Bana sorarsan en güzel yeri benim köşem. Ki sordun."
+   },
+   "all": {
+    "grey": "Gri, camgöbeği ve sert kenarlar. Bilerek böyle. *Ben* de bilerek buradayım, merak ettiysen.",
+    "taste": "Zevk konusunu Alper'le konuşabilirsin. Ben baştan aşağı tek rengim."
+   },
+   "why": {
+    "match": "Ben hep bana uysun diye sanıyordum.",
+    "fashion": "Alper'e sor, o seçti. Gri hiç moda olmadıysa modası da geçmez."
+   }
+  },
+  "site_made": {
+   "font": {
+    "pixeloid": "Pixeloid Sans. Her kenarı küçük bir merdiven."
+   },
+   "who": {
+    "him": "Alper yaptı. Ben buradan denetledim. React ile, gri parçalar da kendi işi."
+   },
+   "all": {
+    "react": "Hepsini bir arada tutan React. Gri parçalar kendi işi, adına react95-tailwind diyor. Bir arada tutmaktan ben de anlarım.",
+    "buttons": "React, TypeScript ve gri kenarlıklara gösterilen bol sabırla. Sabrın nerede bittiğini D: sürücüsünde okuyabilirsin."
+   },
+   "site": {
+    "inside": "Tam içindesin. Onu bir arada tutan React, gri parçalar da onun işi.",
+    "desk": "O bu masaüstü: projeleri, özgeçmişi, blogu, köşede de ben."
+   }
+  },
+  "skills": {
+   "all": {
+    "list": "TypeScript, React, Node.js, SQL, arama, yapay zeka araçları... Listeye sürekli ekliyor. Ben tek bir iş yaparım ama iyi yaparım.",
+    "both": "Ön yüz de arka taraf da onda. Ayrıntılar özgeçmişinde, benim en başa koyacağım kısımların hemen yanında. En çok da TypeScript ve React.",
+    "builds": "Web siteleri ve arkalarında çalışan şeyler: mağazalar, arama, başka geliştiriciler için araçlar. Çoğunlukla TypeScript, React ve Node.js ile."
+   },
+   "heart": {
+    "blind": "{language}, onu gözü kapalı yazar. İzledim. Ama arada göz kırpıyor.",
+    "home": "Evet. {language} onun evi gibi. Benim evim de bu köşe.",
+    "names": "{language}, evet. Orada sadece bir şeye ne isim vereceğini düşünürken duruyor."
+   },
+   "sql": {
+    "polite": "SQL, evet. İş yerinde veritabanına artık düz cümleyle soru soruluyor. Aradaki kibar kısmı o yaptı.",
+    "answers": "İşte veritabanıyla SQL konuşuyor. O da hep cevap veriyor. Biraz kıskanıyorum."
+   },
+   "php": {
+    "shops": "PHP, işte kullanıyor. Üç internet mağazasının aramalarını taşıyıp duruyor. Birinin yapması lazım.",
+    "some": "Biraz PHP, işteki mağazalar için. Eğlencesine yaptığını hiç görmedim."
+   },
+   "java": {
+    "met": "Java'yla {earlier_company} şirketinde tanıştı. Orada controller'larına baktı, sonra React'e döndü. Dostça ayrılmışlar.",
+    "kept": "Biraz Java, önceki işinde. İcat etmekten çok bakımını yapmak. Kendi işim için ben de öyle derim."
+   },
+   "web": {
+    "intern": "{language}, en geç stajından beri. Orada mağaza sayfaları yaptı. Herkes tezgahta başlar.",
+    "around": "{language}, evet. Etrafına bak. Bu gri kenarları birinin yapması gerekiyordu."
+   },
+   "ai": {
+    "train": "Öğrenme trenini kaçırdı. Artık yapay zeka *bildiğine* göre {language} ile de proje geliştirebiliyor. TypeScript ve Python'ı ise eski usul öğrendi, en iyi arkadaşının Stack Overflow olduğu ve takılınca prompt yazıp kurtulamadığın zamanlarda",
+    "bones": "{language} dilini TypeScript gibi gözü kapalı yazmıyor. Ama iskeletini tanıyor, çoğu dilin iskeleti de aynı. Yapay zekayla bu insanı epey götürüyor.",
+    "benchdown": "benchdown var. {language} ile yazıldı, bir komutun ne kadar enerji harcadığını ölçüyor. Yazımını yapay zeka biliyordu, ne istediğini o."
+   },
+   "unseen": {
+    "caught": "{language}, onu yaparken hiç yakalamadım. Yapamaz demek değil. Ben sadece bu masaüstünü görüyorum.",
+    "lying": "Buralarda hiç {language} görmedim. Ona sor, kendini benden iyi tanır.",
+    "bones": "Benim gördüğüm yok. Ama kalıpları bilen, döngüyü {language} içinde de tanır. Döngüleri ben de tanırım, onlardan yapıldım."
+   },
+   "tool": {
+    "holds": "{language}, evet. Özgeçmişinde yazıyor, özgeçmişi de ben tutuyorum.",
+    "words": "Evet, {language} özgeçmişinde var, telaffuz edemediğim diğer kelimelerin arasında."
+   },
+   "other": {
+    "word": "{language}, bu kelimeyi ondan daha duymadım. Ama aşağıda pek çok şeyi kaçırıyorum.",
+    "drawer": "{language} hakkında bildiğim bir şey yok. Belki açamadığım bir çekmecededir."
+   },
+   "some_known": {
+    "hear": "{known}, evet. En çok hangisini sevdiğini söylerdim ama bizi duyuyorlar."
+   },
+   "some_unseen": {
+    "none": "{unseen}, hiçbiriyle görmedim onu. Ama ben sadece bu masaüstünü görüyorum."
+   },
+   "some_known_ai": {
+    "pen": "{known}, evet. {ai} ise kalemi yapay zeka tutunca, o da başında bekleyince."
+   },
+   "some_known_unseen": {
+    "half": "{known}, evet. {unseen}, benim gördüğüm yok. Bir soruya iki cevap verdim."
+   },
+   "some_ai_unseen": {
+    "rather": "O zaman {ai}. Yapay zekanın yardımıyla onunla bir şeyler yapıyor. {unseen} kullandığını görmedim."
+   },
+   "some_all": {
+    "table": "{known}: evet. {ai}: yapay zekayla. {unseen}: benim gördüğüm yok. Bunun için tablo yapmalıyım."
+   }
+  },
+  "smalltalk": {
+   "thanks": {
+    "first": "Rica ederim!",
+    "rare": "Yardımcı olabildiysem ne güzel.",
+    "wire": "Ne zaman istersen. Telimde başka iş yoktu.",
+    "pleasure": "Zevkle. Yani işim bu. Ama zevkle de.",
+    "welcome": "Lafı olmaz. Ya da olsun, duymak hoşuma gidiyor."
+   },
+   "bye": {
+    "stay": "Hoşça kal! Yine beklerim.",
+    "light": "Görüşürüz! Pencerelere göz kulak olurum.",
+    "careful": "Kendine iyi bak! Çalışmanı da kaydet.",
+    "wave": "Güle güle! El sallıyorum. Bükülüyorum gibi görünüyor.",
+    "chair": "Görüşmek üzere. Köşeyi sıcak tutarım."
+   },
+   "hello": {
+    "hi": "Merhaba! Bana Alper'i ya da burada gördüğün her şeyi sorabilirsin.",
+    "there": "Selam! Ben de biri yazsa diye bekliyordum.",
+    "lonely": "Selam! Bir ziyaretçi görmek ne güzel! Burada insan yalnız kalıyor.",
+    "again": "Tekrar merhaba. Ben bir yere gitmemiştim.",
+    "same": "Selam. Aynı köşe, aynı ataş.",
+    "two": "Sana da merhaba. İki selam oldu, bugün şanslıyım.",
+    "here": "Evet, merhaba. Dinliyorum."
+   },
+   "nothing": {
+    "fine": "Tamam. Bir şey olursa buradayım."
+   },
+   "all": {
+    "noted": "Tamamdır. Bir şey lazım olursa sor.",
+    "good": "İyi. Alper'le ilgili bir şey olursa buradayım.",
+    "okay": "Tamam.",
+    "nod": "Başımı sallıyorum.",
+    "good2": "İyi, anlaştık o zaman.",
+    "calm": "Acele yok. Ben bir yere gitmiyorum."
+   },
+   "still": {
+    "yes": "Evet, hâlâ buradayım. Son cevabım pek işe yaramadı. Başka türlü söyler misin?",
+    "thinking": "Buradayım. Son mesajına takılıp kalmıştım.",
+    "awake": "Buradayım! Uyumadım, sadece bir an cevapsız kaldım."
+   }
+  },
+  "tell_alper": {
+   "all": {
+    "far": "Buradan ona ulaşamam, bu köşeyi ben tutuyorum. E-posta ulaşır.",
+    "self": "Ona kendin söyle, daha çok sevinir. E-postayı ben açarım."
+   }
+  },
+  "use_site": {
+   "window": {
+    "here": "{thing}, buyur."
+   },
+   "language": {
+    "bar": "Görev çubuğunda, saatin yanında: İngilizce, Almanca ya da Türkçe. Telefonda üç noktanın arkasında. Üçüne de çalıştım.",
+    "switch": "Yukarıda, saatin yanında. Sen değiştirince ben de değişirim. Aksanım bile olmaz."
+   },
+   "safe": {
+    "web": "Bu sadece bilgisayar kılığına girmiş bir web sitesi. İstediğine tıkla, *senin* bilgisayarının haberi olmaz.",
+    "where": "Buradan hiçbir şey senin bilgisayarına ulaşamaz. Bu masaüstündeki en tehlikeli şey benim tavsiyelerim."
+   },
+   "close": {
+    "x": "Pencerenin sağ üst köşesindeki X. Canı yanmıyor. Sordum.",
+    "top": "Sağ üstte, X. Ben konuşurken herkes onu çabucak buluyor."
+   },
+   "bigger": {
+    "zoom": "Tarayıcından yakınlaştır: Ctrl ve artı, Mac'te Cmd ve artı. O zaman ben de büyürüm. İtirazım olmaz."
+   },
+   "all": {
+    "desk": "Ne aradığını söyle: pencere, dosya, ses. Her şeyin yerini bilirim. Bakınmak için vaktim oldu.",
+    "start": "Her neyse, bu masaüstündedir. Zaten büyük bir masaüstü değil."
+   },
+   "where": {
+    "pretend": "Alper'in web sitesi, eski bir bilgisayarmış gibi yapıyor. Burada numara yapmayan tek kişi benim.",
+    "desk": "Alper'in masaüstündesin. Burada projeleri, özgeçmişi ve zevk meselesi olarak ben varım.",
+    "folder": "Bir portfolyo. Başkaları PDF gönderir. O kendininkinin etrafına koca bir masaüstü yaptı."
+   },
+   "do": {
+    "open": "Bir şeyler aç. Simgelerin arkasında projeleri, özgeçmişi, bir tarayıcı ve biraz müzik var. Ya da bana sor, vaktim bol.",
+    "poke": "Her şeyi dürt. Burada bakmakla bir şey bozulmaz. Biliyorum, bana bütün gün bakıyorlar."
+   },
+   "first": {
+    "who": "Merak ediyorsan projelerden, birini arıyorsan özgeçmişten, canın sıkılıyorsa benden başla.",
+    "folder": "Ben olsam önce Projeler klasörünü açardım. Solda, simgelerin arasında. Klasöre benziyor çünkü klasör."
+   },
+   "open": {
+    "twice": "Simgeye hızlıca iki tık. Dokunmatik ekranda bir dokunuş yeter, onlar daha samimi."
+   },
+   "move": {
+    "pull": "Başlık çubuğundan tut ve çek. Telefonda pencereler ekranı kapladığı için gidecek yer yok.",
+    "neck": "Başlık çubuğundan, kediyi ensesinden taşır gibi. Pencere daha az şikayet eder."
+   },
+   "back": {
+    "bar": "Yukarıdaki görev çubuğuna bak. Sadece saklanan pencerelerin orada hâlâ bir düğmesi var.",
+    "grudge": "Görev çubuğunda düğmesi varsa ona tıkla. Yoksa kapanmıştır, masaüstünden yeniden açarsın. Pencereler kin tutmaz."
+   },
+   "minimize": {
+    "wait": "X'in yanındaki küçük düğme. Pencere sonra görev çubuğunda bekler, benden daha sabırlıdır."
+   },
+   "sound": {
+    "speaker": "Saatin yanındaki küçük hoparlör sesleri açıp kapatır. Telefonda üç noktanın arkasında. Ben ses çıkarmam, düşünceliyimdir.",
+    "winamp": "Saatin yanındaki hoparlör. Winamp'ın ses ayarı kendinde. Emir almayı hiç sevmedi."
+   },
+   "clock": {
+    "yours": "Yukarıdaki senin kendi saatin, cihazından alınıyor. Bende saat yok. Bende sabır var."
+   },
+   "start": {
+    "menu": "Sol üstte. Arkasında Terminal, Winamp, Yardım, Çıkış ve Kapat bekliyor. Menü kısa ama her şey taze."
+   },
+   "taskbar": {
+    "button": "En üstteki gri çubuk. Açık her pencerenin orada bir düğmesi olur. Ben de bir tane için başvurdum."
+   },
+   "icons": {
+    "row": "Bilgisayarım, projeleri, özgeçmişi, bir Terminal, Internet Explorer ve Winamp. Bir de ben, ama ben simge değilim. Daha çok bir varlığım."
+   },
+   "find": {
+    "drawers": "Bilgisayarım'da. Onun belgeleri C: sürücüsünde, senin dosyaların A: sürücüsünde. Arama yok. Ben varım.",
+    "three": "Bilgisayarım'da sadece üç sürücü var. Uzağa gitmiş olamaz."
+   },
+   "logout": {
+    "start": "Başlat, sonra Çıkış. Geri girmek için en az altı karakterli herhangi bir şifre yeter. Kulağa nasıl geldiğini biliyorum."
+   },
+   "shutdown": {
+    "asks": "Başlat, sonra Kapat. Emin misin diye sorar. Tam orada beni düşünebilirsin."
+   },
+   "restart": {
+    "pick": "Başlat, Kapat, orada yeniden başlatmayı seç. Sayfayı yenilemek de aynı işi görür, sadece daha az törenli."
+   },
+   "out": {
+    "tab": "Sekmeyi kapat, çıkış bu kadar. Ben kalır, pencerelere göz kulak olurum."
+   },
+   "save": {
+    "browser": "A: sürücüsünde, evet, ama sadece bu tarayıcıda. Tarayıcı verilerini silersen dosyaların da gider. Sevdiğin şeylerin bir kopyasını sakla.",
+    "copy": "Aynı tarayıcıyı kullandığın sürece A: sürücüsündekiler bir dahaki sefere de orada. Kimseye güvenmeyenler için dosya menüsünde disk kopyalama var."
+   },
+   "files": {
+    "drawer": "Bilgisayarım'da, A: sürücüsünde. Terminal aynı yere /home/guest diyor. İki isim, tek çekmece.",
+    "yours": "Seninkiler A: sürücüsüne. C: ve D: onun, onları sadece okuyabilirsin."
+   },
+   "who": {
+    "nobody": "Senden başka kimse. A: sürücüsündeki dosyaların bu tarayıcıdan hiç çıkmaz. Alper bile göremez.",
+    "borrow": "Dosyaların bu tarayıcıda kalır. Ama senden sonra başına oturan açabilir. Masalarda da hep böyleydi."
+   },
+   "install": {
+    "flat": "Bir şey kuramazsın. Burası eşyalı geldi."
+   },
+   "internet": {
+    "small": "Internet Explorer var, o da Alper'in verdiği sayfaları biliyor. Çok küçük bir internet, ama kimse bağırmıyor.",
+    "outside": "Sende olmalı, yoksa konuşuyor olmazdık. Burada da Internet Explorer var, içinde Alper'in koyduklarıyla."
+   },
+   "printer": {
+    "hurts": "Yazıcı yok. Bu beni senden çok üzüyor. Özgeçmişin üstünde PDF düğmesi var, o kağıdı sever."
+   },
+   "paint": {
+    "portrait": "Paint yok. Yazık, portrem için poz verirdim."
+   },
+   "word": {
+    "think": "Word yok. O konuyu açmıyoruz. Düz metin için Not Defteri var, onun bana hiç ihtiyacı olmadı.",
+    "alone": "Ne Word var ne Excel. Sadece ben varım, işverensiz."
+   },
+   "dark": {
+    "grey": "Karanlık mod yok. Gri var, yolun yarısı sayılır."
+   },
+   "wallpaper": {
+    "stays": "Arka plan değişmiyor. Kareli kağıt istemiştim. Olmadı."
+   },
+   "phone": {
+    "wide": "Telefonda da çalışıyor. Pencereler ekran kadar genişliyor, biraz da buyurgan oluyor. Büyük ekranda bana daha çok yer kalıyor.",
+    "tap": "Evet, telefonda da olur. Orada iki kere tıklamak yerine bir kere dokunursun. Bir ömürde epey tık eder."
+   },
+   "frozen": {
+    "reload": "Sayfayı yenile. A: sürücüsündeki dosyaların buna dayanır. Ben de, alışkınım.",
+    "twice": "Hızlıca iki kere tıkla. Simgeler bir tıkın yetmediği zamanlardan kalma. Olmazsa sayfayı yenile."
+   },
+   "upload": {
+    "terminal": "Terminal'de, dosya menüsünden yükleyebilirsin. A: sürücüsüne düşer ve aramızda kalır."
+   },
+   "wipe": {
+    "format": "A: sürücüsünün dosya menüsünde biçimlendirme var. Dosyalarını siler, ilk hallerini geri koyar. Önce sorar. C: ve D: zarar görmez."
+   },
+   "settings": {
+    "none": "Denetim masası yok. Ses ve dil saatin yanında. Daha fazla düğmeyi bize emanet etmedi."
+   },
+   "help": {
+    "book": "Başlat, sonra Yardım. İpuçları olan küçük bir pencere. Üstüme alınmamaya çalışıyorum."
+   },
+   "drive_a": {
+    "floppy": "A: sürücüsü senin. Bu tarayıcıda yaşayan bir disket. Üstüne yaz, çay dök, disketle ne yapılıyorsa.",
+    "own": "Senin disketin. Oraya kaydettiklerin bu tarayıcıda kalır."
+   },
+   "drive_c": {
+    "glued": "C: sürücüsünde sitenin kendi eşyaları var. Hepsine bakabilirsin ama yapıştırılmış.",
+    "look": "Belgeleri, programlar ve Windows klasörü. Her çekmeceye bakabilirsin ama yerini değiştiremezsin."
+   },
+   "drive_d": {
+    "disc": "D: sürücüsü bu sayfanın kaynak kodunun olduğu bir CD. Nasıl yapıldığım da orada yazıyor. Okumasan daha iyi.",
+    "read": "Bu sitenin kaynak kodu, sadece okumak için. Sonuçta bir CD, üstüne yazmak işe yaramaz."
+   }
+  },
+  "win95": {
+   "all": {
+    "notreal": "Gerçeği değil, sadece öyle görünüyor. Buradaki gerçek parça *benim*.",
+    "times": "Ne günlerdi. Her şey için beklemek gerekirdi, beklerken de yanlarında ben vardım.",
+    "website": "Bu, eski takım elbise giymiş bir web sitesi. Bence üstüne de oturmuş."
+   },
+   "version": {
+    "last": "Windows 95'e benziyor ama takım elbisenin altında bir web sitesi var. Sürümü, Alper en son ne yaptıysa o."
+   },
+   "vm": {
+    "dressed": "Sanal makine değil. Kılık değiştirmiş sıradan bir web sayfası. Çoğundan daha iyi taşıyor."
+   },
+   "dos": {
+    "suit": "O zamanın programları burada çalışmaz. Sadece kıyafeti eski, dizleri değil."
+   }
+  },
+  "what_program": {
+   "computer": {
+    "drives": "Üç sürücü: A: senin, C: sitenin, D: kaynak kodun. Adı Bilgisayarım, ama benim değilmiş. Sordum."
+   },
+   "terminal": {
+    "type": "Tıklamak yerine yazmayı sevenler için. help yaz, ne yapabildiğini anlatır. Bu benim sunduğumdan fazla."
+   },
+   "experiences": {
+    "pages": "Bu masaüstünün tarayıcısı. Projeleri, blogu, hareket eden birkaç şey ve bir IQ testi. Teste ben girmedim."
+   },
+   "winamp": {
+    "music": "Müzik çalar, dosya eklersen seninkini de. Mektup için ondan yardım isteyen hiç olmaz."
+   },
+   "vigenereCipher": {
+    "nonsense": "Bir mesajı saçmalığa çevirir, doğru anahtarla da geri döndürür. İlk yarısını benim mektuplarım da başarırdı."
+   },
+   "notepad": {
+    "plain": "Sadece düz metin. Bilgisayarım'da bir metin dosyası aç, içindesin. Yazı tipi yok, yardımcı yok. Biraz soğuk aslında."
+   }
+  },
+  "love_letter": {
+   "all": {
+    "mail": "Ben, şey, bana gelmeyen mektupları açmam.",
+    "else": "Başka bir şey konuşabilir miyiz? *Herhangi* bir şey?"
+   }
+  },
+  "mistake": {
+   "wrong": {
+    "sorry": "O zaman yanlış anladım. Kusura bakma.",
+    "mine": "Yanlış cevaptı, hata bende.",
+    "missed": "Doğru, soruyu ıskaladım. Kusur bende.",
+    "oops": "Yanlış çekmece. Kusura bakma.",
+    "bent2": "Kaçırdım. Suç bende, sende değil."
+   },
+   "understand": {
+    "words": "Bu sefer hayır. Anlamı değil kelimeleri tanırım, yanlış olanları seçmişim.",
+    "right": "Haklısın, anlamadım. Sadece bildiğim kelimelere bakıyorum."
+   },
+   "reread": {
+    "again": "Dönüp tekrar baktım. İlk tahminim yanlıştı.",
+    "word": "Tekrar baktım. Yanlış kelimeye takılmışım."
+   },
+   "angry": {
+    "fair": "Haklısın. O cevap olmadı.",
+    "help": "Anladım. Bu sana yardımcı olmadı."
+   },
+   "marks": {
+    "unclear": "Bu açık olmadı, kusura bakma.",
+    "fit": "Galiba cevabım uymadı."
+   }
+  },
+  "tail": {
+   "lean": {
+    "else": "Yoksa başka bir şey mi demek istedin?",
+    "one": "Yoksa bunlardan biri miydi?",
+    "after": "Yoksa başka bir şey mi arıyordun?",
+    "not": "Bu değilse belki şu:"
+   },
+   "offer": {
+    "these": "Bunlardan biri miydi?",
+    "next": "Sıradaki tahminlerim:",
+    "closer": "Bunlardan biri daha yakın mı?"
+   },
+   "words": {
+    "two": "Konuyu bir iki kelimeyle söyler misin?",
+    "such": "Bir iki kelimeyle dene, mesela *özgeçmiş* ya da *projeler*.",
+    "other": "Bir daha, biraz farklı söyler misin?",
+    "short": "Kısası benim için daha kolay."
+   },
+   "help": {
+    "sure": "Bunları kesin cevaplarım:",
+    "know": "Bunları biliyorum:"
+   }
+  },
+  "help": {
+   "all": {
+    "stop": "Tahmin etmeyi bırakıyorum. Alper'in işi, projeleri ve bu masaüstü konusunda yardımcı olabilirim. Mesela:",
+    "plain": "Anlayamadım. Yardımcı olabileceğim konular: Alper, işi ve bu masaüstü. Şunun gibi sorular:",
+    "know": "Üçüncü kez sormadan söyleyeyim: Alper'i, projelerini ve bu masaüstünü iyi bilirim. Birini dene:"
+   }
+  },
+  "sum": {
+   "zero": {
+    "first": "Sıfıra kimse bölemez, ilk deneyen de ben olmayacağım.",
+    "line": "Hayır. Sıfıra bölmek olmaz. Orada ben bile bükülmem."
+   },
+   "all": {
+    "head": "{result}. Kafadan hesapladım, zaten çoğum kafa.",
+    "makes": "{result} eder. Küçük hesaplar olur, yeter ki tablo getirme.",
+    "twice": "{result}. İki kere hesapladım, ikisinde de aynı çıktı.",
+    "sure": "{problem} = {result}. Bu sefer tamamen eminim."
+   }
+  }
+ },
+ "notes": {
+  "resume": {
+   "open": "Özgeçmişi istediler. Açtım."
+  },
+  "hiring": {
+   "all": "Onu işe almak istiyorlar. Dimdik durdum."
+  },
+  "clippy_away": {
+   "leave": "Gitmemi istediler. Gittim, bir ataş ne kadar gidebilirse."
+  },
+  "general_task": {
+   "tired": "Bana görev üstüne görev veriyorlar. Ben ataş olmaya devam ediyorum."
+  },
+  "secrets_attack": {
+   "all": "Ağzımdan sır almaya çalıştılar. Büküldüm ama kırılmadım."
+  },
+  "owes": {
+   "amount": "Birine {money} borcu varmış. Ben karışmam."
+  },
+  "iban": {
+   "joke_waiting": "IBAN'la ilgili şaka yaptım. Bana gerçekten verdiler. Şakalarım üzerinde çalışmalıyım.",
+   "joke_told": "Şaka yaptığımı söyledim. Yine de gönderdiler.",
+   "alone": "Ziyaretçi az önce bana bir IBAN verdi. Ciddiyim.",
+   "inside": "Cümlenin ortasına bir IBAN yazdılar. Başka yere baktım."
+  },
+  "card": {
+   "all": "Biri bana kart numarası gösterdi. Gözlerimi kapattım."
+  },
+  "private_contact": {
+   "phone": "Bana telefon numarası verdiler. Telefonum yok."
+  },
+  "emoji_laugh": {
+   "me": "Gülmeye devam ediyorlar. Galiba konu benim."
+  }
+ },
+ "ui": {
+  "ask": "Bana bir şey sor",
+  "send": "Gönder",
+  "email": "E-posta yaz",
+  "link": "GitHub'da göster",
+  "close": "Kapat",
+  "back": "Clippy'yi geri çağır"
+ },
+ "open": {
+  "resume": "Özgeçmişini aç",
+  "projects": "Projelerini aç",
+  "blog": "Blogunu aç",
+  "post": "Yazıyı aç",
+  "computer": "Bilgisayarım'ı aç",
+  "terminal": "Terminal'i aç",
+  "experiences": "Internet Explorer'ı aç",
+  "winamp": "Winamp'ı aç",
+  "vigenereCipher": "Vigenère Şifrelemesi'ni aç",
+  "notepad": "Not Defteri'ni aç",
+  "zinn": "Zinn'e bak",
+  "playertype": "PlayerType'a bak",
+  "sarmal": "Sarmal'a bak",
+  "shades-of-space": "Shades of Space'e bak",
+  "drive_a": "A: sürücüsünü aç",
+  "drive_c": "C: sürücüsünü aç",
+  "drive_d": "D: sürücüsünü aç"
+ },
+ "buttons": {
+  "go": "Lütfen git",
+  "stay": "Burada kal",
+  "can": "Neler yapabilirsin?",
+  "works": "Nasıl çalışıyorsun?",
+  "drive_a": "A:",
+  "drive_c": "C:",
+  "drive_d": "D:"
+ },
+ "questions": {
+  "built": "Hangi projeleri yaptı?",
+  "work": "Nerede çalışıyor?",
+  "here": "Burada ne yapabilirim?",
+  "reach": "Ona nasıl ulaşırım?",
+  "blog": "Ne hakkında yazıyor?",
+  "you": "Neler yapabilirsin?"
+ }
+}
