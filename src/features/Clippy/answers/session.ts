@@ -3,6 +3,8 @@
 import type { ClippyActionSpec, ClippyIntent } from "./actions";
 import { mapIntents } from "./actions";
 import type { ClippyAnswer, ClippyReply, ClippyTalk } from "./engine";
+import type { ClippyAnswerNote } from "./notes";
+import { answerNoteOf } from "./notes";
 
 export const VISIBLE_MESSAGES = 6;
 export const MESSAGE_HISTORY = 30;
@@ -98,6 +100,7 @@ export interface ClippySessionDeps {
   random?: () => number;
   setTimer?: (fn: () => void, ms: number) => unknown;
   clearTimer?: (id: unknown) => void;
+  onNote?: (note: ClippyAnswerNote) => void;
 }
 
 export interface ClippySession {
@@ -312,6 +315,8 @@ export function createSession(deps: ClippySessionDeps): ClippySession {
       busy: false,
       error: null,
     });
+    const answerNote = answerNoteOf(reply.note);
+    if (answerNote) deps.onNote?.(answerNote);
   }
 
   async function send(rawText: string): Promise<ClippySendResult> {

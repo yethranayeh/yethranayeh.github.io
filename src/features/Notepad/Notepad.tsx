@@ -13,6 +13,7 @@ import {
   playTypingEdit,
   prepareTypingSound,
 } from "@/utils/interactionSounds";
+import { answerNoteText } from "../Clippy/answers/loader";
 import { requestClippyNotesSaved } from "../Clippy/clippyMemory";
 import {
   clippyLanguage,
@@ -20,7 +21,7 @@ import {
   renderClippyLog,
   renderClippyLogFromRaw,
 } from "../Clippy/logText";
-import { useClippyNotesSnapshot } from "../Clippy/useClippyLog";
+import { useClippyAnswerNotes, useClippyNotesSnapshot } from "../Clippy/useClippyLog";
 import { useWorkspace } from "../VisitorWorkspace/browser-workspace";
 import { downloadFile } from "../VisitorWorkspace/export";
 import { workspaceErrorMessage, type WorkspaceTranslator } from "../VisitorWorkspace/messages";
@@ -58,11 +59,10 @@ export function Notepad({ path, readOnly, url, textKey, clippyLog }: WindowConte
   const workspace = useWorkspace();
   const textRef = useRef<HTMLTextAreaElement>(null);
   const notesSnapshot = useClippyNotesSnapshot();
+  const logLang = clippyLanguage(i18n.resolvedLanguage ?? i18n.language);
+  useClippyAnswerNotes(logLang, clippyLog === true);
   const logText = clippyLog
-    ? renderClippyLogFromRaw(
-        notesSnapshot,
-        clippyLanguage(i18n.resolvedLanguage ?? i18n.language),
-      )
+    ? renderClippyLogFromRaw(notesSnapshot, logLang, answerNoteText)
     : undefined;
   const localText = readOnly && textKey ? t(textKey) : undefined;
   const [file, setFile] = useState(() => {
@@ -240,7 +240,7 @@ export function Notepad({ path, readOnly, url, textKey, clippyLog }: WindowConte
 
   function reload() {
     if (clippyLog) {
-      const next = renderClippyLog(clippyLanguage(i18n.resolvedLanguage ?? i18n.language));
+      const next = renderClippyLog(logLang, undefined, answerNoteText);
       shownRef.current = next;
       setFile(fromText(next));
       setDraft(next);

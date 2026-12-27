@@ -1,8 +1,9 @@
 import type { ChangeEvent, KeyboardEvent } from "react";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { ScrollView, TextInput } from "react95-tailwind";
+import { TextInput, createScrollbars } from "react95-tailwind";
 
 import { AudioButton } from "@/components/AudioButton";
 import { Flex } from "@/components/Styled";
@@ -14,11 +15,6 @@ import styles from "./ClippyDialog.module.scss";
 // Reading time: a base wait plus time per character.
 const READ_BASE_MS = 3500;
 const READ_PER_CHAR_MS = 65;
-
-// Longest message list before it scrolls inside its own inset field.
-const LOG_MAX_PX = 150;
-// Border, outer padding and inner padding around the message list.
-const LOG_CHROME_PX = 24;
 
 // Starts the reading-time wait and pauses or resumes it on hover and on a tap.
 export function useReadingTime(text: string, onRead?: () => void) {
@@ -114,7 +110,6 @@ interface ClippyComposerProps {
   onFocus: () => void;
   onBlur?: () => void;
   onSubmit: () => void;
-  showClose: boolean;
   onClose?: () => void;
 }
 
@@ -125,14 +120,13 @@ function ClippyComposer({
   onFocus,
   onBlur,
   onSubmit,
-  showClose,
   onClose,
 }: ClippyComposerProps) {
   const { t } = useTranslation("clippy");
   return (
     <Flex
       as="form"
-      gap={4}
+      gap={6}
       align="stretch"
       className={styles.composer}
       onSubmit={(event) => {
@@ -160,17 +154,6 @@ function ClippyComposer({
       <AudioButton type="submit" className={styles.button} disabled={busy}>
         {t("actions.send")}
       </AudioButton>
-      {showClose && onClose && (
-        <AudioButton
-          type="button"
-          className={styles.button}
-          aria-label={t("actions.close")}
-          title={t("actions.close")}
-          onClick={onClose}
-        >
-          ×
-        </AudioButton>
-      )}
     </Flex>
   );
 }
@@ -196,33 +179,15 @@ function ClippyChat({
   onClose?: () => void;
 }) {
   const { t } = useTranslation("clippy");
-  const contentRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [logHeight, setLogHeight] = useState(0);
+  const talkRef = useRef<HTMLDivElement>(null);
   const { messages, offers, busy, failed } = chat;
 
+  // Keep the newest message in view whenever the log, the offers or an error change.
   useLayoutEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
-    const measure = () => {
-      const next = Math.min(el.offsetHeight, LOG_MAX_PX) + LOG_CHROME_PX;
-      setLogHeight((previous) => (Math.abs(previous - next) < 1 ? previous : next));
-      const scroller = scrollRef.current?.firstElementChild as HTMLElement | null;
-      if (scroller) scroller.scrollTo({ top: scroller.scrollHeight });
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [messages]);
-
-  // Keep the newest message in view whenever the log, its height or the offers change.
-  useLayoutEffect(() => {
-    const scroller = scrollRef.current?.firstElementChild as HTMLElement | null;
-    if (!scroller) return;
-    scroller.scrollTo({ top: scroller.scrollHeight });
-  }, [messages, logHeight, offers, busy, failed]);
+    const talk = talkRef.current;
+    if (!talk) return;
+    talk.scrollTop = talk.scrollHeight;
+  }, [messages, offers, busy, failed]);
 
   const hasOffers =
     offers.buttons.length > 0 || offers.suggestions.length > 0 || offers.change !== null;
@@ -240,27 +205,39 @@ function ClippyChat({
         onClose();
       }}
     >
-      <ScrollView
-        ref={scrollRef}
-        scrollbars="drawn"
-        style={{ height: logHeight || undefined, flex: "0 1 auto", minHeight: 0 }}
+      {onClose && (
+        <AudioButton
+          type="button"
+          className={styles.close}
+          aria-label={t("actions.close")}
+          title={t("actions.close")}
+          onClick={onClose}
+        >
+          X
+        </AudioButton>
+      )}
+
+      <div
+        ref={talkRef}
+        role="log"
+        aria-live="polite"
+        className={clsx(styles.talk, createScrollbars())}
+        style={{ overflowY: "auto" }}
       >
-        <div ref={contentRef}>
-          <Flex role="log" aria-live="polite" direction="column" gap={4}>
-            {messages.map((message) =>
-              message.from === "visitor" ? (
-                <p key={message.id} className={styles.visitor}>
-                  {message.text}
-                </p>
-              ) : (
-                <p key={message.id} className={styles.clippy}>
-                  <ClippyMessageText text={message.text} />
-                </p>
-              ),
-            )}
-          </Flex>
-        </div>
-      </ScrollView>
+        <Flex direction="column" gap={8}>
+          {messages.map((message) =>
+            message.from === "visitor" ? (
+              <p key={message.id} className={styles.visitor}>
+                {message.text}
+              </p>
+            ) : (
+              <p key={message.id} className={styles.clippy}>
+                <ClippyMessageText text={message.text} />
+              </p>
+            ),
+          )}
+        </Flex>
+      </div>
 
       {failed && (
         <p role="alert" className={styles.error}>
@@ -269,7 +246,7 @@ function ClippyChat({
       )}
 
       {hasOffers && (
-        <Flex wrap="wrap" gap={4}>
+        <Flex wrap="wrap" gap={6}>
           {offers.buttons.map((button) => (
             <AudioButton
               key={"button-" + button.id}
@@ -351,7 +328,6 @@ export function ClippyDialog({
             onFocus={onFocus}
             onBlur={onBlur}
             onSubmit={actions.onSubmit}
-            showClose
             onClose={onClose}
           />
         </>
@@ -366,7 +342,6 @@ export function ClippyDialog({
               onFocus={onFocus}
               onBlur={onBlur}
               onSubmit={actions.onSubmit}
-              showClose={false}
               onClose={onClose}
             />
           )}

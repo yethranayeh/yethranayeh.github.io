@@ -12,8 +12,8 @@
   flex-direction: column;
   min-height: 0;
 
-  width: 296px;
-  padding: variables.$spacing-4;
+  width: 348px;
+  padding: calc(var(--space-8) + 2px);
 
   border: 2px solid var(--color-border-darkest);
   background: var(--color-tooltip);

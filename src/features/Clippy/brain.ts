@@ -238,6 +238,7 @@ export type ClippyEvent =
   | { type: "read" }
   | { type: "follow" }
   | { type: "notes-saved"; text: string; shown: string }
+  | { type: "answer-note"; key: string; facts?: Facts }
   | { type: "leave" }
   | { type: "click" }
   | { type: "moved" }
@@ -1370,6 +1371,10 @@ export function createBrain({
       if (tab.speaking) note("bubble.followed");
       return endLine("follow");
     },
+    "answer-note"({ key, facts }) {
+      note(key, facts ?? {});
+      return undefined;
+    },
     "notes-saved"({ text, shown }) {
       if (text === shown) return undefined;
       if (text.trim() !== "") {
@@ -1415,6 +1420,7 @@ export function createBrain({
     "read",
     "follow",
     "notes-saved",
+    "answer-note",
     "typing",
     "close",
     "top",

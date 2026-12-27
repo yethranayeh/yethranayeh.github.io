@@ -6,6 +6,7 @@ import deClippy from "@/i18n/de/clippy.json";
 import enClippy from "@/i18n/en/clippy.json";
 import trClippy from "@/i18n/tr/clippy.json";
 
+import { ANSWER_NOTE_PREFIX, isAnswerNoteKey } from "./answers/notes";
 import {
   clippyNotesFromMemory,
   readClippyMemoryText,
@@ -18,6 +19,12 @@ export type ClippyLang = "en" | "de" | "tr";
 
 export const CLIPPY_TEXTS: ClippyTexts = { en: enClippy, de: deClippy, tr: trClippy };
 
+export type ClippyAnswerNoteText = (
+  key: string,
+  facts: Record<string, unknown>,
+  lang: ClippyLang,
+) => string | null;
+
 export function clippyLanguage(raw: string | undefined): ClippyLang {
   return raw === "de" || raw === "tr" ? raw : "en";
 }
@@ -26,21 +33,52 @@ export function currentClippyLanguage(): ClippyLang {
   return clippyLanguage(i18next.resolvedLanguage ?? i18next.language);
 }
 
-export function renderClippyNotes(notes: readonly NoteEntry[], lang: ClippyLang): string {
+export function renderClippyNotes(
+  notes: readonly NoteEntry[],
+  lang: ClippyLang,
+  answerNote?: ClippyAnswerNoteText,
+): string {
   if (notes.length === 0) return "";
-  const words = createWords({ texts: CLIPPY_TEXTS, names: clippyNames, lang: () => lang });
-  return words.log([...notes]);
+  const kept: NoteEntry[] = [];
+  const answerTexts: string[] = [];
+  for (const entry of notes) {
+    const [, key, facts] = entry;
+    if (isAnswerNoteKey(key)) {
+      if (!answerNote) continue;
+      const text = answerNote(key.slice(ANSWER_NOTE_PREFIX.length), facts, lang);
+      if (text === null) continue;
+      answerTexts.push(text);
+    }
+    kept.push(entry);
+  }
+  if (kept.length === 0) return "";
+  let at = 0;
+  const words = createWords({
+    texts: CLIPPY_TEXTS,
+    names: clippyNames,
+    lang: () => lang,
+    noteText: (key) => {
+      if (!isAnswerNoteKey(key)) return null;
+      return answerTexts[at++] ?? null;
+    },
+  });
+  return words.log(kept);
 }
 
-export function renderClippyLogFromRaw(raw: string | null, lang: ClippyLang): string {
-  return renderClippyNotes(clippyNotesFromMemory(raw), lang);
+export function renderClippyLogFromRaw(
+  raw: string | null,
+  lang: ClippyLang,
+  answerNote?: ClippyAnswerNoteText,
+): string {
+  return renderClippyNotes(clippyNotesFromMemory(raw), lang, answerNote);
 }
 
 export function renderClippyLog(
   lang: ClippyLang,
   storage?: ClippyMemoryReader | null,
+  answerNote?: ClippyAnswerNoteText,
 ): string {
-  return renderClippyLogFromRaw(readClippyMemoryText(storage), lang);
+  return renderClippyLogFromRaw(readClippyMemoryText(storage), lang, answerNote);
 }
 
 export interface ClippyLogUpdate {

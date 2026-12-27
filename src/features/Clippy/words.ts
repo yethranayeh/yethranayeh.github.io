@@ -43,9 +43,10 @@ export interface CreateWordsOptions {
   texts: ClippyTexts;
   names: ClippyNames;
   lang: () => string;
+  noteText?: (key: string, facts: Facts) => string | null;
 }
 
-export function createWords({ texts, names, lang }: CreateWordsOptions) {
+export function createWords({ texts, names, lang, noteText }: CreateWordsOptions) {
   const madeNumbers = new Map<string, Intl.NumberFormat>();
   const madeDates = new Map<string, Intl.DateTimeFormat>();
   const lcid = () => LOCALES[lang()];
@@ -116,6 +117,10 @@ export function createWords({ texts, names, lang }: CreateWordsOptions) {
     facts: Facts,
     keep?: boolean,
   ): string | null {
+    if (group === "notes" && noteText) {
+      const resolved = noteText(key, facts);
+      if (typeof resolved === "string") return resolved;
+    }
     const l = lang();
     const text = textAt(texts[l]?.[group], key);
     if (text === undefined) throw new Error("No text " + l + "." + group + "." + key);

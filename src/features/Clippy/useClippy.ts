@@ -41,6 +41,7 @@ import type {
   ClippyOffers,
   ClippySessionState,
 } from "./answers/session";
+import { storedAnswerNoteKey } from "./answers/notes";
 import { createSession, lastMessages } from "./answers/session";
 import { CLIPPY_KEY, CLIPPY_SAVE_EVENT, notifyClippyMemoryChanged } from "./clippyMemory";
 import { describeCopy } from "./copied";
@@ -355,6 +356,8 @@ export function useClippy({
       adapter: { answer, choose, press, tick, redact, address },
       pageLang: () => currentLanguage(),
       window: () => currentTopWhat(),
+      onNote: (note) =>
+        tell({ type: "answer-note", key: storedAnswerNoteKey(note.key), facts: note.facts }),
     });
     function publishChat(state: ClippySessionState) {
       setChat({

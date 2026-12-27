@@ -3415,7 +3415,16 @@ export function create(data: ClippyData, settings?: Partial<ClippySettings>): Cl
     const [topic, thing] = id.split(":");
     return thing ? title(thing, lang) : T(lang, "topics." + topic);
   }
-  const note = (key: any, c: any) => ({ key, text: fill(T(c.lang, "notes." + key), c) });
+  const note = (key: any, c: any) => {
+    const template = T(c.lang, "notes." + key),
+      facts: Record<string, any> = {},
+      amount = amountOf(c);
+    if (typeof template === "string" && amount)
+      for (const [, name] of template.matchAll(/\{(\w+)\}/g))
+        if (name === "money" || name === "amount")
+          facts[name] = { value: amount.value, currency: amount.currency };
+    return { key, text: fill(template, c), facts };
+  };
   function resolve(spec: any, c: any) {
     const what =
       spec.what === "{thing}"

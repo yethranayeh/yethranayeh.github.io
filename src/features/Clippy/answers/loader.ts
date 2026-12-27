@@ -42,6 +42,13 @@ export interface ClippyLoader {
   ): Promise<{ reply: any; talk: ClippyTalk }>;
   redact(text: string, lang?: string): Promise<string>;
   address(lang?: string): Promise<string>;
+  loadNotes(lang: string): Promise<void>;
+  subscribeNotes(listener: () => void): () => void;
+  answerNoteText(
+    key: string,
+    facts?: Record<string, unknown>,
+    lang?: string,
+  ): string | null;
 }
 
 export const CLIPPY_LANGS: readonly ClippyLang[] = ["en", "de", "tr"];
@@ -78,6 +85,17 @@ export function createLoader(sources: ClippyLoaderSources): ClippyLoader {
   let enginePromise: Promise<EngineModule> | null = null;
   let coreData: CoreData | null = null;
   let corePromise: Promise<CoreData> | null = null;
+  const noteListeners = new Set<() => void>();
+
+  function notifyNotes() {
+    for (const listener of [...noteListeners]) {
+      try {
+        listener();
+      } catch {
+        /* a listener's failure must not stop loading */
+      }
+    }
+  }
 
   function engine(): Promise<EngineModule> {
     if (!enginePromise) {
@@ -132,10 +150,12 @@ export function createLoader(sources: ClippyLoaderSources): ClippyLoader {
       };
       engines[l] = mod.create(mod.assemble(assembled, l));
       ensureTeam(mod, data);
+      notifyNotes();
     })();
     const second = first.then(async () => {
       const moreModule = await sources.more[l]();
       engines[l]!.more(l, moreModule.more);
+      notifyNotes();
     });
     const entry: ClippyLoaderParts = { first, second };
     cache[l] = entry;
@@ -199,6 +219,57 @@ export function createLoader(sources: ClippyLoaderSources): ClippyLoader {
     return coreData?.address ?? "";
   }
 
+  async function loadNotes(lang: string): Promise<void> {
+    await load(asClippyLang(lang)).second;
+  }
+
+  function subscribeNotes(listener: () => void): () => void {
+    noteListeners.add(listener);
+    return () => {
+      noteListeners.delete(listener);
+    };
+  }
+
+  function noteTemplate(root: unknown, key: string): string | null {
+    let found: unknown = root;
+    for (const part of key.split(".")) {
+      if (!found || typeof found !== "object") return null;
+      found = (found as Record<string, unknown>)[part];
+    }
+    return typeof found === "string" ? found : null;
+  }
+
+  function isAmount(value: unknown): value is { value: number; currency: string } {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const amount = value as { value?: unknown; currency?: unknown };
+    return typeof amount.value === "number" && typeof amount.currency === "string";
+  }
+
+  function answerNoteText(
+    key: string,
+    facts: Record<string, unknown> = {},
+    lang?: string,
+  ): string | null {
+    const l = asClippyLang(lang);
+    const engine = engines[l];
+    if (!engine) return null;
+    const template = noteTemplate(engine.data.texts?.[l]?.notes, key);
+    if (template === null) return null;
+    return template.replace(/\{(\w+)\}/g, (whole, name: string) => {
+      const fact = facts[name];
+      if (fact === undefined || fact === null || fact === "") return whole;
+      const amount = isAmount(fact);
+      const value = engine.value(name, {
+        ...facts,
+        lang: l,
+        m: amount ? { amount: fact } : {},
+        talk: { amounts: [] },
+      });
+      if (typeof value === "string") return value;
+      return amount ? whole : String(fact);
+    });
+  }
+
   return {
     load,
     loadParts: load,
@@ -208,6 +279,9 @@ export function createLoader(sources: ClippyLoaderSources): ClippyLoader {
     tick,
     redact,
     address,
+    loadNotes,
+    subscribeNotes,
+    answerNoteText,
   };
 }
 
@@ -234,3 +308,6 @@ export const press = defaultLoader.press;
 export const tick = defaultLoader.tick;
 export const redact = defaultLoader.redact;
 export const address = defaultLoader.address;
+export const loadNotes = defaultLoader.loadNotes;
+export const subscribeNotes = defaultLoader.subscribeNotes;
+export const answerNoteText = defaultLoader.answerNoteText;
