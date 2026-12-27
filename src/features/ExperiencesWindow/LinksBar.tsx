@@ -6,6 +6,7 @@ import { projects } from "@/config/projects";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { browserBookmarks, pageKey, projectPage } from "./pages";
+import { experiences } from "./experiences";
 import type { Page } from "./pages";
 import type { Navigator } from "./useNavigator";
 
@@ -70,15 +71,16 @@ export function LinksBar({ nav }: { nav: Navigator }) {
   const folderRef = useRef<HTMLButtonElement>(null);
 
   const blogBookmark = browserBookmarks.find((bookmark) => bookmark.page.kind === "blog");
-  const folderChildren: Array<PageLink> = browserBookmarks
-    .filter((bookmark) => bookmark.page.kind !== "blog")
-    .map((bookmark) => ({
-      key: pageKey(bookmark.page),
-      label: bookmark.label,
-      page: bookmark.page,
+  const folderChildren: Array<PageLink> = experiences.map((item) => {
+    const page: Page = { kind: "experience", slug: item.slug };
+    return {
+      key: pageKey(page),
+      label: item.title,
+      page,
       icon: LINK_ICON,
-      descriptionKey: bookmark.descriptionKey,
-    }));
+      descriptionKey: `explorer.blurbs.${item.slug}`,
+    };
+  });
 
   const entries: Array<BarEntry> = [
     ...projects.map((project): BarEntry => {
