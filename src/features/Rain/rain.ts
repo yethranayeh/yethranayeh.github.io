@@ -1,8 +1,16 @@
-// Rain in front of the desktop for a quarter of a minute: small slow drops far off, big quick ones near.
+// Rain in front of the desktop for twenty seconds, a drizzle first: small slow drops far off, big quick ones near.
 // The near ones burst on the taskbar and on the windows; from a window's top the water drips off at both corners.
 // While it lasts Clippy holds his sheet over his head.
 import type { RainDesk, Rect } from "./desk";
 import { SHELTER_ART } from "./shelterArt";
+import {
+  createSheetLoudness,
+  RAIN_SECONDS,
+  rainStrength,
+  SHELTER_FROM,
+  SHELTER_UNTIL,
+  STILL_SECONDS,
+} from "./timing";
 
 export const DEFAULT_WIND = 0.12;
 
@@ -39,13 +47,14 @@ export function startRain(desk: RainDesk, options?: { wind?: number; onEnd?: () 
   const film = new Map<string, [number, number]>(); // water waiting at each window's two upper corners
   const burst = (a: number, y: number, n = 3) => { for (let k = 0; k < n; k++) splashes.push({ x: a, y: y - 1, vx: (k - (n - 1) / 2) * 26 + (Math.random() - 0.5) * 20, vy: -26 - Math.random() * 40, t: 0.26 }); };
   if (!T.game) T.clippy.play("LookUpLeft", { cut: true, atMost: 2200 });
-  const shelter = T.idle ? shelterOf(T, { drops, splashes }) : null;
+  // The last number: how many drops hit the sheet each second in the full shower.
+  const shelter = T.idle ? shelterOf(T, { drops, splashes }, (most * 1.7 * 57 * 0.6) / (W + 70)) : null;
   G.each((dt) => {
     t += dt;
     wind = base + 0.05 * Math.sin(t * 0.7) + 0.03 * Math.sin(t * 1.9);
     if (shelter) shelter.step(dt, t);
-    const hard = Math.min(1, t / 1.5, Math.max(0, (15 - t) / 2)), bar = T.bar, rects = T.windows;
-    sound.set(2600, 0.3 * hard);
+    const hard = rainStrength(t), bar = T.bar, rects = T.windows;
+    sound.set(2600, 0.3 * Math.sqrt(rainStrength(t - 0.7))); // heard when the drops land, not when they start to fall
     for (owedFar += dt * most * 1.8 * hard; owedFar > 1; owedFar--) far.push({ x: Math.random() * (W + 70), y: -4, v: 170 + Math.random() * 60, end: H * (0.35 + Math.random() * 0.65) });
     for (owed += dt * most * 1.7 * hard; owed > 1; owed--) {
       const d: Drop = { x: Math.random() * (W + 70), y: -8, v: 360 + Math.random() * 150, big: Math.random() < 0.35, end: H - 1 - Math.random() * 7, on: "floor" };
@@ -53,7 +62,9 @@ export function startRain(desk: RainDesk, options?: { wind?: number; onEnd?: () 
       if (Math.random() < 0.66) {
         d.mayHit = true;
         const at = (y: number) => d.x - (y + 8) * wind;
-        if (at(bar.y / S) > bar.left / S && (d.on === "floor" || Math.random() < 0.6 || (bar.y > 0 && rects.some((r) => bar.y < r.y)))) { d.end = bar.y > 0 ? bar.y / S + 1 : 27 - Math.random() * 3; d.on = "bar"; }
+        // The taskbar lies above every window, so four in ten of the drops over a window pass it.
+        const overWindow = rects.some((r) => at(r.y / S) > r.x / S && at(r.y / S) < (r.x + r.w) / S);
+        if (at(bar.y / S) > bar.left / S && (!overWindow || Math.random() < 0.6 || (bar.y > 0 && rects.some((r) => bar.y < r.y)))) { d.end = bar.y > 0 ? bar.y / S + 1 : 27 - Math.random() * 3; d.on = "bar"; }
       }
       drops.push(d);
     }
@@ -102,8 +113,8 @@ export function startRain(desk: RainDesk, options?: { wind?: number; onEnd?: () 
     for (const id of [...film.keys()]) if (!rects.some((w) => w.id === id)) film.delete(id);
     for (let i = runs.length; i--;) if (!rects.some((w) => w.id === runs[i].win)) runs.splice(i, 1);
     for (let i = splashes.length; i--;) { const s = splashes[i]; s.t -= dt; s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; if (s.t < 0) splashes.splice(i, 1); }
-    if (t > 14.5) pool -= dt * 0.28;
-    if (t > 15 && !drops.length && !far.length && !runs.length && !splashes.length && pool <= 0 && !(shelter && shelter.busy)) end();
+    if (t > RAIN_SECONDS - 0.5) pool -= dt * 0.28;
+    if (t > RAIN_SECONDS && !drops.length && !far.length && !runs.length && !splashes.length && pool <= 0 && !(shelter && shelter.busy)) end();
   });
   G.paint = (now) => {
     x.clearRect(0, 0, W, H);
@@ -131,7 +142,7 @@ export function startRain(desk: RainDesk, options?: { wind?: number; onEnd?: () 
     }
     for (const s of splashes) box(x, "#ccffff", s.x, s.y, 1, 1);
   };
-  function end() { if (shelter) shelter.drop(); T.paper(false); sound.stop(); G.stop(); c.remove(); see.disconnect(); raining = false; options?.onEnd?.(); }
+  function end() { if (shelter) shelter.drop(); T.paper(0); sound.stop(); G.stop(); c.remove(); see.disconnect(); raining = false; options?.onEnd?.(); }
   let first = true;
   const see = new ResizeObserver(() => { if (first) { first = false; return; } end(); });
   see.observe(T.stage);
@@ -140,7 +151,7 @@ export function startRain(desk: RainDesk, options?: { wind?: number; onEnd?: () 
       if (stopping) return;
       stopping = true;
       if (shelter) shelter.drop();
-      t = Math.max(t, 15);
+      t = Math.max(t, RAIN_SECONDS);
     },
   };
 }
@@ -152,12 +163,12 @@ function startStill(T: RainDesk, options?: { onEnd?: () => void }): RainRun {
   let t = 0, stopping = false;
   G.each((dt) => {
     t += dt;
-    const hard = Math.min(1, t / 1.5, Math.max(0, (15 - t) / 2));
+    const hard = Math.min(1, t / 1.5, Math.max(0, (STILL_SECONDS - t) / 2));
     T.sound.set(2600, 0.3 * hard);
     if (shelter) shelter.step(dt, t);
-    if (t > 15 && !(shelter && shelter.busy)) end();
+    if (t > STILL_SECONDS && !(shelter && shelter.busy)) end();
   });
-  function end() { if (shelter) shelter.drop(); T.paper(false); T.sound.stop(); G.stop(); see.disconnect(); raining = false; options?.onEnd?.(); }
+  function end() { if (shelter) shelter.drop(); T.paper(0); T.sound.stop(); G.stop(); see.disconnect(); raining = false; options?.onEnd?.(); }
   let first = true;
   const see = new ResizeObserver(() => { if (first) { first = false; return; } end(); });
   see.observe(T.stage);
@@ -166,7 +177,7 @@ function startStill(T: RainDesk, options?: { onEnd?: () => void }): RainRun {
       if (stopping) return;
       stopping = true;
       if (shelter) shelter.drop();
-      t = Math.max(t, 15);
+      t = Math.max(t, STILL_SECONDS);
     },
   };
 }
@@ -174,7 +185,7 @@ function startStill(T: RainDesk, options?: { onEnd?: () => void }): RainRun {
 // Clippy under his own sheet. He is cut from his original frames (GestureUp), the sheet is the one he stands on,
 // and both are drawn at his size on one canvas lying over his place; his own canvas is hidden meanwhile.
 // A game starting ends it at once, for this shower.
-function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
+function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }, hitsPerSecond = 1) {
   const { S, Art } = T, L = T.lines, own = T.clippyBox.firstElementChild!;
   // The canvas reaches LEFT and UP beyond his picture. MID is where his wire ends and holds the sheet.
   const W = 124, H = 93, LEFT = 10, UP = 20, MID = 58, HALF = 57, DOWN = 12;
@@ -188,7 +199,8 @@ function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
   const sheet = (y: number, h: number) => x.drawImage(art, 0, 21, W, 70, LEFT, UP + y, W, h);
   // The pull, one row each: his cell, how far he has sunk, then where the sheet is (null: it is the roof by now).
   const PULL: [number, number, number | null, number][] = [[1, 0, 21, 70], [2, 0, 8, 66], [3, 3, -3, 50], [4, 6, -8, 32], [6, 9, null, 12], [8, DOWN, null, 0]];
-  const STEP = 0.13, UNDER = 1.3, OFF = 15.5, SHAKE = 0.9;
+  const STEP = 0.13, UNDER = SHELTER_FROM, OFF = SHELTER_UNTIL, SHAKE = 0.9;
+  const loudness = createSheetLoudness(hitsPerSecond);
   let t = 0, k = -1, on = false, over = false, wet = 0, jolt = 0, drip = 0.4, said = 0, roof: { low: number; x: number; y: number } | null = null, side = 0;
 
   // Soaked paper is one step darker, in the colours the sheet has already.
@@ -233,7 +245,7 @@ function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
   function drop() {
     over = true; roof = null;
     if (!on) return;
-    on = false; T.paper(false); c.remove(); own.style.visibility = "";
+    on = false; T.paper(0); c.remove(); own.style.visibility = "";
     T.roof = 0; T.placeBubble();
   }
   return {
@@ -245,12 +257,13 @@ function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
       t = at; jolt -= dt;
       if (!on) {
         if (!(T.still || t >= UNDER) || !art.complete || !art.naturalWidth) return;
-        on = true; T.paper(true); if (T.still) wet = 0.4;
+        on = true; if (T.still) { wet = 0.4; T.paper(0.6); }
         T.stage.append(c); own.style.visibility = "hidden";
         T.roof = 6; T.placeBubble();
       }
-      if (T.still) { if (t > 15) drop(); else paint(); if (on && !said && t > 3) { said = 1; tell(L.rainRoof); } return; }
-      wet = Math.max(0, Math.min(1, (t - 3) / 10.5));
+      if (T.still) { if (t > STILL_SECONDS) drop(); else paint(); if (on && !said && t > 3) { said = 1; tell(L.rainRoof); } return; }
+      T.paper(loudness.step(dt));
+      wet = Math.max(0, Math.min(1, (t - UNDER - 1.7) / 10.5));
       if (t > OFF) {
         const was = k;
         k = k < 0 ? 0 : k + dt;
@@ -261,8 +274,8 @@ function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
         } else wet = 0;
         if (k > SHAKE + 6 * STEP) { drop(); tell(L.rainDry); return; }
       } else {
-        if (!said && t > 3.2) { said = 1; tell(L.rainRoof); }
-        if (said === 1 && t > 10) { said = 2; tell(L.rainSoak); }
+        if (!said && t > UNDER + 1.9) { said = 1; tell(L.rainRoof); }
+        if (said === 1 && t > UNDER + 8.7) { said = 2; tell(L.rainSoak); }
         // Heavy drops let go of the two corners, more often the longer it rains.
         drip -= dt;
         if (roof && wet > 0.1 && drip <= 0) {
@@ -281,6 +294,6 @@ function shelterOf(T: RainDesk, rain: { drops: Drop[]; splashes: Splash[] }) {
       const y = (roof.y + top(u, roof.low)) / S;
       return y0 <= y && y1 > y ? y : null;
     },
-    hit(big: boolean | undefined) { if (big) jolt = 0.07; },
+    hit(big: boolean | undefined) { loudness.hit(); if (big) jolt = 0.07; },
   };
 }

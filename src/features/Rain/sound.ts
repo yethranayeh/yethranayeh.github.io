@@ -7,16 +7,20 @@ import { weave } from "./weave";
 /** Endless rain sound: a stereo bed of two loops, main rain and rain on paper. */
 export type RainSound = {
   set(frequency: number, loudness: number): void;
-  paper(on: boolean): void;
+  /** Loudness 0 to 1, and the side it comes from: -1 is left, 1 is right. */
+  paper(loudness: number, side?: number): void;
   stop(): void;
 };
 
 const LOOP_SECONDS = 10;
 // Gain of the main loop at full engine loudness (engine loudness 0.3).
 const MAIN_GAIN = 0.22;
-const PAPER_GAIN = 0.22;
-const LEVEL_TAU = 0.05;
-const PAPER_TAU = 0.1;
+const PAPER_GAIN = 0.3;
+// How far to the side the sheet can sound; 1 would be one ear only.
+const PAPER_SIDE = 0.6;
+const LEVEL_TAU = 0.25;
+const PAPER_TAU = 0.12;
+const STOP_TAU = 0.05;
 const STOP_DELAY = 0.6;
 
 type Voice = { source: AudioBufferSourceNode; gain: GainNode };
@@ -46,7 +50,9 @@ export function createRainSound(): RainSound {
   let main: Voice | undefined;
   let paperVoice: Voice | undefined;
   let loudness = 0;
-  let paperOn = false;
+  let paperLoudness = 0;
+  let paperPan: StereoPannerNode | undefined;
+  let paperSide = 0;
 
   function ramp(gain: GainNode, value: number, tau: number) {
     try {
@@ -63,7 +69,8 @@ export function createRainSound(): RainSound {
 
   function applyPaper() {
     if (!paperVoice) return;
-    ramp(paperVoice.gain, enabled && paperOn ? PAPER_GAIN : 0, PAPER_TAU);
+    ramp(paperVoice.gain, enabled ? paperLoudness * PAPER_GAIN : 0, PAPER_TAU);
+    if (paperPan) paperPan.pan.value = paperSide * PAPER_SIDE;
   }
 
   async function decode(url: string) {
@@ -85,11 +92,9 @@ export function createRainSound(): RainSound {
       loading = false;
       if (stopped) return;
       main = startVoice(context, weave(context, rainBuffer, LOOP_SECONDS, 2), context.destination);
-      paperVoice = startVoice(
-        context,
-        weave(context, paperBuffer, LOOP_SECONDS, 2),
-        context.destination,
-      );
+      paperPan = context.createStereoPanner();
+      paperPan.connect(context.destination);
+      paperVoice = startVoice(context, weave(context, paperBuffer, LOOP_SECONDS, 2), paperPan);
       applyMain();
       applyPaper();
     } catch {
@@ -115,8 +120,9 @@ export function createRainSound(): RainSound {
       loudness = value;
       applyMain();
     },
-    paper(on: boolean) {
-      paperOn = on;
+    paper(value: number, side = 0) {
+      paperLoudness = value;
+      paperSide = Math.max(-1, Math.min(1, side));
       applyPaper();
     },
     stop() {
@@ -125,7 +131,7 @@ export function createRainSound(): RainSound {
       unsubscribe();
       for (const voice of [main, paperVoice]) {
         if (!voice) continue;
-        ramp(voice.gain, 0, LEVEL_TAU);
+        ramp(voice.gain, 0, STOP_TAU);
         voice.source.onended = () => voice.gain.disconnect();
         try {
           voice.source.stop(context.currentTime + STOP_DELAY);

@@ -43,6 +43,7 @@ export type RainDesk = {
   roof: number;
   placeBubble(): void;
   sound: { set(frequency: number, loudness: number): void; stop(): void };
-  paper(on: boolean): void;
+  /** Loudness of the drops on the sheet, 0 to 1. */
+  paper(loudness: number): void;
   lines: RainLines;
 };

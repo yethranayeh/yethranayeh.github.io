@@ -209,9 +209,12 @@ export function startRainRun(options: {
         sound = null;
       },
     },
-    paper(on) {
-      if (!on && !sound) return;
-      ensureSound().paper(on);
+    paper(loudness) {
+      if (!loudness && !sound) return;
+      // The drops on the sheet are heard from where Clippy stands.
+      const canvas = clippyCanvas();
+      const middle = canvas ? clippyBox.offsetLeft + canvas.clientWidth / 2 : stage.clientWidth / 2;
+      ensureSound().paper(loudness, (middle / stage.clientWidth) * 2 - 1);
     },
     lines,
   };
