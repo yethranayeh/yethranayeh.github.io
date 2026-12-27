@@ -1,0 +1,4 @@
+CREATE TABLE counters (
+  name TEXT PRIMARY KEY,
+  count INTEGER NOT NULL
+) WITHOUT ROWID;

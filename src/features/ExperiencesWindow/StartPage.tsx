@@ -11,6 +11,7 @@ import { addWindowAtom } from "@/stores/window.atom";
 import { experiences, experienceHref } from "./experiences";
 import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
 import type { Page } from "./pages";
+import { VisitorCounter } from "./VisitorCounter";
 
 import styles from "./StartPage.module.scss";
 
@@ -146,7 +147,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
 
           <div className={styles.footer}>
             <p className={styles.small}>
-              {t("explorer.home.visitor")} <span className={styles.counter}>000314</span>
+              {t("explorer.home.visitor")} <VisitorCounter />
             </p>
             <p className={styles.small}>{t("explorer.home.bestViewed")}</p>
             <p className={styles.address}>~alper/</p>

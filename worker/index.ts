@@ -1,14 +1,23 @@
+import { countVisitor } from "./visitors";
+import type { Database } from "./visitors";
+
 type Env = {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  DB: Database;
 };
 
 /**
- * Answers byte-range requests for media. Workers static assets always send the whole file, and
- * Safari does not play a video whose server ignores ranges. wrangler.jsonc sends only the media
- * folders here first; every other file is served without this code.
+ * Counts visitors, and answers byte-range requests for media. Workers static assets always send
+ * the whole file, and Safari does not play a video whose server ignores ranges. wrangler.jsonc
+ * sends only the counter and the media folders here first; every other file is served without this
+ * code.
  */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    if (new URL(request.url).pathname === "/api/visitors") {
+      return countVisitor(request, env.DB);
+    }
+
     const response = await env.ASSETS.fetch(request);
     if (response.status !== 200) {
       return response;

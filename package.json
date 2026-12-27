@@ -16,6 +16,7 @@
     "test:screensaver": "node --test tests/screensaver-idle.test.mjs",
     "test:window-bounds": "node --test tests/window-bounds.test.mjs tests/window-resize.test.mjs",
     "test:window-switcher": "node --test tests/window-switcher.test.mjs",
+    "test:worker": "node --test tests/worker.test.mjs",
     "test:conventions": "node --test tests/conventions.test.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
