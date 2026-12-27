@@ -10,6 +10,10 @@ export const HAND = {
   petWayPx: 400,
   petTurns: 5,
   dragThresholdPx: 5,
+  // A finger rolls while it taps: it has to go further, and further still in a quick tap.
+  touchDragThresholdPx: 14,
+  quickTapMs: 200,
+  quickTapPx: 28,
   longCarryMs: 8000,
 } as const;
 
@@ -89,6 +93,13 @@ export function resting(
 }
 
 export const isMousePointer = (pointerType: string): boolean => pointerType === "mouse";
+
+// Whether a press has become a drag. Until then it is a click or a tap.
+export function isDrag(pointerType: string, distancePx: number, heldMs: number): boolean {
+  if (pointerType !== "touch") return distancePx > HAND.dragThresholdPx;
+  const slack = heldMs < HAND.quickTapMs ? HAND.quickTapPx : HAND.touchDragThresholdPx;
+  return distancePx > slack;
+}
 
 export const hoverSeconds = (fromMs: number, nowMs: number): number =>
   Math.round((nowMs - fromMs) / 1000);

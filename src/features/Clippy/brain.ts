@@ -40,6 +40,7 @@ const SECOND = 1000,
 
 export const RULES = {
   window: 5 * MINUTE, // the time in which his remarks are counted
+  annoyed: 5 * MINUTE, // for this long after a dismissal, his next bubble has a button that sends him away
   slowerPerDismissal: 0.6, // a remark keeps him quiet this much longer for each dismissal
   special: 0.7, // what a rare line (special: 1) is worth on top
   askedFresh: 0.5, // an answer is not repeated before it is this fresh again
@@ -194,6 +195,7 @@ export type Action =
       text: string | null;
       animation: string | undefined;
       follow: Follow | null;
+      maySendAway: boolean;
     }
   | { do: "hush" }
   | { do: "ride-in"; peek?: boolean }
@@ -231,6 +233,7 @@ export type ClippyEvent =
   | { type: "drop"; place?: Place | null; seconds: number; home?: boolean }
   | { type: "clock" }
   | { type: "dismiss" }
+  | { type: "send-away" }
   | { type: "read" }
   | { type: "follow" }
   | { type: "notes-saved"; text: string; shown: string }
@@ -305,6 +308,7 @@ interface Session {
   pressure: number;
   pressureAt: number;
   dismissedInRow: number;
+  dismissedAt?: number;
   dismissed: number;
   away: { returnAt: number | null } | null;
   returned: boolean;
@@ -855,6 +859,8 @@ export function createBrain({
       text,
       animation: line.animation,
       follow,
+      maySendAway:
+        s.dismissedInRow > 0 && now() - (s.dismissedAt ?? -Infinity) < RULES.annoyed,
     };
   }
 
@@ -926,7 +932,7 @@ export function createBrain({
     if (!said) return [];
     tab.speaking = null;
     const topic = (memory.topics[said.topic] ||= { good: 0, bad: 0 });
-    if (result !== "dismiss") {
+    if (result !== "dismiss" && result !== "send-away") {
       topic.good += result === "follow" ? 2 : 1;
       s.dismissedInRow = 0;
       return [{ do: "hush" }];
@@ -941,8 +947,9 @@ export function createBrain({
       note("bubble.dismissedDuringPromise");
       return [{ do: "hush" }];
     }
-    s.dismissedInRow += 1;
-    if (s.dismissedInRow < 2) {
+    if (result === "dismiss") {
+      s.dismissedInRow += 1;
+      s.dismissedAt = now();
       note("bubble.dismissed");
       return [{ do: "hush" }];
     }
@@ -1352,6 +1359,7 @@ export function createBrain({
       return undefined;
     },
     dismiss: () => endLine("dismiss"),
+    "send-away": () => endLine("send-away"),
     read() {
       if (tab.speaking) note("bubble.read");
       return endLine("read");
@@ -1401,6 +1409,7 @@ export function createBrain({
 
   const SETTLED = [
     "dismiss",
+    "send-away",
     "read",
     "follow",
     "notes-saved",

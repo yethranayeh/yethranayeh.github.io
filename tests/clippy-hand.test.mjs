@@ -13,6 +13,7 @@ const bundle = await build({
         newHand,
         strokeHand,
         resting,
+        isDrag,
         isMousePointer,
         hoverSeconds,
         iconHoverReport,
@@ -36,6 +37,7 @@ const {
   newHand,
   strokeHand,
   resting,
+  isDrag,
   isMousePointer,
   hoverSeconds,
   iconHoverReport,
@@ -53,8 +55,21 @@ test("HAND constants", () => {
     petWayPx: 400,
     petTurns: 5,
     dragThresholdPx: 5,
+    touchDragThresholdPx: 14,
+    quickTapMs: 200,
+    quickTapPx: 28,
     longCarryMs: 8000,
   });
+});
+
+test("a finger may roll while it taps, a mouse may not", () => {
+  assert.equal(isDrag("mouse", 5, 50), false);
+  assert.equal(isDrag("mouse", 6, 50), true);
+  assert.equal(isDrag("pen", 6, 50), true);
+  assert.equal(isDrag("touch", 25, 120), false, "a quick, untidy tap");
+  assert.equal(isDrag("touch", 29, 120), true, "a quick swipe is a drag");
+  assert.equal(isDrag("touch", 14, 400), false);
+  assert.equal(isDrag("touch", 15, 400), true);
 });
 
 test("newHand starts on, not done, at the pointer", () => {

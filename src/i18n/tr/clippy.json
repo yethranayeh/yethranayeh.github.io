@@ -207,6 +207,7 @@
   },
   "actions": {
     "dismiss": "Kapat",
+    "sendAway": "Git buradan",
     "openIt": "Aç",
     "openThem": "Aç",
     "openWinamp": "Winamp'ı aç",

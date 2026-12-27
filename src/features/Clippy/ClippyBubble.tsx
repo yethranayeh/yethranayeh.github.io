@@ -14,7 +14,10 @@ interface ClippyBubbleProps {
   /** Key under clippy.json `actions`, such as "openIt". */
   followLabelKey?: string;
   onFollow?: () => void;
+  /** Closes the bubble. */
   onDismiss: () => void;
+  /** Sends him away. Only there while the visitor dismisses one remark after another. */
+  onSendAway?: () => void;
   /** Called when the reading time is over. */
   onRead?: () => void;
   boxRef?: Ref<HTMLDivElement>;
@@ -32,6 +35,7 @@ export function ClippyBubble({
   followLabelKey,
   onFollow,
   onDismiss,
+  onSendAway,
   onRead,
   boxRef,
   side,
@@ -83,6 +87,12 @@ export function ClippyBubble({
         {followLabelKey && onFollow && (
           <AudioButton className={styles.tipButton} onClick={onFollow}>
             {t(`actions.${followLabelKey}`)}
+          </AudioButton>
+        )}
+
+        {onSendAway && (
+          <AudioButton className={styles.tipButton} onClick={onSendAway}>
+            {t("actions.sendAway")}
           </AudioButton>
         )}
 

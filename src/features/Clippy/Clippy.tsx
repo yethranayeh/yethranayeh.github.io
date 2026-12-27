@@ -16,7 +16,16 @@ import { windowsAtom } from "@/stores/window.atom";
 
 import { ClippyBubble } from "./ClippyBubble";
 import { animations, frame, sheets } from "./frameData";
-import { HAND, canLift, isMousePointer, longCarryDue, newHand, resting, strokeHand } from "./hand";
+import {
+  HAND,
+  canLift,
+  isDrag,
+  isMousePointer,
+  longCarryDue,
+  newHand,
+  resting,
+  strokeHand,
+} from "./hand";
 import type { Hand } from "./hand";
 import {
   IDLE_TIMES,
@@ -134,7 +143,14 @@ export function Clippy() {
   const [walking, setWalking] = useState(false);
   const [carrying, setCarrying] = useState(false);
   const carryInfoRef = useRef<{ since: number; wasHome: boolean; asked: boolean } | null>(null);
-  const pressRef = useRef<{ id: number; x: number; y: number; from: Place } | null>(null);
+  const pressRef = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    at: number;
+    from: Place;
+  } | null>(null);
+  const tappedAtRef = useRef(-Infinity);
   const pressingRef = useRef(false);
   const justCarriedRef = useRef(false);
   const handRef = useRef<Hand>({ ...OFF_HAND });
@@ -571,6 +587,7 @@ export function Clippy() {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
+      at: event.timeStamp,
       from: { ...spotRef.current },
     };
     pressingRef.current = true;
@@ -583,7 +600,9 @@ export function Clippy() {
       const dx = event.clientX - press.x;
       const dy = event.clientY - press.y;
       if (!carryRef.current) {
-        if (Math.hypot(dx, dy) <= HAND.dragThresholdPx) return;
+        // The events' own times: a busy page hands them over late.
+        const held = event.timeStamp - press.at;
+        if (!isDrag(event.pointerType, Math.hypot(dx, dy), held)) return;
         if (!liftHim()) return;
       }
       moveTo(dragPlace(press.from, dx, dy, stageOf()), false);
@@ -606,13 +625,25 @@ export function Clippy() {
     if (!press || event.pointerId !== press.id) return;
     pressRef.current = null;
     pressingRef.current = false;
-    if (carryRef.current) dropHim();
+    if (carryRef.current) {
+      dropHim();
+    } else if (event.pointerType === "touch" && event.type === "pointerup") {
+      // A browser may send no click after a finger that moved a little, so the tap counts here.
+      tappedAtRef.current = event.timeStamp;
+      clickHim(event.currentTarget);
+    }
   };
 
   const handleClick = (
     event: MouseEvent<HTMLCanvasElement> | KeyboardEvent<HTMLCanvasElement>,
   ) => {
     if (justCarriedRef.current) return;
+    // The click that follows a tap which was already answered.
+    if (event.type === "click" && event.timeStamp - tappedAtRef.current < 700) return;
+    clickHim(event.currentTarget);
+  };
+
+  const clickHim = (canvas: HTMLCanvasElement) => {
     const player = playerRef.current;
     if (
       bubbleOpen ||
@@ -622,7 +653,7 @@ export function Clippy() {
     ) {
       return;
     }
-    playButtonSoundFor(event.currentTarget);
+    playButtonSoundFor(canvas);
     click();
   };
 
@@ -653,6 +684,7 @@ export function Clippy() {
           followLabelKey={bubble.followLabelKey}
           onFollow={bubble.onFollow}
           onDismiss={bubble.onDismiss}
+          onSendAway={bubble.onSendAway}
           onRead={bubble.onRead}
         />
       )}

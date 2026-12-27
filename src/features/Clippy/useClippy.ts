@@ -142,6 +142,7 @@ export interface ClippyBubbleState {
   followLabelKey?: string;
   onFollow?: () => void;
   onDismiss: () => void;
+  onSendAway?: () => void;
   onRead: () => void;
 }
 
@@ -313,6 +314,7 @@ export function useClippy({
                 }
               : undefined,
             onDismiss: () => tell({ type: "dismiss" }),
+            onSendAway: x.maySendAway ? () => tell({ type: "send-away" }) : undefined,
             onRead: () => tell({ type: "read" }),
           });
           if (player && x.animation && !carryRef?.current) {

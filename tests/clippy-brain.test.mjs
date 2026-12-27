@@ -367,13 +367,37 @@ test("a dismissed line never returns, not even months later", () => {
   assert.equal(c.said.filter((id) => id === "logos").length, 1);
 });
 
-test("two dismissals: he leaves, returns once after a minute, then stays quiet until clicked", () => {
+test("dismissing only closes the bubble, however often", () => {
+  const c = setup();
+  c.go("arrive");
+  assert.equal(say(twoLogos(c)).maySendAway, false, "nobody is annoyed yet");
+  assert.ok(!has(c.go("dismiss"), "ride-out"));
+  for (let i = 0; i < 4; i++) {
+    assert.equal(say(c.go("click")).maySendAway, true, "the last bubble was dismissed");
+    assert.ok(!has(c.go("dismiss"), "ride-out"));
+  }
+  assert.equal(c.brain.state().session.away, null);
+  c.jump(6 * MINUTE);
+  assert.equal(say(c.go("click")).maySendAway, false, "that was a while ago");
+});
+
+test("reading a line takes the button away again", () => {
+  const c = setup();
+  c.go("arrive");
+  c.go("click");
+  c.go("dismiss");
+  assert.equal(say(c.go("click")).maySendAway, true);
+  c.go("read");
+  assert.equal(say(c.go("click")).maySendAway, false);
+});
+
+test("sent away: he leaves, returns once after a minute, then stays quiet until clicked", () => {
   const c = setup();
   c.go("arrive");
   twoLogos(c);
   assert.ok(!has(c.go("dismiss"), "ride-out"));
   c.go("click");
-  assert.ok(has(c.go("dismiss"), "ride-out"));
+  assert.ok(has(c.go("send-away"), "ride-out"));
   assert.ok(!has(c.wait(55 * SECOND), "ride-in"));
   assert.ok(has(c.wait(10 * SECOND), "ride-in"));
   const returned = say(c.here());
@@ -388,7 +412,7 @@ test("two dismissals: he leaves, returns once after a minute, then stays quiet u
   c.go("dismiss");
   c.jump(3 * HOUR);
   c.go("lift");
-  assert.ok(has(c.go("dismiss"), "ride-out"));
+  assert.ok(has(c.go("send-away"), "ride-out"));
   assert.ok(!has(c.wait(20 * MINUTE), "ride-in"), "only one return per visit");
   const notes = c.brain.notesText();
   const left = render("notes", "bikeRide.left");
@@ -404,7 +428,7 @@ test("rule 11: the promise is spoken the first time ever, later he returns witho
   c.go("click");
   c.go("dismiss");
   c.go("lift");
-  c.go("dismiss");
+  c.go("send-away");
   const back = c.wait(61 * SECOND).find((x) => x.do === "ride-in");
   assert.ok(back.peek, "he peeks around the edge first");
   assert.equal(say(c.here()).id, "bikeRide.promise");
@@ -414,7 +438,7 @@ test("rule 11: the promise is spoken the first time ever, later he returns witho
   for (const kind of ["pet", "stare"]) {
     c.go(kind, { seconds: 5 });
     assert.ok(say(c.wait(3 * SECOND)));
-    c.go("dismiss");
+    c.go(kind === "pet" ? "dismiss" : "send-away");
   }
   assert.ok(c.brain.state().session.away, "away again");
   assert.ok(has(c.wait(61 * SECOND), "ride-in"));
@@ -429,23 +453,12 @@ test("he rides in on time, but does not talk to somebody who types", () => {
   c.go("click");
   c.go("dismiss");
   c.go("lift");
-  c.go("dismiss");
+  c.go("send-away");
   c.wait(58 * SECOND);
   c.go("typing", { where: "terminal" });
   assert.ok(has(c.wait(4 * SECOND), "ride-in"));
   assert.equal(say(c.here()), undefined);
   assert.equal(say(c.wait(8 * SECOND)).id, "bikeRide.promise");
-});
-
-test("reading a line between two dismissals keeps him here", () => {
-  const c = setup();
-  c.go("arrive");
-  c.go("click");
-  c.go("dismiss");
-  c.go("lift");
-  c.go("read");
-  twoLogos(c);
-  assert.ok(!has(c.go("dismiss"), "ride-out"));
 });
 
 test("no line while they type, play, watch, listen or read, or while he rides in", () => {
@@ -1071,7 +1084,7 @@ test("rule 12: two open tabs share the memory", () => {
   b.go("lift");
   b.go("dismiss");
   b.go("lift");
-  assert.ok(has(b.go("dismiss"), "ride-out"));
+  assert.ok(has(b.go("send-away"), "ride-out"));
   assert.ok(has(a.wait(SECOND), "ride-out"), "he can't be in the other tab either");
   b.wait(61 * SECOND);
   assert.ok(has(a.wait(61 * SECOND), "ride-in"));

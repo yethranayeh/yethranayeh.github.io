@@ -207,6 +207,7 @@
   },
   "actions": {
     "dismiss": "Dismiss",
+    "sendAway": "Go away",
     "openIt": "Open it",
     "openThem": "Open them",
     "openWinamp": "Open Winamp",

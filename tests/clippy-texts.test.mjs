@@ -246,7 +246,8 @@ test("lines.ts: every line has a text key and every follow label exists in actio
           Object.hasOwn(TEXTS[l].actions, line.follow.label),
           `${l}.actions has ${line.follow.label} for ${line.id}`,
         );
-    assert.ok(Object.hasOwn(TEXTS[l].actions, "dismiss"), `${l}.actions.dismiss`);
+    for (const label of ["dismiss", "sendAway"])
+      assert.ok(Object.hasOwn(TEXTS[l].actions, label), `${l}.actions.${label}`);
   }
   const partIds = LINES.map((l) => l.id.match(/^resume\.copied\.(\w+)$/)?.[1]).filter(Boolean);
   assert.equal(partIds.length, 12, "twelve resume passages");
