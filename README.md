@@ -22,3 +22,4 @@ Artwork, music and code made by others belong to their owners and keep their own
 - Clippy animation frame data comes from clippy.js by Smore (MIT, copyright 2012 Fireplace, Inc; license text in `src/features/Clippy/LICENSE.clippy-js`). The Clippy character and pictures belong to Microsoft.
 - "Medium rain" by Ryding, https://freesound.org/s/718518/, CC BY 4.0, shortened.
 - rain-on-paper: CC0 (T.I.B, https://freesound.org/s/788719/).
+- Old web badges and banners come from [GifCities](https://gifcities.org/) (Internet Archive) and [adbank](https://ezrakruger.cc/adbank/); the banners belong to whoever made them.

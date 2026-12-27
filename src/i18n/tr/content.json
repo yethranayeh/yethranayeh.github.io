@@ -535,8 +535,13 @@
       "adBanner": {
         "name": "İlan: {{thing}}",
         "tooltip": "{{name}} (aç)",
-        "blog": "Blog",
+        "blogLabel": "Blog",
         "wow": "VAY!",
+        "blog": {
+          "first": { "head": "Blogum var!", "sub": "Bu benim blog ilanım." },
+          "second": { "head": "Web notlarım!", "sub": "Bazıları işe yarar." },
+          "third": { "head": "Abone yok!", "sub": "Sadece yazdığım kadar." }
+        },
         "resume": {
           "first": { "head": "İşe al beni!", "sub": "Bu bir özgeçmiş ilanı." },
           "second": { "head": "Kod yazıyorum!", "sub": "Çoğu gün severek." },
@@ -563,6 +568,35 @@
           "third": { "head": "Bak ve boya!", "sub": "Paletlerim ücretsiz." }
         }
       }
+    },
+    "oldWeb": {
+      "imac-ad": "iMac bilgisayarlı eski bir reklam banner'ı",
+      "advertise-here": "Buraya reklam vermenizi isteyen eski kare düğme",
+      "cow-icons": "İnek simgeleri olan eski bir banner",
+      "advertise-target-your-market": "Target your market yazılı eski reklam görseli",
+      "like-this-page-contact-me": "Benimle iletişime geçmenizi isteyen eski web yöneticisi düğmesi",
+      "internet-explorer-4": "Internet Explorer 4 logolu 88x31 rozet",
+      "free-nokia": "Ücretsiz telefon sunan eski bir Nokia reklamı",
+      "nokia-usa-official": "Cep telefonlu eski Nokia ABD banner'ı",
+      "nokia-personal-screens": "Kişisel ekran resimleri hakkında eski Nokia banner'ı",
+      "tum-nokia-oyunlari": "Oyunlar hakkında eski bir Türkçe Nokia banner'ı",
+      "ucretsiz-kisa-mesaj": "Ücretsiz kısa mesajlar için eski Türkçe reklam",
+      "office-97-comdex": "Comdex'ten eski bir Microsoft Office 97 banner'ı",
+      "cnet-modems": "33.6k modemler hakkında eski bir CNET banner'ı",
+      "petersons-test-prep": "Peterson's test hazırlığı için uzun eski banner",
+      "ibm-lotus-elearning": "IBM Lotus e-öğrenme hakkında metinli uzun eski banner",
+      "y2k-banner": "Y2K temalı eski banner",
+      "under-construction": "Sarı siyah çizgili yapım aşamasında çubuğu",
+      "about-com": "Küçük bir bilgisayar penceresi biçimindeki eski About.com reklamı",
+      "netscape-now": "Netscape Now! yazılı 88x31 rozet",
+      "bookmark-this-page": "Bookmark this page yazılı 88x31 düğme",
+      "amiga": "Amiga yazılı 88x31 rozet",
+      "amiga-1200": "Amiga 1200 yazılı 88x31 rozet",
+      "adobe-photoshop": "Adobe Photoshop için 88x31 rozet",
+      "crescendo-midi": "Crescendo MIDI için 88x31 rozet",
+      "anti-aol": "AOL karşıtı 88x31 rozet",
+      "rsac-rated": "RSAC rated yazılı 88x31 rozet",
+      "sign-guestbook": "Sign Guestbook yazılı 88x31 düğme"
     },
     "blogDescription": "Web geliştirme üzerine notlar yazdığım blogum.",
     "blurbs": {

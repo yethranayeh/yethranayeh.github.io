@@ -191,6 +191,22 @@
   margin-top: var(--space-16);
 }
 
+.stackedAd {
+  margin-top: 0;
+}
+
+.oldWebContact {
+  margin: 0 0 var(--space-12);
+}
+
+.oldWeb {
+  margin-top: var(--space-12);
+}
+
+.badgeWall {
+  margin-top: var(--space-8);
+}
+
 @include mixins.media-max-md {
   .page {
     padding: 18px 16px 30px;

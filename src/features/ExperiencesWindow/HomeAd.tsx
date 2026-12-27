@@ -8,25 +8,35 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { adBannerNarrow, adBannerWide } from "./adBanner";
-import { buildHomeAd, type HomeAdId } from "./homeAds";
+import { buildHomeAd, isHomeAdId, type HomeSlotId } from "./homeAds";
+import { OldWebGif } from "./OldWebGif";
+import { oldWebGif } from "./oldWebGifs";
 import type { Page } from "./pages";
 
 import styles from "./StartPage.module.scss";
 
 interface HomeAdProps {
-  adId: HomeAdId;
+  slotId: HomeSlotId;
   onNavigate: (page: Page) => void;
+  className?: string;
 }
 
-/** One ad for this visit, drawn pixel by pixel, in a wide or narrow banner. */
-export function HomeAd({ adId, onNavigate }: HomeAdProps) {
+/** One banner: an owner ad drawn pixel by pixel, or an old web banner. */
+export function HomeAd({ slotId, onNavigate, className }: HomeAdProps) {
   const { t, i18n } = useTranslation("content");
   const addWindow = useSetAtom(addWindowAtom);
   const isMobile = useIsMobile();
+  const ownerAd = isHomeAdId(slotId);
   const ad = useMemo(
-    () => buildHomeAd(adId, t, i18n.language),
-    [adId, t, i18n.language],
+    () => (ownerAd && isHomeAdId(slotId) ? buildHomeAd(slotId, t, i18n.language) : null),
+    [ownerAd, slotId, t, i18n.language],
   );
+  const bannerClass = className ? `${styles.adBanner} ${className}` : styles.adBanner;
+
+  if (!ad) {
+    const gif = oldWebGif(slotId);
+    return <div className={bannerClass}>{gif ? <OldWebGif gif={gif} /> : null}</div>;
+  }
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -38,7 +48,7 @@ export function HomeAd({ adId, onNavigate }: HomeAdProps) {
   };
 
   return (
-    <div className={styles.adBanner}>
+    <div className={bannerClass}>
       <PixelDrawing
         drawing={isMobile ? adBannerNarrow : adBannerWide}
         data={ad.drawing}

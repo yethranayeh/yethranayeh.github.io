@@ -535,8 +535,13 @@
       "adBanner": {
         "name": "Anzeige: {{thing}}",
         "tooltip": "{{name}} (öffnen)",
-        "blog": "Blog",
+        "blogLabel": "Blog",
         "wow": "WOW!",
+        "blog": {
+          "first": { "head": "Mein Blog ruft!", "sub": "Anzeige für meinen Blog." },
+          "second": { "head": "Web-Notizen!", "sub": "Manche sogar nützlich." },
+          "third": { "head": "Kein Abo!", "sub": "Nur Worte, wenn ich schreibe." }
+        },
         "resume": {
           "first": { "head": "Stell mich ein!", "sub": "Anzeige für meinen Lebenslauf." },
           "second": { "head": "Ich schreib Code!", "sub": "Und das meistens gern." },
@@ -563,6 +568,35 @@
           "third": { "head": "Schau und mal!", "sub": "Meine Paletten sind kostenlos." }
         }
       }
+    },
+    "oldWeb": {
+      "imac-ad": "Alter Werbebanner mit einem iMac-Computer",
+      "advertise-here": "Altes quadratisches Schild, das zum Werben hier auffordert",
+      "cow-icons": "Alter Banner mit Kuh-Symbolen",
+      "advertise-target-your-market": "Alte Anzeige mit dem Text Target your market",
+      "like-this-page-contact-me": "Alter Webmaster-Button, der zur Kontaktaufnahme auffordert",
+      "internet-explorer-4": "88x31-Schild mit dem Internet-Explorer-4-Logo",
+      "free-nokia": "Alte Nokia-Anzeige für ein Gratis-Telefon",
+      "nokia-usa-official": "Alter Nokia-USA-Banner mit einem Mobiltelefon",
+      "nokia-personal-screens": "Alter Nokia-Banner über persönliche Bildschirmbilder",
+      "tum-nokia-oyunlari": "Alter türkischer Nokia-Banner über Spiele",
+      "ucretsiz-kisa-mesaj": "Alte türkische Anzeige für kostenlose Kurznachrichten",
+      "office-97-comdex": "Alter Microsoft-Office-97-Banner von der Comdex",
+      "cnet-modems": "Alter CNET-Banner über 33,6-k-Modems",
+      "petersons-test-prep": "Hoher alter Banner für die Testvorbereitung von Peterson's",
+      "ibm-lotus-elearning": "Hoher alter Banner mit Text über IBM Lotus E-Learning",
+      "y2k-banner": "Alter Banner zum Thema Y2K",
+      "under-construction": "Baustellen-Leiste mit gelben und schwarzen Streifen",
+      "about-com": "Alte About.com-Anzeige in Form eines kleinen Computerfensters",
+      "netscape-now": "88x31-Schild mit der Aufschrift Netscape Now!",
+      "bookmark-this-page": "88x31-Schaltfläche mit der Aufschrift Bookmark this page",
+      "amiga": "88x31-Schild mit der Aufschrift Amiga",
+      "amiga-1200": "88x31-Schild mit der Aufschrift Amiga 1200",
+      "adobe-photoshop": "88x31-Schild für Adobe Photoshop",
+      "crescendo-midi": "88x31-Schild für Crescendo MIDI",
+      "anti-aol": "88x31-Schild gegen AOL",
+      "rsac-rated": "88x31-Schild mit der Aufschrift RSAC rated",
+      "sign-guestbook": "88x31-Schaltfläche mit der Aufschrift Sign Guestbook"
     },
     "blogDescription": "Mein Blog mit Notizen zur Webentwicklung.",
     "blurbs": {

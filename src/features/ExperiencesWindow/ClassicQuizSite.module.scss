@@ -49,12 +49,18 @@
 
 .site {
   box-sizing: content-box;
+  flex: 1 1 0;
+  min-width: 0;
   max-width: 680px;
   min-height: 100%;
   margin: 0 auto;
   border: 1px solid var(--quiz-site-border);
   background: var(--quiz-site-background);
   box-shadow: 2px 2px 0 var(--quiz-site-shadow);
+}
+
+.adRail {
+  flex: none;
 }
 
 .topLine {
@@ -184,6 +190,12 @@
 
 .footer p {
   margin: 3px 0;
+}
+
+@media (max-width: 1199px) {
+  .adRail {
+    display: none;
+  }
 }
 
 @media (max-width: 520px) {

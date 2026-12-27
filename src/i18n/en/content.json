@@ -535,8 +535,13 @@
       "adBanner": {
         "name": "Ad: {{thing}}",
         "tooltip": "{{name}} (open)",
-        "blog": "Blog",
+        "blogLabel": "Blog",
         "wow": "WOW!",
+        "blog": {
+          "first": { "head": "I have a blog!", "sub": "This is an ad for my blog." },
+          "second": { "head": "Notes on the web!", "sub": "Some are even useful." },
+          "third": { "head": "No subscription!", "sub": "Just words, when I write." }
+        },
         "resume": {
           "first": { "head": "Hire me!", "sub": "This is an ad for my resume." },
           "second": { "head": "I write code!", "sub": "And I like it most days." },
@@ -563,6 +568,35 @@
           "third": { "head": "Look and paint!", "sub": "My palettes are free." }
         }
       }
+    },
+    "oldWeb": {
+      "imac-ad": "Old banner ad showing an iMac computer",
+      "advertise-here": "Old square button asking to advertise here",
+      "cow-icons": "Old banner with cow icons",
+      "advertise-target-your-market": "Old ad graphic that says target your market",
+      "like-this-page-contact-me": "Old webmaster button asking you to contact me",
+      "internet-explorer-4": "88x31 badge with the Internet Explorer 4 logo",
+      "free-nokia": "Old Nokia ad offering a free phone",
+      "nokia-usa-official": "Old Nokia USA banner with a mobile phone",
+      "nokia-personal-screens": "Old Nokia banner about personal screen pictures",
+      "tum-nokia-oyunlari": "Old Turkish Nokia banner about games",
+      "ucretsiz-kisa-mesaj": "Old Turkish ad for free text messages",
+      "office-97-comdex": "Old Microsoft Office 97 banner from Comdex",
+      "cnet-modems": "Old CNET banner about 33.6k modems",
+      "petersons-test-prep": "Tall old banner for Peterson's test preparation",
+      "ibm-lotus-elearning": "Tall old banner with text about IBM Lotus e-learning",
+      "y2k-banner": "Old banner with a Y2K theme",
+      "under-construction": "Under construction bar with yellow and black stripes",
+      "about-com": "Old About.com ad shaped like a small computer window",
+      "netscape-now": "88x31 badge that says Netscape Now!",
+      "bookmark-this-page": "88x31 button that says Bookmark this page",
+      "amiga": "88x31 badge that says Amiga",
+      "amiga-1200": "88x31 badge that says Amiga 1200",
+      "adobe-photoshop": "88x31 badge for Adobe Photoshop",
+      "crescendo-midi": "88x31 badge for Crescendo MIDI",
+      "anti-aol": "88x31 badge against AOL",
+      "rsac-rated": "88x31 badge that says RSAC rated",
+      "sign-guestbook": "88x31 button that says Sign Guestbook"
     },
     "blogDescription": "My blog, with notes on web development.",
     "blurbs": {

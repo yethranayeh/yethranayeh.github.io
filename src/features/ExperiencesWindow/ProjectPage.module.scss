@@ -223,9 +223,18 @@
     monospace;
 }
 
+.oldAd {
+  padding: var(--space-12) var(--space-20) var(--space-20);
+  border-top: 1px solid var(--project-accent);
+}
+
 /* Phone */
 
 @include mixins.media-max-md {
+  .oldAd {
+    padding: var(--space-12) var(--space-16) var(--space-20);
+  }
+
   .layoutSide {
     flex-direction: column-reverse;
   }

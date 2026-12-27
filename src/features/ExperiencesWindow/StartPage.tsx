@@ -13,14 +13,24 @@ import { addWindowAtom } from "@/stores/window.atom";
 
 import { experiences, experienceHref } from "./experiences";
 import { HomeAd } from "./HomeAd";
-import { pickHomeAd } from "./homeAds";
+import { pickHomeSlot } from "./homeAds";
 import { keyRacer } from "./keyRacer";
+import { OldWebGif } from "./OldWebGif";
+import { oldWebGifs, type OldWebGifId } from "./oldWebGifs";
 import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
 import type { Page } from "./pages";
 import { typeracerBadge } from "./typeracerBadge";
 import { VisitorCounter } from "./VisitorCounter";
 
 import styles from "./StartPage.module.scss";
+
+const footerBadgeIds: readonly OldWebGifId[] = [
+  "netscape-now",
+  "bookmark-this-page",
+  "crescendo-midi",
+  "rsac-rated",
+  "sign-guestbook",
+];
 
 interface StartPageProps {
   onNavigate: (page: Page) => void;
@@ -30,7 +40,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
   const { t, i18n } = useTranslation("content");
   const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
-  const [adId] = useState(() => pickHomeAd());
+  const [slotId] = useState(() => pickHomeSlot());
 
   const follow = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -72,7 +82,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
         <div className={styles.inner}>
           <h1>{t("explorer.home.title")}</h1>
           <p className={styles.tagline}>{t("explorer.home.tagline")}</p>
-          {adId === "resume" && <HomeAd adId={adId} onNavigate={onNavigate} />}
+          <HomeAd slotId="resume" onNavigate={onNavigate} />
 
           <hr />
 
@@ -161,6 +171,10 @@ export function StartPage({ onNavigate }: StartPageProps) {
             {" | "}
             {blogLink}
           </p>
+          <Flex direction="column" align="flex-start" gap={12} className={styles.oldWebContact}>
+            <OldWebGif gif={oldWebGifs["like-this-page-contact-me"]} />
+            <HomeAd slotId="blog" onNavigate={onNavigate} className={styles.stackedAd} />
+          </Flex>
 
           <div className={styles.footer}>
             <Flex wrap="wrap" justify="space-between" align="center" gap={12}>
@@ -183,8 +197,16 @@ export function StartPage({ onNavigate }: StartPageProps) {
               )}
             </Flex>
             <p className={styles.address}>~alper/</p>
+            <div className={styles.oldWeb}>
+              <OldWebGif gif={oldWebGifs["under-construction"]} />
+              <Flex wrap="wrap" align="center" gap={6} className={styles.badgeWall}>
+                {footerBadgeIds.map((id) => (
+                  <OldWebGif key={id} gif={oldWebGifs[id]} />
+                ))}
+              </Flex>
+            </div>
           </div>
-          {adId !== "resume" && <HomeAd adId={adId} onNavigate={onNavigate} />}
+          <HomeAd slotId={slotId} onNavigate={onNavigate} />
         </div>
       </article>
     </ScrollArea>
