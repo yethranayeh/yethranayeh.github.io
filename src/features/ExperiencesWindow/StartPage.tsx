@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
+import { MailLink } from "@/components/MailLink";
 import { PixelDrawing } from "@/components/PixelDrawing/PixelDrawing";
 import Flex from "@/components/Styled/Flex";
 import { ScrollArea } from "@/components/windows/ScrollArea";
@@ -172,7 +173,9 @@ export function StartPage({ onNavigate }: StartPageProps) {
             {blogLink}
           </p>
           <Flex direction="column" align="flex-start" gap={12} className={styles.oldWebContact}>
-            <OldWebGif gif={oldWebGifs["like-this-page-contact-me"]} />
+            <MailLink address="hire@aktasalper.com" aria-label={t("explorer.oldWebContact")}>
+              <OldWebGif gif={oldWebGifs["like-this-page-contact-me"]} />
+            </MailLink>
             <HomeAd slotId="blog" onNavigate={onNavigate} className={styles.stackedAd} />
           </Flex>
 
