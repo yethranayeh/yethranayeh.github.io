@@ -173,7 +173,11 @@ export function StartPage({ onNavigate }: StartPageProps) {
             {blogLink}
           </p>
           <Flex direction="column" align="flex-start" gap={12} className={styles.oldWebContact}>
-            <MailLink address="hire@aktasalper.com" aria-label={t("explorer.oldWebContact")}>
+            <MailLink
+              address="hire@aktasalper.com"
+              aria-label={t("explorer.oldWebContact")}
+              className={`readable ${styles.contactLink}`}
+            >
               <OldWebGif gif={oldWebGifs["like-this-page-contact-me"]} />
             </MailLink>
             <HomeAd slotId="blog" onNavigate={onNavigate} className={styles.stackedAd} />
