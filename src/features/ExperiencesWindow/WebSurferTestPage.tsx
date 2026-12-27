@@ -2,19 +2,9 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import Flex from "@/components/Styled/Flex";
-
+import { AdSlotRow } from "./AdSlot";
 import { ClassicQuizSite } from "./ClassicQuizSite";
-import { OldWebGif } from "./OldWebGif";
-import { oldWebGifs } from "./oldWebGifs";
 import quizStyles from "./QuizContent.module.scss";
-
-const footerAdIds = [
-  "nokia-usa-official",
-  "nokia-personal-screens",
-  "tum-nokia-oyunlari",
-  "ucretsiz-kisa-mesaj",
-] as const;
 
 const questions = [
   "underConstruction",
@@ -95,11 +85,7 @@ export function WebSurferTestPage() {
       utilityLine={t("explorer.webSurferTest.utilityLine")}
       footer={
         <>
-          <Flex wrap="wrap" align="center" justify="center" gap={8}>
-            {footerAdIds.map((id) => (
-              <OldWebGif key={id} gif={oldWebGifs[id]} />
-            ))}
-          </Flex>
+          <AdSlotRow format="leaderboard" count={2} justify="center" empty="collapse" />
           <p>{t("explorer.webSurferTest.disclaimer")}</p>
           <p>{t("explorer.webSurferTest.footer")}</p>
         </>

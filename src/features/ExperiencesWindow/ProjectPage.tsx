@@ -4,25 +4,16 @@ import { useRef } from "react";
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import Flex from "@/components/Styled/Flex";
 import { ScrollArea } from "@/components/windows/ScrollArea";
 import type { Project } from "@/config/projects";
 import { projects } from "@/config/projects";
 import { addWindowAtom } from "@/stores/window.atom";
 
-import { OldWebGif } from "./OldWebGif";
-import { oldWebGif, type OldWebGifId } from "./oldWebGifs";
+import { AdSlotRow } from "./AdSlot";
 import { homePage, pageUrl, projectPage, projectUrl } from "./pages";
 import type { Page } from "./pages";
 
 import styles from "./ProjectPage.module.scss";
-
-const projectOldWebAds: Record<string, readonly OldWebGifId[]> = {
-  zinn: ["internet-explorer-4", "amiga-1200"],
-  playertype: ["advertise-here", "anti-aol"],
-  sarmal: ["advertise-target-your-market", "amiga"],
-  "shades-of-space": ["about-com", "adobe-photoshop"],
-};
 
 interface ProjectPageProps {
   project: Project;
@@ -87,19 +78,11 @@ export function ProjectPage({ project, onNavigate }: ProjectPageProps) {
   );
 
   const otherProjects = projects.filter((item) => item.id !== project.id);
-  const oldAds = (projectOldWebAds[project.id] ?? [])
-    .map((id) => oldWebGif(id))
-    .filter((gif) => gif !== undefined);
-  const oldAd =
-    oldAds.length > 0 ? (
-      <div className={styles.oldAd}>
-        <Flex wrap="wrap" align="center" gap={12}>
-          {oldAds.map((gif) => (
-            <OldWebGif key={gif.id} gif={gif} />
-          ))}
-        </Flex>
-      </div>
-    ) : null;
+  const oldAd = (
+    <div className={styles.oldAd}>
+      <AdSlotRow format="leaderboard" count={2} gap={12} />
+    </div>
+  );
 
   const hero = (
     <img

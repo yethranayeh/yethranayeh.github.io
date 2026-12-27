@@ -51,6 +51,12 @@ export function oldWebGif(id: string): OldWebGif | undefined {
   return (oldWebGifs as Record<string, OldWebGif>)[id];
 }
 
+/** Pinned page content that never fills an ad slot. */
+export const oldWebPinnedContentIds: readonly OldWebGifId[] = [
+  "like-this-page-contact-me",
+  "under-construction",
+];
+
 /** The five 468x60 banners that can take turns in the home ad slot. */
 export const oldWebAdSlotBannerIds: readonly OldWebGifId[] = [
   "imac-ad",

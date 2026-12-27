@@ -211,6 +211,10 @@
   margin-top: var(--space-8);
 }
 
+.bottomSlot {
+  margin-top: var(--space-16);
+}
+
 @include mixins.media-max-md {
   .page {
     padding: 18px 16px 30px;

@@ -2,15 +2,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import Flex from "@/components/Styled/Flex";
-
+import { AdSlotRow } from "./AdSlot";
 import { ClassicQuizSite } from "./ClassicQuizSite";
-import { OldWebGif } from "./OldWebGif";
-import { oldWebGifs } from "./oldWebGifs";
 import quizStyles from "./QuizContent.module.scss";
 import styles from "./IQTesterPage.module.scss";
-
-const footerAdIds = ["free-nokia"] as const;
 
 const questions = ["sequence", "oddOneOut", "logic", "pattern", "popup"] as const;
 type QuestionId = (typeof questions)[number];
@@ -74,15 +69,11 @@ export function IQTesterPage() {
       topLine={t("explorer.iqTester.topLine")}
       tagline={t("explorer.iqTester.tagline")}
       utilityLine={t("explorer.iqTester.utilityLine")}
-      leftAd={<OldWebGif gif={oldWebGifs["petersons-test-prep"]} />}
-      rightAd={<OldWebGif gif={oldWebGifs["ibm-lotus-elearning"]} />}
+      leftAd={<AdSlotRow format="tallRectangle" count={1} empty="reserve" />}
+      rightAd={<AdSlotRow format="skyscraper" count={1} empty="reserve" />}
       footer={
         <>
-          <Flex wrap="wrap" align="center" justify="center" gap={8}>
-            {footerAdIds.map((id) => (
-              <OldWebGif key={id} gif={oldWebGifs[id]} />
-            ))}
-          </Flex>
+          <AdSlotRow format="leaderboard" count={1} justify="center" empty="collapse" />
           <p>{t("explorer.iqTester.disclaimer")}</p>
           <p>{t("explorer.iqTester.footer")}</p>
         </>
