@@ -23,3 +23,4 @@ Artwork, music and code made by others belong to their owners and keep their own
 - "Medium rain" by Ryding, https://freesound.org/s/718518/, CC BY 4.0, shortened.
 - rain-on-paper: CC0 (T.I.B, https://freesound.org/s/788719/).
 - Old web badges and banners come from [GifCities](https://gifcities.org/) (Internet Archive) and [adbank](https://ezrakruger.cc/adbank/); the banners belong to whoever made them.
+- The photos "Blue-footed Booby on Seymour Island" ([Commons page](https://commons.wikimedia.org/wiki/File:Blue-footed_Booby_on_Seymour_Island.jpg)) and "Pair of boobies" ([Commons page](https://commons.wikimedia.org/wiki/File:Pair_of_boobies.JPG)) are public domain, credited to the Wikimedia Commons contributors.

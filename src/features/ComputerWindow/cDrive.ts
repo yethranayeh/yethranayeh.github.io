@@ -170,6 +170,33 @@ const children: CDriveEntry[] = [
           },
         ],
       },
+      // Public-domain photos from Wikimedia Commons:
+      // https://commons.wikimedia.org/wiki/File:Blue-footed_Booby_on_Seymour_Island.jpg
+      // https://commons.wikimedia.org/wiki/File:Pair_of_boobies.JPG
+      {
+        kind: "folder",
+        name: "School",
+        children: [
+          {
+            kind: "folder",
+            name: "Homework",
+            children: [
+              {
+                kind: "file",
+                name: "booby.jpeg",
+                publicPath: "/pictures/homework/booby.jpeg",
+                open: { type: "image" },
+              },
+              {
+                kind: "file",
+                name: "big boobies.jpeg",
+                publicPath: "/pictures/homework/big-boobies.jpeg",
+                open: { type: "image" },
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
   {

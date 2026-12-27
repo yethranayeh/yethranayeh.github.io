@@ -140,6 +140,18 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
           folder: "Videos",
           children: [{ file: "screensaver.mp4", open: { type: "video" } }],
         },
+        {
+          folder: "School",
+          children: [
+            {
+              folder: "Homework",
+              children: [
+                { file: "booby.jpeg", open: { type: "image" } },
+                { file: "big boobies.jpeg", open: { type: "image" } },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
@@ -254,6 +266,45 @@ test("C: backing-style paths are canonical per entry", () => {
   assert.ok(paths.includes("/Windows/Favorites/Blog.url"));
   assert.ok(paths.includes("/Windows/Favorites/Links/Zinn.url"));
   assert.ok(paths.includes("/Windows/Media/typing.mp3"));
+  assert.ok(paths.includes("/My Documents/School/Homework/booby.jpeg"));
+  assert.ok(paths.includes("/My Documents/School/Homework/big boobies.jpeg"));
+});
+
+test("C: School/Homework holds the two homework photos as image files", () => {
+  const homework = findCDriveEntry("/My Documents/School/Homework");
+  assert.equal(homework?.path, "/My Documents/School/Homework");
+  assert.equal(homework?.node.kind, "folder");
+  assert.equal(homework?.node.name, "Homework");
+  const children = homework.node.children;
+  assert.deepEqual(
+    children.map((child) => [child.name, child.kind, child.publicPath, child.open]),
+    [
+      ["booby.jpeg", "file", "/pictures/homework/booby.jpeg", { type: "image" }],
+      ["big boobies.jpeg", "file", "/pictures/homework/big-boobies.jpeg", { type: "image" }],
+    ],
+  );
+  assert.equal(children.length, 2);
+
+  const booby = findCDriveEntry("/My Documents/School/Homework/booby.jpeg");
+  assert.equal(booby?.path, "/My Documents/School/Homework/booby.jpeg");
+  assert.equal(booby?.node.kind, "file");
+  assert.equal(booby?.node.publicPath, "/pictures/homework/booby.jpeg");
+  assert.deepEqual(booby?.node.open, { type: "image" });
+
+  const big = findCDriveEntry("/my documents/school/HOMEWORK/BIG BOOBIES.JPEG");
+  assert.equal(big?.path, "/My Documents/School/Homework/big boobies.jpeg");
+  assert.equal(big?.node.kind, "file");
+  assert.equal(big?.node.publicPath, "/pictures/homework/big-boobies.jpeg");
+  assert.deepEqual(big?.node.open, { type: "image" });
+
+  assert.equal(
+    findCDriveEntry("/my documents/school/homework/BOOBY.JPEG")?.path,
+    "/My Documents/School/Homework/booby.jpeg",
+  );
+  assert.equal(
+    findCDriveEntry("/My Documents/School/Homework/Big Boobies.jpeg")?.path,
+    "/My Documents/School/Homework/big boobies.jpeg",
+  );
 });
 
 test("C: lookup is case-insensitive, canonical and undefined when missing", () => {
