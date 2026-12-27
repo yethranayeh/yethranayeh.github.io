@@ -1794,7 +1794,7 @@ export function ClippyPhone() {
       {dockContent && (
         <Frame
           ref={dockRef}
-          variant="button"
+          variant="raised"
           className={clsx(
             styles.dock,
             mode === "edge" ? styles.dockEdge : styles.dockBeside,
