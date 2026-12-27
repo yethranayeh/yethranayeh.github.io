@@ -1,6 +1,8 @@
 import { hasClippyNotes } from "@/features/Clippy/clippyMemory";
 import { projects } from "@/config/projects";
-import { browserBookmarks, pageUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
+import { favoritesRoot } from "@/features/ExperiencesWindow/favorites";
+import type { FavoriteEntry } from "@/features/ExperiencesWindow/favorites";
+import { pageUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
 
 /** Programs a file on drive C: can open. These are window keys in `src/config/windows.ts`. */
 export type CDriveProgramWindow = "winamp" | "terminal" | "experiences" | "vigenereCipher";
@@ -40,12 +42,16 @@ export type CDriveEntry = CDriveFolder | CDriveFile;
 /** A file found by path, with its canonical backing-style path such as "/Windows/Media". */
 export type CDriveLookupEntry = { readonly node: CDriveEntry; readonly path: string };
 
-function favoriteEntries(): CDriveFile[] {
-  return browserBookmarks.map((bookmark) => ({
-    kind: "file",
-    name: `${bookmark.label}.url`,
-    open: { type: "url", url: pageUrl(bookmark.page) },
-  }));
+function favoriteEntries(entries: readonly FavoriteEntry[]): CDriveEntry[] {
+  return entries.map((entry) =>
+    entry.kind === "folder"
+      ? { kind: "folder", name: entry.name, children: favoriteEntries(entry.children) }
+      : {
+          kind: "file",
+          name: `${entry.label}.url`,
+          open: { type: "url", url: pageUrl(entry.page) },
+        },
+  );
 }
 
 const children: CDriveEntry[] = [
@@ -198,7 +204,7 @@ const children: CDriveEntry[] = [
         kind: "folder",
         name: "Favorites",
         icon: "favorites",
-        children: favoriteEntries(),
+        children: favoriteEntries(favoritesRoot.children),
       },
       {
         kind: "folder",

@@ -489,7 +489,7 @@
       "file": "Dosya",
       "view": "Görünüm",
       "go": "Git",
-      "bookmarks": "Yer İmleri"
+      "favorites": "Sık Kullanılanlar"
     },
     "menuItem": {
       "openSource": "Kaynağı Yeni Sekmede Aç",

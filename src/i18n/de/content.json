@@ -489,7 +489,7 @@
       "file": "Datei",
       "view": "Ansicht",
       "go": "Gehe",
-      "bookmarks": "Lesezeichen"
+      "favorites": "Favoriten"
     },
     "menuItem": {
       "openSource": "Quelltext in neuem Tab öffnen",

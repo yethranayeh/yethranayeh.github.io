@@ -2,11 +2,15 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { projects } from "@/config/projects";
 import { addWindowAtom } from "@/stores/window.atom";
 
-import { browserBookmarks, pageKey, projectPage } from "./pages";
-import { experiences } from "./experiences";
+import {
+  favoritesRoot,
+  linksBarEntries,
+  linksFolderOf,
+  type FavoritePageEntry,
+} from "./favorites";
+import { pageKey } from "./pages";
 import type { Page } from "./pages";
 import type { Navigator } from "./useNavigator";
 
@@ -40,7 +44,7 @@ type BarEntry =
     }
   | { kind: "resume"; key: "resume"; label: string; icon: string }
   | { kind: "divider"; key: "divider" }
-  | { kind: "folder"; key: "folder"; label: string; icon: string; children: Array<PageLink> };
+  | { kind: "folder"; key: string; label: string; icon: string; children: Array<PageLink> };
 
 type MenuEntry =
   | {
@@ -52,6 +56,34 @@ type MenuEntry =
       descriptionKey?: string;
     }
   | { kind: "resume"; key: "resume"; label: string; icon: string };
+
+const toPageLink = (entry: FavoritePageEntry): PageLink => ({
+  key: pageKey(entry.page),
+  label: entry.label,
+  page: entry.page,
+  icon: LINK_ICON,
+  descriptionKey: entry.descriptionKey,
+});
+
+const linksEntries: Array<BarEntry> = linksBarEntries(linksFolderOf(favoritesRoot)).map(
+  (entry): BarEntry =>
+    entry.kind === "page"
+      ? {
+          kind: "page",
+          key: pageKey(entry.page),
+          label: entry.label,
+          page: entry.page,
+          icon: LINK_ICON,
+          descriptionKey: entry.descriptionKey,
+        }
+      : {
+          kind: "folder",
+          key: `folder:${entry.label}`,
+          label: entry.label,
+          icon: FOLDER_ICON,
+          children: entry.items.map(toPageLink),
+        },
+);
 
 const outerWidth = (element: HTMLElement) => {
   const style = window.getComputedStyle(element);
@@ -68,51 +100,16 @@ export function LinksBar({ nav }: { nav: Navigator }) {
   const barRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
-  const folderRef = useRef<HTMLButtonElement>(null);
-
-  const blogBookmark = browserBookmarks.find((bookmark) => bookmark.page.kind === "blog");
-  const folderChildren: Array<PageLink> = experiences.map((item) => {
-    const page: Page = { kind: "experience", slug: item.slug };
-    return {
-      key: pageKey(page),
-      label: item.title,
-      page,
-      icon: LINK_ICON,
-      descriptionKey: `explorer.blurbs.${item.slug}`,
-    };
-  });
 
   const entries: Array<BarEntry> = [
-    ...projects.map((project): BarEntry => {
-      const page = projectPage(project.id);
-      return { kind: "page", key: pageKey(page), label: project.name, page, icon: LINK_ICON };
-    }),
-    { kind: "resume", key: "resume", label: t("introduction.menu.resume"), icon: RESUME_ICON },
+    ...linksEntries,
     { kind: "divider", key: "divider" },
-    ...(blogBookmark
-      ? [
-          {
-            kind: "page" as const,
-            key: pageKey(blogBookmark.page),
-            label: blogBookmark.label,
-            page: blogBookmark.page,
-            icon: LINK_ICON,
-            descriptionKey: blogBookmark.descriptionKey,
-          },
-        ]
-      : []),
-    {
-      kind: "folder",
-      key: "folder",
-      label: t("explorer.home.experiences"),
-      icon: FOLDER_ICON,
-      children: folderChildren,
-    },
+    { kind: "resume", key: "resume", label: t("introduction.menu.resume"), icon: RESUME_ICON },
   ];
 
   const [visibleCount, setVisibleCount] = useState(entries.length);
   const [open, setOpen] = useState(false);
-  const [folderOpen, setFolderOpen] = useState(false);
+  const [openFolder, setOpenFolder] = useState<string | null>(null);
   const [folderLeft, setFolderLeft] = useState(0);
 
   const measure = useCallback(() => {
@@ -142,7 +139,6 @@ export function LinksBar({ nav }: { nav: Navigator }) {
     }
 
     const overflow = count < items.length;
-    setFolderOpen((current) => (overflow ? false : current));
     setOpen((current) => (overflow ? current : false));
     setVisibleCount((current) => (current === count ? current : count));
   }, []);
@@ -163,18 +159,18 @@ export function LinksBar({ nav }: { nav: Navigator }) {
   }, [measure]);
 
   useEffect(() => {
-    if (!open && !folderOpen) return;
+    if (!open && openFolder === null) return;
 
     const onPointerDown = (event: MouseEvent) => {
       if (!barRef.current?.contains(event.target as Node)) {
         setOpen(false);
-        setFolderOpen(false);
+        setOpenFolder(null);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        setFolderOpen(false);
+        setOpenFolder(null);
       }
     };
 
@@ -184,11 +180,17 @@ export function LinksBar({ nav }: { nav: Navigator }) {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open, folderOpen]);
+  }, [open, openFolder]);
 
-  const folderVisible = visibleCount >= entries.length;
   const visibleEntries = entries.slice(0, visibleCount);
   const hiddenEntries = entries.slice(visibleCount);
+  const openFolderEntry =
+    openFolder === null
+      ? undefined
+      : visibleEntries.find(
+          (entry): entry is Extract<BarEntry, { kind: "folder" }> =>
+            entry.kind === "folder" && entry.label === openFolder,
+        );
   const menuEntries: Array<MenuEntry> = hiddenEntries.flatMap((entry) => {
     if (entry.kind === "divider") return [];
     if (entry.kind === "folder") {
@@ -199,30 +201,29 @@ export function LinksBar({ nav }: { nav: Navigator }) {
 
   const navigateTo = (page: Page) => {
     setOpen(false);
-    setFolderOpen(false);
+    setOpenFolder(null);
     nav.navigate(page);
   };
 
   const openResume = () => {
     setOpen(false);
-    setFolderOpen(false);
+    setOpenFolder(null);
     addWindow("resume");
   };
 
-  const toggleFolder = () => {
+  const toggleFolder = (label: string, button: HTMLButtonElement) => {
     setOpen(false);
-    if (folderOpen) {
-      setFolderOpen(false);
+    if (openFolder === label) {
+      setOpenFolder(null);
       return;
     }
     const bar = barRef.current;
-    const button = folderRef.current;
-    if (bar && button) {
+    if (bar) {
       const barRect = bar.getBoundingClientRect();
       const buttonRect = button.getBoundingClientRect();
       setFolderLeft(buttonRect.left - barRect.left);
     }
-    setFolderOpen(true);
+    setOpenFolder(label);
   };
 
   const renderEntry = (entry: BarEntry, measuring: boolean) => {
@@ -234,13 +235,14 @@ export function LinksBar({ nav }: { nav: Navigator }) {
       return (
         <button
           key={entry.key}
-          ref={measuring ? undefined : folderRef}
           type="button"
           className={styles.linksItem}
           tabIndex={measuring ? -1 : undefined}
           aria-haspopup={measuring ? undefined : "menu"}
-          aria-expanded={measuring ? undefined : folderVisible && folderOpen}
-          onClick={measuring ? undefined : toggleFolder}
+          aria-expanded={measuring ? undefined : openFolder === entry.label}
+          onClick={
+            measuring ? undefined : (event) => toggleFolder(entry.label, event.currentTarget)
+          }
         >
           <img src={entry.icon} className={styles.smallIcon} alt="" />
           {entry.label}
@@ -298,7 +300,7 @@ export function LinksBar({ nav }: { nav: Navigator }) {
           aria-expanded={open}
           data-open={open ? "" : undefined}
           onClick={() => {
-            setFolderOpen(false);
+            setOpenFolder(null);
             setOpen((value) => !value);
           }}
         >
@@ -335,13 +337,13 @@ export function LinksBar({ nav }: { nav: Navigator }) {
         </div>
       )}
 
-      {folderOpen && folderVisible && (
+      {openFolderEntry && (
         <div
           className={`${styles.linksMenu} ${styles.linksFolderMenu}`}
           role="menu"
           style={{ left: folderLeft }}
         >
-          {folderChildren.map((child) => (
+          {openFolderEntry.children.map((child) => (
             <button
               key={child.key}
               type="button"

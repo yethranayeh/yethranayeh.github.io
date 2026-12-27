@@ -17,6 +17,7 @@
     "test:pixel-drawing": "node --test tests/pixel-drawing.test.mjs",
     "test:window-bounds": "node --test tests/window-bounds.test.mjs tests/window-resize.test.mjs",
     "test:window-switcher": "node --test tests/window-switcher.test.mjs",
+    "test:favorites": "node --test tests/favorites.test.mjs",
     "test:worker": "node --test tests/worker.test.mjs",
     "test:conventions": "node --test tests/conventions.test.mjs",
     "lint": "oxlint",

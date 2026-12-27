@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AddressBar } from "@/components/windows/AddressBar";
-import { MenuBar, type Menu } from "@/components/windows/MenuBar";
+import { MenuBar, type Menu, type MenuItem } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar, ToolbarButton, ToolbarDivider } from "@/components/windows/Toolbar";
 import {
@@ -30,7 +30,8 @@ import Reload from "pixelarticons/svg/reload.svg?react";
 
 import { experiences } from "./experiences";
 import { explorerClickSoundHandlers } from "./explorerClickSounds";
-import { browserMenuBookmarks, pageSource } from "./pages";
+import { favoritesRoot, type FavoriteEntry } from "./favorites";
+import { pageSource } from "./pages";
 
 import type { Navigator } from "./useNavigator";
 
@@ -53,6 +54,17 @@ function OpenLock({ label }: { label: string }) {
       <rect x="2" y="6" width="8" height="5" fill="#fefe03" stroke="#0a0a0a" strokeWidth="1" />
       <rect x="5" y="8" width="2" height="2" fill="#0a0a0a" />
     </svg>
+  );
+}
+
+function favoriteMenuItems(
+  entries: readonly FavoriteEntry[],
+  navigate: Navigator["navigate"],
+): MenuItem[] {
+  return entries.map((entry): MenuItem =>
+    entry.kind === "page"
+      ? { label: entry.label, onSelect: () => navigate(entry.page) }
+      : { label: entry.name, items: favoriteMenuItems(entry.children, navigate) },
   );
 }
 
@@ -141,11 +153,6 @@ export function NavigatorChrome({
       ? (experiences.find((item) => item.slug === currentPage.slug)?.credit ?? null)
       : null;
 
-  const bookmarks = browserMenuBookmarks.map((bookmark) => ({
-    label: bookmark.label,
-    onSelect: () => nav.navigate(bookmark.page),
-  }));
-
   const menus: Menu[] = [
     {
       label: t("explorer.menu.file"),
@@ -196,11 +203,11 @@ export function NavigatorChrome({
       ],
     },
     {
-      label: t("explorer.menu.bookmarks"),
+      label: t("explorer.menu.favorites"),
       items: [
         { label: t("explorer.menuItem.addBookmark"), disabled: true },
         { separator: true },
-        ...bookmarks,
+        ...favoriteMenuItems(favoritesRoot.children, nav.navigate),
       ],
     },
   ];

@@ -36,47 +36,6 @@ export const legacyHomeUrl = new URL("experiences/", homeUrl).href;
 export const projectPage = (id: string): Page => ({ kind: "project", id });
 export const projectUrl = (id: string) => new URL(`projects/${id}.html`, homeUrl).href;
 
-type BrowserBookmark = {
-  label: string;
-  page: Page;
-  descriptionKey?: string;
-};
-
-/** Browser bookmarks include experiences and browser-only pages. */
-export const browserBookmarks: Array<BrowserBookmark> = [
-  { label: "Blog", page: blogPage, descriptionKey: "explorer.blogDescription" },
-  ...experiences.map((item) => {
-    const page: Page = { kind: "experience", slug: item.slug };
-    return {
-      label: item.title,
-      page,
-      descriptionKey: `explorer.blurbs.${item.slug}`,
-    };
-  }),
-  {
-    label: "IQ Tester",
-    page: iqTesterPage,
-    descriptionKey: "explorer.iqTester.welcomeCopy",
-  },
-  {
-    label: "Web Surfer Test",
-    page: webSurferTestPage,
-    descriptionKey: "explorer.webSurferTest.welcomeCopy",
-  },
-];
-
-/** The projects as browser menu entries, each opening its project page. */
-export const projectBookmarks: Array<BrowserBookmark> = projects.map((project) => ({
-  label: project.name,
-  page: projectPage(project.id),
-}));
-
-/** Everything the browser's own menus list: the projects, then the bookmarks kept for Favorites. */
-export const browserMenuBookmarks: Array<BrowserBookmark> = [
-  ...projectBookmarks,
-  ...browserBookmarks,
-];
-
 export const pageKey = (page: Page) => {
   if (page.kind === "home") {
     return "home";

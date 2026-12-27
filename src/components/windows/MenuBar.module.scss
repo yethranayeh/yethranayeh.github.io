@@ -89,6 +89,19 @@
   opacity: 0.65;
 }
 
+.chevron {
+  opacity: 0.65;
+}
+
+.submenuHost {
+  position: relative;
+}
+
+.submenu {
+  top: -2px;
+  left: 100%;
+}
+
 .separator {
   box-sizing: content-box;
   height: 2px;

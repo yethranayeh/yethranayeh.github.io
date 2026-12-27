@@ -10,7 +10,8 @@ const bundle = await build({
   stdin: {
     contents: `
       export * from "./src/features/ComputerWindow/cDrive.ts";
-      export { browserBookmarks, pageUrl, projectUrl } from "./src/features/ExperiencesWindow/pages.ts";
+      export { favoritesRoot } from "./src/features/ExperiencesWindow/favorites.ts";
+      export { pageUrl, projectUrl } from "./src/features/ExperiencesWindow/pages.ts";
       export { projects } from "./src/config/projects.ts";
     `,
     resolveDir: root,
@@ -31,7 +32,7 @@ const {
   cDriveEntryPath,
   cDriveEntryVisible,
   findCDriveEntry,
-  browserBookmarks,
+  favoritesRoot,
   pageUrl,
   projectUrl,
   projects,
@@ -45,6 +46,14 @@ function walk(entries, parentPath = "/") {
     if (entry.kind === "folder") result.push(...walk(entry.children, entryPath));
   }
   return result;
+}
+
+function favoritesLayout(entries) {
+  return entries.map((entry) =>
+    entry.kind === "folder"
+      ? { folder: entry.name, children: favoritesLayout(entry.children) }
+      : { file: `${entry.label}.url`, open: { type: "url", url: pageUrl(entry.page) } },
+  );
 }
 
 function layout(entries) {
@@ -152,10 +161,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
         {
           folder: "Favorites",
           icon: "favorites",
-          children: browserBookmarks.map((bookmark) => ({
-            file: `${bookmark.label}.url`,
-            open: { type: "url", url: pageUrl(bookmark.page) },
-          })),
+          children: favoritesLayout(favoritesRoot.children),
         },
         {
           folder: "Media",
@@ -172,7 +178,15 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
   assert.deepEqual(layout(cDriveChildren), expected);
   const favorites = layout(cDriveChildren)[4].children[1];
   assert.equal(favorites.icon, "favorites");
-  assert.equal(favorites.children.length, browserBookmarks.length);
+  assert.equal(favorites.children.length, favoritesRoot.children.length);
+  assert.deepEqual(
+    favorites.children.map((child) => child.folder ?? child.file),
+    ["Links", "Experiences", "Quizzes", "Blog.url"],
+  );
+  assert.deepEqual(
+    favorites.children[0].children.map((child) => child.file),
+    projects.map((project) => `${project.name}.url`),
+  );
   const pictures = layout(cDriveChildren)[2].children[2];
   assert.equal(pictures.folder, "Pictures");
   assert.deepEqual(
@@ -238,6 +252,7 @@ test("C: backing-style paths are canonical per entry", () => {
   assert.ok(paths.includes("/Program Files/Vigenere Cipher"));
   assert.ok(paths.includes("/Windows/spider.gif"));
   assert.ok(paths.includes("/Windows/Favorites/Blog.url"));
+  assert.ok(paths.includes("/Windows/Favorites/Links/Zinn.url"));
   assert.ok(paths.includes("/Windows/Media/typing.mp3"));
 });
 
@@ -256,11 +271,17 @@ test("C: lookup is case-insensitive, canonical and undefined when missing", () =
   assert.equal(zinn?.node.open.type, "url");
   assert.equal(zinn?.path, "/My Documents/Projects/Zinn.url");
   assert.equal(findCDriveEntry("/Windows/Favorites/blog.url")?.node.name, "Blog.url");
+  const zinnFavorite = findCDriveEntry("/windows/favorites/links/ZINN.URL");
+  assert.equal(zinnFavorite?.node.kind, "file");
+  assert.equal(zinnFavorite?.node.open.type, "url");
+  assert.equal(zinnFavorite?.path, "/Windows/Favorites/Links/Zinn.url");
 
   for (const missing of [
     "/Windows/Nope",
     "/Program Files/Winamp.exe",
     "/Windows/Favorites/NoSuch.url",
+    "/Windows/Favorites/Links/NoSuch.url",
+    "/Windows/Favorites/Links/Zinn.url/extra",
     "Windows/Media",
     "",
     "/..",

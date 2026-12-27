@@ -489,7 +489,7 @@
       "file": "File",
       "view": "View",
       "go": "Go",
-      "bookmarks": "Bookmarks"
+      "favorites": "Favorites"
     },
     "menuItem": {
       "openSource": "Open Source in New Tab",

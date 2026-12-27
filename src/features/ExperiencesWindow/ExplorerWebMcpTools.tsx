@@ -3,12 +3,13 @@ import { flushSync } from "react-dom";
 import type { WebMcpTool } from "@/features/WebMcp/model-context";
 import { useWebMcpTools } from "@/features/WebMcp/useWebMcpTools";
 
-import { browserMenuBookmarks, pageKey, pageUrl } from "./pages";
+import { favoritesPages } from "./favorites";
+import { pageKey, pageUrl } from "./pages";
 import type { Navigator } from "./useNavigator";
 
 type Props = { nav: Navigator; title: string };
 
-const bookmarks = browserMenuBookmarks.map(({ label, page }) => ({
+const bookmarks = favoritesPages.map(({ label, page }) => ({
   id: pageKey(page),
   title: label,
   url: pageUrl(page),
@@ -29,7 +30,7 @@ function createExplorerTools(getState: () => Props): WebMcpTool[] {
     {
       name: "explorer_bookmarks",
       description:
-        "List Internet Explorer bookmarks and report the current page and history availability.",
+        "List Internet Explorer Favorites and report the current page and history availability.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: () => ({

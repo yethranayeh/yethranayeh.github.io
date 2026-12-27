@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import { ScrollArea } from "@/components/windows/ScrollArea";
 
-import { experiences } from "./experiences";
-import { blogPage, homePage, pageKey, pageTitle, projectBookmarks } from "./pages";
+import { favoritesPages } from "./favorites";
+import { homePage, pageKey, pageTitle } from "./pages";
 import type { Page } from "./pages";
 import type { Navigator } from "./useNavigator";
 
@@ -19,15 +19,9 @@ export function Sidebar({ nav }: SidebarProps) {
   const paneRef = useRef<HTMLDivElement>(null);
   const rows: Array<{ page: Page; label: string; icon: string }> = [
     { page: homePage, label: t("explorer.homePage"), icon: "/icon/internet_explorer.ico" },
-    ...projectBookmarks.map((bookmark) => ({
-      page: bookmark.page,
-      label: bookmark.label,
-      icon: "/icon/internet_document.ico",
-    })),
-    { page: blogPage, label: pageTitle(blogPage), icon: "/icon/internet_document.ico" },
-    ...experiences.map((item) => ({
-      page: { kind: "experience", slug: item.slug } as Page,
-      label: item.title,
+    ...favoritesPages.map((entry) => ({
+      page: entry.page,
+      label: pageTitle(entry.page),
       icon: "/icon/internet_document.ico",
     })),
   ];
