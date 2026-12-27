@@ -1,0 +1,171 @@
+@use "../../styles/variables.module.scss";
+@use "../../styles/mixins.scss";
+
+// Fixed phone layer above the desktop windows and below the navbar.
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+// The main full-size Clippy canvas and the parent the rain code measures.
+.figure {
+  position: absolute;
+  width: 124px;
+  height: 93px;
+  pointer-events: auto;
+  @include mixins.no-select;
+}
+
+.figureHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.figureDock {
+  z-index: 21;
+  right: -9px;
+  bottom: calc(2px + env(safe-area-inset-bottom));
+}
+
+.walks {
+  transition:
+    right 0.45s ease-in-out,
+    bottom 0.45s ease-in-out;
+}
+
+.carried .clippy {
+  cursor: grabbing;
+}
+
+.clippy {
+  display: block;
+  width: 124px;
+  height: 93px;
+  cursor: pointer;
+  touch-action: none;
+
+  border: 0;
+  padding: 0;
+  background: none;
+  image-rendering: pixelated;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+// Paperless Clippy drawn pre-tilted at the right edge.
+.lean {
+  position: absolute;
+  z-index: 21;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.leanHidden {
+  opacity: 0;
+}
+
+.hit {
+  position: absolute;
+  z-index: 22;
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  @include mixins.no-select;
+}
+
+// The dock panel at the bottom of the screen. The library Frame draws the raised bevel.
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: calc(var(--space-4) / 2) var(--space-4) calc(env(safe-area-inset-bottom) + 0px);
+  transform: translateY(105%);
+  visibility: hidden;
+  pointer-events: auto;
+}
+
+.dockOn {
+  transform: none;
+  visibility: visible;
+}
+
+// Grey strip under the full-width dock so that the pop overshoot shows no gap.
+.dockEdge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--space-16);
+  background: var(--color-material);
+}
+
+// Beside him where he stands: the text panel only, right of his column.
+.dockBeside {
+  right: calc(var(--dock-figure-width) + var(--space-8));
+  border-right-color: var(--color-border-darkest);
+}
+
+.figureSlot {
+  flex: none;
+  width: var(--dock-figure-width);
+  order: 2;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-8);
+  border-radius: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-canvas-text);
+  cursor: pointer;
+  @include mixins.no-select;
+}
+
+.dockText {
+  margin: 0 0 var(--space-4);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-canvas-text);
+}
+
+.dockActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: flex-end;
+}
+
+// Shown briefly at the edge before he rides back in.
+.peek {
+  position: absolute;
+  z-index: 2;
+  width: 124px;
+  height: 93px;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walks {
+    transition: none;
+  }
+}

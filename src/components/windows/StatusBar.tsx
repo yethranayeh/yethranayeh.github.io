@@ -5,7 +5,11 @@ import clsx from "clsx";
 import styles from "./WindowBars.module.scss";
 
 export function StatusBar({ multiline, children }: { multiline?: boolean; children: ReactNode }) {
-  return <div className={clsx(styles.statusBar, multiline && styles.multiline)}>{children}</div>;
+  return (
+    <div className={clsx(styles.statusBar, multiline && styles.multiline)} data-window-status="">
+      {children}
+    </div>
+  );
 }
 
 interface CellProps {

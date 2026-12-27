@@ -13,8 +13,10 @@ import { useTranslation } from "react-i18next";
 
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 import { windowsAtom } from "@/stores/window.atom";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 import { ClippyBubble } from "./ClippyBubble";
+import { ClippyPhone } from "./ClippyPhone";
 import { animations, frame, sheets } from "./frameData";
 import {
   HAND,
@@ -57,59 +59,13 @@ import type { BubbleSide, Place } from "./place";
 import type { ClippySet } from "./player";
 import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
 import { clippyRoofAtom, setRainClippyControl } from "./rainControl";
+import { OFF_HAND, mainBox, stageOf, windowsOnStage } from "./stage";
 import { useClippy } from "./useClippy";
 import styles from "./Clippy.module.scss";
 
 const idleCheckMs = 250;
 
 const clippySet: ClippySet = { frame, sheets, animations };
-
-interface MainBox {
-  stage: Rect;
-  left: number;
-  top: number;
-}
-
-// The stage is the desktop area below the navbar ([data-desktop-icons]) in main-local
-// coordinates. Clippy is positioned inside <main>, and window rects are converted to the same
-// main-local coordinates by subtracting main's top-left corner.
-function mainBox(): MainBox {
-  const main = document.querySelector("main");
-  if (!main) {
-    return {
-      stage: { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight },
-      left: 0,
-      top: 0,
-    };
-  }
-  const r = main.getBoundingClientRect();
-  const grid = document.querySelector<HTMLElement>("[data-desktop-icons]");
-  if (!grid) {
-    return { stage: { x: 0, y: 0, w: r.width, h: r.height }, left: r.left, top: r.top };
-  }
-  const g = grid.getBoundingClientRect();
-  return {
-    stage: { x: g.left - r.left, y: g.top - r.top, w: g.width, h: g.height },
-    left: r.left,
-    top: r.top,
-  };
-}
-
-function stageOf(): Rect {
-  return mainBox().stage;
-}
-
-function windowsOnStage(box: MainBox): Rect[] {
-  const rects: Rect[] = [];
-  for (const el of document.querySelectorAll<HTMLElement>("[data-desktop-window]")) {
-    const r = el.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) continue;
-    rects.push({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
-  }
-  return rects;
-}
-
-const OFF_HAND: Hand = { on: false, done: true, since: 0, x: 0, y: 0, way: 0, dir: 0, turns: 0 };
 
 interface BubbleLayout {
   left: number;
@@ -122,6 +78,11 @@ interface BubbleLayout {
 }
 
 export function Clippy() {
+  const phone = useIsMobile();
+  return phone ? <ClippyPhone /> : <ClippyDesktop />;
+}
+
+function ClippyDesktop() {
   const { t } = useTranslation("content");
   const openWindows = useAtomValue(windowsAtom);
   const openWindowIds = useMemo(() => openWindows.map((w) => w.id), [openWindows]);

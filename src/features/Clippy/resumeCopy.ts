@@ -20,3 +20,16 @@ export function resumeCopyPart(input: {
   if (typeof message.part !== "string") return null;
   return input.parts.includes(message.part) ? message.part : null;
 }
+
+// The resume iframe also reports that its window is scrolling: { type: "resume-scroll" }.
+export function resumeScrollMessage(input: {
+  origin: string;
+  sourceMatches: boolean;
+  data: unknown;
+}): boolean {
+  if (input.origin !== RESUME_ORIGIN) return false;
+  if (input.sourceMatches !== true) return false;
+  const data = input.data;
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  return (data as { type?: unknown }).type === "resume-scroll";
+}

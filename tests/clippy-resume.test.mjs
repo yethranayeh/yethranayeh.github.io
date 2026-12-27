@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const bundle = await build({
   stdin: {
     contents: `
-      export { RESUME_ORIGIN, resumeCopyPart } from "./src/features/Clippy/resumeCopy.ts";
+      export { RESUME_ORIGIN, resumeCopyPart, resumeScrollMessage } from "./src/features/Clippy/resumeCopy.ts";
       export { PARTS } from "./src/features/Clippy/lines.ts";
     `,
     resolveDir: root,
@@ -25,7 +25,7 @@ const bundle = await build({
 const url = `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].contents).toString(
   "base64",
 )}`;
-const { RESUME_ORIGIN, resumeCopyPart, PARTS } = await import(url);
+const { RESUME_ORIGIN, resumeCopyPart, resumeScrollMessage, PARTS } = await import(url);
 
 const parts = Object.keys(PARTS);
 
@@ -141,6 +141,38 @@ test("resumeCopyPart: malformed message data is ignored", () => {
     assert.equal(
       resumeCopyPart({ origin: RESUME_ORIGIN, sourceMatches: true, data, parts }),
       null,
+      String(JSON.stringify(data)),
+    );
+});
+
+test("resumeScrollMessage: only the resume origin, the matching window and the resume-scroll type", () => {
+  const ok = { origin: RESUME_ORIGIN, sourceMatches: true, data: { type: "resume-scroll" } };
+  assert.equal(resumeScrollMessage(ok), true);
+  // Extra fields on the message do not matter.
+  assert.equal(
+    resumeScrollMessage({ ...ok, data: { type: "resume-scroll", extra: 1 } }),
+    true,
+  );
+  // Another origin or window is ignored.
+  assert.equal(resumeScrollMessage({ ...ok, origin: "https://evil.example" }), false);
+  assert.equal(resumeScrollMessage({ ...ok, origin: `${RESUME_ORIGIN}/` }), false);
+  assert.equal(resumeScrollMessage({ ...ok, origin: "" }), false);
+  assert.equal(resumeScrollMessage({ ...ok, sourceMatches: false }), false);
+  // Another message type or malformed data is ignored.
+  for (const data of [
+    null,
+    undefined,
+    "resume-scroll",
+    42,
+    [],
+    {},
+    { type: "resume-copy", part: parts[0] },
+    { type: "other" },
+    { type: ["resume-scroll"] },
+  ])
+    assert.equal(
+      resumeScrollMessage({ ...ok, data }),
+      false,
       String(JSON.stringify(data)),
     );
 });

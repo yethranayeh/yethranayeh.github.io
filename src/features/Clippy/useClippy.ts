@@ -18,11 +18,7 @@ import {
 import { poweredOffAtom } from "@/stores/power.atom";
 import { isScreensaverActiveAtom } from "@/stores/screensaver.atom";
 import { winampPlaybackStatusAtom } from "@/stores/winamp.atom";
-import {
-  addWindowAtom,
-  visibleWindowStackingOrderAtom,
-  windowsAtom,
-} from "@/stores/window.atom";
+import { addWindowAtom, visibleWindowStackingOrderAtom, windowsAtom } from "@/stores/window.atom";
 import type { AppWindow } from "@/stores/window.atom";
 
 import type { Action, ClippyEvent, Facts, StorageLike } from "./brain";
@@ -38,7 +34,7 @@ import { CLIPPY_TEXTS } from "./logText";
 import type { Place } from "./place";
 import type { ClippyPlayer } from "./player";
 import { PRIORITY } from "./player";
-import { RESUME_ORIGIN, resumeCopyPart } from "./resumeCopy";
+import { RESUME_ORIGIN, resumeCopyPart, resumeScrollMessage } from "./resumeCopy";
 import { createWords } from "./words";
 
 type Lang = "en" | "de" | "tr";
@@ -123,7 +119,7 @@ export function clippyWindowWhat(win: ClippyWindowInfo): string {
   return win.id;
 }
 
-function topVisibleWindow(
+export function topVisibleWindow(
   windows: readonly ClippyWindowInfo[],
   order: readonly string[],
 ): ClippyWindowInfo | null {
@@ -153,6 +149,10 @@ export interface UseClippyOptions {
   carryRef?: MutableRefObject<boolean>;
   onPlaceRef?: MutableRefObject<((place: Place | null) => void) | null>;
   onPeekRef?: MutableRefObject<((then: () => void) => boolean) | null>;
+  // Holds a remark's speaking animation until the phone dock has arrived.
+  sayGateRef?: MutableRefObject<((run: () => void) => void) | null>;
+  // Tells the phone dock that the resume iframe reports its own scrolling.
+  onResumeScrollRef?: MutableRefObject<(() => void) | null>;
 }
 
 const TYPING_BUSY_MS = 1500;
@@ -193,11 +193,7 @@ function normalizeText(text: string | null | undefined): string {
 }
 
 // True when the selection is all an element from its common ancestor up to the window shows.
-function coversWholeElement(
-  start: Element,
-  stop: Element | null,
-  selectionText: string,
-): boolean {
+function coversWholeElement(start: Element, stop: Element | null, selectionText: string): boolean {
   const wanted = normalizeText(selectionText);
   if (!wanted) return false;
   // Inline children (such as <em> in a sentence) do not make a selection whole on their own.
@@ -222,6 +218,8 @@ export function useClippy({
   carryRef,
   onPlaceRef,
   onPeekRef,
+  sayGateRef,
+  onResumeScrollRef,
 }: UseClippyOptions) {
   const store = useStore();
   const [bubble, setBubble] = useState<ClippyBubbleState | null>(null);
@@ -318,7 +316,11 @@ export function useClippy({
             onRead: () => tell({ type: "read" }),
           });
           if (player && x.animation && !carryRef?.current) {
-            player.play(x.animation, { cut: true, atMost: 4500 });
+              const animation = x.animation;
+              const play = () => player.play(animation, { cut: true, atMost: 4500 });
+              const gate = sayGateRef?.current;
+              if (gate) gate(play);
+              else play();
           }
         } else if (x.do === "hush") {
           hush();
@@ -428,8 +430,7 @@ export function useClippy({
     function openFollow(target: unknown) {
       if (typeof target !== "string") return;
       const key = (Object.keys(windowDefinitions) as WindowKey[]).find(
-        (candidate) =>
-          candidate === target || windowDefinitions[candidate].id === target,
+          (candidate) => candidate === target || windowDefinitions[candidate].id === target,
       );
       if (!key) return;
       const id = windowDefinitions[key].id;
@@ -724,6 +725,10 @@ export function useClippy({
         ...document.querySelectorAll<HTMLIFrameElement>('[data-desktop-window="resume"] iframe'),
       ].find((frame) => frame.src.startsWith(RESUME_ORIGIN));
       const sourceMatches = !!iframe && event.source === iframe.contentWindow;
+        if (resumeScrollMessage({ origin: event.origin, sourceMatches, data: event.data })) {
+          onResumeScrollRef?.current?.();
+          return;
+        }
       const part = resumeCopyPart({
         origin: event.origin,
         sourceMatches,
@@ -796,9 +801,8 @@ export function useClippy({
     if (!navigator.onLine) tell({ type: "connection", online: false });
 
     let stopBattery: (() => void) | undefined;
-    const getBattery = (
-      navigator as Navigator & { getBattery?: () => Promise<BatteryLike> }
-    ).getBattery;
+      const getBattery = (navigator as Navigator & { getBattery?: () => Promise<BatteryLike> })
+        .getBattery;
     if (typeof getBattery === "function") {
       void getBattery.call(navigator).then(
         (battery) => {
@@ -877,6 +881,8 @@ export function useClippy({
     carryRef,
     onPlaceRef,
     onPeekRef,
+    sayGateRef,
+    onResumeScrollRef,
     setBubble,
   ]);
 

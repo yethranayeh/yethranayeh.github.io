@@ -228,7 +228,9 @@ $handle-corner: 16px;
 // ── Mobile: full-width windows ──────────────────────────────────────────────
 @include mixins.media-max-md {
   .window {
-    position: fixed !important;
+    // Absolute, not fixed: a fixed window makes a stacking context of its own, which would
+    // trap its menu popups and message boxes below the phone Clippy layer.
+    position: absolute !important;
     // A desktop drag offset must not displace a fullscreen mobile window.
     transform: none !important;
     top: variables.$navbar-height !important;
@@ -242,8 +244,6 @@ $handle-corner: 16px;
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
-    // Sit above Clippy and other absolutely-positioned desktop elements
-    z-index: 10 !important;
   }
 
   .fillHeight,
