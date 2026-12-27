@@ -8,6 +8,9 @@
   left: 0;
   top: 0;
   z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 
   width: 296px;
   padding: variables.$spacing-4;
@@ -34,10 +37,6 @@
   flex-wrap: wrap;
   gap: variables.$spacing-2;
   justify-content: flex-end;
-}
-
-.tipButton {
-  @include mixins.tip-button;
 }
 
 // Tail: an outer triangle in the border color and an inner one in the bubble color, pointing
@@ -117,9 +116,14 @@
   padding: 6px 8px;
   font-size: 12px;
   line-height: 1.35;
-  display: flex;
+  flex-direction: row;
   gap: 8px;
   align-items: flex-end;
+}
+
+.bubble[data-small="true"][data-chat="true"] {
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .bubble[data-small="true"] .text {
@@ -135,6 +139,10 @@
   flex: none;
   flex-flow: column nowrap;
   gap: 4px;
+}
+
+.bubble[data-small="true"][data-chat="true"] .actions {
+  flex-flow: row wrap;
 }
 
 @keyframes fadeIn {

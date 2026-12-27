@@ -196,6 +196,7 @@ export type Action =
       animation: string | undefined;
       follow: Follow | null;
       maySendAway: boolean;
+      fromClick: boolean;
     }
   | { do: "hush" }
   | { do: "ride-in"; peek?: boolean }
@@ -861,6 +862,7 @@ export function createBrain({
       follow,
       maySendAway:
         s.dismissedInRow > 0 && now() - (s.dismissedAt ?? -Infinity) < RULES.annoyed,
+      fromClick: asked === "click",
     };
   }
 

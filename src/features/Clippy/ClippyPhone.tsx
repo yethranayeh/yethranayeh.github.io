@@ -17,7 +17,7 @@ import { Frame } from "react95-tailwind";
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 import { visibleWindowStackingOrderAtom, windowsAtom } from "@/stores/window.atom";
 
-import { ClippyRemarkActions, ClippyRemarkText, useReadingTime } from "./ClippyBubble";
+import { ClippyDialog, useReadingTime } from "./ClippyDialog";
 import { animations, frame, sheets } from "./frameData";
 import {
   HAND,
@@ -191,7 +191,7 @@ function DockReading({
 }
 
 export function ClippyPhone() {
-  const { t } = useTranslation("content");
+  const { t, i18n } = useTranslation("content");
   const openWindows = useAtomValue(windowsAtom);
   const stacking = useAtomValue(visibleWindowStackingOrderAtom);
   const roof = useAtomValue(clippyRoofAtom);
@@ -258,6 +258,8 @@ export function ClippyPhone() {
   const [dockPhase, setDockPhase] = useState<DockPhase>("closed");
   const [fieldH, setFieldH] = useState<number>(DOCK.minField);
   const [dockH, setDockH] = useState(0);
+  const [keyboardLift, setKeyboardLift] = useState(0);
+  const composerFocusedRef = useRef(false);
   const [edgeHitHidden, setEdgeHitHidden] = useState(false);
   const [tucking, setTucking] = useState(false);
   const tuckingRef = useRef(tucking);
@@ -297,7 +299,7 @@ export function ClippyPhone() {
     setSpot(next);
   }, []);
 
-  const { bubble, click, tell } = useClippy({
+  const { bubble, click, tell, chat, draft, chatActions } = useClippy({
     playerRef,
     canvasRef,
     onHereRef,
@@ -307,6 +309,32 @@ export function ClippyPhone() {
     sayGateRef,
     onResumeScrollRef,
   });
+
+  const updateKeyboardLift = useCallback(() => {
+    if (!composerFocusedRef.current) {
+      setKeyboardLift(0);
+      return;
+    }
+    const viewport = window.visualViewport;
+    if (!viewport) {
+      setKeyboardLift(0);
+      return;
+    }
+    const hidden = window.innerHeight - (viewport.offsetTop + viewport.height);
+    setKeyboardLift(Math.max(0, Math.round(hidden)));
+  }, []);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const onViewport = () => updateKeyboardLift();
+    viewport.addEventListener("resize", onViewport);
+    viewport.addEventListener("scroll", onViewport);
+    return () => {
+      viewport.removeEventListener("resize", onViewport);
+      viewport.removeEventListener("scroll", onViewport);
+    };
+  }, [updateKeyboardLift]);
 
   useLayoutEffect(() => {
     stillRef.current = still;
@@ -1041,7 +1069,7 @@ export function ClippyPhone() {
       }
       window.removeEventListener("resize", onFonts);
     };
-  }, [dockContent]);
+  }, [dockContent, chat, i18n.resolvedLanguage]);
 
   // --- The dock comes or goes ---
   useLayoutEffect(() => {
@@ -1677,6 +1705,37 @@ export function ClippyPhone() {
     keptOpenRef.current = false;
   }, [dockContent?.id]);
 
+  useEffect(() => {
+    if (dockContent !== null) return;
+    composerFocusedRef.current = false;
+    setKeyboardLift(0);
+  }, [dockContent]);
+
+  useEffect(() => {
+    if (!chat.active) return;
+    keptOpenRef.current = true;
+    readingCtlRef.current?.pause();
+  }, [chat.active]);
+
+  const handleFieldFocus = () => {
+    composerFocusedRef.current = true;
+    updateKeyboardLift();
+    chatActions.onFocus();
+    keepRemarkOpen();
+  };
+
+  const handleFieldBlur = () => {
+    composerFocusedRef.current = false;
+    updateKeyboardLift();
+  };
+
+  const closeChat = () => {
+    composerFocusedRef.current = false;
+    setKeyboardLift(0);
+    chatActions.onClose();
+    canvasRef.current?.focus();
+  };
+
   const dockFigureShown =
     mode === "edge" &&
     dockContent !== null &&
@@ -1693,6 +1752,7 @@ export function ClippyPhone() {
 
   const layerStyle = {
     "--clippy-phone-dock-h": `${dockH}px`,
+    "--clippy-phone-keyboard": `${keyboardLift}px`,
   } as CSSProperties;
 
   return (
@@ -1811,6 +1871,12 @@ export function ClippyPhone() {
             onClick={keepRemarkOpen}
             onPointerEnter={pauseReading}
             onPointerLeave={resumeReading}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              event.stopPropagation();
+              closeChat();
+            }}
           >
             <DockReading
               key={dockContent.id}
@@ -1818,13 +1884,21 @@ export function ClippyPhone() {
               onRead={dockContent.onRead}
               controlsRef={readingCtlRef}
             />
-            <ClippyRemarkText text={dockContent.text} className={styles.dockText} />
-            <ClippyRemarkActions
-              className={styles.dockActions}
+            <ClippyDialog
+              text={dockContent.text}
+              fromClick={dockContent.fromClick}
               followLabelKey={dockContent.followLabelKey}
               onFollow={dockContent.onFollow}
               onSendAway={dockContent.onSendAway}
               onDismiss={dockContent.onDismiss}
+              chat={chat}
+              draft={draft}
+              actions={chatActions}
+              onFocus={handleFieldFocus}
+              onBlur={handleFieldBlur}
+              onClose={closeChat}
+              textClassName={styles.dockText}
+              actionsClassName={styles.dockActions}
             />
           </Frame>
         </Frame>

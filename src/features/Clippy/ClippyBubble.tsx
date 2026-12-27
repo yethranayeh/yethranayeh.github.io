@@ -1,97 +1,15 @@
 import type { CSSProperties, Ref } from "react";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-
-import { AudioButton } from "@/components/AudioButton";
+import { useEffect, useRef } from "react";
 
 import type { BubbleSide } from "./place";
-import { splitEmphasis } from "./words";
+import type { ClippyChatActions, ClippyChatState } from "./useClippy";
+import { ClippyDialog, useReadingTime } from "./ClippyDialog";
 import styles from "./ClippyBubble.module.scss";
-
-// Reading time: a base wait plus time per character.
-const READ_BASE_MS = 3500;
-const READ_PER_CHAR_MS = 65;
-
-// Starts the reading-time wait and pauses or resumes it on hover and on a tap.
-export function useReadingTime(text: string, onRead?: () => void) {
-  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const onReadRef = useRef(onRead);
-  // The wait belongs to the remark as it appeared; another language does not restart it.
-  const [wait] = useState(() => READ_BASE_MS + text.length * READ_PER_CHAR_MS);
-
-  useEffect(() => {
-    onReadRef.current = onRead;
-  }, [onRead]);
-
-  const start = useCallback(() => {
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => onReadRef.current?.(), wait);
-  }, [wait]);
-
-  const pause = useCallback(() => {
-    clearTimeout(timerRef.current);
-  }, []);
-
-  useEffect(() => {
-    start();
-    return () => clearTimeout(timerRef.current);
-  }, [start]);
-
-  return { start, pause };
-}
-
-export function ClippyRemarkText({ text, className }: { text: string; className: string }) {
-  return (
-    <p className={className} role="status" aria-live="polite">
-      {splitEmphasis(text).map((segment, index) => {
-        const Tag = segment.stress === "none" ? "span" : segment.stress;
-        return <Tag key={index}>{segment.text}</Tag>;
-      })}
-    </p>
-  );
-}
-
-interface ClippyRemarkActionsProps {
-  /** Key under clippy.json `actions`, such as "openIt". */
-  followLabelKey?: string;
-  onFollow?: () => void;
-  onSendAway?: () => void;
-  onDismiss: () => void;
-  className: string;
-}
-
-export function ClippyRemarkActions({
-  followLabelKey,
-  onFollow,
-  onSendAway,
-  onDismiss,
-  className,
-}: ClippyRemarkActionsProps) {
-  const { t } = useTranslation("clippy");
-  return (
-    <div className={className}>
-      {followLabelKey && onFollow && (
-        <AudioButton className={styles.tipButton} onClick={onFollow}>
-          {t(`actions.${followLabelKey}`)}
-        </AudioButton>
-      )}
-
-      {onSendAway && (
-        <AudioButton className={styles.tipButton} onClick={onSendAway}>
-          {t("actions.sendAway")}
-        </AudioButton>
-      )}
-
-      <AudioButton className={styles.tipButton} onClick={onDismiss}>
-        {t("actions.dismiss")}
-      </AudioButton>
-    </div>
-  );
-}
 
 interface ClippyBubbleProps {
   text: string;
+  fromClick?: boolean;
   followLabelKey?: string;
   onFollow?: () => void;
   /** Closes the bubble. */
@@ -100,6 +18,11 @@ interface ClippyBubbleProps {
   onSendAway?: () => void;
   /** Called when the reading time is over. */
   onRead?: () => void;
+  chat: ClippyChatState;
+  draft: string;
+  actions: ClippyChatActions;
+  /** Closes the typed conversation or the bubble from its field. */
+  onClose?: () => void;
   boxRef?: Ref<HTMLDivElement>;
   side?: BubbleSide;
   small?: boolean;
@@ -108,17 +31,49 @@ interface ClippyBubbleProps {
 
 export function ClippyBubble({
   text,
+  fromClick = false,
   followLabelKey,
   onFollow,
   onDismiss,
   onSendAway,
   onRead,
+  chat,
+  draft,
+  actions,
+  onClose,
   boxRef,
   side,
   small,
   style,
 }: ClippyBubbleProps) {
   const { start, pause } = useReadingTime(text, onRead);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+
+  useEffect(() => {
+    if (chat.active) pause();
+  }, [chat.active, pause]);
+
+  const handlePointerEnter = () => {
+    hoveredRef.current = true;
+    pause();
+  };
+
+  const handlePointerLeave = () => {
+    hoveredRef.current = false;
+    if (!chat.active && !focusedRef.current) start();
+  };
+
+  const handleFocus = () => {
+    focusedRef.current = true;
+    pause();
+    actions.onFocus();
+  };
+
+  const handleBlur = () => {
+    focusedRef.current = false;
+    if (!chat.active && !hoveredRef.current) start();
+  };
 
   return (
     <div
@@ -126,18 +81,26 @@ export function ClippyBubble({
       className={styles.bubble}
       data-side={side}
       data-small={small ? "true" : undefined}
+      data-chat={fromClick || chat.active ? "true" : undefined}
       style={style}
-      onPointerEnter={pause}
-      onPointerLeave={start}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
-      <ClippyRemarkText text={text} className={styles.text} />
-
-      <ClippyRemarkActions
-        className={styles.actions}
+      <ClippyDialog
+        text={text}
+        fromClick={fromClick}
         followLabelKey={followLabelKey}
         onFollow={onFollow}
         onSendAway={onSendAway}
         onDismiss={onDismiss}
+        chat={chat}
+        draft={draft}
+        actions={actions}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onClose={onClose}
+        textClassName={styles.text}
+        actionsClassName={styles.actions}
       />
     </div>
   );

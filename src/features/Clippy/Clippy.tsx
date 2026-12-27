@@ -40,6 +40,7 @@ import {
 } from "./idle";
 import type { Rect } from "./idle";
 import {
+  BUBBLE_MARGIN,
   HOME,
   asidePlace,
   besideBubbleWidth,
@@ -83,7 +84,7 @@ export function Clippy() {
 }
 
 function ClippyDesktop() {
-  const { t } = useTranslation("content");
+  const { t, i18n } = useTranslation("content");
   const openWindows = useAtomValue(windowsAtom);
   const openWindowIds = useMemo(() => openWindows.map((w) => w.id), [openWindows]);
   const roof = useAtomValue(clippyRoofAtom);
@@ -133,7 +134,7 @@ function ClippyDesktop() {
     setSpot(next);
   }, []);
 
-  const { bubble, click, tell } = useClippy({
+  const { bubble, click, tell, chat, draft, chatActions } = useClippy({
     playerRef,
     canvasRef,
     onHereRef,
@@ -141,6 +142,11 @@ function ClippyDesktop() {
     onPlaceRef,
     onPeekRef,
   });
+
+  const closeChat = useCallback(() => {
+    chatActions.onClose();
+    canvasRef.current?.focus();
+  }, [chatActions]);
 
   useEffect(() => {
     setRainClippyControl({
@@ -453,10 +459,13 @@ function ClippyDesktop() {
     if (!el) return;
     const { stage } = mainBox();
     const small = smallBubble(stage);
+    const maxHeight = small
+      ? smallBubbleMaxHeight(stage)
+      : Math.max(0, stage.h - BUBBLE_MARGIN * 2);
     // The small layout changes the bubble's height, so it must be on before measuring.
     if (small) el.dataset.small = "true";
     else delete el.dataset.small;
-    el.style.maxHeight = small ? `${smallBubbleMaxHeight(stage)}px` : "";
+    el.style.maxHeight = `${maxHeight}px`;
     el.style.width = small ? `${smallBubbleWidth(stage)}px` : "";
     const naturalWidth = el.offsetWidth;
     let height = el.offsetHeight;
@@ -476,9 +485,9 @@ function ClippyDesktop() {
       tail: box.tail,
       side: box.side,
       small,
-      maxHeight: small ? smallBubbleMaxHeight(stage) : null,
+      maxHeight,
     });
-  }, [bubble, spot, layoutTick]);
+  }, [bubble, spot, layoutTick, chat, i18n.resolvedLanguage]);
 
   // --- Carrying him: mouse, pen or touch. A click stays a click ---
   const liftHim = () => {
@@ -642,11 +651,16 @@ function ClippyDesktop() {
           small={bubbleLayout?.small ?? false}
           style={bubbleStyle}
           text={bubble.text}
+          fromClick={bubble.fromClick}
           followLabelKey={bubble.followLabelKey}
           onFollow={bubble.onFollow}
           onDismiss={bubble.onDismiss}
           onSendAway={bubble.onSendAway}
           onRead={bubble.onRead}
+          chat={chat}
+          draft={draft}
+          actions={chatActions}
+          onClose={closeChat}
         />
       )}
 

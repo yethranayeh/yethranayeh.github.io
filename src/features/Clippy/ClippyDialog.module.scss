@@ -1,0 +1,46 @@
+@use "../../styles/mixins.scss";
+
+.composer {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+
+  input {
+    @include mixins.readable;
+    font-size: 16px;
+    cursor: text;
+  }
+}
+
+.button {
+  @include mixins.tip-button;
+}
+
+.chat {
+  min-height: 0;
+}
+
+.visitor,
+.clippy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-material-text);
+  overflow-wrap: anywhere;
+}
+
+.visitor {
+  text-align: right;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--color-material-text);
+}

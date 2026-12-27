@@ -88,7 +88,7 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--clippy-phone-keyboard, 0px);
   z-index: 20;
   display: flex;
   align-items: stretch;

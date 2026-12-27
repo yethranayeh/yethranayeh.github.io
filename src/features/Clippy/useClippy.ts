@@ -2,13 +2,15 @@
 // actions on the player and tells it what the page does.
 import type { MutableRefObject, RefObject } from "react";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "jotai";
 import i18next from "i18next";
 
-import { windows as windowDefinitions } from "@/config/windows";
+import { openInNotepad, windows as windowDefinitions } from "@/config/windows";
 import type { WindowKey } from "@/config/windows";
+import { blogUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
 import { malwareAtom } from "@/features/Malware/state";
+import { requestRain } from "@/features/Rain/request";
 import { getWorkspace } from "@/features/VisitorWorkspace/browser-workspace";
 import {
   sameBytes,
@@ -23,6 +25,23 @@ import type { AppWindow } from "@/stores/window.atom";
 
 import type { Action, ClippyEvent, Facts, StorageLike } from "./brain";
 import { createBrain } from "./brain";
+import type { ClippyIntent } from "./answers/actions";
+import {
+  address,
+  answer,
+  choose,
+  loadParts,
+  press,
+  redact,
+  tick,
+} from "./answers/loader";
+import type {
+  ClippyMessage,
+  ClippyOfferButton,
+  ClippyOffers,
+  ClippySessionState,
+} from "./answers/session";
+import { createSession, lastMessages } from "./answers/session";
 import { CLIPPY_KEY, CLIPPY_SAVE_EVENT, notifyClippyMemoryChanged } from "./clippyMemory";
 import { describeCopy } from "./copied";
 import { clippyData, clippyNames } from "./data";
@@ -134,6 +153,8 @@ export function topVisibleWindow(
 export interface ClippyBubbleState {
   id: number;
   text: string;
+  /** True when the remark answers a click on him; only these remarks have the typed field. */
+  fromClick: boolean;
   /** Key under clippy.json `actions`, such as "openIt". */
   followLabelKey?: string;
   onFollow?: () => void;
@@ -141,6 +162,44 @@ export interface ClippyBubbleState {
   onSendAway?: () => void;
   onRead: () => void;
 }
+
+export interface ClippyChatState {
+  active: boolean;
+  messages: ClippyMessage[];
+  offers: ClippyOffers;
+  busy: boolean;
+  failed: boolean;
+}
+
+export interface ClippyChatActions {
+  onDraft: (text: string) => void;
+  onFocus: () => void;
+  onSubmit: () => void;
+  onChoose: (id: string, label: string) => void;
+  onPress: (button: ClippyOfferButton) => void;
+  onChangeLanguage: (lang: string) => void;
+  onClose: () => void;
+}
+
+interface ChatApi {
+  onDraft: (text: string) => void;
+  onFocus: () => void;
+  onSubmit: () => void;
+  onChoose: (id: string, label: string) => void;
+  onPress: (button: ClippyOfferButton) => void;
+  onChangeLanguage: (lang: string) => void;
+  onClose: () => void;
+}
+
+const NO_OFFERS: ClippyOffers = { buttons: [], suggestions: [], change: null };
+const INACTIVE_CHAT: ClippyChatState = {
+  active: false,
+  messages: [],
+  offers: NO_OFFERS,
+  busy: false,
+  failed: false,
+};
+const CONVERSATION_BUSY = "clippy-conversation";
 
 export interface UseClippyOptions {
   playerRef: MutableRefObject<ClippyPlayer | null>;
@@ -223,7 +282,32 @@ export function useClippy({
 }: UseClippyOptions) {
   const store = useStore();
   const [bubble, setBubble] = useState<ClippyBubbleState | null>(null);
+  const [chat, setChat] = useState<ClippyChatState>(INACTIVE_CHAT);
+  const [draft, setDraftState] = useState("");
+  const draftRef = useRef("");
+  const chatApiRef = useRef<ChatApi | null>(null);
   const tellRef = useRef<(event: ClippyEvent) => void>(() => {});
+
+  const setDraft = useCallback((text: string) => {
+    draftRef.current = text;
+    setDraftState(text);
+  }, []);
+
+  const chatActions = useMemo<ClippyChatActions>(
+    () => ({
+      onDraft: (text) => {
+        setDraft(text);
+        chatApiRef.current?.onDraft(text);
+      },
+      onFocus: () => chatApiRef.current?.onFocus(),
+      onSubmit: () => chatApiRef.current?.onSubmit(),
+      onChoose: (id, label) => chatApiRef.current?.onChoose(id, label),
+      onPress: (button) => chatApiRef.current?.onPress(button),
+      onChangeLanguage: (lang) => chatApiRef.current?.onChangeLanguage(lang),
+      onClose: () => chatApiRef.current?.onClose(),
+    }),
+    [setDraft],
+  );
 
   useEffect(() => {
     // StrictMode runs setup, cleanup, setup again in dev. Only the live setup may touch the
@@ -262,6 +346,184 @@ export function useClippy({
     let leaving = false;
     let stopped = false;
 
+    // --- Typed conversation with Clippy, kept apart from the spoken remarks ---
+    let dialogueOpen = false;
+    let dialogueSeq = 0;
+    let chatActive = false;
+    let partsLang: string | null = null;
+    const session = createSession({
+      adapter: { answer, choose, press, tick, redact, address },
+      pageLang: () => currentLanguage(),
+      window: () => currentTopWhat(),
+    });
+    function publishChat(state: ClippySessionState) {
+      setChat({
+        active: true,
+        messages: lastMessages(state.messages),
+        offers: state.offers,
+        busy: state.busy,
+        failed: state.error === "failed",
+      });
+    }
+    const unsubscribeChat = session.subscribe((state) => {
+      if (chatActive) publishChat(state);
+    });
+
+    function ensureParts(always: boolean) {
+      const lang = currentLanguage();
+      if (!always && partsLang === lang) return;
+      partsLang = lang;
+      loadParts(lang);
+    }
+
+    function activateChat() {
+      if (chatActive || !dialogueOpen) return;
+      chatActive = true;
+      ensureParts(false);
+      publishChat(session.getState());
+    }
+
+    function runIntents(intents: ClippyIntent[]) {
+      for (const intent of intents) {
+        switch (intent.type) {
+          case "open-window":
+            if (intent.props) {
+              store.set(addWindowAtom, {
+                window: "computer",
+                props: { initialPath: intent.props.initialPath },
+              });
+            } else {
+              store.set(addWindowAtom, intent.window as WindowKey);
+            }
+            break;
+          case "open-project":
+            store.set(addWindowAtom, {
+              window: "experiences",
+              props: { initialUrl: projectUrl(intent.id) },
+            });
+            break;
+          case "open-blog":
+            store.set(addWindowAtom, {
+              window: "experiences",
+              props: { initialUrl: blogUrl },
+            });
+            break;
+          case "open-log":
+            store.set(addWindowAtom, openInNotepad(intent.path, { clippyLog: true }));
+            break;
+          case "open-link":
+            window.open(intent.url, "_blank", "noopener,noreferrer");
+            break;
+          case "email":
+            window.location.href = "mailto:" + intent.address;
+            break;
+          case "language":
+            void i18next.changeLanguage(intent.lang);
+            loadParts(intent.lang);
+            partsLang = intent.lang;
+            break;
+          case "rain":
+            requestRain();
+            break;
+          case "leave":
+            endDialogue({ type: "send-away" });
+            break;
+        }
+      }
+    }
+
+    // Keeps the brain from starting its own remarks while the visitor is writing to him.
+    function setConversationBusy(on: boolean) {
+      const before = storage.getItem(CLIPPY_KEY);
+      const todo = brain.handle({ type: "busy", what: CONVERSATION_BUSY, on });
+      if (storage.getItem(CLIPPY_KEY) !== before) notifyClippyMemoryChanged();
+      if (!on && todo.some((action) => action.do === "say")) {
+        // A remark that came up as the dialogue closed is settled as read, not shown.
+        const settleBefore = storage.getItem(CLIPPY_KEY);
+        const settle = brain.handle({ type: "read" });
+        if (storage.getItem(CLIPPY_KEY) !== settleBefore) notifyClippyMemoryChanged();
+        for (const action of [...todo, ...settle]) {
+          if (action.do === "say" || action.do === "hush") continue;
+          act([action]);
+        }
+        return;
+      }
+      if (todo.length) act(todo);
+    }
+
+    function endDialogue(event: ClippyEvent) {
+      const wasDialogue = dialogueOpen;
+      dialogueOpen = false;
+      dialogueSeq += 1;
+      chatActive = false;
+      session.close();
+      partsLang = null;
+      setChat(INACTIVE_CHAT);
+      setDraft("");
+      setBubble(null);
+      tell(event);
+      if (wasDialogue) setConversationBusy(false);
+    }
+
+    const chatApi: ChatApi = {
+      onDraft(text) {
+        if (text.trim() !== "" && dialogueOpen) activateChat();
+      },
+      onFocus() {
+        ensureParts(true);
+      },
+      async onSubmit() {
+        const current = session;
+        if (!dialogueOpen || current.getState().busy) return;
+        const text = draftRef.current;
+        if (!text.trim()) return;
+        activateChat();
+        ensureParts(false);
+        const seq = dialogueSeq;
+        const result = await current.send(text);
+        if (seq !== dialogueSeq) return;
+        runIntents(current.drainIntents());
+        if (seq !== dialogueSeq) return;
+        if (result.ok) {
+          if (draftRef.current === text) setDraft("");
+        } else {
+          setDraft(result.keepText ?? text);
+        }
+      },
+      async onChoose(id, label) {
+        const current = session;
+        if (!dialogueOpen || current.getState().busy) return;
+        const seq = dialogueSeq;
+        const result = await current.choose(id, label);
+        if (seq !== dialogueSeq) return;
+        runIntents(current.drainIntents());
+        if (seq !== dialogueSeq) return;
+        if (!result.ok && result.keepText !== undefined) setDraft(result.keepText);
+      },
+      async onPress(button) {
+        const current = session;
+        if (!dialogueOpen || current.getState().busy) return;
+        const seq = dialogueSeq;
+        const result = await current.press(button);
+        if (seq !== dialogueSeq) return;
+        runIntents(current.drainIntents());
+        if (seq !== dialogueSeq) return;
+        if (!result.ok && result.keepText !== undefined) setDraft(result.keepText);
+      },
+      onChangeLanguage(lang) {
+        if (!dialogueOpen) return;
+        session.changeLanguage(lang);
+        loadParts(lang);
+        partsLang = lang;
+        void i18next.changeLanguage(lang);
+        runIntents(session.drainIntents());
+      },
+      onClose() {
+        if (dialogueOpen) endDialogue({ type: "read" });
+      },
+    };
+    chatApiRef.current = chatApi;
+
     // The same-tab Notepad and Explorer listen to the memory event, so tell them when it changed.
     function handleEvent(event: ClippyEvent): Action[] {
       const before = storage.getItem(CLIPPY_KEY);
@@ -293,6 +555,7 @@ export function useClippy({
       const player = playerRef.current;
       for (const x of todo) {
         if (x.do === "say") {
+          if (dialogueOpen && !x.fromClick) continue;
           if (!brain.fits(x.id)) {
             tell({ type: "top", what: currentTopWhat() });
             continue;
@@ -304,17 +567,32 @@ export function useClippy({
           setBubble({
             id: bubbleSeq,
             text,
+            fromClick: x.fromClick,
             followLabelKey: follow?.label,
             onFollow: follow
               ? () => {
-                  tell({ type: "follow" });
+                  if (dialogueOpen) endDialogue({ type: "follow" });
+                  else tell({ type: "follow" });
                   openFollow(follow.open);
                 }
               : undefined,
-            onDismiss: () => tell({ type: "dismiss" }),
-            onSendAway: x.maySendAway ? () => tell({ type: "send-away" }) : undefined,
-            onRead: () => tell({ type: "read" }),
+            onDismiss: () => endDialogue({ type: "dismiss" }),
+            onSendAway: x.maySendAway ? () => endDialogue({ type: "send-away" }) : undefined,
+            onRead: () => {
+              if (x.fromClick && chatActive) return;
+              endDialogue({ type: "read" });
+            },
           });
+          if (x.fromClick) {
+            dialogueOpen = true;
+            dialogueSeq += 1;
+            session.start(text);
+            chatActive = false;
+            partsLang = null;
+            setChat(INACTIVE_CHAT);
+            setDraft("");
+            setConversationBusy(true);
+          }
           if (player && x.animation && !carryRef?.current) {
               const animation = x.animation;
               const play = () => player.play(animation, { cut: true, atMost: 4500 });
@@ -323,6 +601,7 @@ export function useClippy({
               else play();
           }
         } else if (x.do === "hush") {
+          if (dialogueOpen) continue;
           hush();
         } else if (x.do === "gesture") {
           if (!player || carryRef?.current) continue;
@@ -633,6 +912,11 @@ export function useClippy({
         const text = words.line(speaking.key, speaking.facts);
         if (text !== null) {
           setBubble((previous) => (previous ? { ...previous, text } : previous));
+          if (dialogueOpen && !chatActive) {
+            // The remark under the field is the first message: keep it in the new language.
+            session.close();
+            session.start(text);
+          }
         }
       }
     };
@@ -863,6 +1147,9 @@ export function useClippy({
       window.removeEventListener("offline", onConnection);
       document.removeEventListener("pointerover", onIconOver);
       document.removeEventListener("pointerout", onIconOut);
+      unsubscribeChat();
+      session.close();
+      if (chatApiRef.current === chatApi) chatApiRef.current = null;
       tellRef.current = () => {};
       leave();
     };
@@ -884,6 +1171,8 @@ export function useClippy({
     sayGateRef,
     onResumeScrollRef,
     setBubble,
+    setChat,
+    setDraft,
   ]);
 
   const click = useCallback(() => {
@@ -894,5 +1183,5 @@ export function useClippy({
     tellRef.current(event);
   }, []);
 
-  return { bubble, click, tell };
+  return { bubble, click, tell, chat, draft, chatActions };
 }

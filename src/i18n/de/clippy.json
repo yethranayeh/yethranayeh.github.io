@@ -218,6 +218,9 @@
     "play": "Abspielen",
     "stop": "Stopp",
     "previous": "Zurück",
-    "next": "Weiter"
+    "next": "Weiter",
+    "ask": "Schreib Clippy",
+    "send": "Senden",
+    "answerError": "Ich konnte meine Antworten nicht laden. Versuch es bitte noch einmal."
   }
 }

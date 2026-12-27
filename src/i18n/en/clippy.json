@@ -218,6 +218,9 @@
     "play": "Play",
     "stop": "Stop",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "ask": "Write to Clippy",
+    "send": "Send",
+    "answerError": "I could not load my answers. Please try again."
   }
 }

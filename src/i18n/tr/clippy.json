@@ -218,6 +218,9 @@
     "play": "Çal",
     "stop": "Durdur",
     "previous": "Önceki",
-    "next": "Sonraki"
+    "next": "Sonraki",
+    "ask": "Clippy'ye yaz",
+    "send": "Gönder",
+    "answerError": "Cevaplarımı yükleyemedim. Lütfen tekrar dene."
   }
 }
