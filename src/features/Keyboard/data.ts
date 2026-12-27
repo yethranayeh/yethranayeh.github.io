@@ -8,6 +8,14 @@ export interface TyperacerRace {
   place: number;
   racers: number;
   universe: string;
+  number?: number;
+}
+
+export interface TyperacerPublicProfile {
+  wpmPercentile: number;
+  skillLevel: string;
+  experienceLevel: string;
+  checkedAt: string;
 }
 
 export interface TyperacerProfile {
@@ -16,6 +24,7 @@ export interface TyperacerProfile {
   totalWins: number;
   averageWpm: number | null;
   bestWpm: number | null;
+  public?: TyperacerPublicProfile;
 }
 
 export interface TyperacerData {

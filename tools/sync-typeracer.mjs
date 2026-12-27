@@ -7,6 +7,10 @@
  * id, updates known races in place, adds new ones, and never removes a race
  * that is missing from the API response.
  *
+ * After the API part succeeds, one read of the public profile page saves the
+ * WPM percentile, skill level and experience level. A failed or odd profile
+ * page only records a warning and keeps the saved values.
+ *
  * Usage:
  *   npm run typeracer:sync
  */
@@ -18,6 +22,9 @@ export const USERNAME = "alperhalil";
 export const UNIVERSE = "play";
 export const API_BASE = "https://data.typeracer.com/api";
 export const PAGE_SIZE = 1000;
+export const PROFILE_URL = `https://data.typeracer.com/pit/profile?user=${USERNAME}`;
+const USER_AGENT = "yethranayeh.github.io typeracer sync";
+const PROFILE_TEXT_LIMIT = 40;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUTPUT_PATH = path.join(root, "src/config/typeracer.json");
@@ -96,6 +103,9 @@ export function normalizeApiRace(item) {
   if (!isPositiveInteger(item.nr) || item.r > item.nr) {
     throw new Error("a race has an invalid racer count");
   }
+  if (item.rn !== undefined && item.rn !== null && !isPositiveInteger(item.rn)) {
+    throw new Error("a race has an invalid race number");
+  }
 
   // rid is the stable race id. If a future response omits it, universe + exact
   // timestamp + the racer's race number is the safest fallback.
@@ -108,7 +118,7 @@ export function normalizeApiRace(item) {
     throw new Error("a race has no stable id");
   }
 
-  return {
+  const race = {
     id,
     date,
     wpm: item.wpm,
@@ -117,6 +127,8 @@ export function normalizeApiRace(item) {
     racers: item.nr,
     universe: item.univ,
   };
+  if (isPositiveInteger(item.rn)) race.number = item.rn;
+  return race;
 }
 
 /** Validates a JSON API envelope and returns its data array. */
@@ -225,7 +237,10 @@ function normalizeSavedRace(race) {
   if (typeof race.universe !== "string" || !race.universe) {
     throw new Error("a saved race has no universe");
   }
-  return {
+  if (race.number !== undefined && !isPositiveInteger(race.number)) {
+    throw new Error("a saved race has an invalid race number");
+  }
+  const normalized = {
     id: race.id,
     date: race.date,
     wpm: race.wpm,
@@ -234,6 +249,26 @@ function normalizeSavedRace(race) {
     racers: race.racers,
     universe: race.universe,
   };
+  if (race.number !== undefined) normalized.number = race.number;
+  return normalized;
+}
+
+/** Validates the public profile part of the saved file and returns its four fields. */
+function validatePublicProfile(value) {
+  if (!isRecord(value)) throw new Error("typeracer.json has an invalid profile.public");
+  const { wpmPercentile, skillLevel, experienceLevel, checkedAt } = value;
+  if (!isFiniteNumber(wpmPercentile) || wpmPercentile < 0 || wpmPercentile > 100) {
+    throw new Error("typeracer.json has an invalid profile.public wpmPercentile");
+  }
+  for (const text of [skillLevel, experienceLevel]) {
+    if (typeof text !== "string" || !text || text.length > PROFILE_TEXT_LIMIT) {
+      throw new Error("typeracer.json has an invalid profile.public level");
+    }
+  }
+  if (typeof checkedAt !== "string" || Number.isNaN(Date.parse(checkedAt))) {
+    throw new Error("typeracer.json has an invalid profile.public checkedAt");
+  }
+  return { wpmPercentile, skillLevel, experienceLevel, checkedAt };
 }
 
 export function validateSavedFile(payload) {
@@ -252,6 +287,7 @@ export function validateSavedFile(payload) {
       throw new Error("invalid profile speed");
     }
   }
+  if (payload.profile.public !== undefined) validatePublicProfile(payload.profile.public);
   if (!Array.isArray(payload.races)) throw new Error("typeracer.json has no races array");
   const races = payload.races.map(normalizeSavedRace);
   const seen = new Set();
@@ -269,11 +305,19 @@ function compareRaces(a, b) {
 /**
  * Merges incoming races into the saved list by stable id. Known ids are updated
  * in place, new ids are added, and saved races missing from the response stay.
+ * An update without a race number keeps the saved number.
  */
 export function mergeRaces(existing, incoming) {
   const byId = new Map();
   for (const race of existing) byId.set(race.id, normalizeSavedRace(race));
-  for (const race of incoming) byId.set(race.id, normalizeSavedRace(race));
+  for (const race of incoming) {
+    const normalized = normalizeSavedRace(race);
+    const saved = byId.get(normalized.id);
+    if (normalized.number === undefined && saved?.number !== undefined) {
+      normalized.number = saved.number;
+    }
+    byId.set(normalized.id, normalized);
+  }
   return [...byId.values()].sort(compareRaces);
 }
 
@@ -285,7 +329,7 @@ async function fetchJson(fetchImpl, apiKey, url) {
       headers: {
         accept: "application/json",
         authorization: `Basic ${authorization}`,
-        "user-agent": "yethranayeh.github.io typeracer sync",
+        "user-agent": USER_AGENT,
       },
       signal: AbortSignal.timeout(30_000),
     });
@@ -307,6 +351,84 @@ async function fetchJson(fetchImpl, apiKey, url) {
     throw new Error(`TypeRacer API error (HTTP ${response.status}): ${message}`);
   }
   return payload;
+}
+
+/** Fetches the public profile page without credentials; failures are thrown for the caller. */
+async function fetchProfilePage(fetchImpl) {
+  let response;
+  try {
+    response = await fetchImpl(PROFILE_URL, {
+      headers: { accept: "text/html", "user-agent": USER_AGENT },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`could not reach ${PROFILE_URL}: ${message}`);
+  }
+  if (!response.ok) throw new Error(`HTTP ${response.status} from ${PROFILE_URL}`);
+  try {
+    return await response.text();
+  } catch {
+    throw new Error(`unreadable body from ${PROFILE_URL}`);
+  }
+}
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Reads the Stat__Top text paired with a Stat__Btm label by regex, because the
+ * page has unclosed tags and cannot be parsed by nesting.
+ */
+function readProfileStat(html, label) {
+  const pattern = new RegExp(
+    `<span[^>]*class="[^"]*Stat__Top[^"]*"[^>]*>([^<]*)</span>` +
+      `\\s*<span[^>]*class="[^"]*Stat__Btm[^"]*"[^>]*>${escapeRegExp(label)}</span>`,
+  );
+  const match = pattern.exec(html);
+  return match ? match[1] : undefined;
+}
+
+function readProfileText(html, label, problems) {
+  const raw = readProfileStat(html, label);
+  if (raw === undefined) {
+    problems.push(`${label} is missing`);
+    return undefined;
+  }
+  const text = raw.replace(/\s+/g, " ").trim();
+  if (!text) {
+    problems.push(`${label} is empty`);
+    return undefined;
+  }
+  if (text.length > PROFILE_TEXT_LIMIT) {
+    problems.push(`${label} is longer than ${PROFILE_TEXT_LIMIT} characters`);
+    return undefined;
+  }
+  return text;
+}
+
+/**
+ * Parses the three public profile stats, adding a warning for each strange one.
+ * Returns undefined when any of them is missing or unusable.
+ */
+function parsePublicProfile(html, warnings) {
+  const problems = [];
+  const percentileRaw = readProfileStat(html, "WPM %");
+  const percentileMatch = /^(\d+(?:\.\d+)?)%$/.exec((percentileRaw ?? "").replace(/\s+/g, ""));
+  const wpmPercentile = percentileMatch ? Number(percentileMatch[1]) : Number.NaN;
+  if (!isFiniteNumber(wpmPercentile) || wpmPercentile < 0 || wpmPercentile > 100) {
+    problems.push(
+      percentileRaw === undefined ? "WPM % is missing" : "WPM % is not a percentage from 0 to 100",
+    );
+  }
+  const skillLevel = readProfileText(html, "Skill Level", problems);
+  const experienceLevel = readProfileText(html, "Exp Level", problems);
+  if (problems.length > 0) {
+    for (const problem of problems) warnings.push(`profile page: ${problem}`);
+    return undefined;
+  }
+  return { wpmPercentile, skillLevel, experienceLevel };
 }
 
 async function readExisting(outputPath) {
@@ -396,9 +518,26 @@ export async function syncTyperacer({
   }
 
   const races = mergeRaces(savedRaces, fetched);
+
+  // The profile page is best effort: an old saved value stays when this read fails.
+  const warnings = [];
+  let publicProfile = existing?.profile?.public
+    ? validatePublicProfile(existing.profile.public)
+    : undefined;
+  calledUrls.push(PROFILE_URL);
+  try {
+    const html = await fetchProfilePage(fetchImpl);
+    const parsed = parsePublicProfile(html, warnings);
+    if (parsed) publicProfile = { ...parsed, checkedAt: now().toISOString() };
+  } catch (error) {
+    warnings.push(`profile page: ${error instanceof Error ? error.message : String(error)}`);
+  }
+
+  const nextProfile = { ...profile };
+  if (publicProfile) nextProfile.public = publicProfile;
   const document = {
     syncedAt: now().toISOString(),
-    profile,
+    profile: nextProfile,
     races,
   };
 
@@ -418,6 +557,7 @@ export async function syncTyperacer({
     added,
     skipped,
     requests: calledUrls.length,
+    warnings,
   };
 }
 
@@ -428,6 +568,9 @@ async function main() {
       throw new Error("TYPERACER_API is missing. Put it in .env or the environment.");
     }
     const result = await syncTyperacer({ apiKey });
+    for (const warning of result.warnings) {
+      process.stderr.write(`TypeRacer sync warning: ${warning}\n`);
+    }
     const { document } = result;
     process.stdout.write(
       `TypeRacer sync: fetched ${result.fetched} races (${result.added} new), ` +
