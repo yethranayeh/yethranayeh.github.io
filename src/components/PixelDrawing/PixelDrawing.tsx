@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEventHandler } from "react";
 
 import { pausedPlayback, pause, play, playbackFrame } from "./playback";
 import { scaledSize } from "./scale";
@@ -13,6 +13,8 @@ export function PixelDrawing<T>({
   label,
   title,
   href,
+  target,
+  onClick,
 }: {
   drawing: Drawing<T>;
   data: T;
@@ -20,6 +22,8 @@ export function PixelDrawing<T>({
   label: string;
   title?: string;
   href?: string;
+  target?: "_blank";
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const size = scaledSize(drawing, scale);
@@ -107,7 +111,14 @@ export function PixelDrawing<T>({
 
   if (href) {
     return (
-      <a className={styles.link} href={href} target="_blank" rel="noopener" title={title ?? label}>
+      <a
+        className={styles.link}
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener" : undefined}
+        onClick={onClick}
+        title={title ?? label}
+      >
         {picture}
       </a>
     );

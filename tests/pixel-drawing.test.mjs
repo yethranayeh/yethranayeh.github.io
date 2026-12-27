@@ -24,6 +24,37 @@ const { pausedPlayback, play, pause, frameAt, playbackFrame } = await load(
   "src/components/PixelDrawing/playback.ts",
 );
 const { wholePixelScale, scaledSize } = await load("src/components/PixelDrawing/scale.ts");
+const { BIG, TINY } = await load("src/components/PixelDrawing/fonts.ts");
+
+// Keys an ad banner or other bitmap text can draw, beyond the plain A-Z and 0-9.
+const addedKeys = [
+  "Ä",
+  "Ö",
+  "Ü",
+  "Ç",
+  "Ğ",
+  "Ş",
+  "İ",
+  "ä",
+  "ö",
+  "ü",
+  "ß",
+  "ç",
+  "ğ",
+  "ı",
+  "ş",
+  "?",
+  ",",
+  "-",
+];
+
+function checkGlyph(name, key, rows) {
+  assert.ok(Array.isArray(rows), `${name} is missing ${key}`);
+  assert.ok(rows.length > 0, `${name} ${key} has no rows`);
+  for (const row of rows) {
+    assert.equal(row.length, rows[0].length, `${name} ${key} row "${row}" is not ${rows[0].length} wide`);
+  }
+}
 
 test("the frame steps every delay and wraps modulo the frame count", () => {
   assert.equal(frameAt(0, 100, 4), 0);
@@ -115,5 +146,30 @@ test("scaledSize gives whole pixel sizes", () => {
   for (const scale of [0, 0.5, 1.5, 2.5, 2.4, 4, NaN, 100]) {
     const { width, height } = scaledSize({ width: 468, height: 60 }, scale);
     assert.ok(Number.isInteger(width) && Number.isInteger(height), `at ${scale}`);
+  }
+});
+
+test("BIG has the accented letters, lowercase keys and punctuation, seven rows each", () => {
+  for (const key of addedKeys) {
+    checkGlyph("BIG", key, BIG.glyphs[key]);
+    assert.equal(BIG.glyphs[key].length, 7, `BIG ${key} should have seven rows`);
+  }
+});
+
+test("TINY has the accented letters, lowercase keys and punctuation, five rows each", () => {
+  for (const key of addedKeys) {
+    checkGlyph("TINY", key, TINY.glyphs[key]);
+    assert.equal(TINY.glyphs[key].length, 5, `TINY ${key} should have five rows`);
+  }
+});
+
+test("every glyph in both fonts has rows of one width", () => {
+  for (const [name, font] of [
+    ["BIG", BIG],
+    ["TINY", TINY],
+  ]) {
+    for (const [key, rows] of Object.entries(font.glyphs)) {
+      checkGlyph(name, key, rows);
+    }
   }
 });

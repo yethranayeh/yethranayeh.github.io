@@ -531,7 +531,38 @@
       "visitor": "Sie sind Besucher Nr.",
       "bestViewed": "Am besten bei 800 × 600.",
       "typeracerBadge": "TypeRacer: meine beste Geschwindigkeit ist {{wpm}} WPM, schneller als {{percentile}} der Racer, Fertigkeitsstufe {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (sieh dir das Rennen an)"
+      "typeracerBadgeTooltip": "{{badge}} (sieh dir das Rennen an)",
+      "adBanner": {
+        "name": "Anzeige: {{thing}}",
+        "tooltip": "{{name}} (öffnen)",
+        "blog": "Blog",
+        "wow": "WOW!",
+        "resume": {
+          "first": { "head": "Stell mich ein!", "sub": "Anzeige für meinen Lebenslauf." },
+          "second": { "head": "Ich schreib Code!", "sub": "Und das meistens gern." },
+          "third": { "head": "Lies ihn jetzt!", "sub": "Er ist kurz und ehrlich." }
+        },
+        "zinn": {
+          "first": { "head": "Mein Kanban lebt!", "sub": "Anzeige für mein Tool Zinn." },
+          "second": { "head": "Agenten arbeiten!", "sub": "Gemeinsam auf einem Brett." },
+          "third": { "head": "Probier es aus!", "sub": "Offen für alle und kostenlos." }
+        },
+        "playertype": {
+          "first": { "head": "Was spielst du?", "sub": "Finde es auf meiner Spielkarte." },
+          "second": { "head": "Es ist ein Test!", "sub": "Meine Karte rät deinen Typ." },
+          "third": { "head": "Spiel mit!", "sub": "Kostenlos und schnell." }
+        },
+        "sarmal": {
+          "first": { "head": "Kurven tanzen!", "sub": "Anzeige für meine Library." },
+          "second": { "head": "Schön laden!", "sub": "Kleine Bewegungshelfer." },
+          "third": { "head": "Nutz meine Lib!", "sub": "Klein und Open Source." }
+        },
+        "shades-of-space": {
+          "first": { "head": "All-Farben!", "sub": "Anzeige für meine Paletten." },
+          "second": { "head": "Ein Foto pro Tag!", "sub": "Fünf Farben aus NASA-Bildern." },
+          "third": { "head": "Schau und mal!", "sub": "Meine Paletten sind kostenlos." }
+        }
+      }
     },
     "blogDescription": "Mein Blog mit Notizen zur Webentwicklung.",
     "blurbs": {

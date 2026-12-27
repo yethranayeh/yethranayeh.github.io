@@ -531,7 +531,38 @@
       "visitor": "Ziyaretçi numaranız",
       "bestViewed": "En iyi 800 × 600'de görüntülenir.",
       "typeracerBadge": "TypeRacer: en iyi hızım {{wpm}} WPM, yarışçıların {{percentile}} kadarından daha hızlıyım, beceri seviyem {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (yarışı gör)"
+      "typeracerBadgeTooltip": "{{badge}} (yarışı gör)",
+      "adBanner": {
+        "name": "İlan: {{thing}}",
+        "tooltip": "{{name}} (aç)",
+        "blog": "Blog",
+        "wow": "VAY!",
+        "resume": {
+          "first": { "head": "İşe al beni!", "sub": "Bu bir özgeçmiş ilanı." },
+          "second": { "head": "Kod yazıyorum!", "sub": "Çoğu gün severek." },
+          "third": { "head": "Hemen oku!", "sub": "Kısa ve dürüst." }
+        },
+        "zinn": {
+          "first": { "head": "Kanbanım var!", "sub": "Bu Zinn için bir ilan." },
+          "second": { "head": "Ajanlar çalışır!", "sub": "Tek bir tahtada birlikte." },
+          "third": { "head": "Aracımı dene!", "sub": "Açık kaynak ve ücretsiz." }
+        },
+        "playertype": {
+          "first": { "head": "Ne oynuyorsun?", "sub": "Oyun haritamda öğren." },
+          "second": { "head": "Bu bir test!", "sub": "Haritam türünü tahmin eder." },
+          "third": { "head": "Gel oyna!", "sub": "Ücretsiz ve kısa." }
+        },
+        "sarmal": {
+          "first": { "head": "Eğriler oynar!", "sub": "Kütüphanem için bir ilan." },
+          "second": { "head": "Güzel yüklenir!", "sub": "Küçük hareket çözümleri." },
+          "third": { "head": "Kütüphanem!", "sub": "Küçük ve açık kaynak." }
+        },
+        "shades-of-space": {
+          "first": { "head": "Uzay renkleri!", "sub": "Paletlerim için bir ilan." },
+          "second": { "head": "Günde bir foto!", "sub": "NASA görüntüsünden beş renk." },
+          "third": { "head": "Bak ve boya!", "sub": "Paletlerim ücretsiz." }
+        }
+      }
     },
     "blogDescription": "Web geliştirme üzerine notlar yazdığım blogum.",
     "blurbs": {

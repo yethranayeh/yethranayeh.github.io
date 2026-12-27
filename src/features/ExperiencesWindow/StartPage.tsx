@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
@@ -12,6 +12,8 @@ import { formatPercent, formatSpeed } from "@/features/Keyboard/format";
 import { addWindowAtom } from "@/stores/window.atom";
 
 import { experiences, experienceHref } from "./experiences";
+import { HomeAd } from "./HomeAd";
+import { pickHomeAd } from "./homeAds";
 import { keyRacer } from "./keyRacer";
 import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
 import type { Page } from "./pages";
@@ -28,6 +30,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
   const { t, i18n } = useTranslation("content");
   const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
+  const [adId] = useState(() => pickHomeAd());
 
   const follow = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -69,6 +72,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
         <div className={styles.inner}>
           <h1>{t("explorer.home.title")}</h1>
           <p className={styles.tagline}>{t("explorer.home.tagline")}</p>
+          {adId === "resume" && <HomeAd adId={adId} onNavigate={onNavigate} />}
 
           <hr />
 
@@ -172,6 +176,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
                   data={typeracerBadge}
                   scale={2}
                   href={typeracerBadge.raceUrl}
+                  target="_blank"
                   label={badgeName}
                   title={t("explorer.home.typeracerBadgeTooltip", { badge: badgeName })}
                 />
@@ -179,6 +184,7 @@ export function StartPage({ onNavigate }: StartPageProps) {
             </Flex>
             <p className={styles.address}>~alper/</p>
           </div>
+          {adId !== "resume" && <HomeAd adId={adId} onNavigate={onNavigate} />}
         </div>
       </article>
     </ScrollArea>

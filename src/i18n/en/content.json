@@ -531,7 +531,38 @@
       "visitor": "You are visitor no.",
       "bestViewed": "Best viewed at 800 × 600.",
       "typeracerBadge": "TypeRacer: my best speed is {{wpm}} WPM, faster than {{percentile}} of racers, skill level {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (see the race)"
+      "typeracerBadgeTooltip": "{{badge}} (see the race)",
+      "adBanner": {
+        "name": "Ad: {{thing}}",
+        "tooltip": "{{name}} (open)",
+        "blog": "Blog",
+        "wow": "WOW!",
+        "resume": {
+          "first": { "head": "Hire me!", "sub": "This is an ad for my resume." },
+          "second": { "head": "I write code!", "sub": "And I like it most days." },
+          "third": { "head": "Read it now!", "sub": "It is short and honest." }
+        },
+        "zinn": {
+          "first": { "head": "I made a Kanban!", "sub": "This is an ad for my Kanban tool." },
+          "second": { "head": "Agents at work!", "sub": "They track work on one board." },
+          "third": { "head": "Try my tool!", "sub": "Open source and free." }
+        },
+        "playertype": {
+          "first": { "head": "What do you play?", "sub": "Find out on my game map." },
+          "second": { "head": "It is a quiz!", "sub": "My map guesses your type." },
+          "third": { "head": "Go play it!", "sub": "Free and quick." }
+        },
+        "sarmal": {
+          "first": { "head": "Curves that move!", "sub": "This is an ad for my library." },
+          "second": { "head": "Pretty loading!", "sub": "Spinners that do more." },
+          "third": { "head": "Use my library!", "sub": "Small and open source." }
+        },
+        "shades-of-space": {
+          "first": { "head": "Space colors!", "sub": "This is an ad for my palettes." },
+          "second": { "head": "One photo a day!", "sub": "Five colors from NASA pictures." },
+          "third": { "head": "Look and paint!", "sub": "My palettes are free." }
+        }
+      }
     },
     "blogDescription": "My blog, with notes on web development.",
     "blurbs": {

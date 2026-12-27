@@ -9,6 +9,7 @@ export interface TextOptions {
   shadow?: string;
   outline?: string;
   max?: number;
+  locale?: string;
 }
 
 export function rect(
@@ -44,8 +45,8 @@ export function text(
   color: string,
   options: TextOptions = {},
 ): void {
-  let { font = BIG, scale = 1, bold = false, left = false, shadow, outline, max } = options;
-  const label = String(s).toUpperCase();
+  let { font = BIG, scale = 1, bold = false, left = false, shadow, outline, max, locale } = options;
+  const label = locale ? String(s).toLocaleUpperCase(locale) : String(s).toUpperCase();
   const limit = max || g.canvas.width - 4;
   while (textWidth(label, { font, scale, bold }) > limit && scale > 1) scale--;
   if (textWidth(label, { font, scale, bold }) > limit) bold = false;

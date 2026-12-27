@@ -187,6 +187,10 @@
   color: #555;
 }
 
+.adBanner {
+  margin-top: var(--space-16);
+}
+
 @include mixins.media-max-md {
   .page {
     padding: 18px 16px 30px;
