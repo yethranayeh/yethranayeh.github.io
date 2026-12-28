@@ -2,6 +2,8 @@ import { useAtom } from "jotai";
 import { atomWithStorage, createJSONStorage, RESET } from "jotai/utils";
 import { useSyncExternalStore } from "react";
 
+import { guardedLocalStorage } from "@/stores/guardedLocalStorage";
+
 import type { DanceMode } from "./cellMap";
 import type { DanceMix } from "./motion";
 
@@ -31,29 +33,7 @@ function prefersReducedMotion() {
   return reducedMotion.matches;
 }
 
-const storage = createJSONStorage<Settings>(() => ({
-  getItem(key) {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  setItem(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      /* Keep the setting for this visit. */
-    }
-  },
-  removeItem(key) {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      /* Keep the setting for this visit. */
-    }
-  },
-}));
+const storage = createJSONStorage<Settings>(() => guardedLocalStorage);
 
 const settingsAtom = atomWithStorage("portfolio-desktop-dance", defaults, storage, {
   getOnInit: true,

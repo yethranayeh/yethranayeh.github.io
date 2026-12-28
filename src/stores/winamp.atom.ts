@@ -6,6 +6,8 @@ import type { AudioBeatMap } from "@/features/Winamp/audioBeatMap";
 import type { VisualizerMode } from "@/features/Winamp/visualizer/modes";
 import type { WinampSignal } from "@/features/Winamp/winampSignal";
 
+import { guardedLocalStorage } from "./guardedLocalStorage";
+
 export interface WinampTrack {
   id: string;
   title: string;
@@ -56,35 +58,12 @@ export const winampCurrentTrackAtom = atom((get) => {
 export const winampPlaybackStatusAtom = atom<PlaybackStatus | "buffering">("stopped");
 export const winampSignalAtom = atom<WinampSignal | null>(null);
 export const winampBeatMapAtom = atom<(AudioBeatMap & { trackId: string }) | null>(null);
-const winampPreferenceStorage = {
-  getItem: (key: string) => {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  setItem: (key: string, value: string) => {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch {
-      // Preferences remain usable for this visit when the browser can't write localStorage.
-    }
-  },
-  removeItem: (key: string) => {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      // The preference still resets for this visit.
-    }
-  },
-};
 
 function winampPreferenceAtom<Value>(key: string, initialValue: Value) {
   return atomWithStorage(
     key,
     initialValue,
-    createJSONStorage<Value>(() => winampPreferenceStorage),
+    createJSONStorage<Value>(() => guardedLocalStorage),
     {
       getOnInit: true,
     },
