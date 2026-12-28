@@ -132,6 +132,10 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
             </tbody>
           </table>
 
+          <AdSlotBox format="leaderboard" className={styles.bannerSlot}>
+            <HomeAd slotId="blog" onNavigate={onNavigate} className={styles.stackedAd} />
+          </AdSlotBox>
+
           <h2>{t("explorer.home.experiences")}</h2>
           <p className={styles.small}>{t("explorer.home.experiencesTagline")}</p>
           <p className={styles.small}>{t("explorer.home.intro")}</p>
@@ -167,7 +171,7 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
             {" | "}
             {blogLink}
           </p>
-          <Flex direction="column" align="flex-start" gap={12} className={styles.oldWebContact}>
+          <Flex direction="column" align="flex-start" className={styles.oldWebContact}>
             <MailLink
               address="hire@aktasalper.com"
               aria-label={t("explorer.oldWebContact")}
@@ -175,7 +179,6 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
             >
               <OldWebGif gif={oldWebGifs["like-this-page-contact-me"]} />
             </MailLink>
-            <HomeAd slotId="blog" onNavigate={onNavigate} className={styles.stackedAd} />
           </Flex>
 
           <div className={styles.footer}>
@@ -210,7 +213,7 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
               />
             </div>
           </div>
-          <AdSlotBox format="leaderboard" className={styles.bottomSlot}>
+          <AdSlotBox format="leaderboard" className={styles.bannerSlot}>
             <HomeAd slotId={slotId} onNavigate={onNavigate} className={styles.stackedAd} />
           </AdSlotBox>
         </div>
