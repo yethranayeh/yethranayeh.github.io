@@ -427,7 +427,7 @@
       "rangeLabel": "Diagrammbereich",
       "summaryTime": "WPM im Zeitverlauf: {{races}} Rennen, von {{first}} bis {{last}}. Bestwert {{best}} WPM, Durchschnitt {{average}} WPM.",
       "summaryHistogram": "Histogramm von {{races}} Rennen in 5-WPM-Bereichen, von {{min}} bis {{max}} WPM; die meisten Rennen ({{peak}}) liegen bei {{bucket}}.",
-      "bucketRange": "{{from}}–{{to}} WPM",
+      "bucketRange": "{{from}}-{{to}} WPM",
       "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
       "xAxisTime": "Datum",
       "yAxisWpm": "WPM",
@@ -535,9 +535,8 @@
       "about": "Über",
       "aboutBody": "Das sind Skizzen, keine Produkte. Am besten stöbert man darin herum: Dinge ziehen, hineintippen, den Zeiger bewegen. Nichts wird gespeichert, nichts ist fertig.",
       "visitor": "Sie sind Besucher Nr.",
-      "bestViewed": "Am besten bei 800 × 600.",
-      "typeracerBadge": "TypeRacer: meine beste Geschwindigkeit ist {{wpm}} WPM, schneller als {{percentile}} der Racer, Fertigkeitsstufe {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (sieh dir das Rennen an)",
+      "bestViewed": "Am besten bei 800x600.",
+      "typeracerBadge": "Stell dir vor, was diese Finger sonst noch alles können. Mein bisheriger Bestwert liegt bei {{wpm}} WPM, schneller als {{percentile}} der Racer. Anscheinend bin ich ein {{level}}.",
       "adBanner": {
         "name": "Anzeige: {{thing}}",
         "tooltip": "{{name}} (öffnen)",
@@ -663,7 +662,7 @@
       "correctCount": "Richtige Antworten: {{correct}} / {{total}}",
       "retake": "Noch einmal versuchen",
       "disclaimer": "Nur zur Unterhaltung. Dieser Test misst keine Intelligenz und speichert nichts.",
-      "footer": "Am besten bei 800 × 600 · IQ Tester"
+      "footer": "Am besten bei 800x600 · IQ Tester"
     },
     "webSurferTest": {
       "topLine": "KOSTENLOSER WEB-PERSÖNLICHKEITSTEST • SOFORTIGES ERGEBNIS!",
@@ -746,7 +745,7 @@
       "resultNote": "Deine Antworten werden weder gesendet noch gespeichert.",
       "retake": "Noch einmal machen",
       "disclaimer": "Nur zur Unterhaltung. Dies ist kein wissenschaftlicher Persönlichkeitstest.",
-      "footer": "Am besten bei 800 × 600 · Web Surfer Test"
+      "footer": "Am besten bei 800x600 · Web Surfer Test"
     }
   },
   "rainPrompt": {

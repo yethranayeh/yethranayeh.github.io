@@ -46,7 +46,7 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
   const blurb = (slug: string) => t(`explorer.blurbs.${slug}`);
   const featured = experiences[0];
 
-  const badgeName = typeracerBadge
+  const badgeText = typeracerBadge
     ? t("explorer.home.typeracerBadge", {
         wpm: formatSpeed(i18n.language, typeracerBadge.bestWpm),
         percentile: formatPercent(i18n.language, typeracerBadge.percentile),
@@ -196,8 +196,7 @@ export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
                   scale={2}
                   href={typeracerBadge.raceUrl}
                   target="_blank"
-                  label={badgeName}
-                  title={t("explorer.home.typeracerBadgeTooltip", { badge: badgeName })}
+                  label={badgeText}
                 />
               )}
             </Flex>

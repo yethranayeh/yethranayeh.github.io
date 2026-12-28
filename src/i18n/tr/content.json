@@ -427,7 +427,7 @@
       "rangeLabel": "Grafik aralığı",
       "summaryTime": "Zaman içinde WPM: {{first}} ile {{last}} arasında {{races}} yarış. En iyi {{best}} WPM, ortalama {{average}} WPM.",
       "summaryHistogram": "5 WPM aralıklarında {{races}} yarışın histogramı, {{min}} ile {{max}} WPM arası; en çok yarış ({{peak}}) {{bucket}} aralığında.",
-      "bucketRange": "{{from}}–{{to}} WPM",
+      "bucketRange": "{{from}}-{{to}} WPM",
       "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
       "xAxisTime": "Tarih",
       "yAxisWpm": "WPM",
@@ -535,9 +535,8 @@
       "about": "Hakkında",
       "aboutBody": "Bunlar ürün değil, eskiz. Kurcalamak için var: sürükleyin, yazın, imleci gezin. Hiçbir şey kaydedilmez, hiçbir şey bitmiş değildir.",
       "visitor": "Ziyaretçi numaranız",
-      "bestViewed": "En iyi 800 × 600'de görüntülenir.",
-      "typeracerBadge": "TypeRacer: en iyi hızım {{wpm}} WPM, yarışçıların {{percentile}} kadarından daha hızlıyım, beceri seviyem {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (yarışı gör)",
+      "bestViewed": "En iyi 800x600'de görüntülenir.",
+      "typeracerBadge": "Bu parmaklar kim bilir daha neler yapar. Şimdilik en iyi skorum {{wpm}} WPM; diğer kullanıcıların {{percentile}} kadarından daha hızlı. Sözde unvanım: {{level}}.",
       "adBanner": {
         "name": "İlan: {{thing}}",
         "tooltip": "{{name}} (aç)",
@@ -658,7 +657,7 @@
       "correctCount": "Doğru yanıtlar: {{correct}} / {{total}}",
       "retake": "Yeniden dene",
       "disclaimer": "Eğlence amaçlıdır. Bu test zekâyı ölçmez ve hiçbir şeyi kaydetmez.",
-      "footer": "En iyi 800 × 600 çözünürlükte görüntülenir · IQ Tester"
+      "footer": "En iyi 800x600 çözünürlükte görüntülenir · IQ Tester"
     },
     "webSurferTest": {
       "topLine": "ÜCRETSİZ WEB KİŞİLİK TESTİ • SONUÇLAR HEMEN!",
@@ -741,7 +740,7 @@
       "resultNote": "Yanıtlarınız hiçbir yere gönderilmez ve kaydedilmez.",
       "retake": "Yeniden çöz",
       "disclaimer": "Eğlence amaçlıdır. Bu bilimsel bir kişilik değerlendirmesi değildir.",
-      "footer": "En iyi 800 × 600 çözünürlükte görüntülenir · Web Surfer Test"
+      "footer": "En iyi 800x600 çözünürlükte görüntülenir · Web Surfer Test"
     }
   },
   "rainPrompt": {

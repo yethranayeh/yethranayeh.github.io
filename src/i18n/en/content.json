@@ -427,7 +427,7 @@
       "rangeLabel": "Chart range",
       "summaryTime": "WPM over time: {{races}} races, from {{first}} to {{last}}. Best {{best}} WPM, average {{average}} WPM.",
       "summaryHistogram": "Histogram of {{races}} races in 5 WPM ranges, from {{min}} to {{max}} WPM; the most races ({{peak}}) are at {{bucket}}.",
-      "bucketRange": "{{from}}–{{to}} WPM",
+      "bucketRange": "{{from}}-{{to}} WPM",
       "raceInfo": "{{date}} · {{wpm}} WPM · {{accuracy}} · {{place}} / {{racers}}",
       "xAxisTime": "Date",
       "yAxisWpm": "WPM",
@@ -535,9 +535,8 @@
       "about": "About",
       "aboutBody": "These are sketches, not products. They are best poked at: drag things, type into them, move the pointer around. Nothing here is saved and nothing here is finished.",
       "visitor": "You are visitor no.",
-      "bestViewed": "Best viewed at 800 × 600.",
-      "typeracerBadge": "TypeRacer: my best speed is {{wpm}} WPM, faster than {{percentile}} of racers, skill level {{level}}.",
-      "typeracerBadgeTooltip": "{{badge}} (see the race)",
+      "bestViewed": "Best viewed at 800x600.",
+      "typeracerBadge": "Imagine what else these fingers can do. My best so far is {{wpm}}WPM, which is faster than {{percentile}} of racers. Apparently, I am a {{level}}.",
       "adBanner": {
         "name": "Ad: {{thing}}",
         "tooltip": "{{name}} (open)",
@@ -658,7 +657,7 @@
       "correctCount": "Correct answers: {{correct}} / {{total}}",
       "retake": "Try again",
       "disclaimer": "For entertainment only. This quiz does not measure intelligence and stores nothing.",
-      "footer": "Best viewed at 800 × 600 · IQ Tester"
+      "footer": "Best viewed at 800x600 · IQ Tester"
     },
     "webSurferTest": {
       "topLine": "FREE WEB PERSONALITY TEST • INSTANT RESULTS!",
@@ -741,7 +740,7 @@
       "resultNote": "Your answers are not sent anywhere or saved.",
       "retake": "Take it again",
       "disclaimer": "For entertainment only. This is not a scientific personality assessment.",
-      "footer": "Best viewed at 800 × 600 · Web Surfer Test"
+      "footer": "Best viewed at 800x600 · Web Surfer Test"
     }
   },
   "rainPrompt": {
