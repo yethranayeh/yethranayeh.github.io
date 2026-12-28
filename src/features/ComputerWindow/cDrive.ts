@@ -1,8 +1,9 @@
 import { hasClippyNotes } from "@/features/Clippy/clippyMemory";
 import { projects } from "@/config/projects";
-import { favoritesRoot } from "@/features/ExperiencesWindow/favorites";
+import { bookmarkablePages, favoritesRoot } from "@/features/ExperiencesWindow/favorites";
 import type { FavoriteEntry } from "@/features/ExperiencesWindow/favorites";
 import { pageUrl, projectUrl } from "@/features/ExperiencesWindow/pages";
+import { isBookmarked } from "@/stores/bookmarks.atom";
 
 /** Programs a file on drive C: can open. These are window keys in `src/config/windows.ts`. */
 export type CDriveProgramWindow = "winamp" | "terminal" | "experiences" | "vigenereCipher";
@@ -53,6 +54,16 @@ function favoriteEntries(entries: readonly FavoriteEntry[]): CDriveEntry[] {
         },
   );
 }
+
+/** One shortcut per page a visitor can bookmark, present while it is bookmarked. */
+const bookmarkFiles = bookmarkablePages.map(
+  ({ label, page }): CDriveFile => ({
+    kind: "file",
+    name: `${label}.url`,
+    open: { type: "url", url: pageUrl(page) },
+    present: () => isBookmarked(page),
+  }),
+);
 
 const children: CDriveEntry[] = [
   { kind: "file", name: "ATOM.BAT", open: { type: "batch" } },
@@ -231,7 +242,7 @@ const children: CDriveEntry[] = [
         kind: "folder",
         name: "Favorites",
         icon: "favorites",
-        children: favoriteEntries(favoritesRoot.children),
+        children: [...favoriteEntries(favoritesRoot.children), ...bookmarkFiles],
       },
       {
         kind: "folder",

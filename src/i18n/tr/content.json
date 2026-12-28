@@ -481,6 +481,11 @@
     "brand": "Internet Explorer",
     "location": "Adres",
     "homePage": "Ana Sayfa",
+    "bookmarkPage": "Bu sayfayı yer imlerine ekle",
+    "addFavorite": {
+      "title": "Sık Kullanılanlara Ekle",
+      "message": "Internet Explorer bu sayfayı Sık Kullanılanlar listene ekleyecek."
+    },
     "links": "Bağlantılar",
     "moreLinks": "Diğer bağlantılar ({{count}})",
     "credit": "{{name}} sonrası",
@@ -499,7 +504,8 @@
       "back": "Geri",
       "forward": "İleri",
       "home": "Ana Sayfa",
-      "addBookmark": "Yer İmi Ekle..."
+      "addBookmark": "Yer İmi Ekle...",
+      "removeBookmark": "Yer İmini Kaldır"
     },
     "tool": {
       "back": "Geri",

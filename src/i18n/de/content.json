@@ -481,6 +481,11 @@
     "brand": "Internet Explorer",
     "location": "Adresse",
     "homePage": "Startseite",
+    "bookmarkPage": "Diese Seite als Lesezeichen speichern",
+    "addFavorite": {
+      "title": "Zu Favoriten hinzufügen",
+      "message": "Internet Explorer fügt diese Seite deiner Favoritenliste hinzu."
+    },
     "links": "Links",
     "moreLinks": "Weitere Links ({{count}})",
     "credit": "nach {{name}}",
@@ -499,7 +504,8 @@
       "back": "Zurück",
       "forward": "Vorwärts",
       "home": "Startseite",
-      "addBookmark": "Lesezeichen hinzufügen..."
+      "addBookmark": "Lesezeichen hinzufügen...",
+      "removeBookmark": "Lesezeichen entfernen"
     },
     "tool": {
       "back": "Zurück",

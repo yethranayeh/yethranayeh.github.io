@@ -55,6 +55,7 @@ export function oldWebGif(id: string): OldWebGif | undefined {
 export const oldWebPinnedContentIds: readonly OldWebGifId[] = [
   "like-this-page-contact-me",
   "under-construction",
+  "bookmark-this-page",
 ];
 
 /** The five 468x60 banners that can take turns in the home ad slot. */

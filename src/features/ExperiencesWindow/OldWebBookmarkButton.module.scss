@@ -1,0 +1,13 @@
+.button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px dotted #000080;
+  outline-offset: 2px;
+}

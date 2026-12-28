@@ -1,6 +1,6 @@
 import { projects } from "../../config/projects";
 import { experiences } from "./experiences";
-import { blogPage, iqTesterPage, projectPage, webSurferTestPage } from "./pages";
+import { blogPage, homePage, iqTesterPage, pageKey, projectPage, webSurferTestPage } from "./pages";
 import type { Page } from "./pages";
 
 export type FavoritePageEntry = {
@@ -99,6 +99,15 @@ export function favoritesFlatPages(entries: readonly FavoriteEntry[]): FavoriteP
 
 /** Every page in Favorites, in the order the browser menu lists them. */
 export const favoritesPages: FavoritePageEntry[] = favoritesFlatPages(favoritesRoot.children);
+
+/** Pages a visitor can add to Favorites: all but those that already sit directly in it, like the blog. */
+export const bookmarkablePages: FavoritePageEntry[] = [
+  { kind: "page", label: "Home Page", page: homePage },
+  ...favoritesPages.filter((entry) => !favoritesRoot.children.includes(entry)),
+];
+
+export const isBookmarkable = (page: Page) =>
+  bookmarkablePages.some((entry) => pageKey(entry.page) === pageKey(page));
 
 /** One Links bar item: a page link, or a folder whose pages fill a dropdown. */
 export type LinksBarEntry =

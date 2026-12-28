@@ -19,9 +19,10 @@ interface ExperienceFrameProps {
   iframeRef?: RefObject<HTMLIFrameElement | null>;
   /** Overrides what a click on the start page does. */
   onOpen?: (page: Page) => void;
+  onAddFavorite: () => void;
 }
 
-export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps) {
+export function ExperienceFrame({ nav, iframeRef, onOpen, onAddFavorite }: ExperienceFrameProps) {
   const content = pageContent(nav.page);
   const { loadId, markLoaded } = nav;
 
@@ -45,6 +46,7 @@ export function ExperienceFrame({ nav, iframeRef, onOpen }: ExperienceFrameProps
           }
           nav.navigate(page);
         }}
+        onAddFavorite={onAddFavorite}
       />
     );
   }

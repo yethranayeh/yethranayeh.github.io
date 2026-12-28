@@ -481,6 +481,11 @@
     "brand": "Internet Explorer",
     "location": "Location",
     "homePage": "Home Page",
+    "bookmarkPage": "Bookmark this page",
+    "addFavorite": {
+      "title": "Add Favorite",
+      "message": "Internet Explorer will add this page to your Favorites list."
+    },
     "links": "Links",
     "moreLinks": "More links ({{count}})",
     "credit": "after {{name}}",
@@ -499,7 +504,8 @@
       "back": "Back",
       "forward": "Forward",
       "home": "Home",
-      "addBookmark": "Add Bookmark..."
+      "addBookmark": "Add Bookmark...",
+      "removeBookmark": "Remove Bookmark"
     },
     "tool": {
       "back": "Back",

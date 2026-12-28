@@ -7,6 +7,7 @@ import type {
   SVGProps,
 } from "react";
 
+import { useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +15,7 @@ import { AddressBar } from "@/components/windows/AddressBar";
 import { MenuBar, type Menu, type MenuItem } from "@/components/windows/MenuBar";
 import { StatusBar } from "@/components/windows/StatusBar";
 import { Toolbar, ToolbarButton, ToolbarDivider } from "@/components/windows/Toolbar";
+import { bookmarksAtom, removeBookmarkAtom } from "@/stores/bookmarks.atom";
 import {
   clickSoundCaptureRoot,
   playTypingEdit,
@@ -30,8 +32,8 @@ import Reload from "pixelarticons/svg/reload.svg?react";
 
 import { experiences } from "./experiences";
 import { explorerClickSoundHandlers } from "./explorerClickSounds";
-import { favoritesRoot, type FavoriteEntry } from "./favorites";
-import { pageSource } from "./pages";
+import { favoritesRoot, isBookmarkable, type FavoriteEntry } from "./favorites";
+import { pageKey, pageSource, pageTitle } from "./pages";
 
 import type { Navigator } from "./useNavigator";
 
@@ -93,6 +95,9 @@ interface NavigatorChromeProps {
   onClose?: () => void;
   sidebarOpen?: boolean;
   onToggleSidebar?: () => void;
+  onAddFavorite: () => void;
+  /** Set while a message box waits for an answer. */
+  inert?: boolean;
 }
 
 export function NavigatorChrome({
@@ -103,8 +108,13 @@ export function NavigatorChrome({
   onClose,
   sidebarOpen,
   onToggleSidebar,
+  onAddFavorite,
+  inert,
 }: NavigatorChromeProps) {
   const { t } = useTranslation("content");
+  const bookmarks = useAtomValue(bookmarksAtom);
+  const removeBookmark = useSetAtom(removeBookmarkAtom);
+  const bookmarked = bookmarks.some((page) => pageKey(page) === pageKey(nav.page));
   const [hovered, setHovered] = useState<string | null>(null);
   // A key press heard on keydown sets this so the input event that follows stays quiet.
   const addressKeySoundPlayed = useRef(false);
@@ -205,15 +215,33 @@ export function NavigatorChrome({
     {
       label: t("explorer.menu.favorites"),
       items: [
-        { label: t("explorer.menuItem.addBookmark"), disabled: true },
+        bookmarked
+          ? {
+              label: t("explorer.menuItem.removeBookmark"),
+              onSelect: () => removeBookmark(nav.page),
+            }
+          : {
+              label: t("explorer.menuItem.addBookmark"),
+              disabled: !isBookmarkable(nav.page),
+              onSelect: onAddFavorite,
+            },
         { separator: true },
         ...favoriteMenuItems(favoritesRoot.children, nav.navigate),
+        ...bookmarks.map((page) => ({
+          label: page.kind === "home" ? t("explorer.homePage") : pageTitle(page),
+          onSelect: () => nav.navigate(page),
+        })),
       ],
     },
   ];
 
   return (
-    <div className={styles.chrome} {...clickSoundCaptureRoot} {...explorerClickSoundHandlers}>
+    <div
+      className={styles.chrome}
+      inert={inert}
+      {...clickSoundCaptureRoot}
+      {...explorerClickSoundHandlers}
+    >
       <MenuBar menus={menus} aria-label={t("explorer.menuLabel")} />
 
       <Toolbar>

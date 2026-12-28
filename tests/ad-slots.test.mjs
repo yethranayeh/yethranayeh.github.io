@@ -69,7 +69,6 @@ test("slotAdIds pools follow the 15% shape rule and exclude pinned content", () 
   assert.deepEqual(slotAdIds.badge, [
     "internet-explorer-4",
     "netscape-now",
-    "bookmark-this-page",
     "amiga",
     "amiga-1200",
     "adobe-photoshop",
@@ -81,7 +80,7 @@ test("slotAdIds pools follow the 15% shape rule and exclude pinned content", () 
   assert.equal(slotAdIds.leaderboard.length, 8);
   assert.equal(slotAdIds.skyscraper.length, 1);
   assert.equal(slotAdIds.tallRectangle.length, 1);
-  assert.equal(slotAdIds.badge.length, 10);
+  assert.equal(slotAdIds.badge.length, 9);
 
   const memberships = new Map();
   for (const [formatId, ids] of Object.entries(slotAdIds)) {
@@ -139,7 +138,7 @@ test("pickSlotAds returns distinct entries from the pool and pads short pools wi
   assert.deepEqual(first, second);
 
   assert.deepEqual(pickSlotAds("skyscraper", 3), ["ibm-lotus-elearning", null, null]);
-  assert.deepEqual(pickSlotAds("badge", 10, () => 0).slice().sort(), [...slotAdIds.badge].sort());
+  assert.deepEqual(pickSlotAds("badge", 9, () => 0).slice().sort(), [...slotAdIds.badge].sort());
 });
 
 test("page source files name no old-web gif ids except pinned content on the start page", () => {

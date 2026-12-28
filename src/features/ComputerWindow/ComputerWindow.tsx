@@ -24,6 +24,7 @@ import type { WindowContentProps } from "@/config/windowContent";
 import { openInNotepad, type WindowKey } from "@/config/windows";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
+import { bookmarksAtom } from "@/stores/bookmarks.atom";
 import { addWindowAtom } from "@/stores/window.atom";
 import {
   CONTROL_PANEL,
@@ -253,6 +254,8 @@ export function ComputerWindow({ initialPath }: Partial<WindowContentProps["comp
   const workspace = useWorkspace();
   // Re-render when Clippy's notes change, so the log appears or goes away in the C: listing.
   useClippyNotesSnapshot();
+  // The same for bookmarks and their shortcuts in Favorites.
+  useAtomValue(bookmarksAtom);
   const isMobile = useIsMobile();
   const treeRef = useRef<HTMLUListElement>(null);
   const treePaneRef = useRef<HTMLElement>(null);

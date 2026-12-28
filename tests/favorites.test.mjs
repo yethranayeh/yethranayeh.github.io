@@ -41,6 +41,7 @@ const {
   linksFolderName,
   linksFolderOf,
   linksBarEntries,
+  cDriveEntryVisible,
   findCDriveEntry,
   blogPage,
   iqTesterPage,
@@ -236,9 +237,10 @@ test("C:\\Windows\\Favorites mirrors the Favorites tree", () => {
             open: { type: "url", url: pageUrl(entry.page) },
           },
     );
-  assert.deepEqual(favoritesNode.children, expectedDrive(favoritesRoot.children));
+  const shown = favoritesNode.children.filter(cDriveEntryVisible);
+  assert.deepEqual(shown, expectedDrive(favoritesRoot.children));
   assert.deepEqual(
-    favoritesNode.children.map((child) => child.name),
+    shown.map((child) => child.name),
     ["Links", "Experiences", "Quizzes", "Blog.url"],
   );
   for (const child of favoritesNode.children) {
@@ -315,6 +317,6 @@ test("every mapped .url opens back to its page", () => {
       resolvedCount += 1;
     });
   };
-  check(favoritesRoot.children, favoritesNode.children);
+  check(favoritesRoot.children, favoritesNode.children.filter(cDriveEntryVisible));
   assert.equal(resolvedCount, favoritesPages.length);
 });

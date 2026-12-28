@@ -10,7 +10,7 @@ const bundle = await build({
   stdin: {
     contents: `
       export * from "./src/features/ComputerWindow/cDrive.ts";
-      export { favoritesRoot } from "./src/features/ExperiencesWindow/favorites.ts";
+      export { bookmarkablePages, favoritesRoot } from "./src/features/ExperiencesWindow/favorites.ts";
       export { pageUrl, projectUrl } from "./src/features/ExperiencesWindow/pages.ts";
       export { projects } from "./src/config/projects.ts";
     `,
@@ -32,6 +32,7 @@ const {
   cDriveEntryPath,
   cDriveEntryVisible,
   findCDriveEntry,
+  bookmarkablePages,
   favoritesRoot,
   pageUrl,
   projectUrl,
@@ -173,7 +174,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
         {
           folder: "Favorites",
           icon: "favorites",
-          children: favoritesLayout(favoritesRoot.children),
+          children: favoritesLayout([...favoritesRoot.children, ...bookmarkablePages]),
         },
         {
           folder: "Media",
@@ -190,9 +191,8 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
   assert.deepEqual(layout(cDriveChildren), expected);
   const favorites = layout(cDriveChildren)[4].children[1];
   assert.equal(favorites.icon, "favorites");
-  assert.equal(favorites.children.length, favoritesRoot.children.length);
   assert.deepEqual(
-    favorites.children.map((child) => child.folder ?? child.file),
+    favorites.children.slice(0, 4).map((child) => child.folder ?? child.file),
     ["Links", "Experiences", "Quizzes", "Blog.url"],
   );
   assert.deepEqual(

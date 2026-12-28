@@ -53,6 +53,8 @@ interface AdSlotRowProps {
   gap?: number;
   justify?: "flex-start" | "flex-end" | "center" | "space-between" | "space-around";
   className?: string;
+  /** Fixed content that sits in the row before the picked ads. */
+  before?: ReactNode;
 }
 
 /** A row of slots that fills once per visit from that format's pool. */
@@ -63,11 +65,13 @@ export function AdSlotRow({
   gap = 12,
   justify = "flex-start",
   className,
+  before,
 }: AdSlotRowProps) {
   const [slots] = useState(() => pickSlotAds(format, count));
 
   return (
     <Flex wrap="wrap" align="center" gap={gap} justify={justify} className={className}>
+      {before}
       {slots.map((id, index) => (
         <AdSlotBox key={id ?? `empty-${index}`} format={format} empty={empty}>
           {id ? <OldWebGif gif={oldWebGifs[id]} /> : null}

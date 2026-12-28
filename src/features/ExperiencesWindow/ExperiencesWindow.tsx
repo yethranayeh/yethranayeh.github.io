@@ -5,11 +5,12 @@ import { useLaunchRequest, useWindowContext } from "@/components/windows/WindowC
 import type { WindowContentProps } from "@/config/windowContent";
 import { useWindowTitle } from "@/hooks/useWindowTitle";
 
+import { AddFavoriteDialog } from "./AddFavoriteDialog";
 import { ExperienceFrame } from "./ExperienceFrame";
 import { ExplorerWebMcpTools } from "./ExplorerWebMcpTools";
 import { LinksBar } from "./LinksBar";
 import { NavigatorChrome } from "./NavigatorChrome";
-import { homePage, pageTitle, resolveUrl } from "./pages";
+import { homePage, pageTitle, resolveUrl, type Page } from "./pages";
 import { Sidebar } from "./Sidebar";
 import { useNavigator } from "./useNavigator";
 
@@ -25,6 +26,7 @@ export function ExperiencesWindow({ initialUrl }: Partial<WindowContentProps["ex
   const nav = useNavigator(requested ?? homePage);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [pageToAdd, setPageToAdd] = useState<Page>();
   const { close, launch } = useWindowContext();
 
   // The navigator already starts on the page this window was opened with. Every later shortcut
@@ -37,20 +39,27 @@ export function ExperiencesWindow({ initialUrl }: Partial<WindowContentProps["ex
   const title = nav.page.kind === "home" ? t("explorer.home.title") : pageTitle(nav.page);
   useWindowTitle(`${title} - ${t("explorer.brand")}`);
 
+  const askToAddFavorite = () => setPageToAdd(nav.page);
+
   return (
-    <NavigatorChrome
-      nav={nav}
-      iframeRef={iframeRef}
-      onClose={close}
-      sidebarOpen={sidebarOpen}
-      onToggleSidebar={() => setSidebarOpen((value) => !value)}
-      beforeViewport={<LinksBar nav={nav} />}
-    >
-      {import.meta.env.DEV && <ExplorerWebMcpTools nav={nav} title={title} />}
-      {sidebarOpen && <Sidebar nav={nav} />}
-      <div className={styles.framePane}>
-        <ExperienceFrame nav={nav} iframeRef={iframeRef} />
-      </div>
-    </NavigatorChrome>
+    <div className={styles.browser}>
+      <NavigatorChrome
+        nav={nav}
+        iframeRef={iframeRef}
+        onClose={close}
+        sidebarOpen={sidebarOpen}
+        onToggleSidebar={() => setSidebarOpen((value) => !value)}
+        onAddFavorite={askToAddFavorite}
+        inert={pageToAdd !== undefined}
+        beforeViewport={<LinksBar nav={nav} />}
+      >
+        {import.meta.env.DEV && <ExplorerWebMcpTools nav={nav} title={title} />}
+        {sidebarOpen && <Sidebar nav={nav} />}
+        <div className={styles.framePane}>
+          <ExperienceFrame nav={nav} iframeRef={iframeRef} onAddFavorite={askToAddFavorite} />
+        </div>
+      </NavigatorChrome>
+      {pageToAdd && <AddFavoriteDialog page={pageToAdd} onClose={() => setPageToAdd(undefined)} />}
+    </div>
   );
 }

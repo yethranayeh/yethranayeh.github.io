@@ -17,6 +17,7 @@ import { experiences, experienceHref } from "./experiences";
 import { HomeAd } from "./HomeAd";
 import { pickHomeSlot } from "./homeAds";
 import { keyRacer } from "./keyRacer";
+import { OldWebBookmarkButton } from "./OldWebBookmarkButton";
 import { OldWebGif } from "./OldWebGif";
 import { oldWebGifs } from "./oldWebGifs";
 import { blogPage, pageUrl, projectPage, projectUrl } from "./pages";
@@ -28,9 +29,10 @@ import styles from "./StartPage.module.scss";
 
 interface StartPageProps {
   onNavigate: (page: Page) => void;
+  onAddFavorite: () => void;
 }
 
-export function StartPage({ onNavigate }: StartPageProps) {
+export function StartPage({ onNavigate, onAddFavorite }: StartPageProps) {
   const { t, i18n } = useTranslation("content");
   const pageRef = useRef<HTMLElement>(null);
   const addWindow = useSetAtom(addWindowAtom);
@@ -199,7 +201,13 @@ export function StartPage({ onNavigate }: StartPageProps) {
             <p className={styles.address}>~alper/</p>
             <div className={styles.oldWeb}>
               <OldWebGif gif={oldWebGifs["under-construction"]} />
-              <AdSlotRow format="badge" count={5} gap={6} className={styles.badgeWall} />
+              <AdSlotRow
+                format="badge"
+                count={4}
+                gap={6}
+                className={styles.badgeWall}
+                before={<OldWebBookmarkButton onClick={onAddFavorite} />}
+              />
             </div>
           </div>
           <AdSlotBox format="leaderboard" className={styles.bottomSlot}>
