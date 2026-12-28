@@ -6,6 +6,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/visitors", "/video/*", "/audio/*"],
+    "not_found_handling": "404-page",
   },
   "d1_databases": [
     {

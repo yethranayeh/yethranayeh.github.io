@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404</title>
+<style>
+html { background: #0000aa; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 9vh 8vw 0;
+  background: #0000aa;
+  color: #fff;
+  cursor: default;
+  font-family: ui-monospace, "SFMono-Regular", "Courier New", monospace;
+  font-size: clamp(13px, 1.05vw, 17px);
+  line-height: 1.55;
+}
+p { margin: 0 0 1.1em; max-width: 74ch; }
+.heading { margin-bottom: 1.6em; }
+.code { font-weight: 700; text-shadow: 0 0 6px rgba(255, 255, 255, 0.55); }
+ul { box-sizing: content-box; margin: 0 0 1.4em; padding-left: 2.4em; max-width: 74ch; }
+li + li { margin-top: 0.9em; }
+.prompt { margin-top: 2.6em; }
+.caret { animation: caret 1s steps(1, end) infinite; }
+.touch { display: none; }
+@media (pointer: coarse) {
+  .any { display: none; }
+  .touch { display: inline; }
+}
+@keyframes caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+}
+</style>
+</head>
+<body>
+<p class="heading">Windows</p>
+<p>A fatal exception <b class="code">404</b> has occurred at 0028:C0011E36 in VXD WEBPAGE(01) + 00000404. The current page will not be displayed.</p>
+<ul>
+<li><span class="any">Press any key</span><span class="touch">Touch anywhere</span> to return to the home page.</li>
+<li>Press CTRL+ALT+DEL again to restart your computer. You will lose any unsaved information in all applications.</li>
+</ul>
+<p class="prompt"><span class="any">Press any key</span><span class="touch">Touch anywhere</span> to continue <span class="caret" aria-hidden="true">_</span></p>
+<script>
+const goHome = () => location.assign("/");
+addEventListener("keydown", (event) => {
+  if (!event.metaKey && !event.ctrlKey && !event.altKey) goHome();
+});
+addEventListener("pointerdown", goHome);
+</script>
+</body>
+</html>
