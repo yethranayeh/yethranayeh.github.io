@@ -41,3 +41,16 @@ export const yshwaTrack = {
     encodedBitrate: 128,
   },
 } satisfies WinampTrack;
+
+export const deathGripsTakyonTrack = {
+  id: "death-grips:takyon-death-yon",
+  title: "Takyon (Death Yon)",
+  artist: "Death Grips",
+  album: "Exmilitary",
+  assetUrl:
+    "https://res.cloudinary.com/drwbqceye/video/upload/v1798487081/Death_Grips_-_Takyon_Death_Yon_-_128_kbps_bo7tvq.mp3",
+  duration: 168.271406,
+  kbps: 128,
+  khz: 44.1,
+  stereo: true,
+} satisfies WinampTrack;
