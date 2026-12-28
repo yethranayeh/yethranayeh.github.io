@@ -18,7 +18,6 @@ import { playButtonSoundFor } from "@/utils/interactionSounds";
 import { visibleWindowStackingOrderAtom, windowsAtom } from "@/stores/window.atom";
 
 import { ClippyDialog, useReadingTime } from "./ClippyDialog";
-import { animations, frame, sheets } from "./frameData";
 import {
   HAND,
   canLift,
@@ -62,16 +61,16 @@ import {
   placeForFreeBelow,
   windowRoom,
 } from "./phone";
-import type { ClippySet } from "./player";
 import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
 import { clippyRoofAtom, setRainClippyControl } from "./rainControl";
 import { OFF_HAND, mainBox, stageOf, windowsOnStage } from "./stage";
 import { topVisibleWindow, useClippy } from "./useClippy";
 import type { ClippyBubbleState } from "./useClippy";
+import { clippySet } from "./writingTakes";
 import styles from "./ClippyPhone.module.scss";
 
 const idleCheckMs = 250;
-const clippySet: ClippySet = { frame, sheets, animations };
+const { animations, frame } = clippySet;
 
 const LEAN_SPRITE = { cellW: 46, cellH: 84 } as const;
 const LEAN_ANIM_MS = 150;

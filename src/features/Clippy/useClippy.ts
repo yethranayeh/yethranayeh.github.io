@@ -56,6 +56,12 @@ import type { ClippyPlayer } from "./player";
 import { PRIORITY } from "./player";
 import { RESUME_ORIGIN, resumeCopyPart, resumeScrollMessage } from "./resumeCopy";
 import { createWords } from "./words";
+import {
+  isWritingTake,
+  pickWritingTake,
+  writingIsActive,
+  type WritingTakeName,
+} from "./writingTakes";
 
 type Lang = "en" | "de" | "tr";
 
@@ -342,6 +348,7 @@ export function useClippy({
     let toldTop: string | null | undefined = undefined;
     let ride = 0;
     let bubbleSeq = 0;
+    let lastWritingTake: WritingTakeName | null = null;
     let speaking: { key: string; facts: Facts } | null = null;
     let left = false;
     let leaving = false;
@@ -597,11 +604,12 @@ export function useClippy({
             setConversationBusy(true);
           }
           if (player && x.animation && !carryRef?.current) {
-              const animation = x.animation;
-              const play = () => player.play(animation, { cut: true, atMost: 4500 });
-              const gate = sayGateRef?.current;
-              if (gate) gate(play);
-              else play();
+            const animation = writingAnimation(x.animation, player);
+            const atMost = isWritingTake(animation) ? Infinity : 4500;
+            const play = () => player.play(animation, { cut: true, atMost });
+            const gate = sayGateRef?.current;
+            if (gate) gate(play);
+            else play();
           }
         } else if (x.do === "hush") {
           if (dialogueOpen) continue;
@@ -622,8 +630,9 @@ export function useClippy({
             if (!stopped) playGlance(what);
           });
         } else if (x.do === "write") {
-          if (player && quietGesture()) {
-            player.play("Writing", { priority: PRIORITY.idle, patient: true, atMost: 1000 });
+          if (player && quietGesture() && !writingIsActive(player)) {
+            const animation = writingAnimation("Writing", player);
+            player.play(animation, { priority: PRIORITY.idle, patient: true, atMost: Infinity });
           }
         } else if (x.do === "sleep") {
           player?.play("IdleSnooze", { priority: PRIORITY.idle, patient: true, hold: true });
@@ -673,6 +682,13 @@ export function useClippy({
           else player.release("Hearing_1");
         }
       }
+    }
+
+    // Writing uses a picked take; every other animation name stays as it is.
+    function writingAnimation(name: string, player: ClippyPlayer): string {
+      if (name !== "Writing" || player.still) return name;
+      lastWritingTake = pickWritingTake(Math.random, lastWritingTake);
+      return lastWritingTake;
     }
 
     function hush() {

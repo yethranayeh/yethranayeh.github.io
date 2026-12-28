@@ -17,7 +17,6 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 
 import { ClippyBubble } from "./ClippyBubble";
 import { ClippyPhone } from "./ClippyPhone";
-import { animations, frame, sheets } from "./frameData";
 import {
   HAND,
   canLift,
@@ -57,16 +56,15 @@ import {
   smallBubbleWidth,
 } from "./place";
 import type { BubbleSide, Place } from "./place";
-import type { ClippySet } from "./player";
 import { ClippyPlayer, COMES, GONE, PRIORITY, createCanvasDraw, createSheetImages } from "./player";
 import { clippyRoofAtom, setRainClippyControl } from "./rainControl";
 import { OFF_HAND, mainBox, stageOf, windowsOnStage } from "./stage";
 import { useClippy } from "./useClippy";
+import { clippySet } from "./writingTakes";
 import styles from "./Clippy.module.scss";
 
 const idleCheckMs = 250;
-
-const clippySet: ClippySet = { frame, sheets, animations };
+const { animations, frame } = clippySet;
 
 interface BubbleLayout {
   left: number;
