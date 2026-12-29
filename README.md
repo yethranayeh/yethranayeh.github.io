@@ -9,6 +9,7 @@ My portfolio
 - the logo: `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`
 - the Start icon: `src/assets/icons/start.png`
 - the logo sketches: `public/pictures/logo/`
+- the QR code drawings: `public/pictures/qr/`
 - my photos: `public/misc/portrait.png`, `public/misc/blinking.webp`
 - the white room: `public/white-room/`
 - the TypeRacer key racer badge: `src/features/ExperiencesWindow/keyRacer.ts`

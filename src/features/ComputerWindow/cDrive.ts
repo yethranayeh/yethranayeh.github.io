@@ -132,6 +132,38 @@ const children: CDriveEntry[] = [
           },
           {
             kind: "folder",
+            name: "QR codes",
+            icon: "pictures",
+            children: [
+              ...["visitor", "guestbook"].map((name) => ({
+                kind: "file" as const,
+                name: `${name}.png`,
+                publicPath: `/pictures/qr/${name}.webp`,
+                open: { type: "image" as const },
+              })),
+              {
+                kind: "folder" as const,
+                name: "Prototypes",
+                icon: "pictures" as const,
+                children: [
+                  "visitor",
+                  "guestbook",
+                  "pencil",
+                  "download",
+                  "downloading",
+                  "dialog",
+                  "loading",
+                ].map((name) => ({
+                  kind: "file" as const,
+                  name: `${name}.png`,
+                  publicPath: `/pictures/qr/prototypes/${name}.webp`,
+                  open: { type: "image" as const },
+                })),
+              },
+            ],
+          },
+          {
+            kind: "folder",
             name: "Old websites",
             icon: "pictures",
             children: [

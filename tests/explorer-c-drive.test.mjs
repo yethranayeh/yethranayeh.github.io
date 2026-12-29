@@ -119,6 +119,27 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
               ].map((name) => ({ file: `${name}.png`, open: { type: "image" } })),
             },
             {
+              folder: "QR codes",
+              icon: "pictures",
+              children: [
+                { file: "visitor.png", open: { type: "image" } },
+                { file: "guestbook.png", open: { type: "image" } },
+                {
+                  folder: "Prototypes",
+                  icon: "pictures",
+                  children: [
+                    "visitor",
+                    "guestbook",
+                    "pencil",
+                    "download",
+                    "downloading",
+                    "dialog",
+                    "loading",
+                  ].map((name) => ({ file: `${name}.png`, open: { type: "image" } })),
+                },
+              ],
+            },
+            {
               folder: "Old websites",
               icon: "pictures",
               children: [
@@ -207,6 +228,7 @@ test("C: root, folders, files and open kinds match the hand-made list", () => {
       ["portrait.png", undefined],
       ["blinking.webp", undefined],
       ["Logo", "pictures"],
+      ["QR codes", "pictures"],
       ["Old websites", "pictures"],
     ],
   );
