@@ -182,7 +182,7 @@ function cDriveFolderNodes(folder: CDriveFolder, currentId: string): TreeLeaf<st
       entry.icon === "favorites"
         ? "/icon/folder_favorites.ico"
         : entry.icon === "pictures"
-          ? "/icon/file_picture.ico"
+          ? "/icon/folder_pictures.ico"
           : id === currentId
             ? "/icon/folder_open.ico"
             : "/icon/folder.ico";
@@ -213,7 +213,7 @@ function cDriveItem(entry: CDriveEntry, path: string): ExplorerItem {
         entry.icon === "favorites"
           ? "/icon/folder_favorites.ico"
           : entry.icon === "pictures"
-            ? "/icon/file_picture.ico"
+            ? "/icon/folder_pictures.ico"
             : "/icon/folder.ico",
       place: { kind: "drive", drive: "C", path },
     };
