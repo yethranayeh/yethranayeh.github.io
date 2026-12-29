@@ -42,6 +42,7 @@ export const RULES = {
   window: 5 * MINUTE, // the time in which his remarks are counted
   annoyed: 5 * MINUTE, // for this long after a dismissal, his next bubble has a button that sends him away
   slowerPerDismissal: 0.6, // a remark keeps him quiet this much longer for each dismissal
+  clickAnswerCooldown: 3 * MINUTE, // a dismissed click answer can return after this long
   special: 0.7, // what a rare line (special: 1) is worth on top
   askedFresh: 0.5, // an answer is not repeated before it is this fresh again
   afterLook: 1500, // pointer on him: he looks first, then he talks
@@ -269,7 +270,7 @@ export interface CreateBrainOptions {
 
 export type Note = [number, string, Facts];
 
-type LineMemory = { said?: number; dismissed?: boolean };
+type LineMemory = { said?: number; dismissed?: boolean; dismissedAt?: number };
 type TopicMemory = { good: number; bad: number };
 
 interface Memory {
@@ -779,7 +780,14 @@ export function createBrain({
     let out: Qualified[] = [];
     for (const line of lines) {
       if (line.id === PROMISE || struck(line.id)) continue;
-      if (memory.lines[line.id] && memory.lines[line.id].dismissed) continue;
+      const remembered = memory.lines[line.id];
+      if (remembered?.dismissed && line.asked !== "click") continue;
+      if (
+        line.asked === "click" &&
+        remembered?.dismissedAt !== undefined &&
+        now() - remembered.dismissedAt < RULES.clickAnswerCooldown
+      )
+        continue;
       if (s.silenced[line.topic]) continue;
       if (
         asked === "click"
@@ -941,7 +949,13 @@ export function createBrain({
       return [{ do: "hush" }];
     }
     topic.bad += 1;
-    (memory.lines[said.id] ||= {}).dismissed = true;
+    if (lines.find((line) => line.id === said.id)?.asked === "click") {
+      const remembered = (memory.lines[said.id] ||= {});
+      remembered.dismissedAt = now();
+      delete remembered.said;
+    } else {
+      (memory.lines[said.id] ||= {}).dismissed = true;
+    }
     if (SIBLINGS.includes(said.topic)) s.silenced[said.topic] = true;
     learnAbout("dismiss");
     settlePressure(0); // what faded so far stays faded
@@ -1495,8 +1509,13 @@ export function createBrain({
     const wasQuiet = s.quiet;
     s.quiet = false;
     s.promise = false;
-    const say = consider({ because: "he was clicked", asked: "click", wasQuiet });
-    return say.length ? say : [{ do: "gesture", animation: "IdleEyeBrowRaise" }];
+    const answers = consider({ because: "he was clicked", asked: "click", wasQuiet });
+    if (answers.length) return answers;
+    const interim = lines.filter((line) => line.id.startsWith("clicked.interim."));
+    const line = interim[Math.min(interim.length - 1, Math.floor(random() * interim.length))];
+    const c = context("click", wasQuiet);
+    const { key, facts } = wording(line, c);
+    return [speak(line, { key, facts, text: words.line(key, facts) }, "click")];
   }
 
   let lastLook = -Infinity;

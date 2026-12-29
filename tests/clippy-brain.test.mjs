@@ -1205,6 +1205,55 @@ test("clicking him again brings up something about this Windows, each once", () 
   assert.equal(new Set(os).size, 7);
 });
 
+test("clicked: when click answers are cooling down he still answers and opens the chat", () => {
+  const c = setup();
+  c.go("arrive");
+  const replies = [];
+  for (let i = 0; i < 16; i++) {
+    const reply = say(c.go("click"));
+    assert.ok(reply, "click " + i + " gets a bubble");
+    replies.push(reply);
+    c.go("dismiss");
+  }
+  const quips = replies.filter((reply) => !reply.id.startsWith("clicked.interim."));
+  const interim = replies.filter((reply) => reply.id.startsWith("clicked.interim."));
+  assert.ok(quips.length >= 8);
+  assert.ok(interim.length > 0, "interim replies fill the gap");
+  for (const reply of interim) {
+    assert.equal(reply.fromClick, true);
+    assert.equal(reply.animation, "IdleEyeBrowRaise");
+    assert.ok(reply.text);
+  }
+  for (const reply of quips)
+    assert.equal(c.brain.state().lines[reply.id].dismissed, undefined, reply.id);
+});
+
+test("clicked: a dismissed click answer returns after its cooldown", () => {
+  const c = setup();
+  c.go("arrive");
+  const first = say(c.go("click"));
+  assert.ok(first);
+  c.go("dismiss");
+  assert.equal(c.brain.state().lines[first.id].dismissed, undefined);
+  assert.notEqual(c.brain.state().lines[first.id].dismissedAt, undefined);
+
+  for (let i = 0; i < 12; i++) {
+    const next = say(c.go("click"));
+    assert.ok(next);
+    assert.notEqual(next.id, first.id, "dismissed answer stays in cooldown");
+    c.go("dismiss");
+  }
+  c.jump(RULES.clickAnswerCooldown + SECOND);
+  const seen = new Set();
+  for (let i = 0; i < 12; i++) {
+    const next = say(c.go("click"));
+    assert.ok(next);
+    seen.add(next.id);
+    c.go("read");
+  }
+  assert.ok(seen.has(first.id), "the cooled-down answer returns");
+});
+
 test("habits: same first window, same order, comparing, closing quickly", () => {
   const c = setup({ chattiness: () => 1 });
   const visit = (...ids) => {

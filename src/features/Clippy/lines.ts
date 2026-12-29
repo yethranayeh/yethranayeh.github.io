@@ -517,6 +517,18 @@ export const LINES: Line[] = [
     label: "Clicked while he keeps his promise",
     when: (c) => c.wasQuiet,
   },
+  // Selected directly by a click when every click answer is cooling down.
+  ...["1", "2", "3"].map(
+    (suffix): Line => ({
+      id: "clicked.interim." + suffix,
+      topic: "asked",
+      asked: "click",
+      animation: "IdleEyeBrowRaise",
+      worth: 0.1,
+      label: "Clicked while click answers cool down",
+      when: () => false,
+    }),
+  ),
   {
     id: "touched.staredAt.1",
     topic: "stare",

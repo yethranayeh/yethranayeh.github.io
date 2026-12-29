@@ -83,6 +83,11 @@
     "clicked": {
       "answer": "Yes? I was *already* looking at you.",
       "duringPromise": "I *was* being quiet. You clicked first.",
+      "interim": {
+        "1": "Yes?",
+        "2": "Need anything?",
+        "3": "Yes? What can I do for you?"
+      },
       "aboutWindows": {
         "driveB": "There is no drive B. We don't talk about drive B...",
         "clock": "The clock up there is real.",

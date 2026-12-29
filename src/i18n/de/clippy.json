@@ -83,6 +83,11 @@
     "clicked": {
       "answer": "Ja? Ich habe dich *schon* angesehen.",
       "duringPromise": "Ich *war* ganz still. Du hast zuerst geklickt.",
+      "interim": {
+        "1": "Ja?",
+        "2": "Brauchst du etwas?",
+        "3": "Ja? Was kann ich für dich tun?"
+      },
       "aboutWindows": {
         "driveB": "Es gibt kein Laufwerk B. Über Laufwerk B reden wir hier nicht...",
         "clock": "Die Uhr da oben ist echt.",

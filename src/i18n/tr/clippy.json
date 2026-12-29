@@ -83,6 +83,11 @@
     "clicked": {
       "answer": "Efendim? Ben *zaten* sana bakıyordum.",
       "duringPromise": "Sessiz *duruyordum*. İlk sen tıkladın.",
+      "interim": {
+        "1": "Efendim?",
+        "2": "Bir şeye ihtiyacın var mı?",
+        "3": "Efendim? Senin için ne yapabilirim?"
+      },
       "aboutWindows": {
         "driveB": "B sürücüsü yok. B sürücüsü hakkında konuşmuyoruz...",
         "clock": "Yukarıdaki saat gerçek.",
