@@ -16,6 +16,7 @@ import { Frame } from "react95-tailwind";
 
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 import { visibleWindowStackingOrderAtom, windowsAtom } from "@/stores/window.atom";
+import { aboveWindowsZIndex } from "@/utils/windowStacking";
 
 import { ClippyDialog, useReadingTime } from "./ClippyDialog";
 import {
@@ -1752,6 +1753,7 @@ export function ClippyPhone() {
   const layerStyle = {
     "--clippy-phone-dock-h": `${dockH}px`,
     "--clippy-phone-keyboard": `${keyboardLift}px`,
+    zIndex: aboveWindowsZIndex(openWindows.length),
   } as CSSProperties;
 
   return (

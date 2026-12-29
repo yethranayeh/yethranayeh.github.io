@@ -38,6 +38,7 @@ export type DraggableWindowProps = PropsWithChildren<{
   windowId?: string;
   isActive?: boolean;
   isMinimized?: boolean;
+  zIndex?: number;
   focusRequestVersion?: number;
   onActivate?: (requestFocus: boolean) => void;
   /** The ? button only shows when there is text. */
@@ -108,6 +109,7 @@ export const DraggableWindow = ({
   windowId,
   isActive,
   isMinimized = false,
+  zIndex,
   focusRequestVersion = 0,
   onActivate,
   helpText,
@@ -369,6 +371,7 @@ export const DraggableWindow = ({
             isPlacing && styles.placing,
             isMinimized && styles.minimized,
           )}
+          style={zIndex === undefined ? undefined : { zIndex }}
           onPointerDownCapture={handlePointerDownCapture}
           onPointerUpCapture={handlePointerUpCapture}
           onFocusCapture={handleFocusCapture}
@@ -401,7 +404,10 @@ export const DraggableWindow = ({
           onPointerCancel={(event) => finishResizePull(event, false)}
           onLostPointerCapture={(event) => finishResizePull(event, false)}
           onFocusCapture={handleFocusCapture}
-          style={layoutVariables(layout, frozenSize)}
+          style={{
+            ...layoutVariables(layout, frozenSize),
+            ...(zIndex === undefined ? {} : { zIndex }),
+          }}
         >
           <WindowHeader className={styles.header} {...slotProps?.header} active={headerIsActive}>
             <WindowTitleText>{title}</WindowTitleText>

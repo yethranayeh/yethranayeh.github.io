@@ -4,6 +4,7 @@ import { lazy, Suspense, useSyncExternalStore, type RefObject } from "react";
 import { malwareAtom } from "@/features/Malware/state";
 import { winampSignalAtom } from "@/stores/winamp.atom";
 import { windowsAtom } from "@/stores/window.atom";
+import { aboveWindowsZIndex } from "@/utils/windowStacking";
 
 import { useDesktopDanceSettings } from "./settings";
 
@@ -57,6 +58,7 @@ export function DesktopDance({
         intensity={intensity}
         mix={mix}
         signal={signal}
+        zIndex={aboveWindowsZIndex(windows.length)}
       />
     </Suspense>
   );

@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { playButtonSoundFor } from "@/utils/interactionSounds";
 import { windowsAtom } from "@/stores/window.atom";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { aboveWindowsZIndex } from "@/utils/windowStacking";
 
 import { ClippyBubble } from "./ClippyBubble";
 import { ClippyPhone } from "./ClippyPhone";
@@ -638,7 +639,11 @@ function ClippyDesktop() {
   return (
     <div
       className={clsx(styles.container, walking && styles.walks, carrying && styles.carried)}
-      style={{ right: spot.right, bottom: spot.bottom }}
+      style={{
+        right: spot.right,
+        bottom: spot.bottom,
+        zIndex: aboveWindowsZIndex(openWindows.length),
+      }}
       data-desktop-dance-protect=""
     >
       {bubble && (

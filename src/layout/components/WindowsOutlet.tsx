@@ -18,6 +18,7 @@ import {
 import { DraggableWindow } from "@/components/windows/DraggableWindow";
 import { windowComponents } from "@/config/windowContent";
 import { WindowContext, type WindowContextValue } from "@/components/windows/WindowContext";
+import { windowZIndex } from "@/utils/windowStacking";
 
 function WindowContextProvider({
   windowId,
@@ -64,13 +65,10 @@ export function WindowsOutlet() {
   const [titles] = useAtom(windowTitlesAtom);
   const activateWindow = useSetAtom(activateWindowAtom);
   const stackingRank = new Map(windowStackingOrder.map((windowId, index) => [windowId, index]));
-  const stackedWindows = [...windows].sort(
-    (left, right) => (stackingRank.get(left.id) ?? -1) - (stackingRank.get(right.id) ?? -1),
-  );
 
   return (
     <>
-      {stackedWindows.map((w) => {
+      {windows.map((w) => {
         const isActive = w.id === activeWindowId;
         const Content = windowComponents[w.content];
         return (
@@ -90,6 +88,7 @@ export function WindowsOutlet() {
               windowId={w.id}
               isActive={isActive}
               isMinimized={w.minimized}
+              zIndex={windowZIndex(stackingRank.get(w.id) ?? windows.length)}
               focusRequestVersion={focusRequest.windowId === w.id ? focusRequest.version : 0}
               onActivate={(requestFocus) => activateWindow({ windowId: w.id, requestFocus })}
               title={titles[w.id] ?? t(w.title)}

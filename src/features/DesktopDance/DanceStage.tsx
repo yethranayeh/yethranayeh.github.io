@@ -78,12 +78,14 @@ export default function DanceStage({
   intensity,
   mix,
   signal,
+  zIndex,
 }: {
   desktopRef: RefObject<HTMLElement | null>;
   mode: DanceMode;
   intensity: number;
   mix: DanceMix;
   signal: WinampSignal;
+  zIndex: number;
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const shaderRef = useRef<HTMLCanvasElement>(null);
@@ -391,7 +393,13 @@ export default function DanceStage({
   }, [desktopRef, mode, signal]);
 
   return (
-    <div ref={stageRef} className={styles.stage} data-desktop-dance="" aria-hidden="true">
+    <div
+      ref={stageRef}
+      className={styles.stage}
+      style={{ zIndex }}
+      data-desktop-dance=""
+      aria-hidden="true"
+    >
       <canvas ref={captureRef} className={styles.capture}>
         <div ref={contentRef} />
       </canvas>
